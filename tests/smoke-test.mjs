@@ -5,8 +5,6 @@ import { CORE_TECHNIQUES } from "../technique-library.js";
 import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "../formulation.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
-import { TECHNIQUE_GUIDES } from "../technique-guides.js";
-import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
 import { COUPLE_EXERCISES } from "../couples.js";
 
