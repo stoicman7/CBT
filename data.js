@@ -453,20 +453,20 @@ export const SOURCES = {
     "label": "Driving cognitive change: a guide to behavioural experiments in cognitive therapy (2025)",
     "citation": "Clark, D. M., & colleagues (2025). Driving cognitive change: a guide to behavioural experiments in cognitive therapy for anxiety disorders and PTSD. Cognitive Behaviour Therapy. Describes formulation-driven experiments, observable predictions, safety behaviours, outcome review, and troubleshooting for panic, social anxiety and PTSD.",
     "url": "https://doi.org/10.1080/16506073.2025.2518427"
-  }
+  },
   "cbctCoupleReview": {
     "label": "CBCT evidence review (2016)",
     "citation": "Fischer, M. S., Baucom, D. H., & Cohen, M. J. (2016). Cognitive-Behavioral Couple Therapies: Review of the Evidence for the Treatment of Relationship Distress, Psychopathology, and Chronic Health Conditions. Family Process, 55(3), 423–442.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/27226429/"
   },
   "coupleInterventionReview": {
-    "label": "Couple and systemic interventions: evidence base",
-    "citation": "Couple therapy and systemic interventions for adult-focused problems: The evidence base. Journal of Family Therapy. https://doi.org/10.1111/1467-6427.12481.",
+    "label": "Couple and systemic interventions: evidence base (2025)",
+    "citation": "Carr, A. (2025). Couple therapy and systemic interventions for adult-focused problems: The evidence base. Journal of Family Therapy, 47(1), e12481.",
     "url": "https://doi.org/10.1111/1467-6427.12481"
   },
   "coupleEducationReview": {
-    "label": "Couple relationship education review (2021)",
-    "citation": "Helping couples achieve relationship success: A decade of progress in couple relationship education research and practice, 2010–2019. Journal of Marital and Family Therapy, 48(1), 251–282.",
+    "label": "Couple relationship education review (2021; issue 2022)",
+    "citation": "Markman, H. J., Hawkins, A. J., Stanley, S. M., Halford, W. K., & Rhoades, G. (2022; first published 2021). Helping couples achieve relationship success: A decade of progress in couple relationship education research and practice, 2010–2019. Journal of Marital and Family Therapy, 48(1), 251–282.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298911/"
   },
   "coupleListeningStudy": {
@@ -480,8 +480,8 @@ export const SOURCES = {
     "url": "https://pubmed.ncbi.nlm.nih.gov/9520547/"
   },
   "rebtCoupleTrial": {
-    "label": "Rational-emotive couple intervention (2022)",
-    "citation": "Ede, M. O., & Okeke, C. I. (2022). Testing the Impacts of Rational-Emotive Couple Intervention in a Sample of Parents Seeking Divorce. Psychological Reports.",
+    "label": "Rational-emotive couple intervention (online first 2022; issue 2024)",
+    "citation": "Ede, M. O., & Okeke, C. I. (2024; first published online 2022). Testing the Impacts of Rational-Emotive Couple Intervention in a Sample of Parents Seeking Divorce. Psychological Reports, 127(4), 1652–1677.",
     "url": "https://doi.org/10.1177/00332941221139994"
   },
   "coupleCBCTAanger": {
