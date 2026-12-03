@@ -1178,3 +1178,62 @@ a { color: inherit; }
   .couple-field-grid { grid-template-columns: 1fr; }
   .couple-shared-field { grid-column: 1; }
 }
+
+/* Mobile and split-screen resilience: let the entire drawer scroll when space is constrained. */
+@media (max-width: 900px), (max-height: 640px) {
+  .sidebar {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    align-items: stretch;
+  }
+  .sidebar .brand,
+  .sidebar .sidebar-home,
+  .sidebar .sidebar-label,
+  .sidebar .sidebar-bottom { flex: 0 0 auto; }
+  .sidebar .emotion-nav {
+    flex: 0 0 auto;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    -webkit-overflow-scrolling: auto;
+  }
+  .sidebar .sidebar-bottom { margin-top: 16px; }
+}
+/* The practice introduction must scroll away; only the dialog action row stays available. */
+.tool-dialog[open] {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 12px;
+}
+.practice-dialog-head {
+  position: static;
+  top: auto;
+  z-index: auto;
+  margin: 0;
+  background: #fff;
+  backdrop-filter: none;
+}
+@media (max-width: 900px) {
+  .couples-exercise-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .tool-dialog[open] {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 12px);
+  }
+  #dialog-content { padding-top: 15px; }
+  .practice-dialog-head { padding-bottom: 13px; }
+  .practice-dialog-head h2 { font-size: 22px; }
+  .practice-dialog-head p { font-size: 15px; line-height: 1.55; }
+  .practice-meta { gap: 5px; margin-top: 9px; }
+  .practice-meta span { font-size: 11px; }
+}

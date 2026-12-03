@@ -6,7 +6,9 @@ import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "../formulation.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
-import { COUPLE_EXERCISES } from "../couples.js";
+import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "../couples.js";
+import { COUPLE_ADVANCED_EXERCISES } from "../couples-advanced.js";
+const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
 const ids = EMOTIONS.map(item => item.id);
@@ -180,7 +182,7 @@ assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("Schema therapy"))
 
 
 const coupleIds = new Set();
-assert.ok(COUPLE_EXERCISES.length >= 8, "The Couples workspace should contain a useful range of joint exercises.");
+assert.ok(COUPLE_EXERCISES.length >= 20, "The Couples workspace should contain a broad range of joint exercises and techniques.");
 for (const tool of COUPLE_EXERCISES) {
   assert.ok(!coupleIds.has(tool.id), "Duplicate couples exercise: " + tool.id);
   coupleIds.add(tool.id);
@@ -190,6 +192,9 @@ for (const tool of COUPLE_EXERCISES) {
   assert.ok(tool.fields.length >= 5, "Couples worksheet needs separate prompts: " + tool.id);
   assert.ok(tool.fields.some(([key]) => key.startsWith("a_")) && tool.fields.some(([key]) => key.startsWith("b_")), "Each couples worksheet needs Partner A and Partner B fields: " + tool.id);
   assert.ok(tool.fields.some(([key]) => key.startsWith("joint_")), "Each couples worksheet needs a shared reflection: " + tool.id);
+  const fieldIds = tool.fields.map(([key]) => key);
+  assert.equal(new Set(fieldIds).size, fieldIds.length, "Couples worksheet field IDs must be unique: " + tool.id);
+  assert.ok(tool.evidence.length > 80, "Couples exercise must explain evidence and limitations: " + tool.id);
   for (const sourceId of tool.sources) assert.ok(SOURCES[sourceId], "Unknown couples source " + sourceId + " used by " + tool.id);
 }
 const rebtCoupleExercise = COUPLE_EXERCISES.find(item => item.id === "couple-rebt-abcde");
@@ -203,6 +208,9 @@ assert.match(couplesAppSource, /state\.tab === "couples"/, "The app must render 
 assert.match(couplesAppSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
 assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*min-height:\s*0/s, "The sidebar scroll flex child must be allowed to shrink.");
 assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*overflow-y:\s*auto/s, "The sidebar emotion list must remain vertically scrollable.");
+assert.ok(couplesStyleSource.includes("@media (max-width: 900px), (max-height: 640px)"), "Whole drawer scrolling must activate on narrow or short screens.");
+assert.ok(couplesStyleSource.includes("position: static;") && couplesStyleSource.includes(".practice-dialog-head"), "The practice introduction must scroll away rather than stay sticky.");
+assert.match(couplesAppSource, /data-couple-category/, "Couples skills must be filterable by category.");
 
 for (const [id, source] of Object.entries(SOURCES)) {
   assert.ok(source.label && source.citation, "Incomplete source metadata: " + id);

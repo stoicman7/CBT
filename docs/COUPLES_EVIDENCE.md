@@ -69,3 +69,53 @@ Stop an exercise if either person feels overwhelmed or unsafe. Do not use the RE
 9. Clinical Guidelines When Addressing Abuse over Telemental Health. (2023). [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050821/).
 
 This is a targeted evidence map, not a systematic review or guideline. The evidence for full couple-therapy models is stronger than the evidence for any individual self-guided exercise included here.
+
+
+## Expanded library added 3 December 2026
+
+The application now contains 21 exercises. The 12 additions extend the original communication, conflict-cycle, REBT, problem-solving, behavioural exchange, pause, and connection worksheets.
+
+### Added IBCT-informed skills
+
+- **DEEP Map** organises a repeated difficulty around differences, emotional sensitivities, external stressors, and interaction patterns. It is a formulation aid, not a diagnostic assessment.
+- **Unified Detachment** invites partners to describe their recurring cycle as a pattern affecting them, while retaining responsibility for each person's actions.
+- **Empathic Joining** adapts the IBCT idea of discussing softer emotions (for example hurt or disappointment) beneath surface reactions (for example irritation or anger).
+- **Tolerance Building** places a recurring difference in context and separates possible behaviour change from acceptance or a boundary.
+
+A randomized study of 134 distressed couples compared traditional behavioural couple therapy and IBCT and examined dyadic communication over time. The authors describe the distinct change strategies and the IBCT acceptance strategies of empathic joining, unified detachment, and tolerance building. The worksheets in this app are shorter educational adaptations, not the clinical treatment tested in that trial.
+
+A 2021 IBCT-based conflict-prevention pre-pilot included only six couples (12 people), with three couples in each group. It is included as preliminary evidence only and is not used to claim effectiveness of any worksheet.
+
+### Added behavioural, coping, and cognitive tools
+
+- **Dyadic Coping** structures a conversation about external stress, preferred support, and shared versus individual actions. A randomized relationship-education trial of 159 couples found small improvements in relationship satisfaction and dyadic coping after a structured programme; this app's shorter worksheet is not that programme.
+- **Cognitive Reappraisal** adapts general CBT work on interpretations and evidence. It is not a tool for denying the partner's lived experience.
+- **Shared Values and Priorities** reflects relationship-education work on positive connection and commitment.
+- **Fair Exchange** adapts behavioural negotiation and agreement skills for a small, voluntary practical arrangement.
+- **Repair After a Difficult Interaction** structures acknowledgement, personal responsibility, and a practical repair without demanding forgiveness.
+- **Weekly Check-In** provides a preventive routine for appreciation, stress, practical coordination, requests, and review.
+- **Joint Decision Tool** structures option generation and negotiation while protecting each partner's ability to decline.
+- **Shared Workload and Mental-Load Map** applies behavioural problem-solving to visible and invisible responsibilities.
+- **Relationship Maintenance Plan** identifies early strain signals and agreed responses; it is not a relapse-prevention protocol.
+- **Connection Preferences** helps partners discuss ordinary connection and affection with explicit respect for consent and the right to decline.
+
+### Updated evidence calibration (December 2026)
+
+Jackson and colleagues' 2026 systematic review replicated the Chambless-criteria evaluation of couple-therapy models using 40 eligible studies. Under those criteria, no model met the threshold for *strong* empirical support; behavioural couple therapy, cognitive-behavioural couple therapy, integrative behavioural couple therapy, and four other models showed *modest* support. The authors identify small samples and lack of independent replication as recurring limitations. The paper also explains that another review framework (used in a 2022 decade review) classified some models differently. The application therefore avoids describing one model as unequivocally “the strongest” and does not turn a model-level classification into a claim that a particular worksheet is proven.
+
+The 2015 randomized study by Baucom, Baucom, and Christensen included 134 distressed couples assigned to traditional behavioural couple therapy or IBCT. It supports the relevance of studying communication at the couple level and explains the distinct communication/acceptance strategies. It does not test this app's worksheets.
+
+The 2017 Zemp et al. randomized relationship-education trial included 159 couples. The structured coping-enhancement programme improved relationship satisfaction and dyadic coping relative to a wait-list condition, with small effects. The self-guided component was part of that broader programme and should not be equated with any single worksheet here.
+
+### Safety clarification
+
+The app is not able to assess coercive control, stalking, intimidation, fear, or violence. Do not use self-guided joint exercises when one partner cannot speak freely or safely disagree. Where there is a history of violence or uncertainty about safety, seek confidential assessment from an appropriately qualified professional before considering conjoint work. Some forms of situational, stress-related violence may be addressed in specialist couple interventions after assessment; that is not a reason to use a general self-help worksheet or to bypass safety screening.
+
+## Additional references
+
+10. Jackson, J. B., Codecá, L., Miller, R. B., Simpson, J. E., O'Leary, A. M., & Renner, S. M. (2026). Empirically Supported Couple Therapy Models for Couple Relationship Distress: A Replication and Update. *Journal of Marital and Family Therapy, 52*(4), e70162. [DOI: 10.1111/jmft.70162](https://doi.org/10.1111/jmft.70162).
+11. Baucom, K. J. W., Baucom, B. R., & Christensen, A. (2015). Changes in Dyadic Communication During and After Integrative and Traditional Behavioral Couple Therapy. *Behaviour Research and Therapy, 65*, 18–28. [DOI: 10.1016/j.brat.2014.12.004](https://doi.org/10.1016/j.brat.2014.12.004).
+12. Zemp, M., Merz, C. A., Nussbeck, F. W., Halford, W. K., Schaer Gmelch, M., & Bodenmann, G. (2017). Couple relationship education: A randomized controlled trial of professional contact and self-directed tools. *Journal of Family Psychology, 31*(3), 347–357. [DOI: 10.1037/fam0000257](https://doi.org/10.1037/fam0000257).
+13. An Integrative Behavioral Couple Therapy (IBCT)-Based Conflict Prevention Program: A Pre-Pilot Study with Non-Clinical Couples. (2021). [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC8508421/).
+
+The expanded exercise count does not increase the evidence level of any therapy model. All newly added tools are clearly presented as educational adaptations unless their evidence notes state otherwise.

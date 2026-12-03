@@ -499,6 +499,27 @@ export const SOURCES = {
     "citation": "Clinical Guidelines When Addressing Abuse over Telemental Health. 2023. Guidance on screening, power, control, and safety before conjoint work.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10050821/"
   },
+
+  "coupleModels2026": {
+    "label": "Couple therapy models: systematic evidence update (2026)",
+    "citation": "Jackson, J. B., Codecá, L., Miller, R. B., Simpson, J. E., O'Leary, A. M., & Renner, S. M. (2026). Empirically Supported Couple Therapy Models for Couple Relationship Distress: A Replication and Update. Journal of Marital and Family Therapy, 52(4), e70162.",
+    "url": "https://doi.org/10.1111/jmft.70162"
+  },
+  "coupleDyadicCopingRCT": {
+    "label": "Couple coping education randomized trial (2017)",
+    "citation": "Zemp, M., Merz, C. A., Nussbeck, F. W., Halford, W. K., Schaer Gmelch, M., & Bodenmann, G. (2017). Couple relationship education: A randomized controlled trial of professional contact and self-directed tools. Journal of Family Psychology, 31(3), 347–357.",
+    "url": "https://doi.org/10.1037/fam0000257"
+  },
+  "ibctCommunicationStudy": {
+    "label": "IBCT and behavioural couple therapy communication study (2015)",
+    "citation": "Baucom, K. J. W., Baucom, B. R., & Christensen, A. (2015). Changes in Dyadic Communication During and After Integrative and Traditional Behavioral Couple Therapy. Behaviour Research and Therapy, 65, 18–28.",
+    "url": "https://doi.org/10.1016/j.brat.2014.12.004"
+  },
+  "ibctConflictPrevention": {
+    "label": "IBCT conflict-prevention pre-pilot (2021)",
+    "citation": "An Integrative Behavioral Couple Therapy (IBCT)-Based Conflict Prevention Program: A Pre-Pilot Study with Non-Clinical Couples. 2021. Small pre-pilot study of six couples.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8508421/"
+  },
 };
 
 export const EMOTIONS = [
