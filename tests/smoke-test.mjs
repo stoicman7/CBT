@@ -195,14 +195,14 @@ for (const tool of COUPLE_EXERCISES) {
 const rebtCoupleExercise = COUPLE_EXERCISES.find(item => item.id === "couple-rebt-abcde");
 assert.ok(rebtCoupleExercise, "The Couples workspace must include an REBT exercise.");
 assert.match(rebtCoupleExercise.evidence.toLowerCase(), /limited|smaller|not a validated/i, "REBT evidence limitations must be explicit.");
-const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
-const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const styleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-assert.match(indexSource, /data-tab="couples"/, "Couples practice must be reachable from the sidebar.");
-assert.match(appSource, /state\.tab === "couples"/, "The app must render the Couples workspace.");
-assert.match(appSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
-assert.match(styleSource, /\.emotion-nav\s*\{[^}]*min-height:\s*0/s, "The sidebar scroll flex child must be allowed to shrink.");
-assert.match(styleSource, /\.emotion-nav\s*\{[^}]*overflow-y:\s*auto/s, "The sidebar emotion list must remain vertically scrollable.");
+const couplesAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const couplesIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const couplesStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+assert.match(couplesIndexSource, /data-tab="couples"/, "Couples practice must be reachable from the sidebar.");
+assert.match(couplesAppSource, /state\.tab === "couples"/, "The app must render the Couples workspace.");
+assert.match(couplesAppSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
+assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*min-height:\s*0/s, "The sidebar scroll flex child must be allowed to shrink.");
+assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*overflow-y:\s*auto/s, "The sidebar emotion list must remain vertically scrollable.");
 
 for (const [id, source] of Object.entries(SOURCES)) {
   assert.ok(source.label && source.citation, "Incomplete source metadata: " + id);
