@@ -73,7 +73,7 @@ This is a targeted evidence map, not a systematic review or guideline. The evide
 
 ## Expanded library added 3 December 2026
 
-The application now contains 21 exercises. The 12 additions extend the original communication, conflict-cycle, REBT, problem-solving, behavioural exchange, pause, and connection worksheets.
+The application now contains 23 exercises. The 14 additions extend the original communication, conflict-cycle, REBT, problem-solving, behavioural exchange, pause, and connection worksheets.
 
 ### Added IBCT-informed skills
 
