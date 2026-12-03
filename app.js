@@ -4,6 +4,7 @@ import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "./formulation.js";
 import { EXERCISE_FAMILY_ORDER, EXERCISE_FAMILY_NOTES, exerciseFamily, groupExercises } from "./exercise-taxonomy.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "./technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "./automatic-thought-guide.js";
+import { COUPLE_EXERCISES } from "./couples.js";
 
 const KEY = "cbt-workspace-v1";
 const defaults = { active: "anger", tab: "home", entries: [], checkins: [], completed: {}, libraryCategory: "All", libraryApproach: "All" };
@@ -19,7 +20,7 @@ function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
-    const validTabs = new Set(["home", "journal", "library", "formulation", "overview", "techniques", "plan"]);
+    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "overview", "techniques", "plan"]);
     const entries = Array.isArray(saved.entries)
       ? saved.entries.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && typeof item.toolTitle === "string" && item.values && typeof item.values === "object")
       : [];
@@ -79,6 +80,12 @@ function renderSidebar() {
     if (state.tab === "formulation") formulationLink.setAttribute("aria-current", "page");
     else formulationLink.removeAttribute("aria-current");
   }
+  const couplesLink = $(".couples-nav-link");
+  if (couplesLink) {
+    couplesLink.classList.toggle("active", state.tab === "couples");
+    if (state.tab === "couples") couplesLink.setAttribute("aria-current", "page");
+    else couplesLink.removeAttribute("aria-current");
+  }
 }
 function renderSearchResults() {
   const input = $("#global-search"), results = $("#search-results");
@@ -101,6 +108,12 @@ function renderSearchResults() {
     const toolText = [tool.title, tool.description, tool.when, tool.approach, ...tool.steps].join(" ").toLowerCase();
     if (toolText.includes(query)) hits.push({ emotion: formulationWorkspace, tool, kind: "formulation" });
   }
+  const couplesWorkspace = { id: "couples", name: "Couples practice" };
+  if ("couples couple relationship partners shared practice communication".includes(query)) hits.push({ emotion: couplesWorkspace, tool: null, kind: "couples" });
+  for (const tool of COUPLE_EXERCISES) {
+    const toolText = [tool.title, tool.description, tool.when, tool.approach, tool.category, ...tool.steps].join(" ").toLowerCase();
+    if (toolText.includes(query)) hits.push({ emotion: couplesWorkspace, tool, kind: "couples" });
+  }
   const libraryWorkspace = { id: "library", name: "Therapeutic technique library" };
   for (const tool of CORE_TECHNIQUES) {
     const guide = getTechniqueGuide(tool.id);
@@ -110,16 +123,32 @@ function renderSearchResults() {
   }
   const ordered = [...hits.filter(hit => hit.tool), ...hits.filter(hit => !hit.tool)].slice(0, 9);
   results.innerHTML = ordered.length
-    ? ordered.map(({ emotion, tool, kind }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : "Interactive exercise") : "Workspace"}</small></button>`).join("")
+    ? ordered.map(({ emotion, tool, kind }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
     : '<div class="search-no-results">No matching tools or workspaces.</div>';
   results.hidden = false;
   input.setAttribute("aria-expanded", "true");
 }
 function renderHeader() {
-  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? "THOUGHTS, BELIEFS & SCHEMAS" : activeEmotion().name.toUpperCase();
+  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? "THOUGHTS, BELIEFS & SCHEMAS" : state.tab === "couples" ? "COUPLES PRACTICE" : activeEmotion().name.toUpperCase();
 }
 function tabs() {
   return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
+}
+function renderCouplesPage() {
+  const cards = COUPLE_EXERCISES.map((tool, index) => `<article class="couple-exercise-card">
+    <div class="couple-card-top"><span class="couple-card-number">${String(index + 1).padStart(2, "0")}</span><span class="couple-card-category">${esc(tool.category)}</span><span class="couple-card-duration">${esc(tool.duration)}</span></div>
+    <h3>${esc(tool.title)}</h3><p>${esc(tool.description)}</p>
+    <div class="couple-card-method"><span>${esc(tool.approach)}</span><p><b>Useful when</b> ${esc(tool.when)}</p></div>
+    <button type="button" class="text-action" data-tool="${esc(tool.id)}"><span>Open shared exercise</span><span aria-hidden="true">↗</span></button>
+  </article>`).join("");
+  const sourceIds = [...new Set(COUPLE_EXERCISES.flatMap(tool => tool.sources))];
+  return `<section class="couples-page">
+    <header class="couples-hero"><div class="couples-overline">RELATIONSHIP SKILLS <span>/</span> TWO-PERSON PRACTICE</div><h1>Work on the pattern, <em>together.</em></h1><p>Structured exercises for two partners. Each person gets space to think and write, then you compare perspectives and agree on a respectful next step.</p><div class="couples-hero-meta"><span>${COUPLE_EXERCISES.length} guided exercises</span><span>CBT · REBT · behavioural skills</span><span>Partner A / Partner B worksheets</span></div></header>
+    <aside class="couples-safety-note" role="note" aria-label="Safety and privacy notice"><div class="couples-safety-mark">!</div><div><strong>Check safety and consent before working together</strong><p>Use these exercises only when both people can participate freely, speak honestly, disagree, and stop without fear or retaliation. Do not do joint exercises where there is coercive control, stalking, intimidation, threats, fear, or current or serious past violence. Seek confidential individual support instead. These worksheets are not a safety assessment. Notes are saved in this browser and may be visible to anyone who can access this device.</p></div></aside>
+    <section class="couples-how"><div><span class="couples-section-kicker">A SIMPLE ROUTINE</span><h2>Write separately. Understand together.</h2></div><ol><li><b>01</b><span>Choose one topic both people feel safe discussing.</span></li><li><b>02</b><span>Complete the Partner A and Partner B prompts independently.</span></li><li><b>03</b><span>Listen, compare, and agree only on a next step both freely accept.</span></li></ol></section>
+    <section class="couples-library"><div class="couples-library-heading"><div><span class="couples-section-kicker">SHARED PRACTICE LIBRARY</span><h2>Choose an exercise</h2><p>Start with a manageable topic. You do not need to complete every exercise.</p></div><span class="couples-total">${String(COUPLE_EXERCISES.length).padStart(2, "0")} METHODS</span></div><div class="couples-exercise-grid">${cards}</div></section>
+    <details class="couples-evidence"><summary><span><b>Evidence, methods, and limitations</b><small>How the exercises were selected and what the research does—and does not—show</small></span><span aria-hidden="true">+</span></summary><div><p>The section draws on cognitive-behavioural couple therapy, behavioural couple interventions, relationship-education research, general CBT behavioural experiments, and REBT. The individual worksheets are educational adaptations; they have not each been independently tested as treatments.</p><p>The REBT exercise is explicitly REBT-informed. Each partner examines their own beliefs; it is not appropriate to use disputation against a partner or to dismiss a valid need or boundary.</p><div class="couples-source-links">${links(sourceIds)}</div><a class="couples-review-link" href="./docs/COUPLES_EVIDENCE.md" target="_blank" rel="noopener">Read the couples evidence review ↗</a></div></details>
+  </section>`;
 }
 function toolCard(tool, index, family = exerciseFamily(tool)) {
   return `<article class="tool-card">
@@ -226,7 +255,7 @@ function journalPage() {
   const checkins = [...state.checkins].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   return `<section class="journal-page"><div class="tab-intro"><div><div class="eyebrow muted">PRIVATE PRACTICE SPACE</div><h2>Your notes & check-ins</h2><p>Entries are stored on this device in this browser. They are not sent to a server.</p></div><button class="outline-button" type="button" data-action="export">Export my data ↓</button></div>
   <div class="journal-summary"><div><strong>${entries.length}</strong><span>Saved exercises</span></div><div><strong>${checkins.length}</strong><span>Daily check-ins</span></div><div><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Plan steps checked</span></div></div>
-  <div class="journal-columns"><div><div class="journal-section-title"><h3>Exercise notes</h3><span>${entries.length} SAVED</span></div>${entries.length ? entries.map(entry => { const e = EMOTIONS.find(x => x.id === entry.emotionId); return `<article class="journal-entry"><div class="entry-head"><span class="entry-category">${esc(e?.name || (entry.emotionId === "formulation" ? "Thoughts, beliefs & schemas" : "Workspace"))}</span><time>${formatDate(entry.createdAt)}</time></div><h4>${esc(entry.toolTitle)}</h4><div class="entry-preview">${Object.entries(entry.values || {}).filter(([,v]) => String(v).trim()).slice(0,2).map(([k,v]) => `<p><b>${esc(k.replace(/([A-Z])/g," $1"))}</b> · ${esc(v)}</p>`).join("")}</div><button type="button" class="delete-entry" data-entry-delete="${entry.id}">Delete note</button></article>`; }).join("") : '<div class="empty-state"><div class="empty-mark">01</div><h3>No exercise notes yet</h3><p>Open a technique and save a reflection. Your notes will appear here.</p></div>'}</div>
+  <div class="journal-columns"><div><div class="journal-section-title"><h3>Exercise notes</h3><span>${entries.length} SAVED</span></div>${entries.length ? entries.map(entry => { const e = EMOTIONS.find(x => x.id === entry.emotionId); return `<article class="journal-entry"><div class="entry-head"><span class="entry-category">${esc(e?.name || (entry.emotionId === "formulation" ? "Thoughts, beliefs & schemas" : entry.emotionId === "couples" ? "Couples practice" : "Workspace"))}</span><time>${formatDate(entry.createdAt)}</time></div><h4>${esc(entry.toolTitle)}</h4><div class="entry-preview">${Object.entries(entry.values || {}).filter(([,v]) => String(v).trim()).slice(0,2).map(([k,v]) => `<p><b>${esc(k.replace(/([A-Z])/g," $1"))}</b> · ${esc(v)}</p>`).join("")}</div><button type="button" class="delete-entry" data-entry-delete="${entry.id}">Delete note</button></article>`; }).join("") : '<div class="empty-state"><div class="empty-mark">01</div><h3>No exercise notes yet</h3><p>Open a technique and save a reflection. Your notes will appear here.</p></div>'}</div>
   <div><div class="journal-section-title"><h3>Daily check-ins</h3><span>${checkins.length} SAVED</span></div>${checkins.length ? checkins.map(c => `<article class="checkin-entry"><div class="entry-head"><span class="entry-category">DAILY CHECK-IN</span><time>${formatDate(c.createdAt)}</time></div><div class="checkin-score">${c.level}<small>/ 10</small></div>${c.note ? `<p>${esc(c.note)}</p>` : ""}</article>`).join("") : '<div class="empty-state compact-empty"><div class="empty-mark">02</div><h3>No check-ins yet</h3><p>Use the daily check-in to notice how you are doing over time.</p></div>'}</div></div>
   <div class="data-controls"><div><strong>Your data, your choice</strong><p>Export a copy before clearing this browser's saved entries.</p></div><button type="button" class="danger-text-button" data-action="clear-data">Clear all local data</button></div></section>`;
 }
@@ -289,6 +318,7 @@ function render() {
   else if (state.tab === "journal") page.innerHTML = journalPage();
   else if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
   else if (state.tab === "formulation") page.innerHTML = renderFormulationHub();
+  else if (state.tab === "couples") page.innerHTML = renderCouplesPage();
   else {
     const e = activeEmotion();
     page.innerHTML = hero(e) + tabs() + (state.tab === "techniques" ? techniques(e) : state.tab === "plan" ? planPage(e) : overview(e));
@@ -296,11 +326,16 @@ function render() {
 }
 function openTool(id) {
   const isFormulation = state.tab === "formulation";
-  const e = isFormulation ? { id:"formulation", name:"Thoughts, beliefs & schemas" } : activeEmotion();
-  const tool = isFormulation ? FORMULATION_TOOLS.find(t=>t.id===id) : e.tools.find(t => t.id === id);
+  const isCouples = state.tab === "couples";
+  const e = isFormulation ? { id:"formulation", name:"Thoughts, beliefs & schemas" } : isCouples ? { id:"couples", name:"Couples practice" } : activeEmotion();
+  const tool = isCouples ? COUPLE_EXERCISES.find(t => t.id === id) : isFormulation ? FORMULATION_TOOLS.find(t=>t.id===id) : e.tools.find(t => t.id === id);
   if (!tool) return;
-  const schema = WORKSHEETS[tool.worksheet] || WORKSHEETS.reflection;
-  const fields = schema.fields.map(([key,label],i) => `<label class="form-field"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="A few words or bullet points are enough..." ${i === 0 ? "autofocus" : ""}></textarea></label>`).join("");
+  const schema = isCouples ? { intro:tool.intro, fields:tool.fields } : WORKSHEETS[tool.worksheet] || WORKSHEETS.reflection;
+  const fields = schema.fields.map(([key,label],i) => {
+    const coupleClass = !isCouples ? "" : key.startsWith("joint_") ? " couple-shared-field" : key.startsWith("a_") ? " couple-partner-a" : key.startsWith("b_") ? " couple-partner-b" : "";
+    const placeholder = isCouples ? "Write your own response first; share only what feels comfortable..." : "A few words or bullet points are enough...";
+    return `<label class="form-field${coupleClass}"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}" ${i === 0 ? "autofocus" : ""}></textarea></label>`;
+  }).join("");
   dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span><span>Private to this browser</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
   <div class="practice-intro-grid">
     <section class="practice-purpose-card"><span class="practice-kicker">01 <i>/</i> PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section>
@@ -312,8 +347,8 @@ function openTool(id) {
   </section>
   <details class="practice-evidence"><summary><span><b>Evidence context and limitations</b><small>Why this tool is included and what it does not establish</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-evidence-content"><p>${esc(tool.evidence)}</p><div class="technique-sources">${links(tool.sources)}</div></div></details>
   <form class="worksheet-form practice-reflection" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}">
-    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">03 <i>/</i> REFLECTION</span><h3>Make a note of your response</h3><p>Short notes are fine. Leave any prompt blank if it does not fit.</p></div><span class="reflection-local-note">Saved on this device</span></div>
-    <div class="reflection-field-grid">${fields}</div>
+    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">03 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Saved on this device</span></div>
+    <div class="reflection-field-grid${isCouples ? " couple-field-grid" : ""}">${fields}</div>
     <div class="dialog-actions"><button type="button" class="outline-button" data-action="close-dialog">Close</button><button type="submit" class="primary-button">Save reflection <span aria-hidden="true">↗</span></button></div>
   </form>`;
   dialog.showModal();
@@ -330,7 +365,7 @@ function openPrivacy() {
 }
 function saveWorksheet(form) {
   const e = EMOTIONS.find(x => x.id === form.dataset.emotion);
-  const tool = form.dataset.emotion === "formulation" ? FORMULATION_TOOLS.find(x=>x.id===form.dataset.tool) : e?.tools.find(x => x.id === form.dataset.tool);
+  const tool = form.dataset.emotion === "couples" ? COUPLE_EXERCISES.find(x=>x.id===form.dataset.tool) : form.dataset.emotion === "formulation" ? FORMULATION_TOOLS.find(x=>x.id===form.dataset.tool) : e?.tools.find(x => x.id === form.dataset.tool);
   const values = Object.fromEntries(new FormData(form).entries());
   if (!Object.values(values).some(v => String(v).trim())) { toast("Add at least one reflection before saving."); return; }
   const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), emotionId: form.dataset.emotion, toolId: form.dataset.tool, toolTitle: tool?.title || "Practice note", createdAt: new Date().toISOString(), values };
@@ -378,6 +413,8 @@ document.addEventListener("click", event => {
       $("#global-search").value = searchResult.dataset.searchTitle || "";
     } else if (searchKind === "formulation") {
       state.tab = "formulation"; $("#global-search").value = "";
+    } else if (searchKind === "couples") {
+      state.tab = "couples"; $("#global-search").value = "";
     } else {
       state.active = searchEmotion; state.tab = "overview"; $("#global-search").value = "";
     }

@@ -8,6 +8,7 @@ import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { TECHNIQUE_GUIDES } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
+import { COUPLE_EXERCISES } from "../couples.js";
 
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
 const ids = EMOTIONS.map(item => item.id);
@@ -179,6 +180,32 @@ assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(REBT)")), "REBT 
 assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(DBT)")), "DBT methods must remain separately classified.");
 assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("Schema therapy")), "Schema-therapy methods must remain separately classified.");
 
+
+const coupleIds = new Set();
+assert.ok(COUPLE_EXERCISES.length >= 8, "The Couples workspace should contain a useful range of joint exercises.");
+for (const tool of COUPLE_EXERCISES) {
+  assert.ok(!coupleIds.has(tool.id), "Duplicate couples exercise: " + tool.id);
+  coupleIds.add(tool.id);
+  assert.ok(tool.title && tool.description && tool.when && tool.intro, "Incomplete couples exercise: " + tool.id);
+  assert.ok(tool.duration && tool.category && tool.approach, "Couples exercise needs category, method, and duration: " + tool.id);
+  assert.ok(tool.steps.length >= 4, "Couples exercise needs practical steps: " + tool.id);
+  assert.ok(tool.fields.length >= 5, "Couples worksheet needs separate prompts: " + tool.id);
+  assert.ok(tool.fields.some(([key]) => key.startsWith("a_")) && tool.fields.some(([key]) => key.startsWith("b_")), "Each couples worksheet needs Partner A and Partner B fields: " + tool.id);
+  assert.ok(tool.fields.some(([key]) => key.startsWith("joint_")), "Each couples worksheet needs a shared reflection: " + tool.id);
+  for (const sourceId of tool.sources) assert.ok(SOURCES[sourceId], "Unknown couples source " + sourceId + " used by " + tool.id);
+}
+const rebtCoupleExercise = COUPLE_EXERCISES.find(item => item.id === "couple-rebt-abcde");
+assert.ok(rebtCoupleExercise, "The Couples workspace must include an REBT exercise.");
+assert.match(rebtCoupleExercise.evidence.toLowerCase(), /limited|smaller|not a validated/i, "REBT evidence limitations must be explicit.");
+const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const styleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+assert.match(indexSource, /data-tab="couples"/, "Couples practice must be reachable from the sidebar.");
+assert.match(appSource, /state\.tab === "couples"/, "The app must render the Couples workspace.");
+assert.match(appSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
+assert.match(styleSource, /\.emotion-nav\s*\{[^}]*min-height:\s*0/s, "The sidebar scroll flex child must be allowed to shrink.");
+assert.match(styleSource, /\.emotion-nav\s*\{[^}]*overflow-y:\s*auto/s, "The sidebar emotion list must remain vertically scrollable.");
+
 for (const [id, source] of Object.entries(SOURCES)) {
   assert.ok(source.label && source.citation, "Incomplete source metadata: " + id);
   assert.match(source.url, /^https:\/\//, "Source URL must use HTTPS: " + id);
@@ -190,4 +217,4 @@ assert.ok(EMOTIONS.find(item => item.id === "ocd").caution.toLowerCase().include
 assert.ok(EMOTIONS.find(item => item.id === "sleep").caution.toLowerCase().includes("sleep restriction"));
 assert.ok(EMOTIONS.find(item => item.id === "jealousy").caution.toLowerCase().includes("tracking"));
 
-console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references.");
+console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");

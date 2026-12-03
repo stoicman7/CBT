@@ -454,6 +454,51 @@ export const SOURCES = {
     "citation": "Clark, D. M., & colleagues (2025). Driving cognitive change: a guide to behavioural experiments in cognitive therapy for anxiety disorders and PTSD. Cognitive Behaviour Therapy. Describes formulation-driven experiments, observable predictions, safety behaviours, outcome review, and troubleshooting for panic, social anxiety and PTSD.",
     "url": "https://doi.org/10.1080/16506073.2025.2518427"
   }
+  "cbctCoupleReview": {
+    "label": "CBCT evidence review (2016)",
+    "citation": "Fischer, M. S., Baucom, D. H., & Cohen, M. J. (2016). Cognitive-Behavioral Couple Therapies: Review of the Evidence for the Treatment of Relationship Distress, Psychopathology, and Chronic Health Conditions. Family Process, 55(3), 423–442.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27226429/"
+  },
+  "coupleInterventionReview": {
+    "label": "Couple and systemic interventions: evidence base",
+    "citation": "Couple therapy and systemic interventions for adult-focused problems: The evidence base. Journal of Family Therapy. https://doi.org/10.1111/1467-6427.12481.",
+    "url": "https://doi.org/10.1111/1467-6427.12481"
+  },
+  "coupleEducationReview": {
+    "label": "Couple relationship education review (2021)",
+    "citation": "Helping couples achieve relationship success: A decade of progress in couple relationship education research and practice, 2010–2019. Journal of Marital and Family Therapy, 48(1), 251–282.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298911/"
+  },
+  "coupleListeningStudy": {
+    "label": "Attentive listening in couples (2018)",
+    "citation": "The power of listening: Lending an ear to the partner during dyadic coping conversations. 2018. Study of 365 couples.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29863374/"
+  },
+  "rebtMaritalConflict": {
+    "label": "REBT beliefs and marital conflict (1998)",
+    "citation": "Möller, A. T., & de Beer, Z. C. (1998). Irrational beliefs and marital conflict. Psychological Reports, 82(1), 155–160.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9520547/"
+  },
+  "rebtCoupleTrial": {
+    "label": "Rational-emotive couple intervention (2022)",
+    "citation": "Ede, M. O., & Okeke, C. I. (2022). Testing the Impacts of Rational-Emotive Couple Intervention in a Sample of Parents Seeking Divorce. Psychological Reports.",
+    "url": "https://doi.org/10.1177/00332941221139994"
+  },
+  "coupleCBCTAanger": {
+    "label": "Cognitive-behavioural anger intervention in couples (2019)",
+    "citation": "Askari, I. (2019). The Role of the Belief System for Anger Management of Couples with Anger and Aggression: A Cognitive-Behavioral Perspective. Journal of Rational-Emotive & Cognitive-Behavior Therapy, 37, 223–240.",
+    "url": "https://doi.org/10.1007/s10942-018-0307-5"
+  },
+  "cbctMindfulnessPilot": {
+    "label": "CBCT with mindfulness pilot RCT (2026)",
+    "citation": "Durães, R. S. S., et al. (2026). Effects of Cognitive Behavioral Couple Therapy With Integrated Mindfulness on Mindful Attention, Depressive Symptoms, and Dyadic Adjustment in Low-Income Couples: A Pilot Randomized Clinical Trial.",
+    "url": "https://doi.org/10.1111/jmft.70169"
+  },
+  "coupleSafety": {
+    "label": "Clinical guidance on abuse and conjoint therapy (2023)",
+    "citation": "Clinical Guidelines When Addressing Abuse over Telemental Health. 2023. Guidance on screening, power, control, and safety before conjoint work.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10050821/"
+  },
 };
 
 export const EMOTIONS = [

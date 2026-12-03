@@ -9,6 +9,7 @@ An English-language, evidence-informed CBT skills workspace for adults. It is or
 - **91-method therapeutic technique directory:** searchable by intervention family, with the therapeutic approach labelled separately. It covers core CBT, specialist protocols, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused methods.
 - **Eight exercise families:** assessment and formulation, cognitive, behavioural, imagery and memory, attention and metacognitive, emotion regulation and distress tolerance, acceptance and values, and interpersonal communication.
 - **Thoughts, beliefs & schemas hub:** a dedicated sidebar resource covering automatic thoughts, intermediate beliefs and rules, core beliefs, schemas, cognitive-maintenance loops, an automatic-thought field guide, worked examples, troubleshooting, and 20 guided tools.
+- **Couples practice hub:** shared CBT, REBT-informed, behavioural, communication, problem-solving, and positive-connection exercises with separate Partner A / Partner B prompts and joint reflection. See [docs/COUPLES_EVIDENCE.md](docs/COUPLES_EVIDENCE.md) for evidence strength, sources, and safety limits.
 - **Evidence base:** 91 linked sources spanning CBT, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused approaches.
 - **Daily check-ins:** a simple self-reflection scale, explicitly not a diagnostic score.
 - **Private journal:** saved worksheet reflections and check-ins, with JSON export and local deletion controls.
