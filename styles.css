@@ -1237,3 +1237,65 @@ a { color: inherit; }
   .practice-meta { gap: 5px; margin-top: 9px; }
   .practice-meta span { font-size: 11px; }
 }
+
+
+/* Couples skill filters and card navigation */
+.couples-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 17px;
+  padding: 10px;
+  border: 1px solid #eee7e5;
+  border-radius: 11px;
+  background: #fff;
+}
+.couples-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #685e60;
+  background: #f8f5f4;
+  font: 700 10px/1.35 Manrope,sans-serif;
+  text-align: left;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.couples-filter-chip span {
+  color: #9e9293;
+  font-size: 9px;
+  font-weight: 800;
+}
+.couples-filter-chip:hover {
+  color: var(--red-dark);
+  border-color: #ead4d4;
+  background: #fcf5f4;
+}
+.couples-filter-chip.selected {
+  color: #fff;
+  border-color: var(--red);
+  background: var(--red);
+}
+.couples-filter-chip.selected span { color: rgba(255,255,255,.78); }
+.couples-filter-chip:focus-visible {
+  outline: 3px solid rgba(165,31,43,.2);
+  outline-offset: 2px;
+}
+.couples-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px dashed #e2d7d5;
+  border-radius: 11px;
+  color: #85797b;
+  background: #fff;
+  text-align: center;
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .couples-filter-bar { gap: 6px; padding: 8px; }
+  .couples-filter-chip { min-height: 32px; padding: 6px 8px; font-size: 9px; }
+}
