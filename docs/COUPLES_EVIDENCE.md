@@ -14,7 +14,7 @@ These are educational practice sheets. They are not a diagnostic assessment, a v
 
 A 2016 review describes CBCT as having empirical support for alleviating relationship distress. CBCT integrates cognitive work on destructive beliefs and expectations with behavioural communication and problem-solving skills.
 
-A later review of couple and systemic interventions describes behavioural couple therapy as including communication training, behaviour change, negotiation, problem-solving, and cognitive components that help partners reconsider destructive beliefs and expectations. The review also notes that contemporary approaches share goals such as reducing emotion-driven destructive behaviour, improving constructive communication, supporting mutual understanding, and reinforcing strengths.
+A 2025 review by Carr describes traditional, cognitive-behavioural, and integrative behavioural couple therapy as evidence-based models. It identifies communication training, active listening, non-blaming expression of needs, negotiation, problem-solving, and cognitive work on destructive beliefs and expectations as relevant components. It also describes common couple-therapy principles: contextualising the problem as a dyadic pattern, reducing emotion-driven destructive behaviour, increasing constructive communication, supporting empathy and mutual understanding, and reinforcing relationship strengths.
 
 ### Couple relationship education and communication
 
@@ -26,7 +26,7 @@ A study of 365 couples found that attentive listening during a partner's disclos
 
 REBT's ABC/ABCDE framework can help a person distinguish an activating event from their interpretation, identify rigid demands and other irrational beliefs, dispute those beliefs using empirical, logical, and pragmatic questions, and formulate a more flexible alternative.
 
-There is some couple-specific research, but it is limited and heterogeneous. A 1998 study used thought-listing procedures with 15 married couples and found more irrational evaluative beliefs in conflict scenes than in control scenes. A 2022 randomized study tested a rational-emotive couple intervention in a sample of 67 parents seeking divorce and assessed marital burnout and related outcomes. A 2019 article examined a cognitive-behavioural anger intervention in 14 couples referred for anger and aggression. These small or specific samples do not establish a broadly generalisable, stand-alone REBT protocol for all couples.
+There is some couple-specific research, but it is limited and heterogeneous. A 1998 study used thought-listing procedures with 15 married couples and found more irrational evaluative beliefs in conflict scenes than in control scenes. A randomized study first published online in 2022 (final journal issue 2024) tested a rational-emotive couple intervention in 67 parents seeking divorce and assessed marital burnout and related outcomes. A 2019 article examined a cognitive-behavioural anger intervention in 14 couples referred for anger and aggression. These small or specific samples do not establish a broadly generalisable, stand-alone REBT protocol for all couples.
 
 Accordingly, the in-app REBT exercise is explicitly labelled **REBT-informed shared practice**. Each person examines their own beliefs. It must not be used to diagnose, correct, or invalidate the other person's emotions, needs, or boundaries.
 
@@ -59,11 +59,11 @@ Stop an exercise if either person feels overwhelmed or unsafe. Do not use the RE
 ## References
 
 1. Fischer, M. S., Baucom, D. H., & Cohen, M. J. (2016). Cognitive-Behavioral Couple Therapies: Review of the Evidence for the Treatment of Relationship Distress, Psychopathology, and Chronic Health Conditions. *Family Process, 55*(3), 423–442. [PubMed](https://pubmed.ncbi.nlm.nih.gov/27226429/).
-2. Couple therapy and systemic interventions for adult-focused problems: The evidence base. (2024). [DOI: 10.1111/1467-6427.12481](https://doi.org/10.1111/1467-6427.12481).
-3. Stanley, S. M., et al. (2021). Helping couples achieve relationship success: A decade of progress in couple relationship education research and practice, 2010–2019. *Journal of Marital and Family Therapy, 48*(1), 251–282. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC9298911/).
+2. Carr, A. (2025). Couple therapy and systemic interventions for adult-focused problems: The evidence base. *Journal of Family Therapy, 47*(1), e12481. [DOI: 10.1111/1467-6427.12481](https://doi.org/10.1111/1467-6427.12481).
+3. Markman, H. J., Hawkins, A. J., Stanley, S. M., Halford, W. K., & Rhoades, G. (2022; first published 2021). Helping couples achieve relationship success: A decade of progress in couple relationship education research and practice, 2010–2019. *Journal of Marital and Family Therapy, 48*(1), 251–282. [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC9298911/).
 4. The power of listening: Lending an ear to the partner during dyadic coping conversations. (2018). [PubMed](https://pubmed.ncbi.nlm.nih.gov/29863374/).
 5. Möller, A. T., & de Beer, Z. C. (1998). Irrational beliefs and marital conflict. *Psychological Reports, 82*(1), 155–160. [DOI: 10.2466/pr0.1998.82.1.155](https://doi.org/10.2466/pr0.1998.82.1.155).
-6. Ede, M. O., & Okeke, C. I. (2022). Testing the Impacts of Rational-Emotive Couple Intervention in a Sample of Parents Seeking Divorce. *Psychological Reports*. [DOI: 10.1177/00332941221139994](https://doi.org/10.1177/00332941221139994).
+6. Ede, M. O., & Okeke, C. I. (2024; first published online 2022). Testing the Impacts of Rational-Emotive Couple Intervention in a Sample of Parents Seeking Divorce. *Psychological Reports, 127*(4), 1652–1677. [DOI: 10.1177/00332941221139994](https://doi.org/10.1177/00332941221139994).
 7. Askari, I. (2019). The Role of the Belief System for Anger Management of Couples with Anger and Aggression: A Cognitive-Behavioral Perspective. *Journal of Rational-Emotive & Cognitive-Behavior Therapy, 37*, 223–240. [DOI: 10.1007/s10942-018-0307-5](https://doi.org/10.1007/s10942-018-0307-5).
 8. Durães, R. S. S., et al. (2026). Effects of Cognitive Behavioral Couple Therapy With Integrated Mindfulness on Mindful Attention, Depressive Symptoms, and Dyadic Adjustment in Low-Income Couples: A Pilot Randomized Clinical Trial. *Journal of Marital and Family Therapy*. [DOI: 10.1111/jmft.70169](https://doi.org/10.1111/jmft.70169).
 9. Clinical Guidelines When Addressing Abuse over Telemental Health. (2023). [Open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050821/).
