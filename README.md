@@ -9,6 +9,7 @@ An English-language, evidence-informed CBT skills workspace for adults. It is or
 - **91-method therapeutic technique directory:** searchable by intervention family, with the therapeutic approach labelled separately. It covers core CBT, specialist protocols, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused methods.
 - **Eight exercise families:** assessment and formulation, cognitive, behavioural, imagery and memory, attention and metacognitive, emotion regulation and distress tolerance, acceptance and values, and interpersonal communication.
 - **Thoughts, beliefs & schemas hub:** a dedicated sidebar resource covering automatic thoughts, intermediate beliefs and rules, core beliefs, schemas, cognitive-maintenance loops, an automatic-thought field guide, worked examples, troubleshooting, and 20 guided tools.
+- **Three connected psychological laboratories:** interactive cognitive formulation, advanced thought restructuring, and core-belief/schema exploration. Each uses a staged workflow, autosaves drafts locally, carries relevant notes into related labs, and can save a reflection to a private case file. These are self-reflection tools, not diagnostic assessments or substitutes for care.
 - **Couples practice hub:** 21 shared CBT, REBT-informed, behavioural, IBCT-informed, dyadic-coping, communication, problem-solving, and positive-connection tools. Includes category filters, separate Partner A / Partner B prompts, joint reflection, and a detailed evidence/safety review in [docs/COUPLES_EVIDENCE.md](docs/COUPLES_EVIDENCE.md).
 - **Evidence base:** 91 linked sources spanning CBT, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused approaches.
 - **Daily check-ins:** a simple self-reflection scale, explicitly not a diagnostic score.
@@ -38,7 +39,7 @@ Requires Node.js 20 or later:
 npm test
 ```
 
-This checks JavaScript syntax and validates the 26-workspace library, 192 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
+This checks JavaScript syntax and validates the three connected psychological laboratories, their guided fields and cross-links, the 26-workspace library, 192 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
 
 GitHub Actions workflow files are included under `.github/workflows/`. A repository Actions runner must be enabled for those checks to execute.
 
@@ -55,9 +56,9 @@ The repository includes a static GitHub Pages deployment workflow at `.github/wo
 
 ## Privacy
 
-This is a static, browser-only application. It has no account system, server-side journal, analytics, or AI service. Worksheet notes, check-ins, and plan progress are kept in the current browser's local storage. They are not uploaded by this application.
+This is a static, browser-only application. It has no account system, server-side journal, analytics, or AI service. Worksheet notes, check-ins, plan progress, and psychological-laboratory drafts are kept in the current browser's local storage. They are not uploaded by this application.
 
-Local storage is **not encrypted**. Anyone with access to the same browser profile or device may be able to read saved entries. Private browsing, clearing site data, or switching devices may remove them. Export important notes and avoid saving sensitive details on a shared or monitored device.
+Local storage is **not encrypted**. Anyone with access to the same browser profile or device may be able to read saved entries. Private browsing, clearing site data, or switching devices may remove them. Export important notes and avoid saving sensitive details on a shared or monitored device. Laboratory drafts are also included in the JSON export.
 
 The stylesheet loads optional Google Fonts. If that request is blocked, local system font fallbacks remain available. No journal content is sent with the font request.
 
