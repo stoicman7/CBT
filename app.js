@@ -5,6 +5,7 @@ import { EXERCISE_FAMILY_ORDER, EXERCISE_FAMILY_NOTES, exerciseFamily, groupExer
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "./technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "./automatic-thought-guide.js";
 import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js";
+import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "./neuroscience.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
@@ -23,7 +24,7 @@ function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
-    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "overview", "techniques", "plan"]);
+    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "neuroscience", "overview", "techniques", "plan", "brain"]);
     const entries = Array.isArray(saved.entries)
       ? saved.entries.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && typeof item.toolTitle === "string" && item.values && typeof item.values === "object")
       : [];
@@ -110,6 +111,12 @@ function renderSidebar() {
     if (state.tab === "couples") couplesLink.setAttribute("aria-current", "page");
     else couplesLink.removeAttribute("aria-current");
   }
+  const neuroscienceLink = $(".neuroscience-nav-link");
+  if (neuroscienceLink) {
+    neuroscienceLink.classList.toggle("active", state.tab === "neuroscience");
+    if (state.tab === "neuroscience") neuroscienceLink.setAttribute("aria-current", "page");
+    else neuroscienceLink.removeAttribute("aria-current");
+  }
 }
 function renderSearchResults() {
   const input = $("#global-search"), results = $("#search-results");
@@ -136,6 +143,14 @@ function renderSearchResults() {
     const labText = [lab.title,lab.shortTitle,lab.subtitle,lab.description,...lab.steps.flatMap(step => [step.title,step.intro,...step.fields.flatMap(field => [field.label,field.question])])].join(" ").toLowerCase();
     if (labText.includes(query)) hits.push({ emotion: formulationWorkspace, tool: null, kind: "formulation-lab", lab });
   }
+  const neuroscienceWorkspace = { id: "neuroscience", name: "Neuroscience & emotions" };
+  for (const profile of NEUROSCIENCE_PROFILES) {
+    const networkText = profile.networks.map(id => getNeuralNetwork(id)).filter(Boolean).flatMap(network => [network.title,network.structures,network.functions,network.everydayPractice]).join(" ");
+    const profileText = [profile.name,profile.summary,profile.researchNote,...profile.practice,networkText].join(" ").toLowerCase();
+    if (profileText.includes(query)) hits.push({ emotion: { id:profile.id, name:profile.name }, tool:null, kind:"neuroscience" });
+  }
+  const neuroNetworkText = JSON.stringify(NEURAL_NETWORKS).toLowerCase();
+  if (neuroNetworkText.includes(query)) hits.push({ emotion:neuroscienceWorkspace,tool:null,kind:"neuroscience-hub" });
   const couplesWorkspace = { id: "couples", name: "Couples practice" };
   if ("couples couple relationship partners shared practice communication".includes(query)) hits.push({ emotion: couplesWorkspace, tool: null, kind: "couples" });
   for (const tool of COUPLE_EXERCISES) {
@@ -157,10 +172,10 @@ function renderSearchResults() {
   input.setAttribute("aria-expanded", "true");
 }
 function renderHeader() {
-  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : activeEmotion().name.toUpperCase();
+  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : state.tab === "neuroscience" ? "NEUROSCIENCE & EMOTIONS" : state.tab === "brain" ? activeEmotion().name.toUpperCase() + " · BRAIN & SKILLS" : activeEmotion().name.toUpperCase();
 }
 function tabs() {
-  return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
+  return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["brain","Brain & skills"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
 }
 function renderCouplesPage() {
   const categories = ["All", ...new Set(COUPLE_EXERCISES.map(tool => tool.category))];
