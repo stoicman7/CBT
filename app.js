@@ -394,9 +394,9 @@ function openLaboratory(id) {
   if (!lab) return;
   if (!state.labDrafts[id]) state.labDrafts[id] = { values: {}, step: 0, completed: false, updatedAt: null, completedAt: null };
   const transfers = [
-    { from: "cognitive-formulation", to: "thought-restructuring", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotions","emotion"],["emotionIntensity","emotionIntensity"],["thoughtConviction","thoughtConviction"],["behaviour","realWorldContext"]] },
+    { from: "cognitive-formulation", to: "thought-restructuring", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotions","emotion"],["emotionIntensity","emotionIntensity"],["thoughtConviction","thoughtConviction"]] },
     { from: "cognitive-formulation", to: "core-beliefs", fields: [["situation","repeatedExamples"],["personalMeaning","candidateBelief"],["copingResponse","copingPattern"]] },
-    { from: "thought-restructuring", to: "cognitive-formulation", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotion","emotions"],["balancedAlternative","usefulFocus"],["nextAction","usefulFocus"]] },
+    { from: "thought-restructuring", to: "cognitive-formulation", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotion","emotions"],["nextAction","usefulFocus"]] },
     { from: "core-beliefs", to: "cognitive-formulation", fields: [["candidateBelief","personalMeaning"],["copingPattern","behaviour"]] }
   ];
   const target = state.labDrafts[id];
@@ -593,7 +593,7 @@ document.addEventListener("click", event => {
     const toolId = searchResult.dataset.searchTool;
     const labId = searchResult.dataset.searchLab;
     if (labId) {
-      openLaboratory(labId); $("#global-search").value = "";
+      $("#global-search").value = ""; openLaboratory(labId);
       return;
     }
     if (searchKind === "library") {
