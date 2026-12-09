@@ -383,7 +383,7 @@ function renderLaboratoryWorkspace() {
         <div class="lab-fields">${step.fields.map(field => renderLabField(lab,field,draft.values)).join("")}</div>
         <div class="lab-navigation"><button type="button" class="outline-button" data-lab-prev ${stepIndex === 0 ? "disabled" : ""}>← Previous</button><div><span class="lab-save-status-inline">Changes save automatically on this device</span>${stepIndex < lab.steps.length - 1 ? `<button type="button" class="primary-button" data-lab-next>Save & continue →</button>` : `<button type="button" class="primary-button" data-lab-complete>Save to case file ✓</button>`}</div></div>
         ${draft.completed ? '<div class="lab-complete-note" role="status"><strong>Saved to your case file.</strong><span>This records your reflection; it does not measure recovery or establish a diagnosis.</span></div>' : ""}
-      </main>
+      </section>
     </div>
     <section class="lab-related"><div class="section-heading"><div><div class="eyebrow muted">CONNECTED WORKFLOWS</div><h2>Where to go next</h2><p>Move between the laboratories without starting from scratch. Relevant saved details are carried forward as editable notes.</p></div></div><div class="lab-related-grid">${related}</div></section>
     <aside class="lab-safety-note"><strong>Scope and safety</strong><p>${esc(lab.safety)}</p><span>Your notes are stored in local browser storage, which is not encrypted. Use a device and browser profile that others cannot access.</span></aside>
@@ -421,6 +421,7 @@ function updateLabField(field) {
   const draft = state.labDrafts[id];
   draft.values[key] = String(field.value);
   draft.step = state.activeLab === id ? Math.max(0,Math.min(lab.steps.length - 1,draft.step || 0)) : draft.step;
+  if (draft.completed) { draft.completed = false; draft.completedAt = null; }
   draft.updatedAt = new Date().toISOString();
   if (!saveState()) return;
   const status = $(".lab-save-status");
