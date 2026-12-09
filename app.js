@@ -96,7 +96,7 @@ function renderSidebar() {
   nav.innerHTML = ["Emotions", "Patterns", "Focused care"].map(group => {
     const items = EMOTIONS.filter(e => e.group === group).filter(e => !q || [e.name, e.subtitle, e.description, ...e.tools.map(t => t.title + " " + t.description)].join(" ").toLowerCase().includes(q));
     if (!items.length) return "";
-    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
+    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
   }).join("") || '<div class="nav-empty">No matching emotions or tools.</div>';
   $("#emotion-count").textContent = EMOTIONS.length;
   const formulationLink = $(".formulation-nav-link");
@@ -166,7 +166,7 @@ function renderSearchResults() {
   }
   const ordered = [...hits.filter(hit => hit.tool), ...hits.filter(hit => !hit.tool)].slice(0, 9);
   results.innerHTML = ordered.length
-    ? ordered.map(({ emotion, tool, kind, lab }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-lab="${esc(lab?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(lab?.title || tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${lab ? "Guided laboratory" : tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
+    ? ordered.map(({ emotion, tool, kind, lab }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-lab="${esc(lab?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(lab?.title || tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${lab ? "Guided laboratory" : kind === "neuroscience" ? "Brain & skills profile" : kind === "neuroscience-hub" ? "Neuroscience library" : tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
     : '<div class="search-no-results">No matching tools or workspaces.</div>';
   results.hidden = false;
   input.setAttribute("aria-expanded", "true");
@@ -738,6 +738,10 @@ document.addEventListener("click", event => {
       state.tab = "formulation"; state.activeLab = null; $("#global-search").value = "";
     } else if (searchKind === "couples") {
       state.tab = "couples"; $("#global-search").value = "";
+    } else if (searchKind === "neuroscience-hub") {
+      state.tab = "neuroscience"; $("#global-search").value = "";
+    } else if (searchKind === "neuroscience") {
+      state.active = searchEmotion; state.tab = "brain"; $("#global-search").value = "";
     } else {
       state.active = searchEmotion; state.tab = "overview"; $("#global-search").value = "";
     }
@@ -746,6 +750,20 @@ document.addEventListener("click", event => {
     return;
   }
   if (!event.target.closest(".topbar-actions")) $("#search-results").hidden = true;
+  const neuroTool = event.target.closest("[data-neuro-tool]");
+  if (neuroTool) {
+    state.active = neuroTool.dataset.neuroEmotion;
+    state.tab = "overview";
+    saveState(); render(); openTool(neuroTool.dataset.neuroTool);
+    return;
+  }
+  const neuroEmotion = event.target.closest("[data-neuro-emotion]");
+  if (neuroEmotion) {
+    state.active = neuroEmotion.dataset.neuroEmotion;
+    state.tab = "brain";
+    saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" });
+    return;
+  }
   const labOpen = event.target.closest("[data-lab-open]");
   if (labOpen) { openLaboratory(labOpen.dataset.labOpen); return; }
   const labBack = event.target.closest("[data-lab-back]");
