@@ -593,6 +593,33 @@ function renderNeuroProfileDetail(profile, compact = false) {
     <aside class="neuro-evidence-note"><strong>What the neuroscience does—and does not—say</strong><p>${esc(profile.researchNote)}</p></aside>
   </div>`;
 }
+function renderNeuroVisualGuide() {
+  return `<section class="neuro-visual-guide" aria-labelledby="neuro-visual-guide-title">
+    <div class="section-heading"><div><div class="eyebrow muted">VISUAL FIELD GUIDE</div><h2 id="neuro-visual-guide-title">See the anatomy and connections</h2><p>Three research and anatomy illustrations to help orient the network atlas. They show structures and pathways—not a brain scan of you, or a one-emotion/one-region map.</p></div><span class="section-index">ANATOMY / CONNECTIVITY</span></div>
+    <div class="neuro-visual-grid">
+      <figure class="neuro-visual-card">
+        <a class="neuro-visual-image" href="https://commons.wikimedia.org/wiki/File:Brain_anatomy.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the original brain anatomy illustration and its source">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Brain_anatomy.svg/640px-Brain_anatomy.svg.png" alt="Medical illustration of a sagittal human brain showing the frontal cortex, hippocampus and amygdala." width="640" height="617" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <figcaption><span class="neuro-visual-kicker">ANATOMICAL LANDMARKS</span><h3>Frontal cortex, hippocampus and amygdala</h3><p>A basic orientation to cortical and deeper structures often discussed in research on memory, context, threat learning and regulation.</p><small>Illustration: InjuryMap · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small><a class="neuro-visual-source" href="https://commons.wikimedia.org/wiki/File:Brain_anatomy.svg" target="_blank" rel="noopener noreferrer">Image source and full attribution ↗</a></figcaption>
+      </figure>
+      <figure class="neuro-visual-card">
+        <a class="neuro-visual-image" href="https://commons.wikimedia.org/wiki/File:Anatomy_of_insula.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the original insula connectivity illustration and its source">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Anatomy_of_insula.jpg" alt="Schematic showing the insula and its connections with cingulate, prefrontal, sensory, amygdala and thalamic regions." width="612" height="366" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <figcaption><span class="neuro-visual-kicker">INTEROCEPTION / INTEGRATION</span><h3>The insula and its connections</h3><p>This schematic illustrates how body-state processing is linked with cingulate, prefrontal, sensory and subcortical systems.</p><small>Illustration: Mani Pavuluri &amp; Amber May · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small><a class="neuro-visual-source" href="https://commons.wikimedia.org/wiki/File:Anatomy_of_insula.jpg" target="_blank" rel="noopener noreferrer">Image source and full attribution ↗</a></figcaption>
+      </figure>
+      <figure class="neuro-visual-card">
+        <a class="neuro-visual-image" href="https://commons.wikimedia.org/wiki/File:White_matter_tracts_of_the_human_brain.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the original white matter tractography image and its source">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/White_matter_tracts_of_the_human_brain.jpg/720px-White_matter_tracts_of_the_human_brain.jpg" alt="Diffusion MRI tractography rendering of multiple white matter pathways connecting regions across the human brain." width="720" height="521" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <figcaption><span class="neuro-visual-kicker">DISTRIBUTED CONNECTIONS</span><h3>White-matter pathways</h3><p>Tractography visualises bundles of connections between regions—one reason emotional functions are better understood as interacting networks.</p><small>Image authors: Kievit, Davis, Griffiths, Correia, Cam-CAN &amp; Henson · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small><a class="neuro-visual-source" href="https://commons.wikimedia.org/wiki/File:White_matter_tracts_of_the_human_brain.jpg" target="_blank" rel="noopener noreferrer">Image source and full attribution ↗</a></figcaption>
+      </figure>
+    </div>
+    <p class="neuro-visual-footnote">Images are hosted by Wikimedia Commons. Select any image to view its original file page, creator information and reuse terms. The illustrations are educational references; they do not demonstrate that a particular region causes a specific emotion.</p>
+  </section>`;
+}
+
 function renderNeuroscienceHub() {
   const groups = ["Emotions","Patterns","Focused care"];
   return `<section class="neuro-page">
@@ -606,6 +633,7 @@ function renderNeuroscienceHub() {
       <div class="neuro-principle-mark">i</div>
       <div><strong>There is no single brain part responsible for each emotion.</strong><p>Fear, anger, shame, sadness and other feelings emerge from interacting systems for threat, body-state processing, memory, social meaning, reward and cognitive control. The amygdala is not simply a “fear centre”, and activity in a brain region does not by itself reveal what a person is feeling.</p><p>So the exercises below do not claim to strengthen the amygdala, insula, or prefrontal cortex directly. They train relevant skills—such as attention shifting, reappraisal, context learning, behavioural activation, and response flexibility—that involve distributed networks.</p></div>
     </aside>
+    ${renderNeuroVisualGuide()}
     <section class="neuro-atlas-section">
       <div class="section-heading"><div><div class="eyebrow muted">01 / THE SHARED SYSTEMS</div><h2>Brain networks that work together</h2><p>These systems contribute to several emotions; none belongs to only one feeling.</p></div><span class="section-index">NETWORK ATLAS</span></div>
       <div class="neuro-network-atlas">${NEURAL_NETWORKS.map(network => `<details class="neuro-atlas-item"><summary><span><small>FUNCTIONAL NETWORK</small><b>${esc(network.title)}</b></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div>${renderNeuroNetworkCard(network)}</div></details>`).join("")}</div>
