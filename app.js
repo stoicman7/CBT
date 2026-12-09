@@ -96,7 +96,7 @@ function renderSidebar() {
   nav.innerHTML = ["Emotions", "Patterns", "Focused care"].map(group => {
     const items = EMOTIONS.filter(e => e.group === group).filter(e => !q || [e.name, e.subtitle, e.description, ...e.tools.map(t => t.title + " " + t.description)].join(" ").toLowerCase().includes(q));
     if (!items.length) return "";
-    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
+    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
   }).join("") || '<div class="nav-empty">No matching emotions or tools.</div>';
   $("#emotion-count").textContent = EMOTIONS.length;
   const formulationLink = $(".formulation-nav-link");
@@ -751,6 +751,14 @@ document.addEventListener("click", event => {
     return;
   }
   if (!event.target.closest(".topbar-actions")) $("#search-results").hidden = true;
+  // Explicit page navigation must win before emotion-card matching. This prevents a
+  // nested/overlapping emotion target from routing a section click back to Anger.
+  const tab = event.target.closest("[data-tab]");
+  if (tab) {
+    state.tab = tab.dataset.tab;
+    if (state.tab === "formulation") state.activeLab = null;
+    saveState(); render(); return;
+  }
   const neuroTool = event.target.closest("[data-neuro-tool]");
   if (neuroTool) {
     state.active = neuroTool.dataset.neuroEmotion;
@@ -806,8 +814,6 @@ document.addEventListener("click", event => {
     state.active = emotion.dataset.emotion; state.tab = "overview"; saveState(); render();
     $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); return;
   }
-  const tab = event.target.closest("[data-tab]");
-  if (tab) { state.tab = tab.dataset.tab; if (state.tab === "formulation") state.activeLab = null; saveState(); render(); return; }
   const libraryCategory = event.target.closest("[data-library-category]");
   if (libraryCategory) {
     state.libraryCategory = libraryCategory.dataset.libraryCategory;
