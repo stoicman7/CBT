@@ -65,17 +65,7 @@ Computerised “brain games” are not promoted as a way to strengthen an emotio
 - **Sleep:** do not self-prescribe sleep restriction or stop prescribed treatment based on this page.
 - **ADHD:** do not imply that isolated brain games can repair ADHD-related circuits.
 
-## 5. Visual resources and image credits
-
-The Neuroscience hub includes three educational illustrations. They are used to support anatomical orientation and explain distributed connectivity; none is presented as evidence that one brain region causes one emotion.
-
-1. **Brain anatomy (frontal cortex, hippocampus and amygdala).** Illustration by InjuryMap, *Brain anatomy.svg*, Wikimedia Commons. Reused unmodified under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original file and attribution](https://commons.wikimedia.org/wiki/File:Brain_anatomy.svg).
-2. **Insula and connectivity.** Illustration by Mani Pavuluri and Amber May (2015), from “I Feel, Therefore, I am: The Insula and Its Role in Human Emotion, Cognition and the Sensory-Motor System,” *AIMS Neuroscience*, 2(1), 18–27. Reused unmodified under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). [Original file and attribution](https://commons.wikimedia.org/wiki/File:Anatomy_of_insula.jpg); [article DOI](https://doi.org/10.3934/Neuroscience.2015.1.18).
-3. **White-matter pathways.** Image credited to Rogier A. Kievit, Simon W. Davis, John Griffiths, Marta M. Correia, Cam-CAN and Richard N. Henson, accompanying the erratum to “A watershed model of individual differences in fluid intelligence.” Reused unmodified under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). [Original file and attribution](https://commons.wikimedia.org/wiki/File:White_matter_tracts_of_the_human_brain.jpg); [source DOI](https://doi.org/10.1016/j.neuropsychologia.2016.08.008).
-
-Images are loaded from Wikimedia Commons' image CDN. Their source links open the Commons file pages, which preserve creator details and licence information. The site does not modify these images.
-
-## 6. Core references
+## 5. Core references
 
 - Lindquist, K. A., Wager, T. D., Kober, H., Bliss-Moreau, E., & Barrett, L. F. (2012). The brain basis of emotion: A meta-analytic review. *Behavioral and Brain Sciences, 35*(3), 121–143. https://doi.org/10.1017/S0140525X11000446
 - Kober, H., et al. (2008). Functional grouping and cortical-subcortical interactions in emotion: A meta-analysis of neuroimaging studies. *NeuroImage, 42*(2), 998–1031. https://doi.org/10.1016/j.neuroimage.2008.03.059
