@@ -10,8 +10,9 @@ An English-language, evidence-informed CBT skills workspace for adults. It is or
 - **Eight exercise families:** assessment and formulation, cognitive, behavioural, imagery and memory, attention and metacognitive, emotion regulation and distress tolerance, acceptance and values, and interpersonal communication.
 - **Thoughts, beliefs & schemas hub:** a dedicated sidebar resource covering automatic thoughts, intermediate beliefs and rules, core beliefs, schemas, cognitive-maintenance loops, an automatic-thought field guide, worked examples, troubleshooting, and 20 guided tools.
 - **Three connected psychological laboratories:** interactive cognitive formulation, advanced thought restructuring, and core-belief/schema exploration. Each uses a staged workflow with a live working map, autosaves drafts locally, carries relevant notes into related labs, and can save a reflection to a private case file. These are self-reflection tools, not diagnostic assessments or substitutes for care.
+- **Neuroscience & emotions atlas:** ten shared functional brain/body systems and 26 emotion or condition profiles. Each profile explains research-relevant networks cautiously, distinguishes group-level findings from individual diagnosis, and links to existing CBT exercises that practise related skills. It does not claim that an exercise selectively strengthens a named brain region. See [docs/NEUROSCIENCE_REVIEW.md](docs/NEUROSCIENCE_REVIEW.md).
 - **Couples practice hub:** 21 shared CBT, REBT-informed, behavioural, IBCT-informed, dyadic-coping, communication, problem-solving, and positive-connection tools. Includes category filters, separate Partner A / Partner B prompts, joint reflection, and a detailed evidence/safety review in [docs/COUPLES_EVIDENCE.md](docs/COUPLES_EVIDENCE.md).
-- **Evidence base:** 91 linked sources spanning CBT, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused approaches.
+- **Evidence base:** 100 linked sources spanning CBT, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, compassion-focused approaches, and affective neuroscience.
 - **Daily check-ins:** a simple self-reflection scale, explicitly not a diagnostic score.
 - **Private journal:** saved worksheet reflections and check-ins, with JSON export and local deletion controls.
 - **Scientific review:** see [docs/SCIENTIFIC_REVIEW.md](docs/SCIENTIFIC_REVIEW.md) for the evidence map, source register, clinical scope, and safety rules.
@@ -39,7 +40,7 @@ Requires Node.js 20 or later:
 npm test
 ```
 
-This checks JavaScript syntax and validates the three connected psychological laboratories, their guided fields and cross-links, the 26-workspace library, 192 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
+This checks JavaScript syntax and validates the three connected psychological laboratories, their guided fields and cross-links, the ten neuroscience network definitions and profiles for all 26 workspaces, their 78 exercise links and references, the 26-workspace library, 192 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
 
 GitHub Actions workflow files are included under `.github/workflows/`. A repository Actions runner must be enabled for those checks to execute.
 
