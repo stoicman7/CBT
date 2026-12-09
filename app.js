@@ -149,7 +149,7 @@ function renderSearchResults() {
     const profileText = [profile.name,profile.summary,profile.researchNote,...profile.practice,networkText].join(" ").toLowerCase();
     if (profileText.includes(query)) hits.push({ emotion: { id:profile.id, name:profile.name }, tool:null, kind:"neuroscience" });
   }
-  const neuroNetworkText = JSON.stringify(NEURAL_NETWORKS).toLowerCase();
+  const neuroNetworkText = ("neuroscience brain emotions emotional regulation amygdala insula prefrontal cortex hippocampus striatum reward threat memory interoception " + JSON.stringify(NEURAL_NETWORKS)).toLowerCase();
   if (neuroNetworkText.includes(query)) hits.push({ emotion:neuroscienceWorkspace,tool:null,kind:"neuroscience-hub" });
   const couplesWorkspace = { id: "couples", name: "Couples practice" };
   if ("couples couple relationship partners shared practice communication".includes(query)) hits.push({ emotion: couplesWorkspace, tool: null, kind: "couples" });
