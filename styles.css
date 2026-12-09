@@ -1494,6 +1494,21 @@ a { color: inherit; }
 .neuro-principle-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: var(--red-soft); color: var(--red-dark); font: 800 13px Manrope,sans-serif; }
 .neuro-science-principle strong { display: block; margin-bottom: 5px; color: #453a3c; font: 800 14px Manrope,sans-serif; }
 .neuro-science-principle p { margin: 4px 0 0; color: #776d6f; font-size: 13px; line-height: 1.7; }
+
+.neuro-visual-guide { margin: 28px 0 34px; }
+.neuro-visual-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 12px; }
+.neuro-visual-card { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 1px solid #eae3e1; border-radius: 12px; background: #fff; }
+.neuro-visual-image { display: flex; align-items: center; justify-content: center; height: 194px; padding: 10px; background: #f8f6f5; border-bottom: 1px solid #eee8e6; }
+.neuro-visual-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.neuro-visual-card figcaption { display: grid; align-content: start; gap: 7px; flex: 1; padding: 14px; }
+.neuro-visual-kicker { color: var(--red-dark); font: 800 9px Manrope,sans-serif; letter-spacing: .75px; }
+.neuro-visual-card h3 { margin: 0; color: #44393b; font: 800 13px/1.4 Manrope,sans-serif; }
+.neuro-visual-card figcaption p { margin: 0; color: #786e70; font-size: 11px; line-height: 1.65; }
+.neuro-visual-card figcaption small { margin-top: 2px; color: #928789; font-size: 9px; line-height: 1.55; }
+.neuro-visual-card figcaption small a, .neuro-visual-source { color: var(--red-dark); font-weight: 700; text-decoration: none; }
+.neuro-visual-source { width: fit-content; margin-top: 2px; font-size: 10px; }
+.neuro-visual-source:hover, .neuro-visual-card figcaption small a:hover { text-decoration: underline; }
+.neuro-visual-footnote { margin: 10px 2px 0; color: #94898b; font-size: 10px; line-height: 1.6; }
 .neuro-atlas-section, .neuro-emotion-section { margin: 31px 0; }
 .neuro-network-atlas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
 .neuro-atlas-item, .neuro-profile-accordion {
