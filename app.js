@@ -363,6 +363,51 @@ function renderLabField(lab, field, values) {
   }
   return `<label class="lab-field" for="${id}">${label}<textarea id="${id}" rows="${field.rows || 3}" ${data} aria-label="${esc(field.label)}" placeholder="${esc(field.placeholder || "A few words are enough…")}">${esc(value)}</textarea></label>`;
 }
+
+function labMapText(values, keys) {
+  return keys.map(key => String(values[key] || "").trim()).filter(Boolean).join(" · ") || "Will appear as you write…";
+}
+function renderLabLiveMap(lab, draft) {
+  const maps = {
+    "cognitive-formulation": [
+      ["01","Situation","situation|observedFacts"],
+      ["02","Appraisal","automaticThought|personalMeaning"],
+      ["03","Emotion & body","emotions|bodyResponse"],
+      ["04","Behaviour","behaviour|copingResponse"],
+      ["05","Consequences","shortTermEffect|longTermEffect"],
+      ["06","Working cycle","tentativeCycle|usefulFocus"]
+    ],
+    "thought-restructuring": [
+      ["01","Situation","situation"],
+      ["02","Original thought","automaticThought"],
+      ["03","Evidence & context","supportingEvidence|complicatingEvidence|realWorldContext"],
+      ["04","Balanced response","balancedAlternative"],
+      ["05","Next action & review","nextAction|updatedConviction|updatedEmotion"]
+    ],
+    "core-beliefs": [
+      ["01","Repeated situations","repeatedExamples"],
+      ["02","Tentative belief","candidateBelief"],
+      ["03","Rules & assumptions","intermediateRule|fearedConsequence"],
+      ["04","Coping & needs","copingPattern|needsAndContext"],
+      ["05","Exceptions & flexible view","exceptionsAndContext|flexibleBelief"]
+    ]
+  };
+  const nodes = maps[lab.id] || [];
+  return `<aside class="lab-live-map-panel" aria-label="Live working map">
+    <div class="lab-live-map-heading"><span class="eyebrow muted">LIVE WORKING MAP</span><h3>${lab.id === "cognitive-formulation" ? "How the episode connects" : lab.id === "thought-restructuring" ? "Thought review" : "Belief pattern"}</h3><p>Updates as you write. Treat each item as a working note, not a conclusion.</p></div>
+    <div class="lab-live-map-nodes">${nodes.map(([number,label,keys],index) => `<article class="lab-live-node"><span>${number} / ${esc(label)}</span><p data-lab-map-value="${keys}">${esc(labMapText(draft.values,keys.split("|")))}</p></article>`).join("")}</div>
+    <div class="lab-live-map-foot">Provisional · editable · not diagnostic</div>
+  </aside>`;
+}
+function updateLabLiveMap() {
+  const lab = getLaboratory(state.activeLab);
+  if (!lab) return;
+  const values = getLabDraft(lab.id).values;
+  document.querySelectorAll("[data-lab-map-value]").forEach(node => {
+    const keys = node.dataset.labMapValue.split("|");
+    node.textContent = labMapText(values,keys);
+  });
+}
 function renderLaboratoryWorkspace() {
   const lab = getLaboratory(state.activeLab);
   if (!lab) { state.activeLab = null; return renderFormulationHub(); }
@@ -384,6 +429,7 @@ function renderLaboratoryWorkspace() {
         <div class="lab-navigation"><button type="button" class="outline-button" data-lab-prev ${stepIndex === 0 ? "disabled" : ""}>← Previous</button><div><span class="lab-save-status-inline">Changes save automatically on this device</span>${stepIndex < lab.steps.length - 1 ? `<button type="button" class="primary-button" data-lab-next>Save & continue →</button>` : `<button type="button" class="primary-button" data-lab-complete>Save to case file ✓</button>`}</div></div>
         ${draft.completed ? '<div class="lab-complete-note" role="status"><strong>Saved to your case file.</strong><span>This records your reflection; it does not measure recovery or establish a diagnosis.</span></div>' : ""}
       </section>
+      ${renderLabLiveMap(lab,draft)}
     </div>
     <section class="lab-related"><div class="section-heading"><div><div class="eyebrow muted">CONNECTED WORKFLOWS</div><h2>Where to go next</h2><p>Move between the laboratories without starting from scratch. Relevant saved details are carried forward as editable notes.</p></div></div><div class="lab-related-grid">${related}</div></section>
     <aside class="lab-safety-note"><strong>Scope and safety</strong><p>${esc(lab.safety)}</p><span>Your notes are stored in local browser storage, which is not encrypted. Use a device and browser profile that others cannot access.</span></aside>
@@ -426,6 +472,7 @@ function updateLabField(field) {
   if (!saveState()) return;
   const status = $(".lab-save-status");
   if (status) status.textContent = "Saved just now";
+  updateLabLiveMap();
   const output = field.parentElement?.querySelector("output");
   if (output && field.type === "range") {
     const definition = lab.steps.flatMap(item => item.fields).find(item => item.id === key);
