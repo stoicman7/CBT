@@ -1578,3 +1578,15 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .neuro-exercise-link, .neuro-atlas-item, .neuro-profile-accordion { transition: none; }
 }
+
+
+.home-neuro-teaser {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 25px 0 33px;
+  padding: 19px 22px; border: 1px solid #eae2e0; border-radius: 13px; background: #fff;
+}
+.home-neuro-teaser h2 { margin: 4px 0; color: #3f3537; font: 800 17px Manrope,sans-serif; letter-spacing: -.35px; }
+.home-neuro-teaser p { max-width: 720px; margin: 0; color: #817678; font-size: 12px; line-height: 1.6; }
+.home-neuro-teaser .outline-button { flex: 0 0 auto; }
+@media (max-width: 650px) {
+  .home-neuro-teaser { align-items: flex-start; flex-direction: column; padding: 17px 15px; }
+}
