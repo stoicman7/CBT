@@ -256,7 +256,7 @@ export const NEUROSCIENCE_PROFILES = [
     exercises: [{id:"substance-functional-analysis",why:"Map triggers, internal states, behaviour, and consequences."},{id:"substance-craving-plan",why:"Prepare a practical response to craving and high-risk cues."},{id:"substance-act-values",why:"Connect recovery actions with personally important values."}]
   },
   {
-    id: "eating-disorder-cbt", name: "Eating-disorder CBT", category: "Focused care", networks: ["interoception","reward","regulation","self-reference"],
+    id: "eating-disorder-cbt", name: "Eating-disorder CBT (CBT-ED)", category: "Focused care", networks: ["interoception","reward","regulation","self-reference"],
     summary: "Eating disorders involve interacting systems for appetite and homeostasis, interoception, reward learning, body and self-evaluation, anxiety, and cognitive control. These processes vary across diagnoses and individuals and are strongly affected by nutrition and medical state.",
     researchNote: "No brain-region explanation can diagnose an eating disorder or replace medical monitoring and specialist treatment. Starvation and malnutrition themselves can alter cognitive and emotional functioning.",
     practice: ["Use the prescribed treatment plan and specialist support; regular eating and monitoring should follow the relevant clinical protocol.","Avoid unsupervised restriction, weight manipulation, or exposure tasks based on this neuroscience summary."],
