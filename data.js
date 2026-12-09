@@ -520,6 +520,53 @@ export const SOURCES = {
     "citation": "An Integrative Behavioral Couple Therapy (IBCT)-Based Conflict Prevention Program: A Pre-Pilot Study with Non-Clinical Couples. 2021. Small pre-pilot study of six couples.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8508421/"
   },
+
+  "neuroscienceEmotionMeta2012": {
+    "label": "The brain basis of emotion: meta-analytic review (2012)",
+    "citation": "Lindquist, K. A., Wager, T. D., Kober, H., Bliss-Moreau, E., & Barrett, L. F. (2012). The brain basis of emotion: A meta-analytic review. Behavioral and Brain Sciences, 35(3), 121–143. Reviews evidence for distributed, interacting systems rather than one-to-one emotion centres.",
+    "url": "https://doi.org/10.1017/S0140525X11000446"
+  },
+  "neuroscienceNetworksMeta2008": {
+    "label": "Functional grouping and cortical–subcortical interactions in emotion (2008)",
+    "citation": "Kober, H., Barrett, L. F., Joseph, J., Bliss-Moreau, E., Lindquist, K., & Wager, T. D. (2008). Functional grouping and cortical-subcortical interactions in emotion: A meta-analysis of neuroimaging studies. NeuroImage, 42(2), 998–1031. Meta-analysis of 162 neuroimaging studies.",
+    "url": "https://doi.org/10.1016/j.neuroimage.2008.03.059"
+  },
+  "fearAnxietyTwoSystem2016": {
+    "label": "Fear and anxiety: a two-system neuroscience framework (2016)",
+    "citation": "LeDoux, J. E., & Pine, D. S. (2016). Using Neuroscience to Help Understand Fear and Anxiety: A Two-System Framework. American Journal of Psychiatry, 173(11), 1083–1093. Distinguishes defensive response circuits from conscious feelings of fear and anxiety.",
+    "url": "https://doi.org/10.1176/appi.ajp.2016.16030353"
+  },
+  "reappraisalNetworks2024": {
+    "label": "Neural systems involved in cognitive reappraisal (2024)",
+    "citation": "Bo, K., Kraynak, T. E., Kwon, M., Sun, M., Gianaros, P. J., & Wager, T. D. (2024). A systems identification approach using Bayes factors to deconstruct the brain bases of emotion regulation. Nature Neuroscience, 27, 975–987. Analysed two independent fMRI studies (n=182 and n=176) and identified distributed components of reappraisal.",
+    "url": "https://doi.org/10.1038/s41593-024-01605-7"
+  },
+  "contextFearLearning2013": {
+    "label": "Contextual processing in fear and safety learning (2013)",
+    "citation": "Maren, S., Phan, K. L., & Liberzon, I. (2013). The contextual brain: Implications for fear conditioning, extinction and psychopathology. Nature Reviews Neuroscience, 14, 417–428. Reviews the hippocampus, amygdala and prefrontal contributions to context-dependent fear and safety learning.",
+    "url": "https://doi.org/10.1038/nrn3492"
+  },
+  "interoceptionInsula2025": {
+    "label": "Interoception, insula and autonomic integration (2025)",
+    "citation": "Critchley, H. D., & Patchitt, J. (2025). Interoception, Insula, and Autonomic Integration: Relevance to the Expression and Treatment of Psychiatric Symptoms. Current Topics in Behavioral Neurosciences, 70, 63–85.",
+    "url": "https://doi.org/10.1007/7854_2024_518"
+  },
+  "rewardNetworkNCBI": {
+    "label": "Neuroanatomy of reward: a view from the ventral striatum (2011)",
+    "citation": "Haber, S. N. (2011). Neuroanatomy of Reward: A View from the Ventral Striatum. In Neurobiology of Sensation and Reward. NCBI Bookshelf. Describes interacting cortical, striatal and midbrain reward pathways.",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK92777/"
+  },
+  "psychotherapyEmotionChange2024": {
+    "label": "Emotional change processes in psychotherapy: systematic review and meta-analysis (2024)",
+    "citation": "Sønderland, N. M., Solbakken, O. A., Eilertsen, D. E., Nordmo, M., & Monsen, J. T. (2024). Emotional changes and outcomes in psychotherapy: A systematic review and meta-analysis. Journal of Consulting and Clinical Psychology, 92(9), 654–670. Included 121 studies; examined links between emotional change processes and outcomes.",
+    "url": "https://doi.org/10.1037/ccp0000814"
+  },
+  "cognitiveTrainingTransfer2022": {
+    "label": "Cognitive training and transfer: a critical review (2022)",
+    "citation": "Cognitive Training: A Field in Search of a Phenomenon (2022). A critical review of claims that training isolated cognitive tasks produces broad far-transfer improvements. It cautions against equating practice gains on a task with general improvement in cognition.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35939827/"
+  },
+
 };
 
 export const EMOTIONS = [
