@@ -91,7 +91,7 @@ assert.ok(neuroscienceAppSource.includes("${renderNeuroVisualGuide()}"), "The vi
 for (const asset of ["Brain_anatomy.svg","Anatomy_of_insula.jpg","White_matter_tracts_of_the_human_brain.jpg"]) {
   assert.ok(neuroscienceAppSource.includes(asset), "Missing neuroscience image asset: " + asset);
 }
-assert.equal((neuroscienceAppSource.match(/<img src="https:\/\/upload\.wikimedia\.org/g) || []).length, 3, "The neuroscience visual guide must contain three externally hosted images.");
+assert.equal((neuroscienceAppSource.match(/<img src="https:\/\/(?:upload|thumb)\.wikimedia\.org/g) || []).length, 3, "The neuroscience visual guide must contain three externally hosted images.");
 assert.equal((neuroscienceAppSource.match(/loading="lazy" decoding="async"/g) || []).length, 3, "All neuroscience images must load lazily and decode asynchronously.");
 assert.ok(neuroscienceAppSource.includes("creativecommons.org/licenses/by-sa/4.0/") && neuroscienceAppSource.includes("creativecommons.org/licenses/by/4.0/"), "Image captions must link to their reuse licences.");
 assert.ok(neuroscienceAppSource.includes("aria-label=\"Open the original") && neuroscienceAppSource.includes("Image source and full attribution"), "Images need accessible descriptions and visible attribution links.");
