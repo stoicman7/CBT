@@ -41,11 +41,14 @@ assert.ok(getLaboratory("core-beliefs").steps.some(step => step.fields.some(fiel
 const labsAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const labsStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 assert.ok(labsAppSource.includes("function renderLaboratoryWorkspace"), "Dedicated guided laboratory workspace must render.");
+assert.ok(labsAppSource.includes("function renderLabLiveMap") && labsAppSource.includes("function updateLabLiveMap"), "Laboratories must show live, editable working maps.");
+assert.ok(labsAppSource.includes("renderLabLiveMap(lab,draft)"), "The current laboratory must render its live map.");
 assert.ok(labsAppSource.includes("function updateLabField"), "Laboratory drafts must autosave locally.");
 assert.ok(labsAppSource.includes("function completeLaboratory"), "Completed laboratory reflections must be saved to the case file.");
 assert.ok(labsAppSource.includes("labDrafts:state.labDrafts"), "Laboratory drafts must be included in the user's data export.");
 assert.ok(labsAppSource.includes("function renderCaseFilePanel"), "The journal must expose the private psychological case file.");
 assert.ok(labsStyleSource.includes(".lab-workspace-grid"), "The guided laboratory needs its split desktop workspace.");
+assert.ok(labsStyleSource.includes(".lab-live-map-panel"), "The live map needs a dedicated presentation.");
 assert.ok(labsStyleSource.includes("@media (max-width: 650px)"), "The guided laboratory needs mobile layout rules.");
 assert.ok(labsStyleSource.includes("--red: #950606"), "The primary interface accent should use the requested dark red.");
 
