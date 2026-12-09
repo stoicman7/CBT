@@ -132,6 +132,10 @@ function renderSearchResults() {
     const toolText = [tool.title, tool.description, tool.when, tool.approach, ...tool.steps].join(" ").toLowerCase();
     if (toolText.includes(query)) hits.push({ emotion: formulationWorkspace, tool, kind: "formulation" });
   }
+  for (const lab of PSYCHOLOGICAL_LABS) {
+    const labText = [lab.title,lab.shortTitle,lab.subtitle,lab.description,...lab.steps.flatMap(step => [step.title,step.intro,...step.fields.flatMap(field => [field.label,field.question])])].join(" ").toLowerCase();
+    if (labText.includes(query)) hits.push({ emotion: formulationWorkspace, tool: null, kind: "formulation-lab", lab });
+  }
   const couplesWorkspace = { id: "couples", name: "Couples practice" };
   if ("couples couple relationship partners shared practice communication".includes(query)) hits.push({ emotion: couplesWorkspace, tool: null, kind: "couples" });
   for (const tool of COUPLE_EXERCISES) {
@@ -147,7 +151,7 @@ function renderSearchResults() {
   }
   const ordered = [...hits.filter(hit => hit.tool), ...hits.filter(hit => !hit.tool)].slice(0, 9);
   results.innerHTML = ordered.length
-    ? ordered.map(({ emotion, tool, kind }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
+    ? ordered.map(({ emotion, tool, kind, lab }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-lab="${esc(lab?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(lab?.title || tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${lab ? "Guided laboratory" : tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
     : '<div class="search-no-results">No matching tools or workspaces.</div>';
   results.hidden = false;
   input.setAttribute("aria-expanded", "true");
@@ -587,6 +591,11 @@ document.addEventListener("click", event => {
     const searchEmotion = searchResult.dataset.searchEmotion;
     const searchKind = searchResult.dataset.searchKind || "emotion";
     const toolId = searchResult.dataset.searchTool;
+    const labId = searchResult.dataset.searchLab;
+    if (labId) {
+      openLaboratory(labId); $("#global-search").value = "";
+      return;
+    }
     if (searchKind === "library") {
       state.tab = "library";
       state.libraryCategory = searchResult.dataset.searchCategory || "All";
@@ -630,9 +639,13 @@ document.addEventListener("click", event => {
   if (event.target.closest("[data-lab-reset]")) {
     const lab = getLaboratory(state.activeLab);
     if (lab && confirm("Delete this laboratory draft and its saved case-file reflection? This cannot be undone.")) {
+      const previousDraft = state.labDrafts[lab.id];
+      const previousEntries = state.entries;
       delete state.labDrafts[lab.id];
       state.entries = state.entries.filter(entry => entry.toolId !== "lab-" + lab.id);
-      state.activeLab = null; saveState(); render(); toast("Laboratory draft reset.");
+      state.activeLab = null;
+      if (!saveState()) { state.labDrafts[lab.id] = previousDraft; state.entries = previousEntries; state.activeLab = lab.id; return; }
+      render(); toast("Laboratory draft reset.");
     }
     return;
   }
