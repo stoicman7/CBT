@@ -599,7 +599,7 @@ function renderNeuroVisualGuide() {
     <div class="neuro-visual-grid">
       <figure class="neuro-visual-card">
         <a class="neuro-visual-image" href="https://commons.wikimedia.org/wiki/File:Brain_anatomy.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the original brain anatomy illustration and its source">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Brain_anatomy.svg/640px-Brain_anatomy.svg.png" alt="Medical illustration of a sagittal human brain showing the frontal cortex, hippocampus and amygdala." width="640" height="617" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Brain_anatomy.svg/500px-Brain_anatomy.svg.png" alt="Medical illustration of a sagittal human brain showing the frontal cortex, hippocampus and amygdala." width="500" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         </a>
         <figcaption><span class="neuro-visual-kicker">ANATOMICAL LANDMARKS</span><h3>Frontal cortex, hippocampus and amygdala</h3><p>A basic orientation to cortical and deeper structures often discussed in research on memory, context, threat learning and regulation.</p><small>Illustration: InjuryMap · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small><a class="neuro-visual-source" href="https://commons.wikimedia.org/wiki/File:Brain_anatomy.svg" target="_blank" rel="noopener noreferrer">Image source and full attribution ↗</a></figcaption>
       </figure>
@@ -611,7 +611,7 @@ function renderNeuroVisualGuide() {
       </figure>
       <figure class="neuro-visual-card">
         <a class="neuro-visual-image" href="https://commons.wikimedia.org/wiki/File:White_matter_tracts_of_the_human_brain.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the original white matter tractography image and its source">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/White_matter_tracts_of_the_human_brain.jpg/720px-White_matter_tracts_of_the_human_brain.jpg" alt="Diffusion MRI tractography rendering of multiple white matter pathways connecting regions across the human brain." width="720" height="521" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/White_matter_tracts_of_the_human_brain.jpg/1280px-White_matter_tracts_of_the_human_brain.jpg" alt="Diffusion MRI tractography rendering of multiple white matter pathways connecting regions across the human brain." width="1280" height="935" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         </a>
         <figcaption><span class="neuro-visual-kicker">DISTRIBUTED CONNECTIONS</span><h3>White-matter pathways</h3><p>Tractography visualises bundles of connections between regions—one reason emotional functions are better understood as interacting networks.</p><small>Image authors: Kievit, Davis, Griffiths, Correia, Cam-CAN &amp; Henson · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small><a class="neuro-visual-source" href="https://commons.wikimedia.org/wiki/File:White_matter_tracts_of_the_human_brain.jpg" target="_blank" rel="noopener noreferrer">Image source and full attribution ↗</a></figcaption>
       </figure>
