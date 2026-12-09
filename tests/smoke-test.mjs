@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { EMOTIONS, SOURCES, WORKSHEETS } from "../data.js";
 import { CORE_TECHNIQUES } from "../technique-library.js";
 import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "../formulation.js";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "../psychological-labs.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
@@ -13,6 +14,40 @@ const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
 const ids = EMOTIONS.map(item => item.id);
 assert.equal(new Set(ids).size, ids.length, "Emotion IDs must be unique.");
+
+
+assert.equal(PSYCHOLOGICAL_LABS.length, 3, "The product should expose three connected psychological laboratories.");
+assert.equal(new Set(LABORATORY_IDS).size, 3, "Laboratory IDs must be unique.");
+for (const lab of PSYCHOLOGICAL_LABS) {
+  assert.ok(lab.title && lab.shortTitle && lab.description && lab.purpose && lab.safety, "Laboratory needs purpose, description, and safety boundaries: " + lab.id);
+  assert.ok(lab.steps.length >= 6, "Each laboratory should offer a meaningful guided sequence: " + lab.id);
+  const fieldIds = new Set();
+  for (const step of lab.steps) {
+    assert.ok(step.title && step.intro && step.fields.length, "Every laboratory stage needs guidance and fields: " + lab.id);
+    for (const field of step.fields) {
+      assert.ok(field.id && field.label && field.question, "Laboratory fields need clear labels and prompts: " + lab.id);
+      assert.ok(!fieldIds.has(field.id), "Field IDs must be unique within a laboratory: " + lab.id + "/" + field.id);
+      fieldIds.add(field.id);
+      if (field.type === "select") assert.ok(Array.isArray(field.options) && field.options.length, "Select fields need options: " + field.id);
+      if (field.type === "range") assert.ok(Number.isFinite(field.min) && Number.isFinite(field.max) && field.min < field.max, "Range fields need valid bounds: " + field.id);
+    }
+  }
+  assert.ok(lab.related.length >= 1, "Each laboratory needs a connected next step: " + lab.id);
+  for (const related of lab.related) assert.ok(getLaboratory(related.id), "Unknown connected laboratory: " + related.id);
+}
+assert.ok(getLaboratory("cognitive-formulation").steps.some(step => step.fields.some(field => field.id === "tentativeCycle")), "Cognitive formulation must map a possible maintenance cycle.");
+assert.ok(getLaboratory("thought-restructuring").steps.some(step => step.fields.some(field => field.id === "balancedAlternative")), "Thought restructuring must include a credible balanced alternative.");
+assert.ok(getLaboratory("core-beliefs").steps.some(step => step.fields.some(field => field.id === "exceptionsAndContext")), "Belief exploration must examine exceptions and context.");
+const labsAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const labsStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+assert.ok(labsAppSource.includes("function renderLaboratoryWorkspace"), "Dedicated guided laboratory workspace must render.");
+assert.ok(labsAppSource.includes("function updateLabField"), "Laboratory drafts must autosave locally.");
+assert.ok(labsAppSource.includes("function completeLaboratory"), "Completed laboratory reflections must be saved to the case file.");
+assert.ok(labsAppSource.includes("labDrafts:state.labDrafts"), "Laboratory drafts must be included in the user's data export.");
+assert.ok(labsAppSource.includes("function renderCaseFilePanel"), "The journal must expose the private psychological case file.");
+assert.ok(labsStyleSource.includes(".lab-workspace-grid"), "The guided laboratory needs its split desktop workspace.");
+assert.ok(labsStyleSource.includes("@media (max-width: 650px)"), "The guided laboratory needs mobile layout rules.");
+assert.ok(labsStyleSource.includes("--red: #950606"), "The primary interface accent should use the requested dark red.");
 
 const allowedLevels = new Set(["strong", "moderate", "foundational", "limited"]);
 const toolIds = new Set();
