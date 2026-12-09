@@ -4,12 +4,13 @@ import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "./formulation.js";
 import { EXERCISE_FAMILY_ORDER, EXERCISE_FAMILY_NOTES, exerciseFamily, groupExercises } from "./exercise-taxonomy.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "./technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "./automatic-thought-guide.js";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 const KEY = "cbt-workspace-v1";
-const defaults = { active: "anger", tab: "home", entries: [], checkins: [], completed: {}, libraryCategory: "All", libraryApproach: "All", coupleCategory: "All" };
+const defaults = { active: "anger", tab: "home", entries: [], checkins: [], completed: {}, libraryCategory: "All", libraryApproach: "All", coupleCategory: "All", labDrafts: {}, activeLab: null };
 let state = readState();
 let toastTimer;
 const $ = (s, root = document) => root.querySelector(s);
@@ -29,6 +30,24 @@ function readState() {
     const checkins = Array.isArray(saved.checkins)
       ? saved.checkins.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && Number.isFinite(Number(item.level)))
       : [];
+    const labDrafts = {};
+    if (saved.labDrafts && typeof saved.labDrafts === "object" && !Array.isArray(saved.labDrafts)) {
+      for (const lab of PSYCHOLOGICAL_LABS) {
+        const draft = saved.labDrafts[lab.id];
+        if (!draft || typeof draft !== "object" || Array.isArray(draft)) continue;
+        const allowedFields = new Set(lab.steps.flatMap(step => step.fields.map(field => field.id)));
+        const values = draft.values && typeof draft.values === "object" && !Array.isArray(draft.values)
+          ? Object.fromEntries(Object.entries(draft.values).filter(([key, value]) => allowedFields.has(key) && (typeof value === "string" || typeof value === "number")).map(([key, value]) => [key, String(value)]))
+          : {};
+        labDrafts[lab.id] = {
+          values,
+          step: Number.isInteger(draft.step) ? Math.max(0, Math.min(lab.steps.length - 1, draft.step)) : 0,
+          completed: draft.completed === true,
+          updatedAt: typeof draft.updatedAt === "string" ? draft.updatedAt : null,
+          completedAt: typeof draft.completedAt === "string" ? draft.completedAt : null
+        };
+      }
+    }
     return {
       ...defaults,
       ...saved,
@@ -39,7 +58,9 @@ function readState() {
       completed: saved.completed && typeof saved.completed === "object" && !Array.isArray(saved.completed) ? saved.completed : {},
       libraryCategory: typeof saved.libraryCategory === "string" ? saved.libraryCategory : defaults.libraryCategory,
       libraryApproach: typeof saved.libraryApproach === "string" ? saved.libraryApproach : defaults.libraryApproach,
-      coupleCategory: saved.coupleCategory === "All" || COUPLE_EXERCISES.some(tool => tool.category === saved.coupleCategory) ? saved.coupleCategory : defaults.coupleCategory
+      coupleCategory: saved.coupleCategory === "All" || COUPLE_EXERCISES.some(tool => tool.category === saved.coupleCategory) ? saved.coupleCategory : defaults.coupleCategory,
+      labDrafts,
+      activeLab: LABORATORY_IDS.includes(saved.activeLab) ? saved.activeLab : null
     };
   } catch { return structuredClone(defaults); }
 }
@@ -132,7 +153,7 @@ function renderSearchResults() {
   input.setAttribute("aria-expanded", "true");
 }
 function renderHeader() {
-  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? "THOUGHTS, BELIEFS & SCHEMAS" : state.tab === "couples" ? "COUPLES PRACTICE" : activeEmotion().name.toUpperCase();
+  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : activeEmotion().name.toUpperCase();
 }
 function tabs() {
   return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
@@ -271,7 +292,7 @@ function journalPage() {
   const entries = [...state.entries].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   const checkins = [...state.checkins].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   return `<section class="journal-page"><div class="tab-intro"><div><div class="eyebrow muted">PRIVATE PRACTICE SPACE</div><h2>Your notes & check-ins</h2><p>Entries are stored on this device in this browser. They are not sent to a server.</p></div><button class="outline-button" type="button" data-action="export">Export my data ↓</button></div>
-  <div class="journal-summary"><div><strong>${entries.length}</strong><span>Saved exercises</span></div><div><strong>${checkins.length}</strong><span>Daily check-ins</span></div><div><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Plan steps checked</span></div></div>
+  <div class="journal-summary"><div><strong>${entries.length}</strong><span>Saved exercises</span></div><div><strong>${checkins.length}</strong><span>Daily check-ins</span></div><div><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Plan steps checked</span></div></div>${renderCaseFilePanel()}
   <div class="journal-columns"><div><div class="journal-section-title"><h3>Exercise notes</h3><span>${entries.length} SAVED</span></div>${entries.length ? entries.map(entry => { const e = EMOTIONS.find(x => x.id === entry.emotionId); return `<article class="journal-entry"><div class="entry-head"><span class="entry-category">${esc(e?.name || (entry.emotionId === "formulation" ? "Thoughts, beliefs & schemas" : entry.emotionId === "couples" ? "Couples practice" : "Workspace"))}</span><time>${formatDate(entry.createdAt)}</time></div><h4>${esc(entry.toolTitle)}</h4><div class="entry-preview">${Object.entries(entry.values || {}).filter(([,v]) => String(v).trim()).slice(0,2).map(([k,v]) => `<p><b>${esc(k.replace(/([A-Z])/g," $1"))}</b> · ${esc(v)}</p>`).join("")}</div><button type="button" class="delete-entry" data-entry-delete="${entry.id}">Delete note</button></article>`; }).join("") : '<div class="empty-state"><div class="empty-mark">01</div><h3>No exercise notes yet</h3><p>Open a technique and save a reflection. Your notes will appear here.</p></div>'}</div>
   <div><div class="journal-section-title"><h3>Daily check-ins</h3><span>${checkins.length} SAVED</span></div>${checkins.length ? checkins.map(c => `<article class="checkin-entry"><div class="entry-head"><span class="entry-category">DAILY CHECK-IN</span><time>${formatDate(c.createdAt)}</time></div><div class="checkin-score">${c.level}<small>/ 10</small></div>${c.note ? `<p>${esc(c.note)}</p>` : ""}</article>`).join("") : '<div class="empty-state compact-empty"><div class="empty-mark">02</div><h3>No check-ins yet</h3><p>Use the daily check-in to notice how you are doing over time.</p></div>'}</div></div>
   <div class="data-controls"><div><strong>Your data, your choice</strong><p>Export a copy before clearing this browser's saved entries.</p></div><button type="button" class="danger-text-button" data-action="clear-data">Clear all local data</button></div></section>`;
@@ -282,15 +303,158 @@ function homePage() {
   const groups = [["Emotions", EMOTIONS.filter(e => e.group === "Emotions")], ["Patterns", EMOTIONS.filter(e => e.group === "Patterns")], ["Focused care", EMOTIONS.filter(e => e.group === "Focused care")]];
   return `<section class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL SKILLS SPACE</div><h1>Make room for a<br><span>different response.</span></h1><p>Understand what you feel. Explore the patterns around it. Practise a more deliberate way forward.</p><div class="home-hero-actions"><button class="primary-button" type="button" data-emotion="anger">Explore an emotion →</button><button class="home-text-button" type="button" data-action="checkin">Start a daily check-in</button></div><div class="home-hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">CBT<span>.</span></div></div></section>
   <section class="home-stats"><div><span>YOUR PRACTICE</span><strong>${done}</strong><small>Plan steps checked</small></div><div><span>REFLECTIONS</span><strong>${notes}</strong><small>Exercises saved</small></div><div><span>EMOTION SPACES</span><strong>${EMOTIONS.length}</strong><small>Structured workspaces</small></div></section>
+  ${renderHomePatternTools()}
   ${groups.map(([group,items], index) => `<section class="home-section ${group === "Focused care" ? "focus-section" : ""}"><div class="home-section-heading"><div><div class="eyebrow muted">${index === 0 ? "START WITH WHAT YOU FEEL" : index === 1 ? "RECURRING THINKING PATTERNS" : "SPECIALISED PATTERNS"}</div><h2>${group === "Emotions" ? "Choose an emotion" : group === "Patterns" ? "Work with a pattern" : "Condition-focused spaces"}</h2><p>${group === "Focused care" ? "Disorder-specific methods with stronger clinical boundaries." : "Explore explanations, practical tools, and a structured plan."}</p></div><span>0${index+1} / ${group.toUpperCase()}</span></div><div class="${group === "Focused care" ? "focus-card-grid" : "emotion-card-grid"}">${items.map(e => group === "Focused care" ? `<button type="button" class="focus-card" data-emotion="${e.id}"><span class="focus-card-code">${e.initials}</span><strong>${esc(e.name)}</strong><small>${esc(e.evidence.label)}</small><span class="card-arrow">↗</span></button>` : `<button type="button" class="emotion-card" data-emotion="${e.id}"><span class="emotion-card-initial">${e.initials}</span><span class="emotion-card-copy"><strong>${esc(e.name)}</strong><small>${esc(e.subtitle)}</small></span><span class="emotion-card-arrow">↗</span></button>`).join("")}</div></section>`).join("")}
   <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalised care. Some methods on this site are intended to be used with a trained practitioner.</p><a href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Read the scientific and safety review ↗</a></div></section>`;
 }
+
+function getLabDraft(id) {
+  return state.labDrafts[id] || { values: {}, step: 0, completed: false, updatedAt: null, completedAt: null };
+}
+function labProgressLabel(lab) {
+  const draft = getLabDraft(lab.id);
+  const answered = Object.values(draft.values).filter(value => String(value).trim()).length;
+  if (draft.completed) return "Reflection saved to your case file";
+  if (answered) return `In progress · stage ${Math.min(draft.step + 1, lab.steps.length)} of ${lab.steps.length}`;
+  return `${lab.steps.length} guided stages`;
+}
+function renderLabCard(lab, compact = false) {
+  const draft = getLabDraft(lab.id);
+  const answered = Object.values(draft.values).filter(value => String(value).trim()).length;
+  const progress = draft.completed ? 100 : Math.round((Math.min(draft.step + 1, lab.steps.length) / lab.steps.length) * 100 * (answered ? 1 : 0));
+  return `<article class="lab-hub-card ${compact ? "lab-hub-card-compact" : ""}">
+    <div class="lab-hub-card-top"><span class="lab-number">${lab.number}</span><span class="lab-card-status">${draft.completed ? "SAVED" : answered ? "IN PROGRESS" : "GUIDED WORKSPACE"}</span></div>
+    <h3>${esc(lab.title)}</h3><p>${esc(lab.subtitle)}</p>
+    <div class="lab-card-progress" aria-label="${progress}% of stages"><span style="width:${progress}%"></span></div>
+    <div class="lab-card-meta"><span>${labProgressLabel(lab)}</span><span>${lab.steps.length} stages</span></div>
+    <button class="text-action" type="button" data-lab-open="${lab.id}"><span>${answered || draft.completed ? "Continue laboratory" : "Open laboratory"}</span><span aria-hidden="true">↗</span></button>
+  </article>`;
+}
+function renderHomePatternTools() {
+  const saved = PSYCHOLOGICAL_LABS.filter(lab => state.labDrafts[lab.id]?.updatedAt).sort((a,b) => (state.labDrafts[b.id].updatedAt || "").localeCompare(state.labDrafts[a.id].updatedAt || ""));
+  return `<section class="home-pattern-section">
+    <div class="home-section-heading"><div><div class="eyebrow muted">WORK WITH A RECURRING PATTERN</div><h2>Understand what keeps happening</h2><p>Go beyond an emotion label. Map an episode, examine an interpretation, or explore a theme that appears across situations.</p></div><span>THREE CONNECTED LABS</span></div>
+    <div class="lab-hub-grid home-lab-grid">${PSYCHOLOGICAL_LABS.map(lab => renderLabCard(lab, true)).join("")}</div>
+    ${saved.length ? `<div class="home-continue-row"><div><strong>Continue your case file</strong><p>Your latest work is saved in this browser.</p></div><button class="outline-button" type="button" data-lab-open="${saved[0].id}">Continue ${esc(saved[0].shortTitle)} ↗</button></div>` : ""}
+  </section>`;
+}
+function renderCaseFilePanel() {
+  const saved = PSYCHOLOGICAL_LABS.filter(lab => state.labDrafts[lab.id]?.updatedAt).sort((a,b) => (state.labDrafts[b.id].updatedAt || "").localeCompare(state.labDrafts[a.id].updatedAt || ""));
+  return `<section class="case-file-panel">
+    <div class="case-file-heading"><div><span class="eyebrow muted">PRIVATE WORKSPACE</span><h3>Your psychological case file</h3><p>These are your saved reflections and working hypotheses—not diagnoses or clinical scores.</p></div><span class="case-file-count">${saved.length} / 3 LABS USED</span></div>
+    ${saved.length ? `<div class="case-file-list">${saved.map(lab => `<article class="case-file-item"><div><strong>${esc(lab.shortTitle)}</strong><span>${esc(labProgressLabel(lab))} · ${formatDate(state.labDrafts[lab.id].updatedAt)}</span></div><button type="button" class="text-action" data-lab-open="${lab.id}">Continue ↗</button></article>`).join("")}</div>` : `<div class="case-file-empty"><p>Your three guided laboratories will appear here as you save work.</p><button type="button" class="outline-button" data-tab="formulation">Explore the laboratories ↗</button></div>`}
+  </section>`;
+}
+function renderLabField(lab, field, values) {
+  const id = `lab-${lab.id}-${field.id}`;
+  const value = values[field.id] ?? (field.defaultValue !== undefined ? String(field.defaultValue) : "");
+  const label = `<span class="lab-field-label"><b>${esc(field.label)}</b><small>${esc(field.question)}</small></span>`;
+  const data = `data-lab-id="${lab.id}" data-lab-field="${field.id}"`;
+  if (field.type === "range") {
+    const current = value === "" ? String(field.defaultValue ?? 50) : String(value);
+    return `<label class="lab-field lab-range-field" for="${id}">${label}<div class="lab-range-control"><input id="${id}" type="range" min="${field.min ?? 0}" max="${field.max ?? 100}" value="${esc(current)}" ${data} aria-label="${esc(field.label)}"><output for="${id}">${esc(current)} ${esc(field.suffix || "")}</output></div></label>`;
+  }
+  if (field.type === "select") {
+    return `<label class="lab-field" for="${id}">${label}<select id="${id}" ${data} aria-label="${esc(field.label)}"><option value="">Choose an option</option>${field.options.map(option => `<option value="${esc(option)}" ${value === option ? "selected" : ""}>${esc(option)}</option>`).join("")}</select></label>`;
+  }
+  return `<label class="lab-field" for="${id}">${label}<textarea id="${id}" rows="${field.rows || 3}" ${data} aria-label="${esc(field.label)}" placeholder="${esc(field.placeholder || "A few words are enough…")}">${esc(value)}</textarea></label>`;
+}
+function renderLaboratoryWorkspace() {
+  const lab = getLaboratory(state.activeLab);
+  if (!lab) { state.activeLab = null; return renderFormulationHub(); }
+  const draft = getLabDraft(lab.id);
+  const stepIndex = Math.max(0, Math.min(lab.steps.length - 1, draft.step || 0));
+  const step = lab.steps[stepIndex];
+  const progress = Math.round(((stepIndex + 1) / lab.steps.length) * 100);
+  const stepper = lab.steps.map((item,index) => `<button type="button" class="lab-stepper-item ${index === stepIndex ? "active" : index < stepIndex ? "visited" : ""}" data-lab-step="${index}" ${index > stepIndex ? "disabled" : ""} aria-current="${index === stepIndex ? "step" : "false"}"><span>${index < stepIndex ? "✓" : String(index + 1).padStart(2,"0")}</span><small>${esc(item.title)}</small></button>`).join("");
+  const related = lab.related.map(item => `<article class="lab-related-item"><div><strong>${esc(item.label)}</strong><p>${esc(item.reason)}</p></div><button type="button" class="outline-button" data-lab-open="${item.id}">Open ↗</button></article>`).join("");
+  return `<section class="lab-workspace">
+    <div class="lab-workspace-top"><button type="button" class="lab-back-link" data-lab-back>← All laboratories</button><div class="lab-save-state" aria-live="polite"><span class="privacy-dot"></span><span class="lab-save-status">Saved locally in this browser</span></div><button type="button" class="lab-reset-link" data-lab-reset>Reset this draft</button></div>
+    <header class="lab-workspace-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>LABORATORY ${lab.number} / GUIDED REFLECTION</div><h1>${esc(lab.title)}<span class="title-period">.</span></h1><p>${esc(lab.description)}</p><div class="lab-purpose-note"><strong>Purpose</strong><span>${esc(lab.purpose)}</span></div></header>
+    <nav class="lab-stepper" aria-label="Laboratory stages">${stepper}</nav>
+    <div class="lab-progress-line"><span style="width:${progress}%"></span></div>
+    <div class="lab-workspace-grid">
+      <aside class="lab-guide-panel"><span class="lab-stage-kicker">STAGE ${String(stepIndex + 1).padStart(2,"0")} / ${String(lab.steps.length).padStart(2,"0")}</span><h2>${esc(step.title)}</h2><p>${esc(step.intro)}</p><div class="lab-guide-tip"><strong>Keep in mind</strong><span>Use your own words. Leave a prompt blank when it does not fit. You can return to earlier stages and revise your notes.</span></div><div class="lab-guide-tip"><strong>Progress</strong><span>${progress}% of this guided sequence viewed. This is navigation progress, not a measure of psychological change.</span></div></aside>
+      <main class="lab-stage-panel"><div class="lab-stage-header"><div><span class="eyebrow muted">YOUR REFLECTION</span><h2>${esc(step.title)}</h2></div><span class="lab-stage-count">${stepIndex + 1} / ${lab.steps.length}</span></div>
+        <div class="lab-fields">${step.fields.map(field => renderLabField(lab,field,draft.values)).join("")}</div>
+        <div class="lab-navigation"><button type="button" class="outline-button" data-lab-prev ${stepIndex === 0 ? "disabled" : ""}>← Previous</button><div><span class="lab-save-status-inline">Changes save automatically on this device</span>${stepIndex < lab.steps.length - 1 ? `<button type="button" class="primary-button" data-lab-next>Save & continue →</button>` : `<button type="button" class="primary-button" data-lab-complete>Save to case file ✓</button>`}</div></div>
+        ${draft.completed ? '<div class="lab-complete-note" role="status"><strong>Saved to your case file.</strong><span>This records your reflection; it does not measure recovery or establish a diagnosis.</span></div>' : ""}
+      </main>
+    </div>
+    <section class="lab-related"><div class="section-heading"><div><div class="eyebrow muted">CONNECTED WORKFLOWS</div><h2>Where to go next</h2><p>Move between the laboratories without starting from scratch. Relevant saved details are carried forward as editable notes.</p></div></div><div class="lab-related-grid">${related}</div></section>
+    <aside class="lab-safety-note"><strong>Scope and safety</strong><p>${esc(lab.safety)}</p><span>Your notes are stored in local browser storage, which is not encrypted. Use a device and browser profile that others cannot access.</span></aside>
+  </section>`;
+}
+function openLaboratory(id) {
+  const lab = getLaboratory(id);
+  if (!lab) return;
+  if (!state.labDrafts[id]) state.labDrafts[id] = { values: {}, step: 0, completed: false, updatedAt: null, completedAt: null };
+  const transfers = [
+    { from: "cognitive-formulation", to: "thought-restructuring", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotions","emotion"],["emotionIntensity","emotionIntensity"],["thoughtConviction","thoughtConviction"],["behaviour","realWorldContext"]] },
+    { from: "cognitive-formulation", to: "core-beliefs", fields: [["situation","repeatedExamples"],["personalMeaning","candidateBelief"],["copingResponse","copingPattern"]] },
+    { from: "thought-restructuring", to: "cognitive-formulation", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotion","emotions"],["balancedAlternative","usefulFocus"],["nextAction","usefulFocus"]] },
+    { from: "core-beliefs", to: "cognitive-formulation", fields: [["candidateBelief","personalMeaning"],["copingPattern","behaviour"]] }
+  ];
+  const target = state.labDrafts[id];
+  for (const transfer of transfers.filter(item => item.to === id)) {
+    const source = state.labDrafts[transfer.from]?.values || {};
+    for (const [sourceKey,targetKey] of transfer.fields) {
+      if (!String(target.values[targetKey] || "").trim() && String(source[sourceKey] || "").trim()) target.values[targetKey] = String(source[sourceKey]);
+    }
+  }
+  state.activeLab = id;
+  state.tab = "formulation";
+  target.step = Math.max(0,Math.min(lab.steps.length - 1,target.step || 0));
+  target.updatedAt = target.updatedAt || new Date().toISOString();
+  saveState(); render();
+  page.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function updateLabField(field) {
+  const id = field.dataset.labId, key = field.dataset.labField;
+  const lab = getLaboratory(id);
+  if (!lab || !key) return;
+  if (!state.labDrafts[id]) state.labDrafts[id] = { values: {}, step: 0, completed: false, updatedAt: null, completedAt: null };
+  const draft = state.labDrafts[id];
+  draft.values[key] = String(field.value);
+  draft.step = state.activeLab === id ? Math.max(0,Math.min(lab.steps.length - 1,draft.step || 0)) : draft.step;
+  draft.updatedAt = new Date().toISOString();
+  if (!saveState()) return;
+  const status = $(".lab-save-status");
+  if (status) status.textContent = "Saved just now";
+  const output = field.parentElement?.querySelector("output");
+  if (output && field.type === "range") {
+    const definition = lab.steps.flatMap(item => item.fields).find(item => item.id === key);
+    output.textContent = field.value + (definition?.suffix ? " " + definition.suffix : "");
+  }
+}
+function completeLaboratory() {
+  const lab = getLaboratory(state.activeLab);
+  if (!lab) return;
+  const draft = getLabDraft(lab.id);
+  if (!Object.values(draft.values).some(value => String(value).trim())) { toast("Add at least one reflection before saving to your case file."); return; }
+  const previousDraft = structuredClone(draft);
+  const previousEntries = state.entries;
+  draft.completed = true;
+  draft.completedAt = new Date().toISOString();
+  draft.updatedAt = draft.completedAt;
+  const existing = state.entries.find(entry => entry.toolId === "lab-" + lab.id);
+  const entry = { id: existing?.id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), emotionId: "formulation", toolId: "lab-" + lab.id, toolTitle: lab.shortTitle, createdAt: draft.completedAt, values: { ...draft.values } };
+  state.entries = existing ? state.entries.map(item => item.id === existing.id ? entry : item) : [entry, ...state.entries];
+  if (!saveState()) { state.labDrafts[lab.id] = previousDraft; state.entries = previousEntries; return; }
+  render(); toast("Reflection saved to your psychological case file.");
+}
+function renderLabHubCards() {
+  return `<section class="lab-hub-section"><div class="section-heading"><div><div class="eyebrow muted">THREE CONNECTED LABORATORIES</div><h2>Choose the kind of work you need</h2><p>Each laboratory has a guided sequence. Your notes are carried between related tools and remain in this browser.</p></div><span class="section-index">PRACTICE</span></div><div class="lab-hub-grid">${PSYCHOLOGICAL_LABS.map(lab => renderLabCard(lab)).join("")}</div></section>`;
+}
+
 function renderFormulationHub() {
+  if (state.activeLab) return renderLaboratoryWorkspace();
   const levels = FORMULATION_SECTIONS.find(x => x.id === "levels");
   const g = THOUGHT_SPOTTING_GUIDE;
   const families = groupExercises(FORMULATION_TOOLS);
   return '<section class="formulation-hero thought-guide-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>COGNITIVE CONCEPTUALIZATION / PRACTICAL FIELD GUIDE</div><h1>Thoughts, beliefs & schemas<span class="title-period">.</span></h1><p>A practical system for noticing the cognition behind an emotional shift, separating it from feelings and facts, exploring its meaning, and deciding when a deeper belief formulation is actually useful.</p><div class="formulation-hero-metrics"><span><strong>' + FORMULATION_TOOLS.length + '</strong> guided tools</span><span><strong>' + g.protocol.length + '</strong> capture stages</span><span><strong>' + g.workedExamples.length + '</strong> worked examples</span></div></section>' +
   '<div class="formulation-notice"><strong>Start with a specific episode—not a diagnosis or a search for a hidden belief.</strong><p>Automatic thoughts may be words, images, predictions, memories or meanings. They are hypotheses about how a situation was appraised. A blank answer is acceptable. The goal is accurate observation and useful choice, not finding something negative in every feeling.</p></div>' +
+  renderLabHubCards() +
   '<section class="thought-recognition-section"><div class="section-heading"><div><div class="eyebrow muted">01 / NOTICE THE CUE</div><h2>Where automatic thoughts show up</h2><p>Look for a shift in the response. The cue helps you locate the moment; it does not prove which thought occurred.</p></div><span class="section-index">RECOGNITION</span></div><div class="thought-cue-grid">' +
   g.recognitionCues.map((x,i)=>'<article class="thought-cue-card"><span class="cue-number">'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.detail)+'</p></article>').join("") +
   '</div></section>' +
@@ -398,7 +562,7 @@ function saveCheckin(form) {
   dialog.close(); render(); toast("Daily check-in saved.");
 }
 function exportData() {
-  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections.", entries:state.entries, checkins:state.checkins, completed:state.completed },null,2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections.", entries:state.entries, checkins:state.checkins, completed:state.completed, labDrafts:state.labDrafts },null,2)], {type:"application/json"});
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = "cbt-workspace-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.append(a); a.click(); a.remove();
@@ -429,7 +593,7 @@ document.addEventListener("click", event => {
       state.libraryApproach = searchResult.dataset.searchApproach || "All";
       $("#global-search").value = searchResult.dataset.searchTitle || "";
     } else if (searchKind === "formulation") {
-      state.tab = "formulation"; $("#global-search").value = "";
+      state.tab = "formulation"; state.activeLab = null; $("#global-search").value = "";
     } else if (searchKind === "couples") {
       state.tab = "couples"; $("#global-search").value = "";
     } else {
@@ -440,13 +604,45 @@ document.addEventListener("click", event => {
     return;
   }
   if (!event.target.closest(".topbar-actions")) $("#search-results").hidden = true;
+  const labOpen = event.target.closest("[data-lab-open]");
+  if (labOpen) { openLaboratory(labOpen.dataset.labOpen); return; }
+  const labBack = event.target.closest("[data-lab-back]");
+  if (labBack) { state.activeLab = null; saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  const labStep = event.target.closest("[data-lab-step]");
+  if (labStep && !labStep.disabled) {
+    const lab = getLaboratory(state.activeLab), nextStep = Number(labStep.dataset.labStep);
+    if (lab && Number.isInteger(nextStep) && nextStep >= 0 && nextStep <= getLabDraft(lab.id).step) {
+      getLabDraft(lab.id).step = nextStep; saveState(); render();
+    }
+    return;
+  }
+  if (event.target.closest("[data-lab-prev]")) {
+    const lab = getLaboratory(state.activeLab);
+    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.max(0,draft.step - 1); draft.updatedAt = new Date().toISOString(); saveState(); render(); }
+    return;
+  }
+  if (event.target.closest("[data-lab-next]")) {
+    const lab = getLaboratory(state.activeLab);
+    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.min(lab.steps.length - 1,draft.step + 1); draft.updatedAt = new Date().toISOString(); saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    return;
+  }
+  if (event.target.closest("[data-lab-complete]")) { completeLaboratory(); return; }
+  if (event.target.closest("[data-lab-reset]")) {
+    const lab = getLaboratory(state.activeLab);
+    if (lab && confirm("Delete this laboratory draft and its saved case-file reflection? This cannot be undone.")) {
+      delete state.labDrafts[lab.id];
+      state.entries = state.entries.filter(entry => entry.toolId !== "lab-" + lab.id);
+      state.activeLab = null; saveState(); render(); toast("Laboratory draft reset.");
+    }
+    return;
+  }
   const emotion = event.target.closest("[data-emotion]");
   if (emotion) {
     state.active = emotion.dataset.emotion; state.tab = "overview"; saveState(); render();
     $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); return;
   }
   const tab = event.target.closest("[data-tab]");
-  if (tab) { state.tab = tab.dataset.tab; saveState(); render(); return; }
+  if (tab) { state.tab = tab.dataset.tab; if (state.tab === "formulation") state.activeLab = null; saveState(); render(); return; }
   const libraryCategory = event.target.closest("[data-library-category]");
   if (libraryCategory) {
     state.libraryCategory = libraryCategory.dataset.libraryCategory;
@@ -466,6 +662,10 @@ document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-action]");
   if (actionButton) { action(actionButton.dataset.action); return; }
   if (event.target.closest("[data-home]")) { state.tab = "home"; saveState(); render(); }
+});
+document.addEventListener("input", event => {
+  const field = event.target.closest("[data-lab-field]");
+  if (field) updateLabField(field);
 });
 document.addEventListener("submit", event => {
   const form = event.target.closest("form[data-form]");
