@@ -1580,9 +1580,10 @@ a { color: inherit; }
 .neuro-all-sources strong { color: #685d5f; font: 800 10px Manrope,sans-serif; text-transform: uppercase; letter-spacing: .7px; }
 @media (max-width: 1000px) {
   .neuro-profile-network-grid { grid-template-columns: 1fr; }
+  .neuro-visual-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
-  .neuro-network-atlas, .neuro-profile-list { grid-template-columns: 1fr; }
+  .neuro-network-atlas, .neuro-profile-list, .neuro-visual-grid { grid-template-columns: 1fr; }
   .neuro-profile-accordion[open] { grid-column: 1; }
   .neuro-hero { padding: 25px 22px; }
   .neuro-hero h1 { font-size: 32px; letter-spacing: -1px; }
