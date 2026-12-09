@@ -4,6 +4,7 @@ import { EMOTIONS, SOURCES, WORKSHEETS } from "../data.js";
 import { CORE_TECHNIQUES } from "../technique-library.js";
 import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "../formulation.js";
 import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "../psychological-labs.js";
+import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "../neuroscience.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
@@ -51,6 +52,43 @@ assert.ok(labsStyleSource.includes(".lab-workspace-grid"), "The guided laborator
 assert.ok(labsStyleSource.includes(".lab-live-map-panel"), "The live map needs a dedicated presentation.");
 assert.ok(labsStyleSource.includes("@media (max-width: 650px)"), "The guided laboratory needs mobile layout rules.");
 assert.ok(labsStyleSource.includes("--red: #950606"), "The primary interface accent should use the requested dark red.");
+
+
+assert.equal(NEURAL_NETWORKS.length, 10, "The neuroscience atlas should define ten shared functional systems.");
+assert.equal(new Set(NEURAL_NETWORKS.map(item => item.id)).size, NEURAL_NETWORKS.length, "Neural network IDs must be unique.");
+assert.equal(NEUROSCIENCE_PROFILES.length, EMOTIONS.length, "Every existing emotion or condition workspace must have a neuroscience profile.");
+assert.equal(new Set(NEUROSCIENCE_PROFILES.map(item => item.id)).size, NEUROSCIENCE_PROFILES.length, "Neuroscience profile IDs must be unique.");
+for (const profile of NEUROSCIENCE_PROFILES) {
+  const emotion = EMOTIONS.find(item => item.id === profile.id);
+  assert.ok(emotion, "Neuroscience profile must match an existing workspace: " + profile.id);
+  assert.equal(profile.name, emotion.name, "Neuroscience display names must match workspace labels: " + profile.id);
+  assert.equal(profile.category, emotion.group, "Neuroscience groups must match workspace categories: " + profile.id);
+  assert.ok(profile.summary && profile.researchNote && profile.practice.length >= 2, "Profile needs a summary, research caveat and skills to practise: " + profile.id);
+  assert.ok(profile.networks.length >= 2, "Each profile should connect to several interacting systems: " + profile.id);
+  for (const networkId of profile.networks) assert.ok(getNeuralNetwork(networkId), "Unknown neural network in " + profile.id + ": " + networkId);
+  assert.ok(profile.exercises.length >= 2, "Each profile must link to existing exercises: " + profile.id);
+  for (const exercise of profile.exercises) {
+    assert.ok(emotion.tools.some(tool => tool.id === exercise.id), "Neuroscience exercise must link to a real workspace tool: " + profile.id + "/" + exercise.id);
+    assert.ok(exercise.why && exercise.why.length > 20, "Exercise rationale should be explained: " + profile.id + "/" + exercise.id);
+  }
+}
+for (const network of NEURAL_NETWORKS) {
+  assert.ok(network.title && network.structures && network.functions && network.everydayPractice && network.boundary, "Network needs structures, functions, practice and limitations: " + network.id);
+}
+for (const sourceId of NEUROSCIENCE_SOURCES) assert.ok(SOURCES[sourceId], "Unknown neuroscience source: " + sourceId);
+assert.ok(getNeuroscienceProfile("anger") && getNeuroscienceProfile("psychosis-cbt"), "Neuroscience lookup should cover ordinary emotions and specialist workspaces.");
+const neuroscienceAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const neuroscienceStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+const neuroscienceIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
+assert.ok(neuroscienceAppSource.includes("function renderEmotionNeuroscience"), "Each emotion workspace must have its own neuroscience view.");
+assert.ok(neuroscienceAppSource.includes("data-neuro-tool"), "Neuroscience profiles must open their linked CBT exercises.");
+assert.ok(neuroscienceAppSource.includes("data-neuro-emotion"), "Neuroscience profiles must navigate to emotion-specific views.");
+assert.ok(neuroscienceAppSource.includes("NEUROSCIENCE_SOURCES"), "Neuroscience claims must expose their references.");
+assert.ok(neuroscienceIndexSource.includes('data-tab="neuroscience"'), "The neuroscience atlas must be reachable from the sidebar.");
+assert.ok(neuroscienceStyleSource.includes(".neuro-network-atlas") && neuroscienceStyleSource.includes(".neuro-profile-list"), "Neuroscience must have dedicated atlas and profile layouts.");
+assert.ok(neuroscienceStyleSource.includes("@media (max-width: 760px)"), "Neuroscience must include mobile layout rules.");
+assert.ok(!/one brain region is responsible for each emotion/i.test(neuroscienceAppSource), "The interface must not present one-region/one-emotion claims.");
 
 const allowedLevels = new Set(["strong", "moderate", "foundational", "limited"]);
 const toolIds = new Set();
