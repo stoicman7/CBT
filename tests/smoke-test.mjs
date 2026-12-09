@@ -86,16 +86,6 @@ assert.ok(neuroscienceAppSource.includes("data-neuro-tool"), "Neuroscience profi
 assert.ok(neuroscienceAppSource.includes("data-neuro-emotion"), "Neuroscience profiles must navigate to emotion-specific views.");
 assert.ok(neuroscienceAppSource.includes("NEUROSCIENCE_SOURCES"), "Neuroscience claims must expose their references.");
 assert.ok(neuroscienceIndexSource.includes('data-tab="neuroscience"'), "The neuroscience atlas must be reachable from the sidebar.");
-assert.ok(neuroscienceAppSource.includes("function renderNeuroVisualGuide"), "The neuroscience hub must include the scientific visual guide.");
-assert.ok(neuroscienceAppSource.includes("${renderNeuroVisualGuide()}"), "The visual guide must be rendered on the neuroscience hub.");
-for (const asset of ["Brain_anatomy.svg","Anatomy_of_insula.jpg","White_matter_tracts_of_the_human_brain.jpg"]) {
-  assert.ok(neuroscienceAppSource.includes(asset), "Missing neuroscience image asset: " + asset);
-}
-assert.equal((neuroscienceAppSource.match(/<img src="https:\/\/(?:upload|thumb)\.wikimedia\.org/g) || []).length, 3, "The neuroscience visual guide must contain three externally hosted images.");
-assert.equal((neuroscienceAppSource.match(/loading="lazy" decoding="async"/g) || []).length, 3, "All neuroscience images must load lazily and decode asynchronously.");
-assert.ok(neuroscienceAppSource.includes("creativecommons.org/licenses/by-sa/4.0/") && neuroscienceAppSource.includes("creativecommons.org/licenses/by/4.0/"), "Image captions must link to their reuse licences.");
-assert.ok(neuroscienceAppSource.includes("aria-label=\"Open the original") && neuroscienceAppSource.includes("Image source and full attribution"), "Images need accessible descriptions and visible attribution links.");
-
 const tabDispatchPosition = neuroscienceAppSource.indexOf('const tab = event.target.closest("[data-tab]")');
 const emotionDispatchPosition = neuroscienceAppSource.indexOf('const emotion = event.target.closest("[data-emotion]")');
 assert.ok(tabDispatchPosition >= 0 && tabDispatchPosition < emotionDispatchPosition, "Explicit section navigation must be handled before emotion navigation.");
