@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-hrv-ratio-audit-20261215";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },

@@ -8,7 +8,7 @@ import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychologic
 import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "./neuroscience.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
-import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js?v=breathing-science-audit-20261215";
+import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js?v=breathing-hrv-ratio-audit-20261215";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 const KEY = "cbt-workspace-v1";

@@ -335,10 +335,11 @@ assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navi
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=breathing-science-audit-20261215/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=breathing-hrv-ratio-audit-20261215/, "App URL must be cache-busted.");
 assert.match(breathingIndexSource, /styles\.css\?v=breathing-science-audit-20261215/, "Stylesheet URL must be cache-busted.");
 
-assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261215/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingAppSource, /breathing\.js\?v=breathing-hrv-ratio-audit-20261215/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-hrv-ratio-audit-20261215/, "The revised evidence module must be cache-busted with its importer.");
 
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
