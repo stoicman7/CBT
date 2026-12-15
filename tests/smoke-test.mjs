@@ -11,6 +11,7 @@ import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exerci
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "../couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "../couples-advanced.js";
 import { BREATHING_SHAPES, BREATHING_DEFAULT_RHYTHM, BREATHING_DEFAULT_COLORS, renderBreathingPage } from "../breathing.js";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "../breathing-evidence.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
@@ -310,16 +311,30 @@ assert.equal(BREATHING_SHAPES.length, 5, "The breathing space should provide the
 assert.equal(new Set(BREATHING_SHAPES.map(shape => shape.id)).size, 5, "Breathing visual IDs must be unique.");
 assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 }, "The default rhythm should start with two optional holds set to zero.");
 assert.deepEqual(BREATHING_DEFAULT_COLORS, { inhale: "#62c8b4", exhale: "#b69af0" }, "The breathing workspace should provide independent inhale and exhale colours.");
+assert.equal(BREATHING_PRESETS.length, 4, "Four timer-compatible breathing patterns should be available.");
+for (const preset of BREATHING_PRESETS) {
+ assert.ok(preset.title && preset.evidenceLabel && preset.summary && preset.evidence && preset.caution, "Preset needs evidence and caveats: " + preset.id);
+ assert.deepEqual(Object.keys(preset.rhythm).sort(), ["exhale","holdIn","holdOut","inhale"], "Preset must set all phases: " + preset.id);
+ for (const sourceId of preset.sources) assert.ok(BREATHING_SOURCES[sourceId], "Missing preset source: " + sourceId);
+}
+assert.ok(BREATHING_METHODS.length >= 4, "The guide should explain non-timer breathing approaches.");
+for (const method of BREATHING_METHODS) {
+ assert.ok(method.title && method.status && method.description && method.evidence, "Method explanation incomplete: " + method.id);
+ for (const sourceId of method.sources) assert.ok(BREATHING_SOURCES[sourceId], "Missing method source: " + sourceId);
+}
+for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, /^https:\/\//, "Research links must use HTTPS.");
 
 const breathingIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=phase-colours-rhythm-mobile-20261215/, "The app module URL must be cache-busted after the breathing update.");
-assert.match(breathingIndexSource, /styles\.css\?v=phase-colours-rhythm-mobile-20261215/, "The updated breathing layout stylesheet must not be served from an older cache.");
-assert.match(breathingAppSource, /breathing\.js\?v=phase-colours-rhythm-20261215/, "The breathing module itself must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=breathing-science-audit-20261215/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /styles\.css\?v=breathing-science-audit-20261215/, "Stylesheet URL must be cache-busted.");
+assert.ok(pkg.includes("node --check breathing-evidence.js"), "Evidence module must be syntax checked.");
+assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261215/, "The breathing module must be cache-busted after the science update.");
 
+const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const breathingMarkup = renderBreathingPage();
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
 assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");
@@ -328,7 +343,16 @@ assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able 
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="reset"/, "Users must be able to reset a breathing session.");
 for (const phase of ["inhale", "holdIn", "exhale", "holdOut"]) assert.ok(breathingMarkup.includes('data-breath-setting="' + phase + '"'), "Every breathing phase must have its own duration control: " + phase);
-for (const phase of ["inhale", "exhale"]) assert.ok(breathingMarkup.includes('data-breath-color="' + phase + '"'), "Users must be able to choose the " + phase + " colour.");
+for (const phase of ["inhale", "exhale"]) {
+ assert.ok(breathingMarkup.includes('data-breath-color="' + phase + '"'), "Users must be able to choose the " + phase + " colour.");
+ assert.ok(breathingMarkup.includes('aria-label="' + phase + ' HEX colour"'), "Custom colour should display an editable HEX value.");
+}
+assert.ok(!breathingMarkup.includes('type="color"'), "Native colour wheel should be replaced with HEX-only input.");
+for (const preset of BREATHING_PRESETS) assert.ok(breathingMarkup.includes('data-breath-preset="' + preset.id + '"'), "Missing preset button: " + preset.id);
+assert.match(breathingMarkup, /Other breathing methods and what the research says/, "Guide must explain methods not modelled by this timer.");
+assert.ok(breathingMarkup.includes("pubmed.ncbi.nlm.nih.gov") && breathingMarkup.includes("link.springer.com"), "Guide must link to research.");
+assert.match(breathingStyleSource, /\.breathing-preset-grid/, "Science guide needs preset styling.");
+assert.match(breathingSourceModule, /data-breath-preset/, "Preset buttons must be wired to the breathing module.");
 assert.ok(breathingMarkup.indexOf('id="breathing-canvas"') < breathingMarkup.indexOf('id="breathing-start"') && breathingMarkup.indexOf('id="breathing-start"') < breathingMarkup.indexOf('class="breathing-stage-bottom"'), "Start and session controls must sit immediately below the breathing animation.");
 assert.match(breathingMarkup, /No hold/, "Both hold phases must offer a no-hold option.");
 assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");

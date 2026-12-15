@@ -1638,17 +1638,39 @@ a { color: inherit; }
 .breathing-control-divider { height: 1px; margin: 15px 0 17px; background: #eee8e6; }
 .breathing-color-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
 .breathing-color-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
-.breathing-color-picker { display: flex; min-width: 0; height: 42px; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; }
-.breathing-color-picker input { width: 28px; height: 28px; flex: 0 0 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
-.breathing-color-picker input::-webkit-color-swatch-wrapper { padding: 0; }
-.breathing-color-picker input::-webkit-color-swatch { border: 1px solid rgba(0,0,0,.12); border-radius: 5px; }
-.breathing-color-picker output { overflow: hidden; color: #76696b; font: 700 9px Manrope,sans-serif; text-overflow: ellipsis; }
+.breathing-hex-input { width: 100%; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid #e9e1df; border-radius: 8px; outline: 0; background: #fdfbfb; color: #4b3f42; font: 800 12px/1 Manrope,sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+.breathing-hex-input:focus-visible { border-color: #b77980; box-shadow: 0 0 0 3px rgba(149,6,6,.08); }
 .breathing-timing-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
 .breathing-time-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
 .breathing-time-field select { width: 100%; min-width: 0; min-height: 39px; padding: 0 10px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; color: #4b3f42; font: 700 11px Manrope,sans-serif; }
 .breathing-time-field select:focus-visible, .breathing-shape-option:focus-visible, .breathing-stage-actions button:focus-visible { outline: 2px solid #9f2533; outline-offset: 2px; }
 .breathing-time-field select:disabled { opacity: .56; }
 .breathing-no-hold { margin: 9px 0 0; color: #9b8e90; font-size: 9px; line-height: 1.5; }
+.breathing-evidence-heading { margin: 2px 0 12px; }
+.breathing-evidence-heading h3 { margin: 6px 0 5px; color: #413537; font: 800 16px Manrope,sans-serif; letter-spacing: -.35px; }
+.breathing-evidence-heading p { margin: 0; color: #817577; font-size: 10px; line-height: 1.55; }
+.breathing-preset-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.breathing-preset-card { min-width: 0; padding: 12px; border: 1px solid #eee6e4; border-radius: 11px; background: #fff; }
+.breathing-preset-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.breathing-preset-top strong { flex: 0 0 auto; color: #655456; font: 800 9px Manrope,sans-serif; letter-spacing: .35px; }
+.breathing-preset-evidence { color: #8b7277; font: 800 8px Manrope,sans-serif; letter-spacing: .3px; }
+.breathing-preset-card h4, .breathing-method-card h4 { margin: 7px 0 4px; color: #443638; font: 800 12px Manrope,sans-serif; }
+.breathing-preset-card p, .breathing-method-card p { margin: 5px 0; color: #776b6d; font-size: 10px; line-height: 1.55; }
+.breathing-preset-card .breathing-preset-summary { color: #59494c; font-weight: 700; }
+.breathing-preset-card .breathing-preset-caution { color: #8b696e; }
+.breathing-evidence-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; color: #ad999c; font-size: 9px; }
+.breathing-evidence-links a { color: #8b303b; font-weight: 700; text-decoration: none; }
+.breathing-evidence-links a:hover { text-decoration: underline; }
+.breathing-preset-button { width: 100%; min-height: 35px; margin-top: 9px; border: 1px solid #e9d9d8; border-radius: 8px; background: #fffafa; color: #81212d; font: 800 10px Manrope,sans-serif; cursor: pointer; }
+.breathing-preset-button:hover:not(:disabled), .breathing-preset-button.is-selected { border-color: #be8b8f; background: #f9eeee; }
+.breathing-preset-button:disabled { opacity: .5; cursor: not-allowed; }
+.breathing-methods-details { margin-top: 10px; padding: 11px 12px; border: 1px solid #eee6e4; border-radius: 10px; background: #fdfbfb; }
+.breathing-methods-details summary { color: #59494c; font: 800 10px Manrope,sans-serif; cursor: pointer; }
+.breathing-method-list { display: grid; gap: 10px; margin-top: 10px; }
+.breathing-method-card + .breathing-method-card { padding-top: 10px; border-top: 1px solid #eee6e4; }
+.breathing-method-title { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
+.breathing-method-title span { color: #9a777c; font: 700 8px Manrope,sans-serif; text-align: right; }
+.breathing-evidence-footnote { margin: 10px 0 0; color: #9b8e90; font-size: 9px; line-height: 1.55; }
 .breathing-stage-actions { display: grid; gap: 8px; padding: 0 21px 16px; background: #180e13; }
 .breathing-stage-actions button { min-height: 43px; border-radius: 9px; font: 800 11px Manrope,sans-serif; transition: background .16s,border-color .16s,transform .16s; }
 .breathing-stage-actions .breathing-start-button { min-height: 46px; }
@@ -1681,6 +1703,8 @@ a { color: inherit; }
   .breathing-stage-actions { padding: 0 14px 13px; }
   .breathing-stage-actions button { min-height: 42px; }
   .breathing-color-grid { gap: 7px; }
+  .breathing-preset-grid { grid-template-columns: 1fr; }
+  .breathing-preset-card { padding: 11px; }
   .breathing-control-card { padding: 18px 14px; }
   .breathing-stage-message { width: 54%; }
   .breathing-control-card { display: block; padding: 19px 16px; }

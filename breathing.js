@@ -1,3 +1,5 @@
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js";
+
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
   { id: "bubble", label: "Glass bubble", description: "A luminous glass sphere gently grows and settles with each breath." },
@@ -54,6 +56,26 @@ function shapeButton(shape) {
     '<span>' + shape.label + '</span></button>';
 }
 
+function evidenceSourceLinks(sourceIds) {
+  return sourceIds.map(function (sourceId) {
+    const source = BREATHING_SOURCES[sourceId];
+    return source ? '<a href="' + source.url + '" target="_blank" rel="noopener">' + source.label + '</a>' : "";
+  }).filter(Boolean).join(" <span aria-hidden=\\"true\\">·</span> ");
+}
+function breathingPresetCard(preset) {
+  return '<article class="breathing-preset-card" data-preset-card="' + preset.id + '">' +
+    '<div class="breathing-preset-top"><span class="breathing-preset-evidence">' + preset.evidenceLabel + '</span><strong>' + preset.pattern + '</strong></div>' +
+    '<h4>' + preset.title + '</h4><p class="breathing-preset-summary">' + preset.summary + '</p>' +
+    '<p class="breathing-preset-evidence-copy">' + preset.evidence + '</p><p class="breathing-preset-caution">' + preset.caution + '</p>' +
+    '<div class="breathing-evidence-links">' + evidenceSourceLinks(preset.sources) + '</div>' +
+    '<button type="button" class="breathing-preset-button" data-breath-preset="' + preset.id + '" aria-pressed="false">Use this pattern</button></article>';
+}
+function breathingMethodCard(method) {
+  return '<article class="breathing-method-card"><div class="breathing-method-title"><h4>' + method.title + '</h4><span>' + method.status + '</span></div>' +
+    '<p>' + method.description + '</p><p class="breathing-preset-evidence-copy">' + method.evidence + '</p>' +
+    '<div class="breathing-evidence-links">' + evidenceSourceLinks(method.sources) + '</div></article>';
+}
+
 export function renderBreathingPage() {
   return '<section class="breathing-page">' +
     '<header class="breathing-heading">' +
@@ -81,7 +103,7 @@ export function renderBreathingPage() {
           '</div>' +
         '</div>' +
         '<div class="breathing-stage-bottom">' +
-          '<div><span class="breathing-stage-caption">PRACTICE RHYTHM</span><strong id="breathing-rhythm-label">4 seconds in <i>·</i> 6 seconds out</strong></div>' +
+          '<div><span class="breathing-stage-caption">PRACTICE RHYTHM</span><strong id="breathing-rhythm-label">4s in <i>·</i> no hold <i>·</i> 6s out <i>·</i> no hold</strong></div>' +
           '<div class="breathing-cycle-count"><strong id="breathing-cycle-count">0</strong><span>cycles</span></div>' +
         '</div>' +
       '</section>' +
@@ -92,10 +114,10 @@ export function renderBreathingPage() {
         '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
         '<div class="breathing-shape-description" id="breathing-shape-description">' + BREATHING_SHAPES[0].description + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">PHASE COLOURS</div>' +
+        '<div class="breathing-control-kicker">PERSONALISED COLOURS · HEX</div>' +
         '<div class="breathing-color-grid">' +
-          '<label class="breathing-color-field"><span>Inhale colour</span><span class="breathing-color-picker"><input type="color" data-breath-color="inhale" value="' + session.inhaleColor + '" aria-label="Choose inhale colour"><output data-color-value="inhale">' + session.inhaleColor + '</output></span></label>' +
-          '<label class="breathing-color-field"><span>Exhale colour</span><span class="breathing-color-picker"><input type="color" data-breath-color="exhale" value="' + session.exhaleColor + '" aria-label="Choose exhale colour"><output data-color-value="exhale">' + session.exhaleColor + '</output></span></label>' +
+          '<label class="breathing-color-field"><span>Inhale HEX</span><input class="breathing-hex-input" type="text" inputmode="text" autocapitalize="characters" maxlength="7" pattern="#[0-9A-Fa-f]{6}" spellcheck="false" data-breath-color="inhale" value="' + session.inhaleColor.toUpperCase() + '" aria-label="inhale HEX colour"></label>' +
+          '<label class="breathing-color-field"><span>Exhale HEX</span><input class="breathing-hex-input" type="text" inputmode="text" autocapitalize="characters" maxlength="7" pattern="#[0-9A-Fa-f]{6}" spellcheck="false" data-breath-color="exhale" value="' + session.exhaleColor.toUpperCase() + '" aria-label="exhale HEX colour"></label>' +
         '</div>' +
         '<div class="breathing-control-divider"></div>' +
         '<div class="breathing-control-kicker">BUILD YOUR RHYTHM</div>' +
@@ -107,6 +129,11 @@ export function renderBreathingPage() {
         '</div>' +
         '<p class="breathing-no-hold">Choose each phase independently. Set either hold to “No hold” whenever you prefer.</p>' +
         '<p class="breathing-control-footnote">Your colours and rhythm are yours to change. Keep every phase gentle and comfortable.</p>' +
+        '<div class="breathing-control-divider"></div>' +
+        '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3>Choose a breathing pattern</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
+        '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
+        '<details class="breathing-methods-details"><summary>Other breathing methods and what the research says</summary><div class="breathing-method-list">' + BREATHING_METHODS.map(breathingMethodCard).join("") + '</div></details>' +
+        '<p class="breathing-evidence-footnote">This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed.</p>' +
       '</aside>' +
     '</div>' +
     '<aside class="breathing-comfort-note" role="note"><span class="breathing-comfort-mark">i</span><p><strong>Keep it comfortable.</strong> Let the breath stay natural and unforced. If you feel dizzy, strained, or uncomfortable, stop the exercise and return to your normal breathing.</p></aside>' +
@@ -200,11 +227,9 @@ function updateControls() {
     const holdOutLabel = session.holdOut ? session.holdOut + "s hold" : "no hold";
     rhythm.innerHTML = session.inhale + 's in <i>·</i> ' + holdInLabel + ' <i>·</i> ' + session.exhale + 's out <i>·</i> ' + holdOutLabel;
   }
-  activeRoot.querySelectorAll("[data-breath-color]").forEach(function (picker) {
-    const color = session[picker.dataset.breathColor + "Color"];
-    if (picker.value.toLowerCase() !== color.toLowerCase()) picker.value = color;
-    const output = activeRoot.querySelector('[data-color-value="' + picker.dataset.breathColor + '"]');
-    if (output) output.textContent = color.toUpperCase();
+  activeRoot.querySelectorAll("[data-breath-color]").forEach(function (field) {
+    const color = session[field.dataset.breathColor + "Color"];
+    if (field.value.toUpperCase() !== color.toUpperCase()) field.value = color.toUpperCase();
   });
   if (start) {
     start.textContent = session.paused ? "Resume practice" : session.running ? "Practising…" : "Start practice";
@@ -214,6 +239,14 @@ function updateControls() {
   if (reset) reset.disabled = !session.running && !session.paused;
   activeRoot.querySelectorAll("[data-breath-setting]").forEach(function (select) {
     select.disabled = session.running;
+  });
+  activeRoot.querySelectorAll("[data-breath-preset]").forEach(function (button) {
+    const preset = BREATHING_PRESETS.find(function (item) { return item.id === button.dataset.breathPreset; });
+    const selected = !!preset && PHASE_ORDER.every(function (phase) { return session[phase] === preset.rhythm[phase]; });
+    button.disabled = session.running;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+    button.textContent = selected ? "Selected pattern" : "Use this pattern";
   });
   activeRoot.querySelectorAll("[data-breath-shape]").forEach(function (button) {
     const selected = button.dataset.breathShape === session.shape;
@@ -265,6 +298,21 @@ function resetSession() {
 }
 
 function handleBreathingClick(event) {
+  const presetButton = event.target.closest("[data-breath-preset]");
+  if (presetButton && activeRoot && activeRoot.contains(presetButton) && !session.running) {
+    const preset = BREATHING_PRESETS.find(function (item) { return item.id === presetButton.dataset.breathPreset; });
+    if (preset) {
+      const oldDuration = currentDuration();
+      const progress = session.paused && oldDuration > 0 ? session.phaseElapsed / oldDuration : 0;
+      PHASE_ORDER.forEach(function (phase) { session[phase] = preset.rhythm[phase]; });
+      if (session.paused) {
+        if (currentDuration() <= 0) { advancePhase(false); session.phaseElapsed = 0; }
+        else session.phaseElapsed = progress * currentDuration();
+      }
+      updateControls();
+    }
+    return;
+  }
   const shapeButton = event.target.closest("[data-breath-shape]");
   if (shapeButton && activeRoot && activeRoot.contains(shapeButton)) {
     session.shape = shapeButton.dataset.breathShape;
@@ -280,17 +328,25 @@ function handleBreathingClick(event) {
 }
 
 function handleBreathingInput(event) {
-  const picker = event.target.closest("[data-breath-color]");
-  if (!picker || !activeRoot || !activeRoot.contains(picker)) return;
-  const phase = picker.dataset.breathColor;
+  const field = event.target.closest("[data-breath-color]");
+  if (!field || !activeRoot || !activeRoot.contains(field)) return;
+  const phase = field.dataset.breathColor;
   if (phase !== "inhale" && phase !== "exhale") return;
-  if (!/^#[0-9a-f]{6}$/i.test(picker.value)) return;
-  session[phase + "Color"] = picker.value.toLowerCase();
-  const output = activeRoot.querySelector('[data-color-value="' + phase + '"]');
-  if (output) output.textContent = picker.value.toUpperCase();
+  const value = field.value.trim();
+  if (!/^#[0-9a-f]{6}$/i.test(value)) return;
+  session[phase + "Color"] = value.toUpperCase();
+  if (field.value !== session[phase + "Color"]) field.value = session[phase + "Color"];
 }
 
 function handleBreathingChange(event) {
+  const colorField = event.target.closest("[data-breath-color]");
+  if (colorField && activeRoot && activeRoot.contains(colorField)) {
+    const phase = colorField.dataset.breathColor;
+    const value = colorField.value.trim();
+    if ((phase === "inhale" || phase === "exhale") && /^#[0-9a-f]{6}$/i.test(value)) session[phase + "Color"] = value.toUpperCase();
+    else if (phase === "inhale" || phase === "exhale") colorField.value = session[phase + "Color"].toUpperCase();
+    return;
+  }
   const select = event.target.closest("[data-breath-setting]");
   if (!select || !activeRoot || !activeRoot.contains(select) || session.running) return;
   const setting = select.dataset.breathSetting;
