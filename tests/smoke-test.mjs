@@ -336,7 +336,7 @@ assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261
 
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
-const publicGuideWords = publicGuide.trim().split(/\\s+/).length;
+const publicGuideWords = publicGuide.trim().split(/\s+/).length;
 assert.ok(publicGuideWords < 900, "The public evidence and safety guide should stay concise and readable.");
 for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalogue count", "CI workflow"]) {
   assert.ok(!publicGuide.toLowerCase().includes(internalPhrase.toLowerCase()), "Internal development notes must not appear in the public guide: " + internalPhrase);
@@ -344,6 +344,7 @@ for (const internalPhrase of ["Product decision", "Implementation audit", "Remai
 assert.match(publicGuide, /What the evidence labels mean/);
 assert.match(publicGuide, /When to seek professional support/);
 assert.ok(appSource.includes("Evidence & safety guide ↗"), "The public-facing review link must use a reader-friendly label.");
+assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
 
 const breathingMarkup = renderBreathingPage();
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
