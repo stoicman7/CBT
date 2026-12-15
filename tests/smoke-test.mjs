@@ -79,6 +79,7 @@ for (const network of NEURAL_NETWORKS) {
 for (const sourceId of NEUROSCIENCE_SOURCES) assert.ok(SOURCES[sourceId], "Unknown neuroscience source: " + sourceId);
 assert.ok(getNeuroscienceProfile("anger") && getNeuroscienceProfile("psychosis-cbt"), "Neuroscience lookup should cover ordinary emotions and specialist workspaces.");
 const neuroscienceAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const breathingAppSource = neuroscienceAppSource;
 const neuroscienceStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 const neuroscienceIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
@@ -308,6 +309,15 @@ assert.ok(EMOTIONS.find(item => item.id === "jealousy").caution.toLowerCase().in
 assert.equal(BREATHING_SHAPES.length, 5, "The breathing space should provide the main circle and four ToBe-inspired companion visuals.");
 assert.equal(new Set(BREATHING_SHAPES.map(shape => shape.id)).size, 5, "Breathing visual IDs must be unique.");
 assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, exhale: 6 }, "The default breathing rhythm should begin gently without breath holds.");
+
+const breathingIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
+assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
+assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
+assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
+assert.match(breathingIndexSource, /app\.js\?v=breathing-nav-fix-20261215/, "The app module URL must be cache-busted so deployed clients load the fixed route.");
+assert.match(breathingIndexSource, /styles\.css\?v=breathing-nav-fix-20261215/, "The updated breathing layout stylesheet must not be served from an older cache.");
+
 const breathingMarkup = renderBreathingPage();
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
 assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");

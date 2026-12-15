@@ -729,6 +729,16 @@ function action(name) {
   }
 }
 document.addEventListener("click", event => {
+  const breathingNav = event.target.closest("[data-breathing-nav]");
+  if (breathingNav) {
+    event.preventDefault();
+    state.tab = "breathing";
+    saveState();
+    render();
+    $("#sidebar").classList.remove("sidebar-open");
+    $("#sidebar-scrim").classList.remove("visible");
+    return;
+  }
   const searchResult = event.target.closest("[data-search-emotion]");
   if (searchResult) {
     const searchEmotion = searchResult.dataset.searchEmotion;
