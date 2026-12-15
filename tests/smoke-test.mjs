@@ -90,7 +90,7 @@ assert.ok(neuroscienceIndexSource.includes('data-tab="neuroscience"'), "The neur
 const tabDispatchPosition = neuroscienceAppSource.indexOf('const tab = event.target.closest("[data-tab]")');
 const emotionDispatchPosition = neuroscienceAppSource.indexOf('const emotion = event.target.closest("[data-emotion]")');
 assert.ok(tabDispatchPosition >= 0 && tabDispatchPosition < emotionDispatchPosition, "Explicit section navigation must be handled before emotion navigation.");
-assert.equal((neuroscienceAppSource.match(/!\["home","journal","library","formulation","neuroscience"\]\.includes\(state\.tab\)/g) || []).length, 2, "Emotion navigation must not mark Anger as the current page inside the Neuroscience hub.");
+assert.equal((neuroscienceAppSource.match(/!\["home","journal","library","formulation","couples","neuroscience","breathing"\]\.includes\(state\.tab\)/g) || []).length, 2, "Emotion navigation must not mark Anger as the current page inside a dedicated workspace.");
 assert.ok(neuroscienceStyleSource.includes(".neuro-network-atlas") && neuroscienceStyleSource.includes(".neuro-profile-list"), "Neuroscience must have dedicated atlas and profile layouts.");
 assert.ok(neuroscienceStyleSource.includes("@media (max-width: 760px)"), "Neuroscience must include mobile layout rules.");
 assert.ok(!/one brain region is responsible for each emotion/i.test(neuroscienceAppSource), "The interface must not present one-region/one-emotion claims.");

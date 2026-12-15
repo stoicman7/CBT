@@ -1659,16 +1659,7 @@ a { color: inherit; }
 @media (max-width: 950px) {
   .breathing-layout { grid-template-columns: minmax(0,1fr); }
   .breathing-canvas-wrap { height: clamp(330px,58vw,460px); }
-  .breathing-control-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 18px; }
-  .breathing-control-kicker:first-child, .breathing-control-card h2, .breathing-control-intro { grid-column: 1 / -1; }
-  .breathing-shape-options, .breathing-shape-description { grid-column: 1; }
-  .breathing-control-divider { display: none; }
-  .breathing-control-card > .breathing-control-kicker:nth-of-type(2), .breathing-timing-grid, .breathing-no-hold, .breathing-control-actions, .breathing-control-footnote { grid-column: 2; }
-  .breathing-control-card > .breathing-control-kicker:nth-of-type(2) { grid-row: 4; align-self: end; }
-  .breathing-timing-grid { grid-row: 5; }
-  .breathing-no-hold { grid-row: 6; }
-  .breathing-control-actions { grid-row: 7; }
-  .breathing-control-footnote { grid-row: 8; }
+  .breathing-control-card { display: block; }
 }
 @media (max-width: 650px) {
   .breathing-page { padding-top: 0; }
