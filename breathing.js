@@ -114,10 +114,11 @@ export function renderBreathingPage() {
         '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
         '<div class="breathing-shape-description" id="breathing-shape-description">' + BREATHING_SHAPES[0].description + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">PERSONALISED COLOURS · HEX</div>' +
+        '<div class="breathing-control-kicker">PERSONALISED COLOURS</div>' +
+        '<p class="breathing-color-help">Tap a colour swatch to open the picker. The HEX code is shown beside it.</p>' +
         '<div class="breathing-color-grid">' +
-          '<label class="breathing-color-field"><span>Inhale HEX</span><input class="breathing-hex-input" type="text" inputmode="text" autocapitalize="characters" maxlength="7" pattern="#[0-9A-Fa-f]{6}" spellcheck="false" data-breath-color="inhale" value="' + session.inhaleColor.toUpperCase() + '" aria-label="inhale HEX colour"></label>' +
-          '<label class="breathing-color-field"><span>Exhale HEX</span><input class="breathing-hex-input" type="text" inputmode="text" autocapitalize="characters" maxlength="7" pattern="#[0-9A-Fa-f]{6}" spellcheck="false" data-breath-color="exhale" value="' + session.exhaleColor.toUpperCase() + '" aria-label="exhale HEX colour"></label>' +
+          '<label class="breathing-color-field"><span>Inhale</span><span class="breathing-color-picker"><input class="breathing-color-input" type="color" data-breath-color="inhale" value="' + session.inhaleColor.toUpperCase() + '" aria-label="Choose inhale colour"><output class="breathing-color-hex" data-breath-color-value="inhale">' + session.inhaleColor.toUpperCase() + '</output></span></label>' +
+          '<label class="breathing-color-field"><span>Exhale</span><span class="breathing-color-picker"><input class="breathing-color-input" type="color" data-breath-color="exhale" value="' + session.exhaleColor.toUpperCase() + '" aria-label="Choose exhale colour"><output class="breathing-color-hex" data-breath-color-value="exhale">' + session.exhaleColor.toUpperCase() + '</output></span></label>' +
         '</div>' +
         '<div class="breathing-control-divider"></div>' +
         '<div class="breathing-control-kicker">BUILD YOUR RHYTHM</div>' +
@@ -228,8 +229,9 @@ function updateControls() {
     rhythm.innerHTML = session.inhale + 's in <i>·</i> ' + holdInLabel + ' <i>·</i> ' + session.exhale + 's out <i>·</i> ' + holdOutLabel;
   }
   activeRoot.querySelectorAll("[data-breath-color]").forEach(function (field) {
-    const color = session[field.dataset.breathColor + "Color"];
-    if (field.value.toUpperCase() !== color.toUpperCase()) field.value = color.toUpperCase();
+    const color = session[field.dataset.breathColor + "Color"].toUpperCase();
+    if (field.value.toUpperCase() !== color) field.value = color;
+    syncBreathingColorReadout(field.dataset.breathColor);
   });
   if (start) {
     start.textContent = session.paused ? "Resume practice" : session.running ? "Practising…" : "Start practice";
@@ -336,6 +338,13 @@ function handleBreathingInput(event) {
   if (!/^#[0-9a-f]{6}$/i.test(value)) return;
   session[phase + "Color"] = value.toUpperCase();
   if (field.value !== session[phase + "Color"]) field.value = session[phase + "Color"];
+  syncBreathingColorReadout(phase);
+}
+
+function syncBreathingColorReadout(phase) {
+  if (!activeRoot || (phase !== "inhale" && phase !== "exhale")) return;
+  const readout = activeRoot.querySelector('[data-breath-color-value="' + phase + '"]');
+  if (readout) readout.textContent = session[phase + "Color"].toUpperCase();
 }
 
 function handleBreathingChange(event) {
@@ -345,6 +354,7 @@ function handleBreathingChange(event) {
     const value = colorField.value.trim();
     if ((phase === "inhale" || phase === "exhale") && /^#[0-9a-f]{6}$/i.test(value)) session[phase + "Color"] = value.toUpperCase();
     else if (phase === "inhale" || phase === "exhale") colorField.value = session[phase + "Color"].toUpperCase();
+    syncBreathingColorReadout(phase);
     return;
   }
   const select = event.target.closest("[data-breath-setting]");

@@ -1636,10 +1636,17 @@ a { color: inherit; }
 .shape-preview-sand_sphere i { width: 18px; height: 18px; border: 1px solid #bb7e62; background: linear-gradient(to bottom,#efc2b1 0 48%,#d28b62 49% 100%); }
 .breathing-shape-description { min-height: 32px; margin-top: 10px; color: #97898b; font-size: 10px; line-height: 1.55; }
 .breathing-control-divider { height: 1px; margin: 15px 0 17px; background: #eee8e6; }
+.breathing-color-help { margin: 8px 0 0; color: #97898b; font-size: 10px; line-height: 1.5; }
 .breathing-color-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
 .breathing-color-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
-.breathing-hex-input { width: 100%; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid #e9e1df; border-radius: 8px; outline: 0; background: #fdfbfb; color: #4b3f42; font: 800 12px/1 Manrope,sans-serif; letter-spacing: .6px; text-transform: uppercase; }
-.breathing-hex-input:focus-visible { border-color: #b77980; box-shadow: 0 0 0 3px rgba(149,6,6,.08); }
+.breathing-color-picker { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; }
+.breathing-color-input { appearance: none; -webkit-appearance: none; display: block; flex: 0 0 54px; width: 54px; height: 42px; padding: 4px; border: 1px solid #e9e1df; border-radius: 9px; background: #fdfbfb; cursor: pointer; }
+.breathing-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.breathing-color-input::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.breathing-color-input::-moz-color-swatch { border: 0; border-radius: 5px; }
+.breathing-color-input:focus-visible { outline: 2px solid #9f2533; outline-offset: 3px; }
+.breathing-color-input:hover { border-color: #cbaeb0; }
+.breathing-color-hex { min-width: 0; color: #4b3f42; font: 800 11px/1 Manrope,sans-serif; letter-spacing: .45px; text-transform: uppercase; }
 .breathing-timing-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
 .breathing-time-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
 .breathing-time-field select { width: 100%; min-width: 0; min-height: 39px; padding: 0 10px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; color: #4b3f42; font: 700 11px Manrope,sans-serif; }
