@@ -339,9 +339,8 @@ assert.match(breathingIndexSource, /app\.js\?v=breathing-hrv-ratio-audit-2026121
 assert.match(breathingIndexSource, /styles\.css\?v=breathing-science-audit-20261215/, "Stylesheet URL must be cache-busted.");
 
 assert.match(breathingAppSource, /breathing\.js\?v=breathing-hrv-ratio-audit-20261215/, "The breathing module must be cache-busted after the science update.");
-assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-hrv-ratio-audit-20261215/, "The revised evidence module must be cache-busted with its importer.");
-
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
+assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-hrv-ratio-audit-20261215/, "The revised evidence module must be cache-busted with its importer.");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
 const publicGuideWords = publicGuide.trim().split(/\s+/).length;
 const breathingEvidenceAudit = await readFile(new URL("../docs/BREATHING_EVIDENCE_REVIEW.md", import.meta.url), "utf8");
