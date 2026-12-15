@@ -10,6 +10,7 @@ import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "../couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "../couples-advanced.js";
+import { BREATHING_SHAPES, BREATHING_DEFAULT_RHYTHM, renderBreathingPage } from "../breathing.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
@@ -89,7 +90,7 @@ assert.ok(neuroscienceIndexSource.includes('data-tab="neuroscience"'), "The neur
 const tabDispatchPosition = neuroscienceAppSource.indexOf('const tab = event.target.closest("[data-tab]")');
 const emotionDispatchPosition = neuroscienceAppSource.indexOf('const emotion = event.target.closest("[data-emotion]")');
 assert.ok(tabDispatchPosition >= 0 && tabDispatchPosition < emotionDispatchPosition, "Explicit section navigation must be handled before emotion navigation.");
-assert.equal((neuroscienceAppSource.match(/!\["home","journal","library","formulation","neuroscience"\]\.includes\(state\.tab\)/g) || []).length, 2, "Emotion navigation must not mark Anger as the current page inside the Neuroscience hub.");
+assert.equal((neuroscienceAppSource.match(/!\["home","journal","library","formulation","couples","neuroscience","breathing"\]\.includes\(state\.tab\)/g) || []).length, 2, "Emotion navigation must not mark Anger as the current page inside a dedicated workspace.");
 assert.ok(neuroscienceStyleSource.includes(".neuro-network-atlas") && neuroscienceStyleSource.includes(".neuro-profile-list"), "Neuroscience must have dedicated atlas and profile layouts.");
 assert.ok(neuroscienceStyleSource.includes("@media (max-width: 760px)"), "Neuroscience must include mobile layout rules.");
 assert.ok(!/one brain region is responsible for each emotion/i.test(neuroscienceAppSource), "The interface must not present one-region/one-emotion claims.");
@@ -283,6 +284,7 @@ assert.match(rebtCoupleExercise.evidence.toLowerCase(), /limited|smaller|not a v
 const couplesAppSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const couplesIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const couplesStyleSource = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+const breathingStyleSource = couplesStyleSource;
 assert.match(couplesIndexSource, /data-tab="couples"/, "Couples practice must be reachable from the sidebar.");
 assert.match(couplesAppSource, /state\.tab === "couples"/, "The app must render the Couples workspace.");
 assert.match(couplesAppSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
@@ -302,5 +304,20 @@ assert.ok(EMOTIONS.find(item => item.id === "trauma").caution.toLowerCase().incl
 assert.ok(EMOTIONS.find(item => item.id === "ocd").caution.toLowerCase().includes("self-directed"));
 assert.ok(EMOTIONS.find(item => item.id === "sleep").caution.toLowerCase().includes("sleep restriction"));
 assert.ok(EMOTIONS.find(item => item.id === "jealousy").caution.toLowerCase().includes("tracking"));
+
+assert.equal(BREATHING_SHAPES.length, 5, "The breathing space should provide the main circle and four ToBe-inspired companion visuals.");
+assert.equal(new Set(BREATHING_SHAPES.map(shape => shape.id)).size, 5, "Breathing visual IDs must be unique.");
+assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, exhale: 6 }, "The default breathing rhythm should begin gently without breath holds.");
+const breathingMarkup = renderBreathingPage();
+assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
+assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");
+assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
+assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
+assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
+assert.match(breathingMarkup, /data-breath-action="reset"/, "Users must be able to reset a breathing session.");
+assert.match(breathingMarkup, /data-breath-setting="inhale"/, "Inhale timing must be adjustable.");
+assert.match(breathingMarkup, /data-breath-setting="exhale"/, "Exhale timing must be adjustable.");
+assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");
+for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");
