@@ -1636,21 +1636,31 @@ a { color: inherit; }
 .shape-preview-sand_sphere i { width: 18px; height: 18px; border: 1px solid #bb7e62; background: linear-gradient(to bottom,#efc2b1 0 48%,#d28b62 49% 100%); }
 .breathing-shape-description { min-height: 32px; margin-top: 10px; color: #97898b; font-size: 10px; line-height: 1.55; }
 .breathing-control-divider { height: 1px; margin: 15px 0 17px; background: #eee8e6; }
+.breathing-color-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
+.breathing-color-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
+.breathing-color-picker { display: flex; min-width: 0; height: 42px; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; }
+.breathing-color-picker input { width: 28px; height: 28px; flex: 0 0 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.breathing-color-picker input::-webkit-color-swatch-wrapper { padding: 0; }
+.breathing-color-picker input::-webkit-color-swatch { border: 1px solid rgba(0,0,0,.12); border-radius: 5px; }
+.breathing-color-picker output { overflow: hidden; color: #76696b; font: 700 9px Manrope,sans-serif; text-overflow: ellipsis; }
 .breathing-timing-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
-.breathing-time-field { display: grid; gap: 7px; color: #74686a; font-size: 10px; font-weight: 700; }
+.breathing-time-field { display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
 .breathing-time-field select { width: 100%; min-width: 0; min-height: 39px; padding: 0 10px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; color: #4b3f42; font: 700 11px Manrope,sans-serif; }
-.breathing-time-field select:focus-visible, .breathing-shape-option:focus-visible, .breathing-control-actions button:focus-visible { outline: 2px solid #9f2533; outline-offset: 2px; }
+.breathing-time-field select:focus-visible, .breathing-shape-option:focus-visible, .breathing-stage-actions button:focus-visible { outline: 2px solid #9f2533; outline-offset: 2px; }
 .breathing-time-field select:disabled { opacity: .56; }
 .breathing-no-hold { margin: 9px 0 0; color: #9b8e90; font-size: 9px; line-height: 1.5; }
-.breathing-control-actions { display: grid; gap: 8px; margin-top: 18px; }
-.breathing-control-actions button { min-height: 42px; border-radius: 9px; font: 800 11px Manrope,sans-serif; transition: background .16s,border-color .16s,transform .16s; }
+.breathing-stage-actions { display: grid; gap: 8px; padding: 0 21px 16px; background: #180e13; }
+.breathing-stage-actions button { min-height: 43px; border-radius: 9px; font: 800 11px Manrope,sans-serif; transition: background .16s,border-color .16s,transform .16s; }
+.breathing-stage-actions .breathing-start-button { min-height: 46px; }
+.breathing-stage-actions .breathing-pause-button, .breathing-stage-actions .breathing-reset-button { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.055); color: rgba(255,244,245,.85); }
+.breathing-stage-actions .breathing-pause-button:hover:not(:disabled), .breathing-stage-actions .breathing-reset-button:hover:not(:disabled) { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.10); color: #fff; }
 .breathing-start-button { border: 1px solid var(--red); background: var(--red); color: #fff; box-shadow: 0 6px 14px rgba(149,6,6,.15); }
 .breathing-start-button:hover:not(:disabled) { background: #760404; transform: translateY(-1px); }
 .breathing-start-button:disabled { opacity: .55; cursor: default; }
 .breathing-secondary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .breathing-pause-button, .breathing-reset-button { border: 1px solid #e9e1df; background: #fff; color: #685a5d; }
 .breathing-pause-button:hover:not(:disabled), .breathing-reset-button:hover:not(:disabled) { border-color: #d7b5b6; background: #fffafa; color: var(--red-dark); }
-.breathing-control-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.breathing-stage-actions button:disabled { opacity: .45; cursor: not-allowed; }
 .breathing-control-footnote { margin: 12px 0 0; color: #a19597; font-size: 9px; line-height: 1.6; }
 .breathing-comfort-note { display: flex; align-items: flex-start; gap: 11px; margin-top: 15px; padding: 14px 16px; border: 1px solid #eee6e4; border-radius: 11px; background: #fff; }
 .breathing-comfort-mark { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: #f8ebec; color: var(--red-dark); font: 800 11px Manrope,sans-serif; }
@@ -1663,16 +1673,20 @@ a { color: inherit; }
 }
 @media (max-width: 650px) {
   .breathing-page { padding-top: 0; }
-  .breathing-heading { margin-bottom: 18px; }
-  .breathing-heading h1 { font-size: 32px; letter-spacing: -1px; }
-  .breathing-heading > p { font-size: 13px; }
-  .breathing-stage-top, .breathing-stage-bottom { padding: 14px 15px; }
-  .breathing-canvas-wrap { height: 360px; }
+  .breathing-heading { margin: 2px 0 12px; }
+  .breathing-heading h1 { font-size: 30px; letter-spacing: -1px; }
+  .breathing-heading > p { font-size: 12px; line-height: 1.5; }
+  .breathing-stage-top, .breathing-stage-bottom { padding: 12px 14px; }
+  .breathing-canvas-wrap { height: clamp(230px,38vh,280px); }
+  .breathing-stage-actions { padding: 0 14px 13px; }
+  .breathing-stage-actions button { min-height: 42px; }
+  .breathing-color-grid { gap: 7px; }
+  .breathing-control-card { padding: 18px 14px; }
   .breathing-stage-message { width: 54%; }
   .breathing-control-card { display: block; padding: 19px 16px; }
   .breathing-control-divider { display: block; }
   .breathing-shape-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .breathing-shape-option, .breathing-control-actions button { transition: none; }
+  .breathing-shape-option, .breathing-stage-actions button { transition: none; }
 }

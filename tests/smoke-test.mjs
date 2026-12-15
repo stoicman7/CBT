@@ -10,7 +10,7 @@ import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
 import { EXERCISE_FAMILY_ORDER, exerciseFamily, groupExercises } from "../exercise-taxonomy.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "../couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "../couples-advanced.js";
-import { BREATHING_SHAPES, BREATHING_DEFAULT_RHYTHM, renderBreathingPage } from "../breathing.js";
+import { BREATHING_SHAPES, BREATHING_DEFAULT_RHYTHM, BREATHING_DEFAULT_COLORS, renderBreathingPage } from "../breathing.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
@@ -308,15 +308,17 @@ assert.ok(EMOTIONS.find(item => item.id === "jealousy").caution.toLowerCase().in
 
 assert.equal(BREATHING_SHAPES.length, 5, "The breathing space should provide the main circle and four ToBe-inspired companion visuals.");
 assert.equal(new Set(BREATHING_SHAPES.map(shape => shape.id)).size, 5, "Breathing visual IDs must be unique.");
-assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, exhale: 6 }, "The default breathing rhythm should begin gently without breath holds.");
+assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 }, "The default rhythm should start with two optional holds set to zero.");
+assert.deepEqual(BREATHING_DEFAULT_COLORS, { inhale: "#62c8b4", exhale: "#b69af0" }, "The breathing workspace should provide independent inhale and exhale colours.");
 
 const breathingIndexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=breathing-nav-fix-20261215/, "The app module URL must be cache-busted so deployed clients load the fixed route.");
-assert.match(breathingIndexSource, /styles\.css\?v=breathing-nav-fix-20261215/, "The updated breathing layout stylesheet must not be served from an older cache.");
+assert.match(breathingIndexSource, /app\.js\?v=phase-colours-rhythm-mobile-20261215/, "The app module URL must be cache-busted after the breathing update.");
+assert.match(breathingIndexSource, /styles\.css\?v=phase-colours-rhythm-mobile-20261215/, "The updated breathing layout stylesheet must not be served from an older cache.");
+assert.match(breathingAppSource, /breathing\.js\?v=phase-colours-rhythm-20261215/, "The breathing module itself must be cache-busted.");
 
 const breathingMarkup = renderBreathingPage();
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
@@ -325,8 +327,10 @@ assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace 
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="reset"/, "Users must be able to reset a breathing session.");
-assert.match(breathingMarkup, /data-breath-setting="inhale"/, "Inhale timing must be adjustable.");
-assert.match(breathingMarkup, /data-breath-setting="exhale"/, "Exhale timing must be adjustable.");
+for (const phase of ["inhale", "holdIn", "exhale", "holdOut"]) assert.ok(breathingMarkup.includes('data-breath-setting="' + phase + '"'), "Every breathing phase must have its own duration control: " + phase);
+for (const phase of ["inhale", "exhale"]) assert.ok(breathingMarkup.includes('data-breath-color="' + phase + '"'), "Users must be able to choose the " + phase + " colour.");
+assert.ok(breathingMarkup.indexOf('id="breathing-canvas"') < breathingMarkup.indexOf('id="breathing-start"') && breathingMarkup.indexOf('id="breathing-start"') < breathingMarkup.indexOf('class="breathing-stage-bottom"'), "Start and session controls must sit immediately below the breathing animation.");
+assert.match(breathingMarkup, /No hold/, "Both hold phases must offer a no-hold option.");
 assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 

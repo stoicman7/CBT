@@ -6,13 +6,20 @@ export const BREATHING_SHAPES = Object.freeze([
   { id: "sand_sphere", label: "Sand sphere", description: "A warm horizon moves through a softly lit glass-like sphere." }
 ]);
 
-export const BREATHING_DEFAULT_RHYTHM = Object.freeze({ inhale: 4, exhale: 6 });
-const RHYTHM_OPTIONS = [3, 4, 5, 6];
+export const BREATHING_DEFAULT_RHYTHM = Object.freeze({ inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 });
+export const BREATHING_DEFAULT_COLORS = Object.freeze({ inhale: "#62c8b4", exhale: "#b69af0" });
+const BREATH_OPTIONS = Array.from({ length: 11 }, (_, index) => index + 2);
+const HOLD_OPTIONS = Array.from({ length: 11 }, (_, index) => index);
+const PHASE_ORDER = ["inhale", "holdIn", "exhale", "holdOut"];
 
 const session = {
   shape: "circle",
   inhale: BREATHING_DEFAULT_RHYTHM.inhale,
+  holdIn: BREATHING_DEFAULT_RHYTHM.holdIn,
   exhale: BREATHING_DEFAULT_RHYTHM.exhale,
+  holdOut: BREATHING_DEFAULT_RHYTHM.holdOut,
+  inhaleColor: BREATHING_DEFAULT_COLORS.inhale,
+  exhaleColor: BREATHING_DEFAULT_COLORS.exhale,
   phase: "ready",
   phaseStartedAt: 0,
   phaseElapsed: 0,
@@ -33,9 +40,11 @@ let canvasDpr = 1;
 let reduceMotion = false;
 const attachedRoots = new WeakSet();
 
-function optionMarkup(selected) {
-  return RHYTHM_OPTIONS.map(function (seconds) {
-    return '<option value="' + seconds + '"' + (selected === seconds ? " selected" : "") + '>' + seconds + ' seconds</option>';
+function optionMarkup(selected, isHold) {
+  const options = isHold ? HOLD_OPTIONS : BREATH_OPTIONS;
+  return options.map(function (seconds) {
+    const label = seconds === 0 ? "No hold" : seconds + " seconds";
+    return '<option value="' + seconds + '"' + (selected === seconds ? " selected" : "") + '>' + label + '</option>';
   }).join("");
 }
 
@@ -64,6 +73,13 @@ export function renderBreathingPage() {
           '</div>' +
           '<span class="breathing-sr-only" id="breathing-announcement" aria-live="polite" aria-atomic="true">Ready to begin.</span>' +
         '</div>' +
+        '<div class="breathing-stage-actions">' +
+          '<button class="breathing-start-button" id="breathing-start" type="button" data-breath-action="start">Start practice</button>' +
+          '<div class="breathing-secondary-actions">' +
+            '<button class="breathing-pause-button" id="breathing-pause" type="button" data-breath-action="pause" disabled>Pause</button>' +
+            '<button class="breathing-reset-button" id="breathing-reset" type="button" data-breath-action="reset" disabled>Reset</button>' +
+          '</div>' +
+        '</div>' +
         '<div class="breathing-stage-bottom">' +
           '<div><span class="breathing-stage-caption">PRACTICE RHYTHM</span><strong id="breathing-rhythm-label">4 seconds in <i>·</i> 6 seconds out</strong></div>' +
           '<div class="breathing-cycle-count"><strong id="breathing-cycle-count">0</strong><span>cycles</span></div>' +
@@ -76,20 +92,21 @@ export function renderBreathingPage() {
         '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
         '<div class="breathing-shape-description" id="breathing-shape-description">' + BREATHING_SHAPES[0].description + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">SET YOUR RHYTHM</div>' +
+        '<div class="breathing-control-kicker">PHASE COLOURS</div>' +
+        '<div class="breathing-color-grid">' +
+          '<label class="breathing-color-field"><span>Inhale colour</span><span class="breathing-color-picker"><input type="color" data-breath-color="inhale" value="' + session.inhaleColor + '" aria-label="Choose inhale colour"><output data-color-value="inhale">' + session.inhaleColor + '</output></span></label>' +
+          '<label class="breathing-color-field"><span>Exhale colour</span><span class="breathing-color-picker"><input type="color" data-breath-color="exhale" value="' + session.exhaleColor + '" aria-label="Choose exhale colour"><output data-color-value="exhale">' + session.exhaleColor + '</output></span></label>' +
+        '</div>' +
+        '<div class="breathing-control-divider"></div>' +
+        '<div class="breathing-control-kicker">BUILD YOUR RHYTHM</div>' +
         '<div class="breathing-timing-grid">' +
-          '<label class="breathing-time-field"><span>Breathe in</span><select data-breath-setting="inhale" aria-label="Inhale duration">' + optionMarkup(session.inhale) + '</select></label>' +
-          '<label class="breathing-time-field"><span>Breathe out</span><select data-breath-setting="exhale" aria-label="Exhale duration">' + optionMarkup(session.exhale) + '</select></label>' +
+          '<label class="breathing-time-field"><span>Inhale</span><select data-breath-setting="inhale" aria-label="Inhale duration">' + optionMarkup(session.inhale, false) + '</select></label>' +
+          '<label class="breathing-time-field"><span>Hold after inhale</span><select data-breath-setting="holdIn" aria-label="Hold after inhale duration">' + optionMarkup(session.holdIn, true) + '</select></label>' +
+          '<label class="breathing-time-field"><span>Exhale</span><select data-breath-setting="exhale" aria-label="Exhale duration">' + optionMarkup(session.exhale, false) + '</select></label>' +
+          '<label class="breathing-time-field"><span>Hold after exhale</span><select data-breath-setting="holdOut" aria-label="Hold after exhale duration">' + optionMarkup(session.holdOut, true) + '</select></label>' +
         '</div>' +
-        '<p class="breathing-no-hold">No breath holds. Keep the pace gentle and comfortable.</p>' +
-        '<div class="breathing-control-actions">' +
-          '<button class="breathing-start-button" id="breathing-start" type="button" data-breath-action="start">Start practice</button>' +
-          '<div class="breathing-secondary-actions">' +
-            '<button class="breathing-pause-button" id="breathing-pause" type="button" data-breath-action="pause" disabled>Pause</button>' +
-            '<button class="breathing-reset-button" id="breathing-reset" type="button" data-breath-action="reset" disabled>Reset</button>' +
-          '</div>' +
-        '</div>' +
-        '<p class="breathing-control-footnote">You are in control. Pause, change the rhythm, or stop whenever you need.</p>' +
+        '<p class="breathing-no-hold">Choose each phase independently. Set either hold to “No hold” whenever you prefer.</p>' +
+        '<p class="breathing-control-footnote">Your colours and rhythm are yours to change. Keep every phase gentle and comfortable.</p>' +
       '</aside>' +
     '</div>' +
     '<aside class="breathing-comfort-note" role="note"><span class="breathing-comfort-mark">i</span><p><strong>Keep it comfortable.</strong> Let the breath stay natural and unforced. If you feel dizzy, strained, or uncomfortable, stop the exercise and return to your normal breathing.</p></aside>' +
@@ -97,19 +114,64 @@ export function renderBreathingPage() {
 }
 
 function currentDuration() {
-  return session.phase === "exhale" ? session.exhale : session.inhale;
+  return session[session.phase] || 0;
+}
+
+function nextActivePhase(currentPhase) {
+  const start = PHASE_ORDER.indexOf(currentPhase);
+  for (let offset = 1; offset <= PHASE_ORDER.length; offset += 1) {
+    const candidate = PHASE_ORDER[(start + offset + PHASE_ORDER.length) % PHASE_ORDER.length];
+    if (candidate === "inhale" || candidate === "exhale" || session[candidate] > 0) return candidate;
+  }
+  return "inhale";
+}
+
+function advancePhase(countCycle) {
+  const next = nextActivePhase(session.phase);
+  if (countCycle !== false && next === "inhale") session.cycles += 1;
+  session.phase = next;
 }
 
 function phaseName() {
   if (session.paused) return "PAUSED";
   if (!session.running) return "READY";
-  return session.phase === "inhale" ? "BREATHE IN" : "BREATHE OUT";
+  if (session.phase === "inhale") return "BREATHE IN";
+  if (session.phase === "exhale") return "BREATHE OUT";
+  return "HOLD";
 }
 
 function phaseHint() {
   if (session.paused) return "Take your time. Resume when ready.";
   if (!session.running) return "Press start and follow the circle";
-  return session.phase === "inhale" ? "Let the circle gently expand" : "Let the circle slowly soften";
+  if (session.phase === "inhale") return "Let the circle gently expand";
+  if (session.phase === "holdIn") return "Rest comfortably with the breath in";
+  if (session.phase === "exhale") return "Let the circle slowly soften";
+  return "Pause comfortably before the next inhale";
+}
+
+function currentPhaseColor() {
+  return session.phase === "exhale" || session.phase === "holdOut" ? session.exhaleColor : session.inhaleColor;
+}
+
+function colorHue(hex) {
+  const value = hex.replace("#", "");
+  const r = parseInt(value.slice(0, 2), 16) / 255;
+  const g = parseInt(value.slice(2, 4), 16) / 255;
+  const b = parseInt(value.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  if (delta === 0) return 0;
+  let hue;
+  if (max === r) hue = ((g - b) / delta) % 6;
+  else if (max === g) hue = (b - r) / delta + 2;
+  else hue = (r - g) / delta + 4;
+  return (hue * 60 + 360) % 360;
+}
+
+function phaseColorFilter() {
+  const rotation = (colorHue(currentPhaseColor()) - 354 + 540) % 360 - 180;
+  return "hue-rotate(" + rotation.toFixed(1) + "deg) saturate(1.2)";
 }
 
 function updateControls() {
@@ -129,11 +191,21 @@ function updateControls() {
     const remaining = session.running || session.paused
       ? Math.max(1, Math.ceil(currentDuration() - session.phaseElapsed))
       : session.inhale;
-    countdown.textContent = session.running || session.paused ? String(remaining) : String(session.inhale);
+    countdown.textContent = String(remaining);
   }
   if (hint) hint.textContent = phaseHint();
   if (cycle) cycle.textContent = String(session.cycles);
-  if (rhythm) rhythm.innerHTML = session.inhale + ' seconds in <i>·</i> ' + session.exhale + ' seconds out';
+  if (rhythm) {
+    const holdInLabel = session.holdIn ? session.holdIn + "s hold" : "no hold";
+    const holdOutLabel = session.holdOut ? session.holdOut + "s hold" : "no hold";
+    rhythm.innerHTML = session.inhale + 's in <i>·</i> ' + holdInLabel + ' <i>·</i> ' + session.exhale + 's out <i>·</i> ' + holdOutLabel;
+  }
+  activeRoot.querySelectorAll("[data-breath-color]").forEach(function (picker) {
+    const color = session[picker.dataset.breathColor + "Color"];
+    if (picker.value.toLowerCase() !== color.toLowerCase()) picker.value = color;
+    const output = activeRoot.querySelector('[data-color-value="' + picker.dataset.breathColor + '"]');
+    if (output) output.textContent = color.toUpperCase();
+  });
   if (start) {
     start.textContent = session.paused ? "Resume practice" : session.running ? "Practising…" : "Start practice";
     start.disabled = session.running;
@@ -207,17 +279,34 @@ function handleBreathingClick(event) {
   if (action === "reset") resetSession();
 }
 
+function handleBreathingInput(event) {
+  const picker = event.target.closest("[data-breath-color]");
+  if (!picker || !activeRoot || !activeRoot.contains(picker)) return;
+  const phase = picker.dataset.breathColor;
+  if (phase !== "inhale" && phase !== "exhale") return;
+  if (!/^#[0-9a-f]{6}$/i.test(picker.value)) return;
+  session[phase + "Color"] = picker.value.toLowerCase();
+  const output = activeRoot.querySelector('[data-color-value="' + phase + '"]');
+  if (output) output.textContent = picker.value.toUpperCase();
+}
+
 function handleBreathingChange(event) {
   const select = event.target.closest("[data-breath-setting]");
   if (!select || !activeRoot || !activeRoot.contains(select) || session.running) return;
+  const setting = select.dataset.breathSetting;
   const value = Number(select.value);
-  if (!RHYTHM_OPTIONS.includes(value)) return;
+  const allowed = setting === "holdIn" || setting === "holdOut" ? HOLD_OPTIONS : BREATH_OPTIONS;
+  if (!allowed.includes(value) || !PHASE_ORDER.includes(setting)) return;
   const previousDuration = currentDuration();
-  const previousProgress = session.paused ? session.phaseElapsed / previousDuration : 0;
-  if (select.dataset.breathSetting === "inhale") session.inhale = value;
-  if (select.dataset.breathSetting === "exhale") session.exhale = value;
-  if (session.paused && ((session.phase === "inhale" && select.dataset.breathSetting === "inhale") || (session.phase === "exhale" && select.dataset.breathSetting === "exhale"))) {
-    session.phaseElapsed = previousProgress * currentDuration();
+  const previousProgress = session.paused && previousDuration > 0 ? session.phaseElapsed / previousDuration : 0;
+  session[setting] = value;
+  if (session.paused) {
+    if (currentDuration() <= 0) {
+      advancePhase(false);
+      session.phaseElapsed = 0;
+    } else if (setting === session.phase) {
+      session.phaseElapsed = previousProgress * currentDuration();
+    }
   }
   updateControls();
 }
@@ -493,13 +582,14 @@ function drawFrame(now) {
     let elapsedMs = Math.max(0, now - session.phaseStartedAt);
     let durationMs = currentDuration() * 1000;
     let changed = false;
-    while (elapsedMs >= durationMs) {
+    let transitions = 0;
+    while (elapsedMs >= durationMs && transitions < 8) {
       elapsedMs -= durationMs;
-      session.phase = session.phase === "inhale" ? "exhale" : "inhale";
-      if (session.phase === "inhale") session.cycles += 1;
+      advancePhase(true);
       session.phaseStartedAt = now - elapsedMs;
       durationMs = currentDuration() * 1000;
       changed = true;
+      transitions += 1;
     }
     session.phaseElapsed = elapsedMs / 1000;
     if (changed) updateControls();
@@ -528,7 +618,7 @@ function drawFrame(now) {
   const y = height / 2;
   const unit = Math.min(width, height) * 0.31;
   const ambient = ctx.createRadialGradient(x, y, unit * 0.12, x, y, unit * 2.1);
-  ambient.addColorStop(0, "rgba(182, 39, 59, 0.18)");
+  ambient.addColorStop(0, session.phase === "exhale" || session.phase === "holdOut" ? "rgba(182, 39, 59, 0.18)" : "rgba(39, 142, 130, 0.18)");
   ambient.addColorStop(0.58, "rgba(115, 22, 40, 0.07)");
   ambient.addColorStop(1, "rgba(20, 10, 15, 0)");
   ctx.fillStyle = ambient;
@@ -543,25 +633,31 @@ function drawFrame(now) {
     ctx.fill();
   }
 
+  const phaseIsActive = session.running || session.paused;
+  const progress = phaseIsActive ? Math.min(1, Math.max(0, session.phaseElapsed / currentDuration())) : 0.5;
+  let breathAmount = 0.5;
+  if (phaseIsActive) {
+    if (session.phase === "inhale") breathAmount = progress;
+    else if (session.phase === "holdIn") breathAmount = 1;
+    else if (session.phase === "exhale") breathAmount = 1 - progress;
+    else if (session.phase === "holdOut") breathAmount = 0;
+  }
+  const eased = reduceMotion ? (breathAmount < 0.5 ? 0.15 : 0.85) : breathAmount * breathAmount * (3 - 2 * breathAmount);
+  const scale = phaseIsActive || !session.running ? 0.48 + 0.43 * eased : 0.67;
+  const innerRadius = unit * (phaseIsActive || session.paused ? scale : 0.67);
+
+  ctx.save();
+  ctx.filter = phaseColorFilter();
   const outerRadius = unit * 1.13;
   drawOuterGuide(ctx, x, y, outerRadius, now);
 
-  let progress = 0.5;
-  if (session.running) progress = Math.min(1, Math.max(0, session.phaseElapsed / currentDuration()));
-  else if (session.paused) progress = Math.min(1, Math.max(0, session.phaseElapsed / currentDuration()));
-
-  const eased = reduceMotion ? (progress < 0.5 ? 0.15 : 0.85) : progress * progress * (3 - 2 * progress);
-  let scale = 0.48 + 0.43 * eased;
-  if (session.phase === "exhale" && (session.running || session.paused)) scale = 0.91 - 0.43 * eased;
-  if (!session.running && !session.paused) scale = 0.67;
-  const innerRadius = unit * scale;
-
-  if (session.shape === "liquid_bar") drawLiquidBar(ctx, x, y, unit * 0.88, session.phase === "exhale" ? 1 - eased : eased);
+  if (session.shape === "liquid_bar") drawLiquidBar(ctx, x, y, unit * 0.88, breathAmount);
   else if (session.shape === "ring") {
     drawRingVisual(ctx, x, y, innerRadius, progress, now);
     drawBreathingCircle(ctx, x, y, innerRadius * 0.78, now);
-  } else if (session.shape === "sand_sphere") drawSandSphere(ctx, x, y, innerRadius, session.phase === "exhale" ? 1 - eased : eased);
+  } else if (session.shape === "sand_sphere") drawSandSphere(ctx, x, y, innerRadius, breathAmount);
   else drawBreathingCircle(ctx, x, y, innerRadius, now);
+  ctx.restore();
 
   ctx.save();
   ctx.fillStyle = "rgba(255, 243, 244, 0.30)";
@@ -591,6 +687,7 @@ export function mountBreathingExperience(root) {
 
   if (!attachedRoots.has(root)) {
     root.addEventListener("click", handleBreathingClick);
+    root.addEventListener("input", handleBreathingInput);
     root.addEventListener("change", handleBreathingChange);
     attachedRoots.add(root);
   }
