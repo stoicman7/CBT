@@ -372,8 +372,8 @@ for (const phase of ["inhale", "exhale"]) {
 }
 assert.ok(breathingMarkup.includes('type="color"'), "The colour controls must open the native device/browser colour picker.");
 assert.ok(!breathingMarkup.includes('class="breathing-hex-input"'), "Users must not have to type HEX values manually.");
-assert.match(breathingStyleSource, /\\.breathing-color-input/);
-assert.match(breathingStyleSource, /\\.breathing-color-hex/);
+assert.ok(breathingStyleSource.includes(".breathing-color-input"));
+assert.ok(breathingStyleSource.includes(".breathing-color-hex"));
 for (const preset of BREATHING_PRESETS) assert.ok(breathingMarkup.includes('data-breath-preset="' + preset.id + '"'), "Missing preset button: " + preset.id);
 assert.match(breathingMarkup, /Other breathing methods and what the research says/, "Guide must explain methods not modelled by this timer.");
 assert.ok(breathingMarkup.includes("pubmed.ncbi.nlm.nih.gov") && breathingMarkup.includes("link.springer.com"), "Guide must link to research.");
