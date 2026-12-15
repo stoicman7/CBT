@@ -8,6 +8,7 @@ import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychologic
 import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "./neuroscience.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
+import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 const KEY = "cbt-workspace-v1";
@@ -24,7 +25,7 @@ function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
-    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "neuroscience", "overview", "techniques", "plan", "brain"]);
+    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "neuroscience", "breathing", "overview", "techniques", "plan", "brain"]);
     const entries = Array.isArray(saved.entries)
       ? saved.entries.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && typeof item.toolTitle === "string" && item.values && typeof item.values === "object")
       : [];
@@ -96,7 +97,7 @@ function renderSidebar() {
   nav.innerHTML = ["Emotions", "Patterns", "Focused care"].map(group => {
     const items = EMOTIONS.filter(e => e.group === group).filter(e => !q || [e.name, e.subtitle, e.description, ...e.tools.map(t => t.title + " " + t.description)].join(" ").toLowerCase().includes(q));
     if (!items.length) return "";
-    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
+    return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","couples","neuroscience","breathing"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library","formulation","neuroscience"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
   }).join("") || '<div class="nav-empty">No matching emotions or tools.</div>';
   $("#emotion-count").textContent = EMOTIONS.length;
   const formulationLink = $(".formulation-nav-link");
@@ -116,6 +117,12 @@ function renderSidebar() {
     neuroscienceLink.classList.toggle("active", state.tab === "neuroscience");
     if (state.tab === "neuroscience") neuroscienceLink.setAttribute("aria-current", "page");
     else neuroscienceLink.removeAttribute("aria-current");
+  }
+  const breathingLink = $(".breathing-nav-link");
+  if (breathingLink) {
+    breathingLink.classList.toggle("active", state.tab === "breathing");
+    if (state.tab === "breathing") breathingLink.setAttribute("aria-current", "page");
+    else breathingLink.removeAttribute("aria-current");
   }
 }
 function renderSearchResults() {
@@ -172,7 +179,7 @@ function renderSearchResults() {
   input.setAttribute("aria-expanded", "true");
 }
 function renderHeader() {
-  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : state.tab === "neuroscience" ? "NEUROSCIENCE & EMOTIONS" : state.tab === "brain" ? activeEmotion().name.toUpperCase() + " · BRAIN & SKILLS" : activeEmotion().name.toUpperCase();
+  $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : state.tab === "neuroscience" ? "NEUROSCIENCE & EMOTIONS" : state.tab === "breathing" ? "BREATHING SPACE" : state.tab === "brain" ? activeEmotion().name.toUpperCase() + " · BRAIN & SKILLS" : activeEmotion().name.toUpperCase();
 }
 function tabs() {
   return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["brain","Brain & skills"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
@@ -632,12 +639,14 @@ function renderEmotionNeuroscience(emotion) {
 
 function render() {
   renderSidebar(); renderHeader(); renderSearchResults();
+  if (state.tab !== "breathing") unmountBreathingExperience();
   if (state.tab === "home") page.innerHTML = homePage();
   else if (state.tab === "journal") page.innerHTML = journalPage();
   else if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
   else if (state.tab === "formulation") page.innerHTML = renderFormulationHub();
   else if (state.tab === "couples") page.innerHTML = renderCouplesPage();
   else if (state.tab === "neuroscience") page.innerHTML = renderNeuroscienceHub();
+  else if (state.tab === "breathing") { page.innerHTML = renderBreathingPage(); mountBreathingExperience(page); }
   else {
     const e = activeEmotion();
     page.innerHTML = hero(e) + tabs() + (state.tab === "techniques" ? techniques(e) : state.tab === "plan" ? planPage(e) : state.tab === "brain" ? renderEmotionNeuroscience(e) : overview(e));
