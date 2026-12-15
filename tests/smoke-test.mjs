@@ -317,6 +317,12 @@ for (const preset of BREATHING_PRESETS) {
  assert.deepEqual(Object.keys(preset.rhythm).sort(), ["exhale","holdIn","holdOut","inhale"], "Preset must set all phases: " + preset.id);
  for (const sourceId of preset.sources) assert.ok(BREATHING_SOURCES[sourceId], "Missing preset source: " + sourceId);
 }
+const longerExhalePreset = BREATHING_PRESETS.find(preset => preset.id === "longer-exhale");
+assert.ok(BREATHING_SOURCES.ratioStudy, "The direct HRV inhale/exhale-ratio study must be linked.");
+assert.ok(longerExhalePreset.sources.includes("compare") && longerExhalePreset.sources.includes("ratioStudy"), "The 4:6 preset must cite both direct comparison studies.");
+assert.match(longerExhalePreset.evidence, /p=0\.07/);
+assert.match(longerExhalePreset.evidence, /p=0\.99/);
+assert.match(longerExhalePreset.caution, /over-breathing/);
 assert.ok(BREATHING_METHODS.length >= 4, "The guide should explain non-timer breathing approaches.");
 for (const method of BREATHING_METHODS) {
  assert.ok(method.title && method.status && method.description && method.evidence, "Method explanation incomplete: " + method.id);
@@ -337,6 +343,11 @@ assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
 const publicGuideWords = publicGuide.trim().split(/\s+/).length;
+const breathingEvidenceAudit = await readFile(new URL("../docs/BREATHING_EVIDENCE_REVIEW.md", import.meta.url), "utf8");
+assert.match(breathingEvidenceAudit, /4:6-versus-5:5/);
+assert.match(breathingEvidenceAudit, /p=0\.07/);
+assert.match(breathingEvidenceAudit, /p=0\.99/);
+assert.match(breathingEvidenceAudit, /Meehan and Shaffer \\(2024\\)/);
 assert.ok(publicGuideWords < 900, "The public evidence and safety guide should stay concise and readable.");
 for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalogue count", "CI workflow"]) {
   assert.ok(!publicGuide.toLowerCase().includes(internalPhrase.toLowerCase()), "Internal development notes must not appear in the public guide: " + internalPhrase);
