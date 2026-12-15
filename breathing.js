@@ -141,7 +141,7 @@ function updateControls() {
   if (pause) pause.disabled = !session.running;
   if (reset) reset.disabled = !session.running && !session.paused;
   activeRoot.querySelectorAll("[data-breath-setting]").forEach(function (select) {
-    select.disabled = session.running || session.paused;
+    select.disabled = session.running;
   });
   activeRoot.querySelectorAll("[data-breath-shape]").forEach(function (button) {
     const selected = button.dataset.breathShape === session.shape;
@@ -209,11 +209,16 @@ function handleBreathingClick(event) {
 
 function handleBreathingChange(event) {
   const select = event.target.closest("[data-breath-setting]");
-  if (!select || !activeRoot || !activeRoot.contains(select) || session.running || session.paused) return;
+  if (!select || !activeRoot || !activeRoot.contains(select) || session.running) return;
   const value = Number(select.value);
   if (!RHYTHM_OPTIONS.includes(value)) return;
+  const previousDuration = currentDuration();
+  const previousProgress = session.paused ? session.phaseElapsed / previousDuration : 0;
   if (select.dataset.breathSetting === "inhale") session.inhale = value;
   if (select.dataset.breathSetting === "exhale") session.exhale = value;
+  if (session.paused && ((session.phase === "inhale" && select.dataset.breathSetting === "inhale") || (session.phase === "exhale" && select.dataset.breathSetting === "exhale"))) {
+    session.phaseElapsed = previousProgress * currentDuration();
+  }
   updateControls();
 }
 

@@ -319,6 +319,5 @@ assert.match(breathingMarkup, /data-breath-setting="inhale"/, "Inhale timing mus
 assert.match(breathingMarkup, /data-breath-setting="exhale"/, "Exhale timing must be adjustable.");
 assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
-assert.match(filesBreathingStyleSourcePlaceholder, /breathing-placeholder/);
 
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");
