@@ -60,7 +60,7 @@ function evidenceSourceLinks(sourceIds) {
   return sourceIds.map(function (sourceId) {
     const source = BREATHING_SOURCES[sourceId];
     return source ? '<a href="' + source.url + '" target="_blank" rel="noopener">' + source.label + '</a>' : "";
-  }).filter(Boolean).join(" <span aria-hidden=\\"true\\">·</span> ");
+  }).filter(Boolean).join(' <span aria-hidden="true">·</span> ');
 }
 function breathingPresetCard(preset) {
   return '<article class="breathing-preset-card" data-preset-card="' + preset.id + '">' +
@@ -133,7 +133,7 @@ export function renderBreathingPage() {
         '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3>Choose a breathing pattern</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
         '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
         '<details class="breathing-methods-details"><summary>Other breathing methods and what the research says</summary><div class="breathing-method-list">' + BREATHING_METHODS.map(breathingMethodCard).join("") + '</div></details>' +
-        '<p class="breathing-evidence-footnote">This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed.</p>' +
+        '<p class="breathing-evidence-footnote">This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed. ' + evidenceSourceLinks(["safety"]) + '</p>' +
       '</aside>' +
     '</div>' +
     '<aside class="breathing-comfort-note" role="note"><span class="breathing-comfort-mark">i</span><p><strong>Keep it comfortable.</strong> Let the breath stay natural and unforced. If you feel dizzy, strained, or uncomfortable, stop the exercise and return to your normal breathing.</p></aside>' +
