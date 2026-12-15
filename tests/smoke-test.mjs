@@ -310,7 +310,7 @@ assert.ok(EMOTIONS.find(item => item.id === "jealousy").caution.toLowerCase().in
 assert.equal(BREATHING_SHAPES.length, 5, "The breathing space should provide the main circle and four ToBe-inspired companion visuals.");
 assert.equal(new Set(BREATHING_SHAPES.map(shape => shape.id)).size, 5, "Breathing visual IDs must be unique.");
 assert.deepEqual(BREATHING_DEFAULT_RHYTHM, { inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 }, "The default rhythm should start with two optional holds set to zero.");
-assert.deepEqual(BREATHING_DEFAULT_COLORS, { inhale: "#62c8b4", exhale: "#b69af0" }, "The breathing workspace should provide independent inhale and exhale colours.");
+assert.deepEqual(BREATHING_DEFAULT_COLORS, { inhale: "#FC0303", exhale: "#0602C0" }, "First-time breathing users should see red inhale and deep-blue exhale colours.");
 assert.equal(BREATHING_PRESETS.length, 4, "Four timer-compatible breathing patterns should be available.");
 for (const preset of BREATHING_PRESETS) {
  assert.ok(preset.title && preset.evidenceLabel && preset.summary && preset.evidence && preset.caution, "Preset needs evidence and caveats: " + preset.id);
@@ -335,17 +335,17 @@ assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navi
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=breathing-spectrum-picker-20261215/, "App URL must be cache-busted.");
-assert.match(breathingIndexSource, /styles\.css\?v=breathing-spectrum-picker-20261215/, "Stylesheet URL must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=breathing-default-red-blue-20261215/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /styles\.css\?v=breathing-default-red-blue-20261215/, "Stylesheet URL must be cache-busted.");
 
-assert.match(breathingAppSource, /breathing\.js\?v=breathing-spectrum-picker-20261215/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingAppSource, /breathing\.js\?v=breathing-default-red-blue-20261215/, "The breathing module must be cache-busted after the science update.");
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const breathingEvidenceModule = await readFile(new URL("../breathing-evidence.js", import.meta.url), "utf8");
 assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceModule.includes("cuh.nhs.uk"), "The NHS hospital breathing-guidance link must not appear in the breathing workspace.");
 assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or colour filter.");
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
-assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-spectrum-picker-20261215/, "The evidence module must be cache-busted with its importer.");
+assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-default-red-blue-20261215/, "The evidence module must be cache-busted with its importer.");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
 const publicGuideWords = publicGuide.trim().split(/\s+/).length;
 const breathingEvidenceAudit = await readFile(new URL("../docs/BREATHING_EVIDENCE_REVIEW.md", import.meta.url), "utf8");
@@ -377,6 +377,9 @@ for (const phase of ["inhale", "exhale"]) {
  assert.ok(breathingMarkup.includes('data-breath-color-value="' + phase + '"'), "The chosen HEX code must remain visible beside its swatch.");
 }
 assert.ok(!breathingMarkup.includes('type="color"'), "The breathing control must not invoke the native HSV picker.");
+assert.equal((breathingMarkup.match(/data-breath-color-choice="inhale"/g) || []).length, 22, "The existing 22-colour quick palette must remain intact.");
+assert.ok(breathingSourceModule.includes("restoreStoredBreathingColors") && breathingSourceModule.includes("persistBreathingColors"), "Personalised breathing colours must persist across visits.");
+assert.ok(breathingSourceModule.includes('cbt-breathing-colors-v1'), "Breathing colour preferences must use a stable browser storage key.");
 assert.ok(!breathingMarkup.includes('class="breathing-hex-input"'), "Users must not have to type HEX values manually.");
 assert.ok(breathingStyleSource.includes(".breathing-color-spectrum") && breathingStyleSource.includes("linear-gradient(to right"), "The custom picker must show a visual colour spectrum.");
 assert.ok(breathingStyleSource.includes(".breathing-color-choice") && breathingStyleSource.includes(".breathing-color-hex"));

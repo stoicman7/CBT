@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-spectrum-picker-20261215";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-default-red-blue-20261215";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -9,7 +9,7 @@ export const BREATHING_SHAPES = Object.freeze([
 ]);
 
 export const BREATHING_DEFAULT_RHYTHM = Object.freeze({ inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 });
-export const BREATHING_DEFAULT_COLORS = Object.freeze({ inhale: "#62c8b4", exhale: "#b69af0" });
+export const BREATHING_DEFAULT_COLORS = Object.freeze({ inhale: "#FC0303", exhale: "#0602C0" });
 const BREATH_OPTIONS = Array.from({ length: 11 }, (_, index) => index + 2);
 const HOLD_OPTIONS = Array.from({ length: 11 }, (_, index) => index);
 const PHASE_ORDER = ["inhale", "holdIn", "exhale", "holdOut"];
@@ -29,6 +29,39 @@ const session = {
   running: false,
   paused: false
 };
+
+const BREATHING_COLOR_STORAGE_KEY = "cbt-breathing-colors-v1";
+
+function restoreStoredBreathingColors() {
+  if (typeof window === "undefined") return;
+  try {
+    const saved = window.localStorage.getItem(BREATHING_COLOR_STORAGE_KEY);
+    if (!saved) return;
+    const colors = JSON.parse(saved);
+    ["inhale", "exhale"].forEach(function (phase) {
+      const value = colors && colors[phase];
+      if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
+        session[phase + "Color"] = value.toUpperCase();
+      }
+    });
+  } catch (error) {
+    // Storage may be disabled or unavailable; defaults still work without it.
+  }
+}
+
+function persistBreathingColors() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(BREATHING_COLOR_STORAGE_KEY, JSON.stringify({
+      inhale: session.inhaleColor,
+      exhale: session.exhaleColor
+    }));
+  } catch (error) {
+    // A full or restricted storage area must not interrupt breathing practice.
+  }
+}
+
+restoreStoredBreathingColors();
 
 let activeCanvas = null;
 let activeContext = null;
@@ -252,6 +285,7 @@ function updateSpectrumMarker(spectrum, hex) {
 function setBreathingColor(phase, value) {
   if (!activeRoot || !["inhale", "exhale"].includes(phase) || !/^#[0-9a-f]{6}$/i.test(value)) return;
   session[phase + "Color"] = value.toUpperCase();
+  persistBreathingColors();
   syncBreathingColorReadout(phase);
   activeRoot.querySelectorAll('[data-breath-color-choice="' + phase + '"]').forEach(button => {
     button.classList.toggle("is-selected", button.dataset.color === session[phase + "Color"]);
