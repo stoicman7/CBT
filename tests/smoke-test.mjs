@@ -347,7 +347,7 @@ const breathingEvidenceAudit = await readFile(new URL("../docs/BREATHING_EVIDENC
 assert.match(breathingEvidenceAudit, /4:6-versus-5:5/);
 assert.match(breathingEvidenceAudit, /p=0\.07/);
 assert.match(breathingEvidenceAudit, /p=0\.99/);
-assert.match(breathingEvidenceAudit, /Meehan and Shaffer \\(2024\\)/);
+assert.ok(breathingEvidenceAudit.includes("Meehan and Shaffer (2024)"), "The audit must explain the 2024 controlled ratio study.");
 assert.ok(publicGuideWords < 900, "The public evidence and safety guide should stay concise and readable.");
 for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalogue count", "CI workflow"]) {
   assert.ok(!publicGuide.toLowerCase().includes(internalPhrase.toLowerCase()), "Internal development notes must not appear in the public guide: " + internalPhrase);
