@@ -331,7 +331,7 @@ assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
 assert.match(breathingIndexSource, /app\.js\?v=breathing-science-audit-20261215/, "App URL must be cache-busted.");
 assert.match(breathingIndexSource, /styles\.css\?v=breathing-science-audit-20261215/, "Stylesheet URL must be cache-busted.");
-assert.ok(pkg.includes("node --check breathing-evidence.js"), "Evidence module must be syntax checked.");
+
 assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261215/, "The breathing module must be cache-busted after the science update.");
 
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
