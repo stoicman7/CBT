@@ -335,6 +335,16 @@ assert.match(breathingIndexSource, /styles\.css\?v=breathing-science-audit-20261
 assert.match(breathingAppSource, /breathing\.js\?v=breathing-science-audit-20261215/, "The breathing module must be cache-busted after the science update.");
 
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
+const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
+const publicGuideWords = publicGuide.trim().split(/\\s+/).length;
+assert.ok(publicGuideWords < 900, "The public evidence and safety guide should stay concise and readable.");
+for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalogue count", "CI workflow"]) {
+  assert.ok(!publicGuide.toLowerCase().includes(internalPhrase.toLowerCase()), "Internal development notes must not appear in the public guide: " + internalPhrase);
+}
+assert.match(publicGuide, /What the evidence labels mean/);
+assert.match(publicGuide, /When to seek professional support/);
+assert.ok(appSource.includes("Evidence & safety guide ↗"), "The public-facing review link must use a reader-friendly label.");
+
 const breathingMarkup = renderBreathingPage();
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
 assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");
@@ -358,4 +368,5 @@ assert.match(breathingMarkup, /No hold/, "Both hold phases must offer a no-hold 
 assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 
+assert.ok(appSource.includes("./docs/SCIENTIFIC_REVIEW.md"), "Public guide links must keep their stable destination.");
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");

@@ -16,7 +16,7 @@ An English-language, evidence-informed CBT skills workspace for adults. It is or
 - **Guided breathing space:** a calm, canvas-based breathing practice with an expanding inner circle, four ToBe-inspired visual shapes, adjustable inhale/exhale timing, pause and reset controls, and comfort-first guidance.
 - **Daily check-ins:** a simple self-reflection scale, explicitly not a diagnostic score.
 - **Private journal:** saved worksheet reflections and check-ins, with JSON export and local deletion controls.
-- **Scientific review:** see [docs/SCIENTIFIC_REVIEW.md](docs/SCIENTIFIC_REVIEW.md) for the evidence map, source register, clinical scope, and safety rules.
+- **Evidence and safety guide:** [docs/SCIENTIFIC_REVIEW.md](docs/SCIENTIFIC_REVIEW.md) gives users a short explanation of evidence labels, exercise limits, safe use, and further reading.
 - **Product and usability audit:** see [docs/PRODUCT_AND_USABILITY_AUDIT.md](docs/PRODUCT_AND_USABILITY_AUDIT.md) for the interface review, interaction fixes, privacy and persistence analysis, accessibility roadmap, and release criteria.
 
 ## Run locally
