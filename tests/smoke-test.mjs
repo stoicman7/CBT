@@ -377,6 +377,7 @@ assert.ok(breathingStyleSource.includes(".breathing-color-hex"));
 for (const preset of BREATHING_PRESETS) assert.ok(breathingMarkup.includes('data-breath-preset="' + preset.id + '"'), "Missing preset button: " + preset.id);
 assert.match(breathingMarkup, /Other breathing methods and what the research says/, "Guide must explain methods not modelled by this timer.");
 assert.ok(breathingMarkup.includes("pubmed.ncbi.nlm.nih.gov") && breathingMarkup.includes("link.springer.com"), "Guide must link to research.");
+assert.ok(!breathingMarkup.includes("cuh.nhs.uk"), "The NHS hospital guidance link must not appear in the breathing section.");
 assert.match(breathingStyleSource, /\.breathing-preset-grid/, "Science guide needs preset styling.");
 assert.match(breathingSourceModule, /data-breath-preset/, "Preset buttons must be wired to the breathing module.");
 assert.ok(breathingMarkup.indexOf('id="breathing-canvas"') < breathingMarkup.indexOf('id="breathing-start"') && breathingMarkup.indexOf('id="breathing-start"') < breathingMarkup.indexOf('class="breathing-stage-bottom"'), "Start and session controls must sit immediately below the breathing animation.");
