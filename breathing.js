@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-color-picker-20261215";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-spectrum-picker-20261215";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -40,6 +40,7 @@ let canvasWidth = 0;
 let canvasHeight = 0;
 let canvasDpr = 1;
 let reduceMotion = false;
+let activeColorDrag = null;
 const attachedRoots = new WeakSet();
 
 function optionMarkup(selected, isHold) {
@@ -54,6 +55,32 @@ function shapeButton(shape) {
   return '<button class="breathing-shape-option' + (session.shape === shape.id ? " is-selected" : "") + '" type="button" data-breath-shape="' + shape.id + '" aria-pressed="' + (session.shape === shape.id) + '">' +
     '<span class="breathing-shape-preview shape-preview-' + shape.id + '" aria-hidden="true"><i></i></span>' +
     '<span>' + shape.label + '</span></button>';
+}
+
+const BREATHING_QUICK_COLORS = [
+  "#F44336", "#FF7043", "#FF9800", "#FFC107", "#FDD835", "#8BC34A",
+  "#4CAF50", "#009688", "#00BCD4", "#03A9F4", "#2196F3", "#3F51B5",
+  "#673AB7", "#9C27B0", "#E91E63", "#F06292", "#795548", "#607D8B",
+  "#62C8B4", "#B69AF0", "#FFFFFF", "#202020"
+];
+
+function breathingColorControl(phase, label) {
+  const color = session[phase + "Color"].toUpperCase();
+  const choices = BREATHING_QUICK_COLORS.map(function (choice) {
+    return '<button class="breathing-color-choice' + (choice === color ? " is-selected" : "") + '" type="button" data-breath-color-choice="' + phase + '" data-color="' + choice + '" style="--palette-color:' + choice + '" aria-label="Choose ' + choice + '" title="' + choice + '"></button>';
+  }).join("");
+  return '<div class="breathing-color-field">' +
+    '<span class="breathing-color-label">' + label + '</span>' +
+    '<div class="breathing-color-picker">' +
+      '<button class="breathing-color-swatch" type="button" data-breath-color-open="' + phase + '" style="--swatch-color:' + color + '" aria-label="Choose ' + label.toLowerCase() + ' colour" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true"></span></button>' +
+      '<output class="breathing-color-hex" data-breath-color-value="' + phase + '">' + color + '</output>' +
+    '</div>' +
+    '<div class="breathing-color-panel" data-breath-color-panel="' + phase + '" role="dialog" aria-label="Choose ' + label.toLowerCase() + ' colour" hidden>' +
+      '<div class="breathing-color-spectrum" data-breath-color-spectrum="' + phase + '" role="group" tabindex="0" aria-label="Colour spectrum. Use the arrow keys to adjust hue and tone."><span class="breathing-color-spectrum-marker" aria-hidden="true"></span></div>' +
+      '<div class="breathing-color-palette" aria-label="Quick colour choices">' + choices + '</div>' +
+      '<button class="breathing-color-close" type="button" data-breath-color-close="' + phase + '">Close</button>' +
+    '</div>' +
+  '</div>';
 }
 
 function evidenceSourceLinks(sourceIds) {
@@ -116,10 +143,7 @@ export function renderBreathingPage() {
         '<div class="breathing-control-divider"></div>' +
         '<div class="breathing-control-kicker">PERSONALISED COLOURS</div>' +
         '<p class="breathing-color-help">Tap a colour swatch to open the picker. The HEX code is shown beside it.</p>' +
-        '<div class="breathing-color-grid">' +
-          '<label class="breathing-color-field"><span>Inhale</span><span class="breathing-color-picker"><input class="breathing-color-input" type="color" data-breath-color="inhale" value="' + session.inhaleColor.toUpperCase() + '" aria-label="Choose inhale colour"><output class="breathing-color-hex" data-breath-color-value="inhale">' + session.inhaleColor.toUpperCase() + '</output></span></label>' +
-          '<label class="breathing-color-field"><span>Exhale</span><span class="breathing-color-picker"><input class="breathing-color-input" type="color" data-breath-color="exhale" value="' + session.exhaleColor.toUpperCase() + '" aria-label="Choose exhale colour"><output class="breathing-color-hex" data-breath-color-value="exhale">' + session.exhaleColor.toUpperCase() + '</output></span></label>' +
-        '</div>' +
+        '<div class="breathing-color-grid">' + breathingColorControl("inhale", "Inhale") + breathingColorControl("exhale", "Exhale") + '</div>' +
         '<div class="breathing-control-divider"></div>' +
         '<div class="breathing-control-kicker">BUILD YOUR RHYTHM</div>' +
         '<div class="breathing-timing-grid">' +
@@ -181,25 +205,90 @@ function currentPhaseColor() {
   return session.phase === "exhale" || session.phase === "holdOut" ? session.exhaleColor : session.inhaleColor;
 }
 
-function colorHue(hex) {
+function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+
+function hexToRgb(hex) {
   const value = hex.replace("#", "");
-  const r = parseInt(value.slice(0, 2), 16) / 255;
-  const g = parseInt(value.slice(2, 4), 16) / 255;
-  const b = parseInt(value.slice(4, 6), 16) / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
-  if (delta === 0) return 0;
-  let hue;
-  if (max === r) hue = ((g - b) / delta) % 6;
-  else if (max === g) hue = (b - r) / delta + 2;
-  else hue = (r - g) / delta + 4;
-  return (hue * 60 + 360) % 360;
+  return { r: parseInt(value.slice(0, 2), 16), g: parseInt(value.slice(2, 4), 16), b: parseInt(value.slice(4, 6), 16) };
 }
 
-function phaseColorFilter() {
-  const rotation = (colorHue(currentPhaseColor()) - 354 + 540) % 360 - 180;
-  return "hue-rotate(" + rotation.toFixed(1) + "deg) saturate(1.2)";
+function hexToHsl(hex) {
+  const rgb = hexToRgb(hex), r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min, lightness = (max + min) / 2;
+  let hue = 0, saturation = 0;
+  if (delta) {
+    saturation = delta / (1 - Math.abs(2 * lightness - 1));
+    if (max === r) hue = 60 * (((g - b) / delta) % 6);
+    else if (max === g) hue = 60 * ((b - r) / delta + 2);
+    else hue = 60 * ((r - g) / delta + 4);
+  }
+  return { h: (hue + 360) % 360, s: saturation, l: lightness };
+}
+
+function hslToHex(hue, saturation, lightness) {
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const h = ((hue % 360) + 360) % 360 / 60;
+  const cross = chroma * (1 - Math.abs((h % 2) - 1));
+  let r = 0, g = 0, b = 0;
+  if (h < 1) { r = chroma; g = cross; } else if (h < 2) { r = cross; g = chroma; }
+  else if (h < 3) { g = chroma; b = cross; } else if (h < 4) { g = cross; b = chroma; }
+  else if (h < 5) { r = cross; b = chroma; } else { r = chroma; b = cross; }
+  const m = lightness - chroma / 2;
+  return "#" + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+function colorSpectrumCoordinates(hex) {
+  const c = hexToHsl(hex);
+  return { x: c.h / 360, y: clamp((0.82 - c.l) / 0.64, 0, 1) };
+}
+
+function updateSpectrumMarker(spectrum, hex) {
+  if (!spectrum) return;
+  const point = colorSpectrumCoordinates(hex);
+  spectrum.style.setProperty("--picker-x", (point.x * 100).toFixed(2) + "%");
+  spectrum.style.setProperty("--picker-y", (point.y * 100).toFixed(2) + "%");
+}
+
+function setBreathingColor(phase, value) {
+  if (!activeRoot || !["inhale", "exhale"].includes(phase) || !/^#[0-9a-f]{6}$/i.test(value)) return;
+  session[phase + "Color"] = value.toUpperCase();
+  syncBreathingColorReadout(phase);
+  activeRoot.querySelectorAll('[data-breath-color-choice="' + phase + '"]').forEach(button => {
+    button.classList.toggle("is-selected", button.dataset.color === session[phase + "Color"]);
+  });
+  updateSpectrumMarker(activeRoot.querySelector('[data-breath-color-spectrum="' + phase + '"]'), session[phase + "Color"]);
+}
+
+function openBreathingColorPicker(phase, trigger) {
+  if (!activeRoot || !["inhale", "exhale"].includes(phase)) return;
+  closeBreathingColorPickers();
+  const panel = activeRoot.querySelector('[data-breath-color-panel="' + phase + '"]');
+  const spectrum = activeRoot.querySelector('[data-breath-color-spectrum="' + phase + '"]');
+  if (!panel || !spectrum) return;
+  panel.hidden = false;
+  trigger.setAttribute("aria-expanded", "true");
+  updateSpectrumMarker(spectrum, session[phase + "Color"]);
+  spectrum.focus({ preventScroll: true });
+}
+
+function closeBreathingColorPickers() {
+  if (!activeRoot) return;
+  activeRoot.querySelectorAll("[data-breath-color-panel]").forEach(panel => { panel.hidden = true; });
+  activeRoot.querySelectorAll("[data-breath-color-open]").forEach(trigger => trigger.setAttribute("aria-expanded", "false"));
+  activeColorDrag = null;
+}
+
+function applySpectrumPosition(phase, spectrum, x, y) {
+  if (!spectrum || !["inhale", "exhale"].includes(phase)) return;
+  const safeX = clamp(x, 0, 1), safeY = clamp(y, 0, 1);
+  spectrum.style.setProperty("--picker-x", (safeX * 100).toFixed(2) + "%");
+  spectrum.style.setProperty("--picker-y", (safeY * 100).toFixed(2) + "%");
+  setBreathingColor(phase, hslToHex(safeX * 360, 0.98, 0.82 - safeY * 0.64));
+}
+
+function updateColorFromPointer(event, spectrum, phase) {
+  const rect = spectrum.getBoundingClientRect();
+  if (rect.width && rect.height) applySpectrumPosition(phase, spectrum, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
 }
 
 function updateControls() {
@@ -228,11 +317,7 @@ function updateControls() {
     const holdOutLabel = session.holdOut ? session.holdOut + "s hold" : "no hold";
     rhythm.innerHTML = session.inhale + 's in <i>·</i> ' + holdInLabel + ' <i>·</i> ' + session.exhale + 's out <i>·</i> ' + holdOutLabel;
   }
-  activeRoot.querySelectorAll("[data-breath-color]").forEach(function (field) {
-    const color = session[field.dataset.breathColor + "Color"].toUpperCase();
-    if (field.value.toUpperCase() !== color) field.value = color;
-    syncBreathingColorReadout(field.dataset.breathColor);
-  });
+  ["inhale", "exhale"].forEach(syncBreathingColorReadout);
   if (start) {
     start.textContent = session.paused ? "Resume practice" : session.running ? "Practising…" : "Start practice";
     start.disabled = session.running;
@@ -299,7 +384,31 @@ function resetSession() {
   updateControls();
 }
 
+function syncBreathingColorReadout(phase) {
+  if (!activeRoot || !["inhale", "exhale"].includes(phase)) return;
+  const color = session[phase + "Color"].toUpperCase();
+  const readout = activeRoot.querySelector('[data-breath-color-value="' + phase + '"]');
+  const preview = activeRoot.querySelector('[data-breath-color-open="' + phase + '"]');
+  if (readout) readout.textContent = color;
+  if (preview) preview.style.setProperty("--swatch-color", color);
+}
+
 function handleBreathingClick(event) {
+  const closeButton = event.target.closest("[data-breath-color-close]");
+  if (closeButton && activeRoot && activeRoot.contains(closeButton)) { closeBreathingColorPickers(); return; }
+  const choice = event.target.closest("[data-breath-color-choice]");
+  if (choice && activeRoot && activeRoot.contains(choice)) {
+    setBreathingColor(choice.dataset.breathColorChoice, choice.dataset.color);
+    closeBreathingColorPickers();
+    return;
+  }
+  const trigger = event.target.closest("[data-breath-color-open]");
+  if (trigger && activeRoot && activeRoot.contains(trigger)) {
+    openBreathingColorPicker(trigger.dataset.breathColorOpen, trigger);
+    return;
+  }
+  if (!event.target.closest(".breathing-color-field")) closeBreathingColorPickers();
+
   const presetButton = event.target.closest("[data-breath-preset]");
   if (presetButton && activeRoot && activeRoot.contains(presetButton) && !session.running) {
     const preset = BREATHING_PRESETS.find(function (item) { return item.id === presetButton.dataset.breathPreset; });
@@ -316,47 +425,50 @@ function handleBreathingClick(event) {
     return;
   }
   const shapeButton = event.target.closest("[data-breath-shape]");
-  if (shapeButton && activeRoot && activeRoot.contains(shapeButton)) {
-    session.shape = shapeButton.dataset.breathShape;
-    updateControls();
-    return;
-  }
+  if (shapeButton && activeRoot && activeRoot.contains(shapeButton)) { session.shape = shapeButton.dataset.breathShape; updateControls(); return; }
   const actionButton = event.target.closest("[data-breath-action]");
   if (!actionButton || !activeRoot || !activeRoot.contains(actionButton)) return;
-  const action = actionButton.dataset.breathAction;
-  if (action === "start") startSession();
-  if (action === "pause") pauseSession(performance.now());
-  if (action === "reset") resetSession();
+  if (actionButton.dataset.breathAction === "start") startSession();
+  if (actionButton.dataset.breathAction === "pause") pauseSession(performance.now());
+  if (actionButton.dataset.breathAction === "reset") resetSession();
 }
 
-function handleBreathingInput(event) {
-  const field = event.target.closest("[data-breath-color]");
-  if (!field || !activeRoot || !activeRoot.contains(field)) return;
-  const phase = field.dataset.breathColor;
-  if (phase !== "inhale" && phase !== "exhale") return;
-  const value = field.value.trim();
-  if (!/^#[0-9a-f]{6}$/i.test(value)) return;
-  session[phase + "Color"] = value.toUpperCase();
-  if (field.value !== session[phase + "Color"]) field.value = session[phase + "Color"];
-  syncBreathingColorReadout(phase);
+function handleBreathingPointerDown(event) {
+  const spectrum = event.target.closest("[data-breath-color-spectrum]");
+  if (!spectrum || !activeRoot || !activeRoot.contains(spectrum)) return;
+  const phase = spectrum.dataset.breathColorSpectrum;
+  if (!["inhale", "exhale"].includes(phase)) return;
+  event.preventDefault();
+  activeColorDrag = { spectrum, phase, pointerId: event.pointerId };
+  if (spectrum.setPointerCapture) { try { spectrum.setPointerCapture(event.pointerId); } catch (error) { /* Optional pointer capture. */ } }
+  updateColorFromPointer(event, spectrum, phase);
 }
 
-function syncBreathingColorReadout(phase) {
-  if (!activeRoot || (phase !== "inhale" && phase !== "exhale")) return;
-  const readout = activeRoot.querySelector('[data-breath-color-value="' + phase + '"]');
-  if (readout) readout.textContent = session[phase + "Color"].toUpperCase();
+function handleBreathingPointerMove(event) {
+  if (activeColorDrag && event.pointerId === activeColorDrag.pointerId) updateColorFromPointer(event, activeColorDrag.spectrum, activeColorDrag.phase);
+}
+
+function handleBreathingPointerUp(event) {
+  if (activeColorDrag && event.pointerId === activeColorDrag.pointerId) activeColorDrag = null;
+}
+
+function handleBreathingKeydown(event) {
+  if (event.key === "Escape") { closeBreathingColorPickers(); return; }
+  const spectrum = event.target.closest("[data-breath-color-spectrum]");
+  if (!spectrum || !activeRoot || !activeRoot.contains(spectrum)) return;
+  const point = colorSpectrumCoordinates(session[spectrum.dataset.breathColorSpectrum + "Color"]);
+  const step = event.shiftKey ? 0.08 : 0.025;
+  let x = point.x, y = point.y;
+  if (event.key === "ArrowLeft") x -= step;
+  else if (event.key === "ArrowRight") x += step;
+  else if (event.key === "ArrowUp") y -= step;
+  else if (event.key === "ArrowDown") y += step;
+  else return;
+  event.preventDefault();
+  applySpectrumPosition(spectrum.dataset.breathColorSpectrum, spectrum, x, y);
 }
 
 function handleBreathingChange(event) {
-  const colorField = event.target.closest("[data-breath-color]");
-  if (colorField && activeRoot && activeRoot.contains(colorField)) {
-    const phase = colorField.dataset.breathColor;
-    const value = colorField.value.trim();
-    if ((phase === "inhale" || phase === "exhale") && /^#[0-9a-f]{6}$/i.test(value)) session[phase + "Color"] = value.toUpperCase();
-    else if (phase === "inhale" || phase === "exhale") colorField.value = session[phase + "Color"].toUpperCase();
-    syncBreathingColorReadout(phase);
-    return;
-  }
   const select = event.target.closest("[data-breath-setting]");
   if (!select || !activeRoot || !activeRoot.contains(select) || session.running) return;
   const setting = select.dataset.breathSetting;
@@ -398,91 +510,90 @@ function circlePath(ctx, x, y, radius) {
   ctx.arc(x, y, radius, 0, Math.PI * 2);
 }
 
-function drawOuterGuide(ctx, x, y, radius, time) {
+function rgbaFromHex(hex, alpha) {
+  const c = hexToRgb(hex);
+  return "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + alpha + ")";
+}
+
+function blendHex(hex, target, amount) {
+  const a = hexToRgb(hex), b = hexToRgb(target);
+  return "#" + ["r", "g", "b"].map(k => Math.round(a[k] * (1 - amount) + b[k] * amount).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+function drawOuterGuide(ctx, x, y, radius, time, color) {
   const glow = ctx.createRadialGradient(x, y, radius * 0.75, x, y, radius * 1.55);
-  glow.addColorStop(0, "rgba(205, 48, 67, 0.10)");
-  glow.addColorStop(0.72, "rgba(153, 20, 39, 0.035)");
-  glow.addColorStop(1, "rgba(153, 20, 39, 0)");
+  glow.addColorStop(0, rgbaFromHex(color, 0.16));
+  glow.addColorStop(0.72, rgbaFromHex(color, 0.05));
+  glow.addColorStop(1, rgbaFromHex(color, 0));
   ctx.fillStyle = glow;
   circlePath(ctx, x, y, radius * 1.55);
   ctx.fill();
-
   ctx.save();
-  ctx.shadowColor = "rgba(255, 120, 133, 0.19)";
+  ctx.shadowColor = rgbaFromHex(color, 0.42);
   ctx.shadowBlur = 25 + Math.sin(time * 0.0007) * 3;
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(255, 225, 228, 0.76)";
+  ctx.strokeStyle = "rgba(255,255,255,.72)";
   circlePath(ctx, x, y, radius);
   ctx.stroke();
   ctx.restore();
-
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(248, 155, 164, 0.20)";
+  ctx.strokeStyle = rgbaFromHex(color, 0.34);
   circlePath(ctx, x, y, radius * 0.86);
   ctx.stroke();
-
   ctx.save();
   ctx.setLineDash([2, 11]);
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(255, 224, 226, 0.22)";
+  ctx.strokeStyle = "rgba(255,255,255,.25)";
   circlePath(ctx, x, y, radius * 1.12);
   ctx.stroke();
   ctx.restore();
-
-  const markerAngle = time * 0.00012;
-  const markerX = x + Math.cos(markerAngle) * radius * 1.12;
-  const markerY = y + Math.sin(markerAngle) * radius * 1.12;
-  ctx.fillStyle = "rgba(255, 215, 218, 0.88)";
-  circlePath(ctx, markerX, markerY, 2.2);
+  const angle = time * 0.00012;
+  ctx.fillStyle = blendHex(color, "#FFFFFF", 0.55);
+  circlePath(ctx, x + Math.cos(angle) * radius * 1.12, y + Math.sin(angle) * radius * 1.12, 2.2);
   ctx.fill();
 }
 
-function drawBreathingCircle(ctx, x, y, radius, time) {
+function drawBreathingCircle(ctx, x, y, radius, time, color) {
   const fill = ctx.createRadialGradient(x - radius * 0.35, y - radius * 0.48, radius * 0.04, x, y, radius * 1.12);
-  fill.addColorStop(0, "rgba(255, 246, 246, 0.98)");
-  fill.addColorStop(0.22, "rgba(255, 211, 215, 0.98)");
-  fill.addColorStop(0.67, "rgba(226, 102, 117, 0.98)");
-  fill.addColorStop(1, "rgba(130, 16, 35, 0.98)");
-
+  fill.addColorStop(0, blendHex(color, "#FFFFFF", 0.82));
+  fill.addColorStop(0.22, blendHex(color, "#FFFFFF", 0.34));
+  fill.addColorStop(0.67, color);
+  fill.addColorStop(1, blendHex(color, "#000000", 0.44));
   ctx.save();
-  ctx.shadowColor = "rgba(232, 73, 93, 0.45)";
+  ctx.shadowColor = rgbaFromHex(color, 0.55);
   ctx.shadowBlur = 34;
   ctx.fillStyle = fill;
   circlePath(ctx, x, y, radius);
   ctx.fill();
   ctx.restore();
-
   ctx.lineWidth = 1.2;
-  ctx.strokeStyle = "rgba(255, 243, 244, 0.78)";
+  ctx.strokeStyle = "rgba(255,255,255,.82)";
   circlePath(ctx, x, y, radius * 0.985);
   ctx.stroke();
-
   ctx.beginPath();
   ctx.ellipse(x - radius * 0.30, y - radius * 0.56, radius * 0.34, radius * 0.10, -0.55, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.48)";
+  ctx.fillStyle = "rgba(255,255,255,.50)";
   ctx.fill();
-
   ctx.beginPath();
   ctx.ellipse(x + radius * 0.38, y + radius * 0.58, radius * 0.20, radius * 0.065, -0.55, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255, 222, 225, 0.19)";
+  ctx.fillStyle = rgbaFromHex(blendHex(color, "#FFFFFF", 0.48), 0.24);
   ctx.fill();
-
   if (session.shape === "bubble") {
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.57)";
+    ctx.strokeStyle = "rgba(255,255,255,.72)";
     ctx.lineWidth = Math.max(1.3, radius * 0.018);
     ctx.beginPath();
     ctx.arc(x, y, radius * 0.83, Math.PI * 1.08, Math.PI * 1.82);
     ctx.stroke();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.54)";
+    ctx.fillStyle = "rgba(255,255,255,.62)";
     circlePath(ctx, x - radius * 0.54, y - radius * 0.56, radius * 0.045);
     ctx.fill();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.20)";
+    ctx.fillStyle = "rgba(255,255,255,.24)";
     circlePath(ctx, x - radius * 0.43, y - radius * 0.47, radius * 0.022);
     ctx.fill();
   }
 }
 
-function drawLiquidBar(ctx, x, y, radius, progress) {
+function drawLiquidBar(ctx, x, y, radius, progress, color) {
   const width = radius * 0.82;
   const height = radius * 1.78;
   const left = x - width / 2;
@@ -516,9 +627,9 @@ function drawLiquidBar(ctx, x, y, radius, progress) {
 
   const surface = bottom - height * (0.16 + 0.70 * progress);
   const liquid = ctx.createLinearGradient(left, surface, right, bottom);
-  liquid.addColorStop(0, "rgba(255, 185, 190, 0.98)");
-  liquid.addColorStop(0.26, "rgba(224, 81, 99, 0.98)");
-  liquid.addColorStop(1, "rgba(122, 17, 37, 0.98)");
+  liquid.addColorStop(0, blendHex(color, "#FFFFFF", 0.40));
+  liquid.addColorStop(0.26, color);
+  liquid.addColorStop(1, blendHex(color, "#000000", 0.43));
   ctx.fillStyle = liquid;
   ctx.beginPath();
   ctx.moveTo(left, surface + 4);
@@ -555,7 +666,7 @@ function drawLiquidBar(ctx, x, y, radius, progress) {
   ctx.stroke();
 }
 
-function drawRingVisual(ctx, x, y, radius, progress, time) {
+function drawRingVisual(ctx, x, y, radius, progress, time, color) {
   const ringRadius = radius * 1.02;
   ctx.save();
   ctx.lineWidth = Math.max(8, radius * 0.105);
@@ -565,9 +676,9 @@ function drawRingVisual(ctx, x, y, radius, progress, time) {
   ctx.stroke();
 
   const gradient = ctx.createLinearGradient(x - ringRadius, y - ringRadius, x + ringRadius, y + ringRadius);
-  gradient.addColorStop(0, "rgba(255, 239, 240, 0.98)");
-  gradient.addColorStop(0.35, "rgba(236, 130, 143, 0.98)");
-  gradient.addColorStop(1, "rgba(151, 26, 48, 0.98)");
+  gradient.addColorStop(0, blendHex(color, "#FFFFFF", 0.48));
+  gradient.addColorStop(0.35, color);
+  gradient.addColorStop(1, blendHex(color, "#000000", 0.34));
   ctx.strokeStyle = gradient;
   ctx.beginPath();
   ctx.arc(x, y, ringRadius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.03, progress));
@@ -586,24 +697,24 @@ function drawRingVisual(ctx, x, y, radius, progress, time) {
   ctx.fill();
 }
 
-function drawSandSphere(ctx, x, y, radius, progress) {
+function drawSandSphere(ctx, x, y, radius, progress, color) {
   ctx.save();
   circlePath(ctx, x, y, radius);
   ctx.clip();
 
   const globe = ctx.createRadialGradient(x - radius * 0.38, y - radius * 0.52, radius * 0.04, x, y, radius * 1.16);
-  globe.addColorStop(0, "rgba(255, 252, 245, 0.95)");
-  globe.addColorStop(0.36, "rgba(245, 200, 173, 0.92)");
-  globe.addColorStop(0.75, "rgba(185, 81, 82, 0.96)");
-  globe.addColorStop(1, "rgba(93, 19, 34, 0.98)");
+  globe.addColorStop(0, blendHex(color, "#FFFFFF", 0.76));
+  globe.addColorStop(0.36, blendHex(color, "#FFFFFF", 0.22));
+  globe.addColorStop(0.75, color);
+  globe.addColorStop(1, blendHex(color, "#000000", 0.42));
   ctx.fillStyle = globe;
   ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 
   const horizon = y + radius * (0.56 - progress * 1.12);
   const sand = ctx.createLinearGradient(x, horizon, x, y + radius);
-  sand.addColorStop(0, "rgba(255, 222, 174, 0.99)");
-  sand.addColorStop(0.20, "rgba(231, 166, 113, 0.99)");
-  sand.addColorStop(1, "rgba(153, 63, 61, 0.99)");
+  sand.addColorStop(0, blendHex(color, "#FFFFFF", 0.66));
+  sand.addColorStop(0.20, blendHex(color, "#FFFFFF", 0.24));
+  sand.addColorStop(1, blendHex(color, "#000000", 0.28));
   ctx.fillStyle = sand;
   ctx.beginPath();
   ctx.moveTo(x - radius, horizon + 2);
@@ -683,9 +794,10 @@ function drawFrame(now) {
   const x = width / 2;
   const y = height / 2;
   const unit = Math.min(width, height) * 0.31;
+  const phaseColor = currentPhaseColor();
   const ambient = ctx.createRadialGradient(x, y, unit * 0.12, x, y, unit * 2.1);
-  ambient.addColorStop(0, session.phase === "exhale" || session.phase === "holdOut" ? "rgba(182, 39, 59, 0.18)" : "rgba(39, 142, 130, 0.18)");
-  ambient.addColorStop(0.58, "rgba(115, 22, 40, 0.07)");
+  ambient.addColorStop(0, rgbaFromHex(phaseColor, 0.20));
+  ambient.addColorStop(0.58, rgbaFromHex(phaseColor, 0.065));
   ambient.addColorStop(1, "rgba(20, 10, 15, 0)");
   ctx.fillStyle = ambient;
   ctx.fillRect(0, 0, width, height);
@@ -712,18 +824,14 @@ function drawFrame(now) {
   const scale = phaseIsActive || !session.running ? 0.48 + 0.43 * eased : 0.67;
   const innerRadius = unit * (phaseIsActive || session.paused ? scale : 0.67);
 
-  ctx.save();
-  ctx.filter = phaseColorFilter();
   const outerRadius = unit * 1.13;
-  drawOuterGuide(ctx, x, y, outerRadius, now);
-
-  if (session.shape === "liquid_bar") drawLiquidBar(ctx, x, y, unit * 0.88, breathAmount);
+  drawOuterGuide(ctx, x, y, outerRadius, now, phaseColor);
+  if (session.shape === "liquid_bar") drawLiquidBar(ctx, x, y, unit * 0.88, breathAmount, phaseColor);
   else if (session.shape === "ring") {
-    drawRingVisual(ctx, x, y, innerRadius, progress, now);
-    drawBreathingCircle(ctx, x, y, innerRadius * 0.78, now);
-  } else if (session.shape === "sand_sphere") drawSandSphere(ctx, x, y, innerRadius, breathAmount);
-  else drawBreathingCircle(ctx, x, y, innerRadius, now);
-  ctx.restore();
+    drawRingVisual(ctx, x, y, innerRadius, progress, now, phaseColor);
+    drawBreathingCircle(ctx, x, y, innerRadius * 0.78, now, phaseColor);
+  } else if (session.shape === "sand_sphere") drawSandSphere(ctx, x, y, innerRadius, breathAmount, phaseColor);
+  else drawBreathingCircle(ctx, x, y, innerRadius, now, phaseColor);
 
   ctx.save();
   ctx.fillStyle = "rgba(255, 243, 244, 0.30)";
@@ -753,8 +861,12 @@ export function mountBreathingExperience(root) {
 
   if (!attachedRoots.has(root)) {
     root.addEventListener("click", handleBreathingClick);
-    root.addEventListener("input", handleBreathingInput);
     root.addEventListener("change", handleBreathingChange);
+    root.addEventListener("pointerdown", handleBreathingPointerDown);
+    root.addEventListener("pointermove", handleBreathingPointerMove);
+    root.addEventListener("pointerup", handleBreathingPointerUp);
+    root.addEventListener("pointercancel", handleBreathingPointerUp);
+    root.addEventListener("keydown", handleBreathingKeydown);
     attachedRoots.add(root);
   }
 
