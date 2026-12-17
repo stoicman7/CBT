@@ -344,10 +344,10 @@ assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navi
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=cbt-ux-privacy-20261217/, "App URL must be cache-busted.");
-assert.match(breathingIndexSource, /styles\.css\?v=cbt-ux-privacy-20261217/, "Stylesheet URL must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=cbt-breathing-layout-20261217/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /styles\.css\?v=cbt-breathing-layout-20261217/, "Stylesheet URL must be cache-busted.");
 
-assert.match(breathingAppSource, /breathing\.js\?v=cbt-ux-privacy-20261217/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingAppSource, /breathing\.js\?v=cbt-breathing-layout-20261217/, "The breathing module must be cache-busted after the science update.");
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const breathingEvidenceModule = await readFile(new URL("../breathing-evidence.js", import.meta.url), "utf8");
 assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceModule.includes("cuh.nhs.uk"), "The NHS hospital breathing-guidance link must not appear in the breathing workspace.");
@@ -375,6 +375,12 @@ const breathingMarkup = renderBreathingPage();
 assert.ok(breathingMarkup.includes('<summary>See more</summary>'), "Breathing explanations should be collapsed behind a See more disclosure.");
 assert.ok(breathingSourceModule.includes("breathing-card-more-content"), "Breathing evidence and explanatory text should remain available inside disclosures.");
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
+const breathingEditorStart = breathingMarkup.indexOf('<aside class="breathing-control-card"');
+const breathingEditorEnd = breathingMarkup.indexOf("</aside>", breathingEditorStart);
+const breathingEvidenceStart = breathingMarkup.indexOf('<section class="breathing-evidence-section"');
+assert.ok(breathingEditorStart >= 0 && breathingEditorEnd > breathingEditorStart && breathingEvidenceStart > breathingEditorEnd, "Breathing evidence papers must sit below the compact settings panel.");
+assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, colour and rhythm controls.");
+assert.match(breathingStyleSource, /\.breathing-layout\s*\{[^}]*align-items:\s*start/s, "The breathing animation card must not stretch to match the settings panel.");
 assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
