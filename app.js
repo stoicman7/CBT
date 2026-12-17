@@ -127,9 +127,8 @@ function links(ids) {
 }
 
 function renderSidebar() {
-  const q = state.tab === "library" ? "" : ($("#global-search").value || "").trim().toLowerCase();
   nav.innerHTML = ["Emotions", "Patterns", "Focused care"].map(group => {
-    const items = EMOTIONS.filter(e => e.group === group).filter(e => !q || [e.name, e.subtitle, e.description, ...e.tools.map(t => t.title + " " + t.description)].join(" ").toLowerCase().includes(q));
+    const items = EMOTIONS.filter(e => e.group === group);
     if (!items.length) return "";
     return `<div class="nav-group"><div class="nav-group-title">${group === "Focused care" ? "FOCUSED CARE" : group.toUpperCase()}</div>${items.map(e => `<button class="emotion-link ${state.active === e.id && !["home","journal","library","formulation","couples","neuroscience","breathing"].includes(state.tab) ? "active" : ""}" type="button" data-emotion="${e.id}" ${state.active === e.id && !["home","journal","library","formulation","couples","neuroscience","breathing"].includes(state.tab) ? 'aria-current="page"' : ""}><span class="emotion-initial">${e.initials}</span><span class="emotion-name">${esc(e.name)}</span><span class="nav-arrow">›</span></button>`).join("")}</div>`;
   }).join("") || '<div class="nav-empty">No matching emotions or tools.</div>';
@@ -976,7 +975,7 @@ document.addEventListener("submit", event => {
   if (form.dataset.form === "worksheet") saveWorksheet(form);
   if (form.dataset.form === "checkin") saveCheckin(form);
 });
-$("#global-search").addEventListener("input", () => { renderSidebar(); renderSearchResults(); if (state.tab === "library") page.innerHTML = renderTechniqueLibrary(); });
+$("#global-search").addEventListener("input", () => { renderSearchResults(); if (state.tab === "library") page.innerHTML = renderTechniqueLibrary(); });
 $("#global-search").addEventListener("keydown", event => {
   if (event.key === "ArrowDown") {
     const first = $(".search-result", $("#search-results"));
