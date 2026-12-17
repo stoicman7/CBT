@@ -53,7 +53,7 @@ a { color: inherit; }
 .sidebar-home.active { background: var(--red-soft); color: var(--red-dark); font-weight: 700; }
 .sidebar-home:hover, .sidebar-link:hover { background: #f8f3f2; color: var(--red); }
 .nav-glyph { width: 16px; text-align: center; font-size: 19px; color: #9a8e90; }
-.emotion-nav { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 12px; scrollbar-width: thin; }
+.emotion-nav { display: block; width: 100%; flex: 1 1 0; min-height: 120px; max-height: none; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 12px; scrollbar-width: thin; }
 .nav-group { margin-top: 12px; }
 .nav-group-title { padding: 7px 10px 6px; color: #aaa1a1; font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
 .emotion-link { gap: 10px; padding: 8px 10px; margin: 2px 0; min-height: 36px; }
