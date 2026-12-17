@@ -7,7 +7,7 @@
   <meta name="description" content="An evidence-informed CBT workspace for understanding emotions, practising structured skills, and tracking personal reflections.">
   <title>CBT — A workspace for emotional skills</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=breathing-default-red-blue-20261215">
+  <link rel="stylesheet" href="./styles.css?v=cbt-ux-privacy-20261217">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,7 +52,7 @@
       <nav class="emotion-nav" id="emotion-nav"></nav>
 
       <div class="sidebar-bottom">
-        <div class="privacy-mini"><span class="privacy-dot"></span><span>Your notes stay in this browser</span></div>
+        <div class="privacy-mini"><span class="privacy-dot"></span><span>Notes stored locally · not encrypted</span></div>
         <button class="sidebar-link" type="button" data-tab="journal"><span class="nav-glyph">▤</span> My journal</button>
         <a class="sidebar-link" href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener"><span class="nav-glyph">⌁</span> Evidence & safety guide</a>
         <div class="sidebar-version">CBT WORKSPACE <span>·</span> 1.0</div>
@@ -70,10 +70,10 @@
         <div class="topbar-actions">
           <label class="search-wrap" for="global-search">
             <span class="search-icon">⌕</span>
-            <input id="global-search" type="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" placeholder="Find an emotion, brain network, method, or belief tool..." autocomplete="off" aria-controls="search-results" aria-autocomplete="list">
+            <input id="global-search" type="search" aria-label="Search the workspace" placeholder="Find an emotion, brain network, method, or belief tool..." autocomplete="off" aria-controls="search-results">
             <kbd>/</kbd>
           </label>
-          <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+          <div class="search-results" id="search-results" role="region" aria-label="Search results" hidden></div>
           <button class="topbar-checkin" type="button" data-action="checkin"><span>＋</span> Daily check-in</button>
         </div>
       </header>
@@ -97,6 +97,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=breathing-default-red-blue-20261215"></script>
+  <script type="module" src="./app.js?v=cbt-ux-privacy-20261217"></script>
 </body>
 </html>

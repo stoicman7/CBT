@@ -1730,3 +1730,44 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .breathing-shape-option, .breathing-stage-actions button { transition: none; }
 }
+
+
+/* December 2026 usability, privacy and disclosure refinements */
+.home-start-path { margin: 28px 0 38px; }
+.home-start-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.home-start-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 154px; padding: 18px 17px 20px; border: 1px solid #e9e1e0; border-radius: 12px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.home-start-card:hover { border-color: #c98e93; box-shadow: 0 8px 22px rgba(56,31,35,.06); transform: translateY(-2px); }
+.home-start-number { margin-bottom: 14px; color: var(--red); font: 700 11px Manrope,sans-serif; letter-spacing: .1em; }
+.home-start-card strong { max-width: 210px; font: 700 15px/1.35 Manrope,sans-serif; }
+.home-start-card small { display: block; margin-top: 8px; color: #746b6d; font-size: 13px; line-height: 1.5; }
+.home-start-arrow { position: absolute; right: 15px; bottom: 14px; color: var(--red); font-size: 18px; }
+.practice-safety-notice { margin: 18px 0 24px; padding: 16px 18px; border: 1px solid #e3c9c9; border-left: 4px solid #950606; border-radius: 10px; background: #fbf6f5; color: #413638; }
+.practice-safety-notice strong { display: block; margin-bottom: 7px; color: #6f1018; font: 700 14px Manrope,sans-serif; }
+.practice-safety-notice p { margin: 5px 0 0; font-size: 15px; line-height: 1.6; }
+.evidence-scope-note { margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #f6f3f2; color: #62595b; font-size: 14px; line-height: 1.55; }
+.journal-drafts { margin: 24px 0 30px; }
+.journal-draft-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.journal-draft { min-width: 0; padding: 16px; border: 1px solid #e7d9d8; border-radius: 10px; background: #fff; }
+.journal-draft h4 { margin: 10px 0 5px; font: 700 16px Manrope,sans-serif; }
+.journal-draft p { margin: 0; color: #746b6d; font-size: 14px; line-height: 1.5; }
+.journal-draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.journal-draft-actions .delete-entry { min-height: 44px; }
+.journal-summary { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.primary-button, .outline-button { min-height: 44px; }
+.breathing-card-more { margin: 10px 0 12px; border-top: 1px solid rgba(82,61,64,.1); }
+.breathing-card-more summary { display: flex; align-items: center; min-height: 44px; padding: 7px 0; color: var(--red); font-size: 13px; font-weight: 700; cursor: pointer; list-style: none; }
+.breathing-card-more summary::-webkit-details-marker { display: none; }
+.breathing-card-more summary::after { content: "+"; margin-left: 8px; font-size: 16px; }
+.breathing-card-more[open] summary::after { content: "−"; }
+.breathing-card-more-content { padding: 3px 0 8px; }
+.breathing-card-more-content p { margin: 9px 0; line-height: 1.6; }
+.breathing-card-more summary:focus-visible { outline: 3px solid rgba(149,6,6,.25); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 1000px) { .home-start-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 760px) { .journal-summary { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) {
+  .home-start-grid, .journal-draft-grid { grid-template-columns: 1fr; }
+  .home-start-card { min-height: 118px; padding: 15px; }
+  .home-start-number { margin-bottom: 8px; }
+  .practice-safety-notice { padding: 14px; }
+  .practice-safety-notice p { font-size: 15px; }
+}

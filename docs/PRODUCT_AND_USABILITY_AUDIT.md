@@ -3,7 +3,9 @@
 **Audit date:** 23 November 2026  
 **Repository:** `stoicman7/CBT`  
 **Branch reviewed:** `main`  
-**Review type:** Focused product and code audit following the exercise-interface redesign  
+**Review type:** Focused product and code audit following the exercise-interface redesign
+
+**Historical-snapshot note:** Numerical catalogue counts in this document describe the repository at the time of this audit. Use the current README and automated checks for live inventory counts.  
 **Scope:** Navigation, search, workspace overview, exercise cards, worksheet dialog, technique catalogue, local persistence, privacy communication, responsive styling, content structure, and automated validation.
 
 ---

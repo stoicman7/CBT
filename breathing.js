@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=breathing-default-red-blue-20261215";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-ux-privacy-20261217";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -124,16 +124,22 @@ function evidenceSourceLinks(sourceIds) {
 }
 function breathingPresetCard(preset) {
   return '<article class="breathing-preset-card" data-preset-card="' + preset.id + '">' +
-    '<div class="breathing-preset-top"><span class="breathing-preset-evidence">' + preset.evidenceLabel + '</span><strong>' + preset.pattern + '</strong></div>' +
-    '<h4>' + preset.title + '</h4><p class="breathing-preset-summary">' + preset.summary + '</p>' +
-    '<p class="breathing-preset-evidence-copy">' + preset.evidence + '</p><p class="breathing-preset-caution">' + preset.caution + '</p>' +
-    '<div class="breathing-evidence-links">' + evidenceSourceLinks(preset.sources) + '</div>' +
+    '<div class="breathing-preset-top"><strong>' + preset.pattern + '</strong></div>' +
+    '<h4>' + preset.title + '</h4>' +
+    '<details class="breathing-card-more"><summary>See more</summary><div class="breathing-card-more-content">' +
+      '<span class="breathing-preset-evidence">' + preset.evidenceLabel + '</span>' +
+      '<p class="breathing-preset-summary">' + preset.summary + '</p>' +
+      '<p class="breathing-preset-evidence-copy">' + preset.evidence + '</p><p class="breathing-preset-caution">' + preset.caution + '</p>' +
+      '<div class="breathing-evidence-links">' + evidenceSourceLinks(preset.sources) + '</div>' +
+    '</div></details>' +
     '<button type="button" class="breathing-preset-button" data-breath-preset="' + preset.id + '" aria-pressed="false">Use this pattern</button></article>';
 }
 function breathingMethodCard(method) {
   return '<article class="breathing-method-card"><div class="breathing-method-title"><h4>' + method.title + '</h4><span>' + method.status + '</span></div>' +
-    '<p>' + method.description + '</p><p class="breathing-preset-evidence-copy">' + method.evidence + '</p>' +
-    '<div class="breathing-evidence-links">' + evidenceSourceLinks(method.sources) + '</div></article>';
+    '<details class="breathing-card-more"><summary>See more</summary><div class="breathing-card-more-content">' +
+      '<p>' + method.description + '</p><p class="breathing-preset-evidence-copy">' + method.evidence + '</p>' +
+      '<div class="breathing-evidence-links">' + evidenceSourceLinks(method.sources) + '</div>' +
+    '</div></details></article>';
 }
 
 export function renderBreathingPage() {

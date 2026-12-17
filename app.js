@@ -8,23 +8,25 @@ import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychologic
 import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "./neuroscience.js";
 import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
 import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
-import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js?v=breathing-default-red-blue-20261215";
+import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js?v=cbt-ux-privacy-20261217";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
 const KEY = "cbt-workspace-v1";
-const defaults = { active: "anger", tab: "home", entries: [], checkins: [], completed: {}, libraryCategory: "All", libraryApproach: "All", coupleCategory: "All", labDrafts: {}, activeLab: null };
+const defaults = { active: "anger", tab: "home", entries: [], checkins: [], drafts: {}, completed: {}, libraryCategory: "All", libraryApproach: "All", coupleCategory: "All", labDrafts: {}, activeLab: null };
 let state = readState();
 let toastTimer;
+let dialogReturnFocus = null;
 const $ = (s, root = document) => root.querySelector(s);
 const page = $("#page-content");
 const nav = $("#emotion-nav");
 const dialog = $("#tool-dialog");
 const dialogContent = $("#dialog-content");
 
+function cloneDefaults() { return JSON.parse(JSON.stringify(defaults)); }
 function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return cloneDefaults();
     const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "neuroscience", "breathing", "overview", "techniques", "plan", "brain"]);
     const entries = Array.isArray(saved.entries)
       ? saved.entries.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && typeof item.toolTitle === "string" && item.values && typeof item.values === "object")
@@ -32,6 +34,22 @@ function readState() {
     const checkins = Array.isArray(saved.checkins)
       ? saved.checkins.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && Number.isFinite(Number(item.level)))
       : [];
+    const drafts = {};
+    if (saved.drafts && typeof saved.drafts === "object" && !Array.isArray(saved.drafts)) {
+      for (const [key, draft] of Object.entries(saved.drafts).slice(-30)) {
+        if (!/^[a-z0-9-]+:[a-z0-9-]+$/i.test(key) || !draft || typeof draft !== "object" || Array.isArray(draft)) continue;
+        if (!draft.values || typeof draft.values !== "object" || Array.isArray(draft.values)) continue;
+        const values = Object.fromEntries(Object.entries(draft.values)
+          .filter(([field,value]) => /^[a-zA-Z0-9_-]+$/.test(field) && typeof value === "string")
+          .slice(0,40).map(([field,value]) => [field,value.slice(0,12000)]));
+        if (Object.keys(values).length) drafts[key] = {
+          emotionId: typeof draft.emotionId === "string" ? draft.emotionId : key.split(":")[0],
+          toolId: typeof draft.toolId === "string" ? draft.toolId : key.split(":").slice(1).join(":"),
+          toolTitle: typeof draft.toolTitle === "string" ? draft.toolTitle.slice(0,200) : "Unfinished reflection",
+          values, updatedAt: typeof draft.updatedAt === "string" ? draft.updatedAt : null
+        };
+      }
+    }
     const labDrafts = {};
     if (saved.labDrafts && typeof saved.labDrafts === "object" && !Array.isArray(saved.labDrafts)) {
       for (const lab of PSYCHOLOGICAL_LABS) {
@@ -57,6 +75,7 @@ function readState() {
       tab: validTabs.has(saved.tab) ? saved.tab : defaults.tab,
       entries,
       checkins,
+      drafts,
       completed: saved.completed && typeof saved.completed === "object" && !Array.isArray(saved.completed) ? saved.completed : {},
       libraryCategory: typeof saved.libraryCategory === "string" ? saved.libraryCategory : defaults.libraryCategory,
       libraryApproach: typeof saved.libraryApproach === "string" ? saved.libraryApproach : defaults.libraryApproach,
@@ -64,7 +83,7 @@ function readState() {
       labDrafts,
       activeLab: LABORATORY_IDS.includes(saved.activeLab) ? saved.activeLab : null
     };
-  } catch { return structuredClone(defaults); }
+  } catch { return cloneDefaults(); }
 }
 function saveState() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
@@ -73,6 +92,21 @@ function saveState() {
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
+function showDialogWithFocus() {
+  dialogReturnFocus = document.activeElement;
+  dialog.showModal();
+  const title = $("#dialog-title", dialogContent);
+  if (title) { title.setAttribute("tabindex", "-1"); title.focus(); }
+}
+dialog.addEventListener("close", () => {
+  const trigger = dialogReturnFocus;
+  dialogReturnFocus = null;
+  if (trigger && trigger.isConnected && typeof trigger.focus === "function") trigger.focus();
+  else {
+    const main = $("#main-content");
+    if (main) { main.setAttribute("tabindex", "-1"); main.focus(); }
+  }
+});
 function activeEmotion() { return EMOTIONS.find(e => e.id === state.active) || EMOTIONS[0]; }
 function toast(message) {
   const node = $("#toast");
@@ -129,7 +163,7 @@ function renderSearchResults() {
   const input = $("#global-search"), results = $("#search-results");
   if (!input || !results) return;
   const query = input.value.trim().toLowerCase();
-  if (!query) { results.hidden = true; results.innerHTML = ""; input.setAttribute("aria-expanded", "false"); return; }
+  if (!query) { results.hidden = true; results.innerHTML = ""; return; }
   const hits = [];
   for (const emotion of EMOTIONS) {
     const workspaceText = [emotion.name, emotion.subtitle, emotion.description].join(" ").toLowerCase();
@@ -173,10 +207,9 @@ function renderSearchResults() {
   }
   const ordered = [...hits.filter(hit => hit.tool), ...hits.filter(hit => !hit.tool)].slice(0, 9);
   results.innerHTML = ordered.length
-    ? ordered.map(({ emotion, tool, kind, lab }) => `<button type="button" class="search-result" role="option" aria-selected="false" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-lab="${esc(lab?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(lab?.title || tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${lab ? "Guided laboratory" : kind === "neuroscience" ? "Brain & skills profile" : kind === "neuroscience-hub" ? "Neuroscience library" : tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
+    ? ordered.map(({ emotion, tool, kind, lab }) => `<button type="button" class="search-result" data-search-emotion="${esc(emotion.id)}" data-search-kind="${esc(kind || "emotion")}" data-search-tool="${esc(tool?.id || "")}" data-search-lab="${esc(lab?.id || "")}" data-search-category="${esc(kind === "library" ? tool.category : "")}" data-search-approach="${esc(kind === "library" ? tool.approach : "")}" data-search-title="${esc(kind === "library" ? tool.title : "")}"><span class="search-result-main">${esc(lab?.title || tool?.title || emotion.name)}</span><small>${esc(emotion.name)} · ${lab ? "Guided laboratory" : kind === "neuroscience" ? "Brain & skills profile" : kind === "neuroscience-hub" ? "Neuroscience library" : tool ? esc(kind === "library" ? tool.approach : kind === "formulation" ? "Formulation exercise" : kind === "couples" ? tool.approach : "Interactive exercise") : "Workspace"}</small></button>`).join("")
     : '<div class="search-no-results">No matching tools or workspaces.</div>';
   results.hidden = false;
-  input.setAttribute("aria-expanded", "true");
 }
 function renderHeader() {
   $("#breadcrumb-current").textContent = state.tab === "journal" ? "MY JOURNAL" : state.tab === "home" ? "OVERVIEW" : state.tab === "library" ? "TECHNIQUE LIBRARY" : state.tab === "formulation" ? (getLaboratory(state.activeLab)?.shortTitle.toUpperCase() || "THOUGHTS, BELIEFS & SCHEMAS") : state.tab === "couples" ? "COUPLES PRACTICE" : state.tab === "neuroscience" ? "NEUROSCIENCE & EMOTIONS" : state.tab === "breathing" ? "BREATHING SPACE" : state.tab === "brain" ? activeEmotion().name.toUpperCase() + " · BRAIN & SKILLS" : activeEmotion().name.toUpperCase();
@@ -317,8 +350,10 @@ function planPage(e) {
 function journalPage() {
   const entries = [...state.entries].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   const checkins = [...state.checkins].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+  const drafts = Object.entries(state.drafts || {}).sort((a,b) => String(b[1].updatedAt || "").localeCompare(String(a[1].updatedAt || "")));
   return `<section class="journal-page"><div class="tab-intro"><div><div class="eyebrow muted">PRIVATE PRACTICE SPACE</div><h2>Your notes & check-ins</h2><p>Entries are stored on this device in this browser. They are not sent to a server.</p></div><button class="outline-button" type="button" data-action="export">Export my data ↓</button></div>
-  <div class="journal-summary"><div><strong>${entries.length}</strong><span>Saved exercises</span></div><div><strong>${checkins.length}</strong><span>Daily check-ins</span></div><div><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Plan steps checked</span></div></div>${renderCaseFilePanel()}
+  <div class="journal-summary"><div><strong>${entries.length}</strong><span>Saved exercises</span></div><div><strong>${checkins.length}</strong><span>Daily check-ins</span></div><div><strong>${drafts.length}</strong><span>Unfinished drafts</span></div><div><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Plan steps checked</span></div></div>${renderCaseFilePanel()}
+  ${drafts.length ? `<section class="journal-drafts"><div class="journal-section-title"><h3>Unfinished reflections</h3><span>${drafts.length} SAVED LOCALLY</span></div><div class="journal-draft-grid">${drafts.map(([key,draft]) => `<article class="journal-draft"><div class="entry-head"><span class="entry-category">UNFINISHED</span><time>${draft.updatedAt ? formatDate(draft.updatedAt) : "Saved draft"}</time></div><h4>${esc(draft.toolTitle || "Unfinished reflection")}</h4><p>Draft saved on this device. It is not encrypted.</p><div class="journal-draft-actions"><button type="button" class="primary-button compact" data-resume-draft="${esc(key)}">Resume draft</button><button type="button" class="delete-entry" data-draft-delete="${esc(key)}">Delete draft</button></div></article>`).join("")}</div></section>` : ""}
   <div class="journal-columns"><div><div class="journal-section-title"><h3>Exercise notes</h3><span>${entries.length} SAVED</span></div>${entries.length ? entries.map(entry => { const e = EMOTIONS.find(x => x.id === entry.emotionId); return `<article class="journal-entry"><div class="entry-head"><span class="entry-category">${esc(e?.name || (entry.emotionId === "formulation" ? "Thoughts, beliefs & schemas" : entry.emotionId === "couples" ? "Couples practice" : "Workspace"))}</span><time>${formatDate(entry.createdAt)}</time></div><h4>${esc(entry.toolTitle)}</h4><div class="entry-preview">${Object.entries(entry.values || {}).filter(([,v]) => String(v).trim()).slice(0,2).map(([k,v]) => `<p><b>${esc(k.replace(/([A-Z])/g," $1"))}</b> · ${esc(v)}</p>`).join("")}</div><button type="button" class="delete-entry" data-entry-delete="${entry.id}">Delete note</button></article>`; }).join("") : '<div class="empty-state"><div class="empty-mark">01</div><h3>No exercise notes yet</h3><p>Open a technique and save a reflection. Your notes will appear here.</p></div>'}</div>
   <div><div class="journal-section-title"><h3>Daily check-ins</h3><span>${checkins.length} SAVED</span></div>${checkins.length ? checkins.map(c => `<article class="checkin-entry"><div class="entry-head"><span class="entry-category">DAILY CHECK-IN</span><time>${formatDate(c.createdAt)}</time></div><div class="checkin-score">${c.level}<small>/ 10</small></div>${c.note ? `<p>${esc(c.note)}</p>` : ""}</article>`).join("") : '<div class="empty-state compact-empty"><div class="empty-mark">02</div><h3>No check-ins yet</h3><p>Use the daily check-in to notice how you are doing over time.</p></div>'}</div></div>
   <div class="data-controls"><div><strong>Your data, your choice</strong><p>Export a copy before clearing this browser's saved entries.</p></div><button type="button" class="danger-text-button" data-action="clear-data">Clear all local data</button></div></section>`;
@@ -327,11 +362,17 @@ function homePage() {
   const notes = state.entries.length;
   const done = Object.values(state.completed).filter(Boolean).length;
   const groups = [["Emotions", EMOTIONS.filter(e => e.group === "Emotions")], ["Patterns", EMOTIONS.filter(e => e.group === "Patterns")], ["Focused care", EMOTIONS.filter(e => e.group === "Focused care")]];
-  return `<section class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL SKILLS SPACE</div><h1>Make room for a<br><span>different response.</span></h1><p>Understand what you feel. Explore the patterns around it. Practise a more deliberate way forward.</p><div class="home-hero-actions"><button class="primary-button" type="button" data-emotion="anger">Explore an emotion →</button><button class="home-text-button" type="button" data-action="checkin">Start a daily check-in</button></div><div class="home-hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">CBT<span>.</span></div></div></section>
+  return `<section class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL SKILLS SPACE</div><h1>Make room for a<br><span>different response.</span></h1><p>Understand what you feel. Explore the patterns around it. Practise a more deliberate way forward.</p><div class="home-hero-actions"><button class="primary-button" type="button" data-home-target="start">Choose a starting point →</button><button class="home-text-button" type="button" data-action="checkin">Start a daily check-in</button></div><div class="home-hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">CBT<span>.</span></div></div></section>
+  <section class="home-start-path" id="home-start-path"><div class="home-section-heading"><div><div class="eyebrow muted">START HERE</div><h2>What would you like to work on?</h2><p>You do not need to know a therapy term or choose the perfect exercise.</p></div></div><div class="home-start-grid">
+    <button type="button" class="home-start-card" data-home-target="emotions"><span class="home-start-number">01</span><strong>Understand an emotion</strong><small>Explore anger, anxiety, sadness, fear, and other emotional experiences.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
+    <button type="button" class="home-start-card" data-home-target="patterns"><span class="home-start-number">02</span><strong>Explore a recurring pattern</strong><small>Work with rumination, self-esteem, perfectionism, beliefs, and habits.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
+    <button type="button" class="home-start-card" data-home-target="focused-care"><span class="home-start-number">03</span><strong>Understand a condition</strong><small>Explore specialist topics with clear boundaries around self-guided care.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
+    <button type="button" class="home-start-card" data-home-target="methods"><span class="home-start-number">04</span><strong>Learn a therapeutic method</strong><small>Understand what a method is for, how it works, and where it has limits.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
+  </div></section>
   <section class="home-stats"><div><span>YOUR PRACTICE</span><strong>${done}</strong><small>Plan steps checked</small></div><div><span>REFLECTIONS</span><strong>${notes}</strong><small>Exercises saved</small></div><div><span>EMOTION SPACES</span><strong>${EMOTIONS.length}</strong><small>Structured workspaces</small></div></section>
   ${renderHomePatternTools()}
   <section class="home-neuro-teaser"><div><div class="eyebrow muted">BRAIN, BODY & EMOTION</div><h2>Explore the neuroscience behind emotional patterns.</h2><p>Understand the interacting systems involved in each workspace—and practise skills that support more flexible responses.</p></div><button type="button" class="outline-button" data-tab="neuroscience">Explore neuroscience ↗</button></section>
-  ${groups.map(([group,items], index) => `<section class="home-section ${group === "Focused care" ? "focus-section" : ""}"><div class="home-section-heading"><div><div class="eyebrow muted">${index === 0 ? "START WITH WHAT YOU FEEL" : index === 1 ? "RECURRING THINKING PATTERNS" : "SPECIALISED PATTERNS"}</div><h2>${group === "Emotions" ? "Choose an emotion" : group === "Patterns" ? "Work with a pattern" : "Condition-focused spaces"}</h2><p>${group === "Focused care" ? "Disorder-specific methods with stronger clinical boundaries." : "Explore explanations, practical tools, and a structured plan."}</p></div><span>0${index+1} / ${group.toUpperCase()}</span></div><div class="${group === "Focused care" ? "focus-card-grid" : "emotion-card-grid"}">${items.map(e => group === "Focused care" ? `<button type="button" class="focus-card" data-emotion="${e.id}"><span class="focus-card-code">${e.initials}</span><strong>${esc(e.name)}</strong><small>${esc(e.evidence.label)}</small><span class="card-arrow">↗</span></button>` : `<button type="button" class="emotion-card" data-emotion="${e.id}"><span class="emotion-card-initial">${e.initials}</span><span class="emotion-card-copy"><strong>${esc(e.name)}</strong><small>${esc(e.subtitle)}</small></span><span class="emotion-card-arrow">↗</span></button>`).join("")}</div></section>`).join("")}
+  ${groups.map(([group,items], index) => `<section class="home-section ${group === "Focused care" ? "focus-section" : ""}" data-home-section="${group === "Emotions" ? "emotions" : group === "Patterns" ? "patterns" : "focused-care"}"><div class="home-section-heading"><div><div class="eyebrow muted">${index === 0 ? "START WITH WHAT YOU FEEL" : index === 1 ? "RECURRING THINKING PATTERNS" : "SPECIALISED PATTERNS"}</div><h2>${group === "Emotions" ? "Choose an emotion" : group === "Patterns" ? "Work with a pattern" : "Condition-focused spaces"}</h2><p>${group === "Focused care" ? "Disorder-specific methods with stronger clinical boundaries." : "Explore explanations, practical tools, and a structured plan."}</p></div><span>0${index+1} / ${group.toUpperCase()}</span></div><div class="${group === "Focused care" ? "focus-card-grid" : "emotion-card-grid"}">${items.map(e => group === "Focused care" ? `<button type="button" class="focus-card" data-emotion="${e.id}"><span class="focus-card-code">${e.initials}</span><strong>${esc(e.name)}</strong><small>${esc(e.evidence.label)}</small><span class="card-arrow">↗</span></button>` : `<button type="button" class="emotion-card" data-emotion="${e.id}"><span class="emotion-card-initial">${e.initials}</span><span class="emotion-card-copy"><strong>${esc(e.name)}</strong><small>${esc(e.subtitle)}</small></span><span class="emotion-card-arrow">↗</span></button>`).join("")}</div></section>`).join("")}
   <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalised care. Some methods on this site are intended to be used with a trained practitioner.</p><a href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety guide ↗</a></div></section>`;
 }
 
@@ -659,37 +700,46 @@ function openTool(id) {
   const tool = isCouples ? COUPLE_EXERCISES.find(t => t.id === id) : isFormulation ? FORMULATION_TOOLS.find(t=>t.id===id) : e.tools.find(t => t.id === id);
   if (!tool) return;
   const schema = isCouples ? { intro:tool.intro, fields:tool.fields } : WORKSHEETS[tool.worksheet] || WORKSHEETS.reflection;
+  const draftKey = e.id + ":" + tool.id;
+  const savedDraft = state.drafts?.[draftKey];
   const fields = schema.fields.map(([key,label],i) => {
     const coupleClass = !isCouples ? "" : key.startsWith("joint_") ? " couple-shared-field" : key.startsWith("a_") ? " couple-partner-a" : key.startsWith("b_") ? " couple-partner-b" : "";
     const placeholder = isCouples ? "Write your own response first; share only what feels comfortable..." : "A few words or bullet points are enough...";
-    return `<label class="form-field${coupleClass}"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}" ${i === 0 ? "autofocus" : ""}></textarea></label>`;
+    const savedValue = savedDraft?.values?.[key] || "";
+    return `<label class="form-field${coupleClass}"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}">${esc(savedValue)}</textarea></label>`;
   }).join("");
-  dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span><span>Private to this browser</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
+  const safetyNotice = isCouples
+    ? `<aside class="practice-safety-notice" role="note"><strong>Safety and consent come first</strong><p>Only use joint exercises when both people can speak freely, disagree, and stop without fear or retaliation. Do not use these worksheets where there is coercive control, stalking, intimidation, threats, violence, or fear. The application cannot assess relationship safety. Seek confidential, individual professional support when safety is uncertain.</p><p>Each person's notes are stored in this browser and are not encrypted.</p></aside>`
+    : e.caution
+      ? `<aside class="practice-safety-notice" role="note"><strong>Safety and scope</strong><p>${esc(e.caution)}</p></aside>`
+      : `<aside class="practice-safety-notice" role="note"><strong>Use this as a learning aid</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalised care. Stop if the exercise increases distress.</p></aside>`;
+  dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span><span>Saved locally · not encrypted</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
   <div class="practice-intro-grid">
     <section class="practice-purpose-card"><span class="practice-kicker">01 <i>/</i> PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section>
     <section class="practice-when-card"><span class="practice-kicker">BEFORE YOU START</span><h3>When to use it</h3><p>${esc(tool.when)}</p></section>
   </div>
+  ${safetyNotice}
   <section class="practice-steps-section" aria-labelledby="practice-steps-title">
     <div class="practice-section-heading"><div><span class="practice-kicker">02 <i>/</i> METHOD</span><h3 id="practice-steps-title">Work through the steps</h3><p>Take them one at a time. You do not need perfect answers.</p></div><span class="practice-step-count">${tool.steps.length} STEPS</span></div>
     <ol class="practice-step-list">${tool.steps.map((step,i) => `<li><span class="practice-step-number">${String(i+1).padStart(2,"0")}</span><p>${esc(step)}</p></li>`).join("")}</ol>
   </section>
-  <details class="practice-evidence"><summary><span><b>Evidence context and limitations</b><small>Why this tool is included and what it does not establish</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-evidence-content"><p>${esc(tool.evidence)}</p><div class="technique-sources">${links(tool.sources)}</div></div></details>
-  <form class="worksheet-form practice-reflection" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}">
-    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">03 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Saved on this device</span></div>
+  <details class="practice-evidence"><summary><span><b>Evidence context and limitations</b><small>Why this tool is included and what it does not establish</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-evidence-content"><p>${esc(tool.evidence)}</p><p class="evidence-scope-note">Evidence for a complete treatment or method does not automatically validate this individual worksheet. Follow specialist-care boundaries where they apply.</p><div class="technique-sources">${links(tool.sources)}</div></div></details>
+  <form class="worksheet-form practice-reflection" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}" data-draft-key="${esc(draftKey)}" data-draft-title="${esc(tool.title)}">
+    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">03 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Drafts save automatically · not encrypted</span></div>
     <div class="reflection-field-grid${isCouples ? " couple-field-grid" : ""}">${fields}</div>
     <div class="dialog-actions"><button type="button" class="outline-button" data-action="close-dialog">Close</button><button type="submit" class="primary-button">Save reflection <span aria-hidden="true">↗</span></button></div>
   </form>`;
-  dialog.showModal();
+  showDialogWithFocus();
 }
 function openCheckin() {
   dialogContent.innerHTML = `<div class="dialog-head"><div><div class="eyebrow muted">A MOMENT TO CHECK IN</div><h2 id="dialog-title">How are you doing today?</h2><p>A quick snapshot, not a diagnostic score. There is no right answer.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close">×</button></div><form class="worksheet-form checkin-form" data-form="checkin"><label class="form-field"><span>How manageable does today feel right now?</span><div class="range-line"><input type="range" min="0" max="10" value="5" name="level" id="mood-range"><output id="mood-output">5 / 10</output></div><div class="range-ends"><span>Very difficult</span><span>Very manageable</span></div></label><label class="form-field"><span>What is most present for you?</span><textarea name="note" rows="3" placeholder="A feeling, a situation, or something you need..."></textarea></label><div class="dialog-actions"><button type="button" class="outline-button" data-action="close-dialog">Cancel</button><button type="submit" class="primary-button">Save check-in →</button></div></form>`;
-  dialog.showModal();
+  showDialogWithFocus();
   const range = $("#mood-range", dialog);
   range?.addEventListener("input", () => { $("#mood-output", dialog).textContent = range.value + " / 10"; });
 }
 function openPrivacy() {
-  dialogContent.innerHTML = '<div class="dialog-head"><div><div class="eyebrow muted">DATA & PRIVACY</div><h2 id="dialog-title">Your reflections stay on this device.</h2><p>This application does not create an account or send your notes to a server.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close">×</button></div><div class="privacy-details"><div><strong>Local browser storage</strong><p>Saved exercises, check-ins, and plan progress are kept in your browser local storage.</p></div><div><strong>What this means</strong><p>Private browsing, clearing site data, or switching devices may remove or hide your notes. Anyone with access to this browser profile may be able to view them.</p></div><div><strong>Your controls</strong><p>Export your data from My notes, or clear it at any time. Avoid saving information that would put you at risk if someone else accessed this device.</p></div></div><div class="dialog-actions"><button type="button" class="primary-button" data-action="close-dialog">Understood</button></div>';
-  dialog.showModal();
+  dialogContent.innerHTML = '<div class="dialog-head"><div><div class="eyebrow muted">DATA & PRIVACY</div><h2 id="dialog-title">Your notes are stored locally, not encrypted.</h2><p>This application has no account system, server-side journal, or analytics. Your reflections are not uploaded by the application.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close">×</button></div><div class="privacy-details"><div><strong>Where your data is stored</strong><p>Saved exercises, unfinished drafts, check-ins, and plan progress are kept in this browser\'s local storage on this device.</p></div><div><strong>Local storage is not encrypted</strong><p>Anyone who can access the same browser profile or device may be able to read your entries. Use a personal device rather than a shared or monitored device, and do not save details that could put you at risk.</p></div><div><strong>Exports are not encrypted either</strong><p>JSON exports contain your reflections and drafts in readable form. Keep exported files somewhere private and delete copies you no longer need.</p></div><div><strong>External requests</strong><p>The page may request font files from Google Fonts. Journal content and worksheet responses are not included in those font requests.</p></div><div><strong>Your controls</strong><p>Export your data from My notes, resume unfinished reflections there, or clear local data at any time. Private browsing, clearing site data, or switching devices may remove or hide saved entries.</p></div></div><div class="dialog-actions"><button type="button" class="primary-button" data-action="close-dialog">Understood</button></div>';
+  showDialogWithFocus();
 }
 function saveWorksheet(form) {
   const e = EMOTIONS.find(x => x.id === form.dataset.emotion);
@@ -697,8 +747,15 @@ function saveWorksheet(form) {
   const values = Object.fromEntries(new FormData(form).entries());
   if (!Object.values(values).some(v => String(v).trim())) { toast("Add at least one reflection before saving."); return; }
   const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), emotionId: form.dataset.emotion, toolId: form.dataset.tool, toolTitle: tool?.title || "Practice note", createdAt: new Date().toISOString(), values };
+  const draftKey = form.dataset.draftKey || (form.dataset.emotion + ":" + form.dataset.tool);
+  const previousDraft = state.drafts[draftKey];
   state.entries.unshift(entry);
-  if (!saveState()) { state.entries = state.entries.filter(item => item.id !== entry.id); return; }
+  delete state.drafts[draftKey];
+  if (!saveState()) {
+    state.entries = state.entries.filter(item => item.id !== entry.id);
+    if (previousDraft) state.drafts[draftKey] = previousDraft;
+    return;
+  }
   dialog.close(); render(); toast("Reflection saved to My notes.");
 }
 function saveCheckin(form) {
@@ -709,7 +766,7 @@ function saveCheckin(form) {
   dialog.close(); render(); toast("Daily check-in saved.");
 }
 function exportData() {
-  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections.", entries:state.entries, checkins:state.checkins, completed:state.completed, labDrafts:state.labDrafts },null,2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections and is not encrypted.", entries:state.entries, checkins:state.checkins, drafts:state.drafts, completed:state.completed, labDrafts:state.labDrafts },null,2)], {type:"application/json"});
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = "cbt-workspace-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.append(a); a.click(); a.remove();
@@ -772,6 +829,20 @@ document.addEventListener("click", event => {
   if (!event.target.closest(".topbar-actions")) $("#search-results").hidden = true;
   // Explicit page navigation must win before emotion-card matching. This prevents a
   // nested/overlapping emotion target from routing a section click back to Anger.
+  const homeTarget = event.target.closest("[data-home-target]");
+  if (homeTarget) {
+    const target = homeTarget.dataset.homeTarget;
+    if (target === "methods") {
+      state.tab = "library";
+      saveState();
+      render();
+      page.scrollIntoView({ behavior:"smooth", block:"start" });
+    } else {
+      const selector = target === "start" ? "#home-start-path" : '[data-home-section="' + target + '"]';
+      document.querySelector(selector)?.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+    return;
+  }
   const tab = event.target.closest("[data-tab]");
   if (tab) {
     state.tab = tab.dataset.tab;
@@ -847,6 +918,32 @@ document.addEventListener("click", event => {
   if (tool) { openTool(tool.dataset.tool); return; }
   const plan = event.target.closest("[data-plan]");
   if (plan) { const key = activeEmotion().id + ":" + plan.dataset.plan; const previous = !!state.completed[key]; state.completed[key] = !previous; if (!saveState()) { state.completed[key] = previous; return; } render(); return; }
+  const resumeDraft = event.target.closest("[data-resume-draft]");
+  if (resumeDraft) {
+    const draft = state.drafts[resumeDraft.dataset.resumeDraft];
+    if (!draft) return;
+    if (draft.emotionId === "couples") state.tab = "couples";
+    else if (draft.emotionId === "formulation") state.tab = "formulation";
+    else {
+      if (!EMOTIONS.some(item => item.id === draft.emotionId)) return;
+      state.active = draft.emotionId;
+      state.tab = "overview";
+    }
+    saveState();
+    render();
+    openTool(draft.toolId);
+    return;
+  }
+  const deleteDraft = event.target.closest("[data-draft-delete]");
+  if (deleteDraft) {
+    const key = deleteDraft.dataset.draftDelete;
+    const previous = state.drafts[key];
+    delete state.drafts[key];
+    if (!saveState()) { if (previous) state.drafts[key] = previous; return; }
+    render();
+    toast("Draft deleted.");
+    return;
+  }
   const del = event.target.closest("[data-entry-delete]");
   if (del) { const previous = state.entries; state.entries = previous.filter(x => x.id !== del.dataset.entryDelete); if (!saveState()) { state.entries = previous; return; } render(); toast("Note deleted."); return; }
   const actionButton = event.target.closest("[data-action]");
@@ -856,6 +953,21 @@ document.addEventListener("click", event => {
 document.addEventListener("input", event => {
   const field = event.target.closest("[data-lab-field]");
   if (field) updateLabField(field);
+  const worksheet = event.target.closest('form[data-form="worksheet"]');
+  if (worksheet && worksheet.dataset.draftKey) {
+    const values = Object.fromEntries(new FormData(worksheet).entries());
+    const hasContent = Object.values(values).some(value => String(value).trim());
+    const key = worksheet.dataset.draftKey;
+    if (hasContent) state.drafts[key] = {
+      emotionId: worksheet.dataset.emotion,
+      toolId: worksheet.dataset.tool,
+      toolTitle: worksheet.dataset.draftTitle || "Unfinished reflection",
+      values,
+      updatedAt: new Date().toISOString()
+    };
+    else delete state.drafts[key];
+    saveState();
+  }
 });
 document.addEventListener("submit", event => {
   const form = event.target.closest("form[data-form]");
@@ -876,11 +988,11 @@ $("#global-search").addEventListener("keydown", event => {
   }
   if (event.key === "Escape") {
     $("#search-results").hidden = true;
-    $("#global-search").setAttribute("aria-expanded", "false");
+    $("#global-search").focus();
   }
 });
 $("#search-results").addEventListener("keydown", event => {
-  const options = [...$("#search-results").querySelectorAll('[role="option"]')];
+  const options = [...$("#search-results").querySelectorAll(".search-result")];
   const current = options.indexOf(document.activeElement);
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
@@ -890,7 +1002,7 @@ $("#search-results").addEventListener("keydown", event => {
   if (event.key === "Escape") {
     $("#global-search").focus();
     $("#search-results").hidden = true;
-    $("#global-search").setAttribute("aria-expanded", "false");
+    
   }
 });
 $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });

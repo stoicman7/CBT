@@ -178,6 +178,13 @@ assert.ok(EMOTIONS.find(item => item.id === "body-focused-repetitive-behaviours"
 assert.ok(CORE_TECHNIQUES.length >= 91, "The searchable technique directory should contain at least 91 methods.");
 const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
+assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
+assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
+assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be included in user exports.");
+assert.ok(appSource.includes("Local storage is not encrypted"), "The privacy dialog must explain that local storage is not encrypted.");
+assert.ok(!indexSource.includes('role="combobox"') && !indexSource.includes('role="listbox"'), "Search should use standard input and button semantics, not a partial ARIA combobox.");
+assert.ok(appSource.includes('data-home-target="start"') && appSource.includes('data-home-target="focused-care"'), "The home page should provide clear starting routes.");
 assert.ok(indexSource.includes('data-tab="formulation"'), "The thoughts and beliefs hub must be accessible from the sidebar.");
 assert.ok(appSource.includes("function renderTechniqueLibrary()"), "The technique directory renderer should exist.");
 assert.ok(appSource.includes("TECHNIQUE_GUIDES"), "The method explorer should load detailed guides.");
@@ -335,17 +342,17 @@ assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navi
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=breathing-default-red-blue-20261215/, "App URL must be cache-busted.");
-assert.match(breathingIndexSource, /styles\.css\?v=breathing-default-red-blue-20261215/, "Stylesheet URL must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=cbt-ux-privacy-20261217/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /styles\.css\?v=cbt-ux-privacy-20261217/, "Stylesheet URL must be cache-busted.");
 
-assert.match(breathingAppSource, /breathing\.js\?v=breathing-default-red-blue-20261215/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingAppSource, /breathing\.js\?v=cbt-ux-privacy-20261217/, "The breathing module must be cache-busted after the science update.");
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const breathingEvidenceModule = await readFile(new URL("../breathing-evidence.js", import.meta.url), "utf8");
 assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceModule.includes("cuh.nhs.uk"), "The NHS hospital breathing-guidance link must not appear in the breathing workspace.");
 assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or colour filter.");
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
-assert.match(breathingSourceModule, /breathing-evidence\.js\?v=breathing-default-red-blue-20261215/, "The evidence module must be cache-busted with its importer.");
+assert.match(breathingSourceModule, /breathing-evidence\.js\?v=cbt-ux-privacy-20261217/, "The evidence module must be cache-busted with its importer.");
 const publicGuide = await readFile(new URL("../docs/SCIENTIFIC_REVIEW.md", import.meta.url), "utf8");
 const publicGuideWords = publicGuide.trim().split(/\s+/).length;
 const breathingEvidenceAudit = await readFile(new URL("../docs/BREATHING_EVIDENCE_REVIEW.md", import.meta.url), "utf8");
@@ -363,6 +370,8 @@ assert.ok(appSource.includes("Evidence & safety guide ↗"), "The public-facing 
 assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
 
 const breathingMarkup = renderBreathingPage();
+assert.ok(breathingMarkup.includes('<summary>See more</summary>'), "Breathing explanations should be collapsed behind a See more disclosure.");
+assert.ok(breathingSourceModule.includes("breathing-card-more-content"), "Breathing evidence and explanatory text should remain available inside disclosures.");
 assert.ok(breathingStyleSource.includes(".breathing-canvas-wrap") && breathingStyleSource.includes("#breathing-canvas"), "The breathing canvas needs a dedicated responsive presentation.");
 assert.ok(breathingStyleSource.includes("@media (max-width: 650px)"), "The breathing workspace must adapt to mobile screens.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
