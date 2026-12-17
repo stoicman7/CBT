@@ -173,33 +173,30 @@ export function renderBreathingPage() {
           '<div class="breathing-cycle-count"><strong id="breathing-cycle-count">0</strong><span>cycles</span></div>' +
         '</div>' +
       '</section>' +
-      '<aside class="breathing-control-card">' +
-        '<div class="breathing-control-kicker">PERSONALISE YOUR SESSION</div>' +
-        '<h2>Choose your visual</h2>' +
-        '<p class="breathing-control-intro">Pick the shape that feels easiest to follow.</p>' +
+      '<aside class="breathing-control-card" aria-label="Breathing settings">' +
+        '<div class="breathing-control-kicker">SESSION SETTINGS</div>' +
+        '<h2>Personalise your session</h2>' +
+        '<div class="breathing-control-kicker">VISUAL SHAPE</div>' +
         '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
-        '<div class="breathing-shape-description" id="breathing-shape-description">' + BREATHING_SHAPES[0].description + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">PERSONALISED COLOURS</div>' +
-        '<p class="breathing-color-help">Tap a colour swatch to open the picker. The HEX code is shown beside it.</p>' +
+        '<div class="breathing-control-kicker">COLOURS</div>' +
         '<div class="breathing-color-grid">' + breathingColorControl("inhale", "Inhale") + breathingColorControl("exhale", "Exhale") + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">BUILD YOUR RHYTHM</div>' +
+        '<div class="breathing-control-kicker">RHYTHM</div>' +
         '<div class="breathing-timing-grid">' +
           '<label class="breathing-time-field"><span>Inhale</span><select data-breath-setting="inhale" aria-label="Inhale duration">' + optionMarkup(session.inhale, false) + '</select></label>' +
           '<label class="breathing-time-field"><span>Hold after inhale</span><select data-breath-setting="holdIn" aria-label="Hold after inhale duration">' + optionMarkup(session.holdIn, true) + '</select></label>' +
           '<label class="breathing-time-field"><span>Exhale</span><select data-breath-setting="exhale" aria-label="Exhale duration">' + optionMarkup(session.exhale, false) + '</select></label>' +
           '<label class="breathing-time-field"><span>Hold after exhale</span><select data-breath-setting="holdOut" aria-label="Hold after exhale duration">' + optionMarkup(session.holdOut, true) + '</select></label>' +
         '</div>' +
-        '<p class="breathing-no-hold">Choose each phase independently. Set either hold to “No hold” whenever you prefer.</p>' +
-        '<p class="breathing-control-footnote">Your colours and rhythm are yours to change. Keep every phase gentle and comfortable.</p>' +
-        '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3>Choose a breathing pattern</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
-        '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
-        '<details class="breathing-methods-details"><summary>Other breathing methods and what the research says</summary><div class="breathing-method-list">' + BREATHING_METHODS.map(breathingMethodCard).join("") + '</div></details>' +
-        '<p class="breathing-evidence-footnote">This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed.</p>' +
       '</aside>' +
     '</div>' +
+    '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
+      '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3 id="breathing-evidence-title">Breathing patterns</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
+      '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
+      '<details class="breathing-methods-details"><summary>Other breathing methods and what the research says</summary><div class="breathing-method-list">' + BREATHING_METHODS.map(breathingMethodCard).join("") + '</div></details>' +
+      '<p class="breathing-evidence-footnote">This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed.</p>' +
+    '</section>' +
     '<aside class="breathing-comfort-note" role="note"><span class="breathing-comfort-mark">i</span><p><strong>Keep it comfortable.</strong> Let the breath stay natural and unforced. If you feel dizzy, strained, or uncomfortable, stop the exercise and return to your normal breathing.</p></aside>' +
   '</section>';
 }
@@ -342,7 +339,6 @@ function updateControls() {
   const pause = activeRoot.querySelector("#breathing-pause");
   const reset = activeRoot.querySelector("#breathing-reset");
   const announcement = activeRoot.querySelector("#breathing-announcement");
-  const shapeDescription = activeRoot.querySelector("#breathing-shape-description");
   if (phase) phase.textContent = phaseName();
   if (countdown) {
     const remaining = session.running || session.paused
@@ -380,8 +376,6 @@ function updateControls() {
     button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
-  const shape = BREATHING_SHAPES.find(function (item) { return item.id === session.shape; });
-  if (shapeDescription && shape) shapeDescription.textContent = shape.description;
   if (announcement) {
     const stateText = session.paused ? "Practice paused." : !session.running ? "Ready to begin." : session.phase === "inhale" ? "Breathe in." : "Breathe out.";
     announcement.textContent = stateText + " " + session.cycles + " cycles completed.";
