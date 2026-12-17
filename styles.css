@@ -1598,7 +1598,7 @@ a { color: inherit; }
 .breathing-heading h1 { margin: 8px 0 10px; color: #302426; font: 800 clamp(30px,4vw,43px)/1.1 Manrope,sans-serif; letter-spacing: -1.8px; }
 .breathing-heading h1 em { color: var(--red); font-style: normal; }
 .breathing-heading > p { max-width: 700px; margin: 0; color: #7e7375; font-size: 15px; line-height: 1.75; }
-.breathing-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(300px,.85fr); align-items: stretch; gap: 16px; }
+.breathing-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(300px,.85fr); align-items: start; gap: 16px; }
 .breathing-stage-card { min-width: 0; overflow: hidden; border: 1px solid #3c232b; border-radius: 17px; background: #180e13; box-shadow: 0 20px 52px rgba(34,12,18,.14); }
 .breathing-stage-top, .breathing-stage-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 21px; }
 .breathing-stage-top { border-bottom: 1px solid rgba(255,255,255,.075); color: rgba(255,235,237,.58); font: 800 9px Manrope,sans-serif; letter-spacing: 1.4px; }
@@ -1622,7 +1622,6 @@ a { color: inherit; }
 .breathing-control-card { min-width: 0; padding: 22px 21px 18px; border: 1px solid #eae2e0; border-radius: 17px; background: #fff; box-shadow: 0 16px 42px rgba(45,26,29,.055); }
 .breathing-control-kicker { color: #a08f91; font: 800 8px Manrope,sans-serif; letter-spacing: 1.15px; }
 .breathing-control-card h2 { margin: 7px 0 5px; color: #413537; font: 800 20px Manrope,sans-serif; letter-spacing: -.55px; }
-.breathing-control-intro { margin: 0 0 15px; color: #817577; font-size: 11px; line-height: 1.6; }
 .breathing-shape-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
 .breathing-shape-option { display: flex; min-width: 0; min-height: 56px; align-items: center; gap: 9px; padding: 8px 9px; border: 1px solid #eee7e5; border-radius: 10px; background: #fff; color: #65595b; font: 700 10px Manrope,sans-serif; text-align: left; transition: border-color .16s,background .16s,box-shadow .16s; }
 .breathing-shape-option:hover { border-color: #d9b2b2; background: #fffafa; }
@@ -1634,9 +1633,7 @@ a { color: inherit; }
 .shape-preview-liquid_bar i { width: 10px; height: 19px; border: 1px solid #b85b64; border-radius: 6px; background: linear-gradient(to top,#a52739 0 44%,#f0c8ca 45% 100%); }
 .shape-preview-ring i { width: 20px; height: 20px; border: 3px solid #a93e4c; background: transparent; box-shadow: none; }
 .shape-preview-sand_sphere i { width: 18px; height: 18px; border: 1px solid #bb7e62; background: linear-gradient(to bottom,#efc2b1 0 48%,#d28b62 49% 100%); }
-.breathing-shape-description { min-height: 32px; margin-top: 10px; color: #97898b; font-size: 10px; line-height: 1.55; }
 .breathing-control-divider { height: 1px; margin: 15px 0 17px; background: #eee8e6; }
-.breathing-color-help { margin: 8px 0 0; color: #97898b; font-size: 10px; line-height: 1.5; }
 .breathing-color-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 9px; margin-top: 12px; }
 .breathing-color-field { position: relative; display: grid; gap: 7px; min-width: 0; color: #74686a; font-size: 10px; font-weight: 700; }
 .breathing-color-label { display: block; }
@@ -1661,11 +1658,11 @@ a { color: inherit; }
 .breathing-time-field select { width: 100%; min-width: 0; min-height: 39px; padding: 0 10px; border: 1px solid #e9e1df; border-radius: 8px; background: #fdfbfb; color: #4b3f42; font: 700 11px Manrope,sans-serif; }
 .breathing-time-field select:focus-visible, .breathing-shape-option:focus-visible, .breathing-stage-actions button:focus-visible { outline: 2px solid #9f2533; outline-offset: 2px; }
 .breathing-time-field select:disabled { opacity: .56; }
-.breathing-no-hold { margin: 9px 0 0; color: #9b8e90; font-size: 9px; line-height: 1.5; }
-.breathing-evidence-heading { margin: 2px 0 12px; }
+.breathing-evidence-section { margin-top: 18px; padding: 20px; border: 1px solid #eae2e0; border-radius: 17px; background: #fff; box-shadow: 0 16px 42px rgba(45,26,29,.045); }
+.breathing-evidence-heading { margin: 0 0 14px; }
 .breathing-evidence-heading h3 { margin: 6px 0 5px; color: #413537; font: 800 16px Manrope,sans-serif; letter-spacing: -.35px; }
 .breathing-evidence-heading p { margin: 0; color: #817577; font-size: 10px; line-height: 1.55; }
-.breathing-preset-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.breathing-preset-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 12px; }
 .breathing-preset-card { min-width: 0; padding: 12px; border: 1px solid #eee6e4; border-radius: 11px; background: #fff; }
 .breathing-preset-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .breathing-preset-top strong { flex: 0 0 auto; color: #655456; font: 800 9px Manrope,sans-serif; letter-spacing: .35px; }
@@ -1699,7 +1696,6 @@ a { color: inherit; }
 .breathing-pause-button, .breathing-reset-button { border: 1px solid #e9e1df; background: #fff; color: #685a5d; }
 .breathing-pause-button:hover:not(:disabled), .breathing-reset-button:hover:not(:disabled) { border-color: #d7b5b6; background: #fffafa; color: var(--red-dark); }
 .breathing-stage-actions button:disabled { opacity: .45; cursor: not-allowed; }
-.breathing-control-footnote { margin: 12px 0 0; color: #a19597; font-size: 9px; line-height: 1.6; }
 .breathing-comfort-note { display: flex; align-items: flex-start; gap: 11px; margin-top: 15px; padding: 14px 16px; border: 1px solid #eee6e4; border-radius: 11px; background: #fff; }
 .breathing-comfort-mark { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: #f8ebec; color: var(--red-dark); font: 800 11px Manrope,sans-serif; }
 .breathing-comfort-note p { margin: 0; color: #807476; font-size: 11px; line-height: 1.65; }
@@ -1720,6 +1716,7 @@ a { color: inherit; }
   .breathing-stage-actions button { min-height: 42px; }
   .breathing-color-grid { gap: 7px; }
   .breathing-preset-grid { grid-template-columns: 1fr; }
+  .breathing-evidence-section { margin-top: 14px; padding: 16px 14px; }
   .breathing-preset-card { padding: 11px; }
   .breathing-control-card { padding: 18px 14px; }
   .breathing-stage-message { width: 54%; }
