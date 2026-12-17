@@ -1771,3 +1771,8 @@ a { color: inherit; }
   .practice-safety-notice { padding: 14px; }
   .practice-safety-notice p { font-size: 15px; }
 }
+
+
+/* Minimum mobile touch targets for compact navigation and search controls */
+.icon-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+.search-result { min-height: 44px; }

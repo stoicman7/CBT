@@ -185,6 +185,8 @@ assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be i
 assert.ok(appSource.includes("Local storage is not encrypted"), "The privacy dialog must explain that local storage is not encrypted.");
 assert.ok(!indexSource.includes('role="combobox"') && !indexSource.includes('role="listbox"'), "Search should use standard input and button semantics, not a partial ARIA combobox.");
 assert.ok(appSource.includes('data-home-target="start"') && appSource.includes('data-home-target="focused-care"'), "The home page should provide clear starting routes.");
+assert.ok(indexSource.includes('aria-live="polite"'), "Search results should be announced when they update.");
+assert.ok(styleSource.includes(".icon-button { width: 44px; height: 44px;"), "Compact icon controls must meet a 44px minimum touch target.");
 assert.ok(indexSource.includes('data-tab="formulation"'), "The thoughts and beliefs hub must be accessible from the sidebar.");
 assert.ok(appSource.includes("function renderTechniqueLibrary()"), "The technique directory renderer should exist.");
 assert.ok(appSource.includes("TECHNIQUE_GUIDES"), "The method explorer should load detailed guides.");
