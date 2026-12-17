@@ -301,6 +301,11 @@ assert.match(couplesAppSource, /state\.tab === "couples"/, "The app must render 
 assert.match(couplesAppSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
 assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*min-height:\s*0/s, "The sidebar scroll flex child must be allowed to shrink.");
 assert.match(couplesStyleSource, /\.emotion-nav\s*\{[^}]*overflow-y:\s*auto/s, "The sidebar emotion list must remain vertically scrollable.");
+const sidebarRendererSource = couplesAppSource.slice(couplesAppSource.indexOf("function renderSidebar()"), couplesAppSource.indexOf("function renderSearchResults()"));
+assert.ok(sidebarRendererSource.includes('EMOTIONS.filter(e => e.group === group)'), "Every emotion group must render its complete list.");
+assert.ok(!sidebarRendererSource.includes("#global-search"), "Global search must not filter or hide the permanent emotion navigation.");
+assert.ok(!sidebarRendererSource.includes(".filter(e => !q"), "Emotion navigation must not be filtered by a search query.");
+assert.ok(couplesAppSource.includes('$("#global-search").addEventListener("input", () => { renderSearchResults();'), "Typing in global search should update search results without rebuilding the emotion navigation.");
 assert.ok(couplesStyleSource.includes("@media (max-width: 900px), (max-height: 640px)"), "Whole drawer scrolling must activate on narrow or short screens.");
 assert.ok(couplesStyleSource.includes("position: static;") && couplesStyleSource.includes(".practice-dialog-head"), "The practice introduction must scroll away rather than stay sticky.");
 assert.match(couplesAppSource, /data-couple-category/, "Couples skills must be filterable by category.");
@@ -344,10 +349,10 @@ assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navi
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
 assert.match(breathingAppSource, /const breathingNav = event\.target\.closest\("\[data-breathing-nav\]"\)/, "The app must handle the dedicated breathing navigation action.");
 assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest("[data-breathing-nav]")') < breathingAppSource.indexOf('const tab = event.target.closest("[data-tab]")'), "Breathing navigation must be resolved before generic tabs.");
-assert.match(breathingIndexSource, /app\.js\?v=cbt-breathing-layout-20261217/, "App URL must be cache-busted.");
-assert.match(breathingIndexSource, /styles\.css\?v=cbt-breathing-layout-20261217/, "Stylesheet URL must be cache-busted.");
+assert.match(breathingIndexSource, /app\.js\?v=cbt-sidebar-emotions-20261217/, "App URL must be cache-busted.");
+assert.match(breathingIndexSource, /styles\.css\?v=cbt-sidebar-emotions-20261217/, "Stylesheet URL must be cache-busted.");
 
-assert.match(breathingAppSource, /breathing\.js\?v=cbt-breathing-layout-20261217/, "The breathing module must be cache-busted after the science update.");
+assert.match(breathingAppSource, /breathing\.js\?v=cbt-sidebar-emotions-20261217/, "The breathing module must be cache-busted after the science update.");
 const breathingSourceModule = await readFile(new URL("../breathing.js", import.meta.url), "utf8");
 const breathingEvidenceModule = await readFile(new URL("../breathing-evidence.js", import.meta.url), "utf8");
 assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceModule.includes("cuh.nhs.uk"), "The NHS hospital breathing-guidance link must not appear in the breathing workspace.");
