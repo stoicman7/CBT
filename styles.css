@@ -431,7 +431,6 @@ a { color: inherit; }
   .emotion-hero, .model-card, .tool-card, .side-panel, .plan-step { break-inside: avoid; box-shadow: none; }
 }
 
-
 /* Searchable CBT technique directory */
 .library-hero {
   position: relative; overflow: hidden; padding: 34px 38px; border: 1px solid #efe3e2; border-radius: 18px;
@@ -492,7 +491,6 @@ a { color: inherit; }
   .library-note a { white-space: normal; }
 }
 
-
 /* Readability pass: exercise cards, technique instructions, and worksheets.
    Keep the prose at the same base size as the main reading text. */
 .tool-card h3 { font-size: 20px; line-height: 1.35; }
@@ -532,7 +530,6 @@ a { color: inherit; }
   .form-field textarea { font-size: 17px; }
 }
 
-
 /* Interactive exercise readability: match the site's 17px body text. */
 .tool-dialog #dialog-content { font-size: 17px; }
 .tool-dialog .dialog-head .eyebrow { font-size: 13px; letter-spacing: .9px; }
@@ -565,7 +562,6 @@ a { color: inherit; }
   .tool-dialog .form-field,
   .tool-dialog .form-field textarea { font-size: 17px; }
 }
-
 
 /* Product UI refinement — clearer scanning, balanced cards, and structured practice. */
 .workspace-layout .tool-grid {
@@ -890,7 +886,6 @@ a { color: inherit; }
   .search-results { top: 43px; right: 0; width: min(360px, calc(100vw - 26px)); }
 }
 
-
 /* Exercise families and the cognitive-conceptualization hub */
 .sidebar-home.active,
 .sidebar-home[aria-current="page"] { background: var(--red-soft); color: var(--red-dark); font-weight: 700; }
@@ -968,7 +963,6 @@ a { color: inherit; }
   .exercise-family-heading h3 { font-size: 18px; }
 }
 
-
 .tool-card-top { align-items: center; }
 .tool-approach {
   display: inline-block; max-width: 48%; padding: 3px 7px; border-radius: 6px;
@@ -976,7 +970,6 @@ a { color: inherit; }
   font-weight: 700; line-height: 1.35; text-align: right;
 }
 .tool-type { max-width: 42%; }
-
 
 .library-filter-block { display: grid; gap: 7px; min-width: 0; }
 .library-filter-label { color: #908688; font: 700 10px Manrope,sans-serif; letter-spacing: .8px; text-transform: uppercase; }
@@ -990,8 +983,6 @@ a { color: inherit; }
 @media (max-width: 650px) {
   .library-approaches { max-height: 150px; }
 }
-
-
 
 /* Deep method explorer */
 .method-compass { margin: 28px 0 26px; }
@@ -1103,7 +1094,6 @@ a { color: inherit; }
   .thought-capture-timeline li { grid-template-columns: 32px 1fr; gap: 10px; }
   .thought-question-group > summary, .thought-example-card > summary { padding: 13px; }
 }
-
 
 /* Couples workspace */
 .couples-page { width: min(100%, 1180px); margin: 0 auto; padding: 2px 0 44px; }
@@ -1238,7 +1228,6 @@ a { color: inherit; }
   .practice-meta span { font-size: 11px; }
 }
 
-
 /* Couples skill filters and card navigation */
 .couples-filter-bar {
   display: flex;
@@ -1299,7 +1288,6 @@ a { color: inherit; }
   .couples-filter-bar { gap: 6px; padding: 8px; }
   .couples-filter-chip { min-height: 32px; padding: 6px 8px; font-size: 9px; }
 }
-
 
 /* Connected psychological laboratories */
 .lab-hub-section, .home-pattern-section { margin: 34px 0 38px; }
@@ -1442,7 +1430,6 @@ a { color: inherit; }
   .lab-hub-card, .lab-card-progress span, .lab-progress-line span, .lab-stepper-item { transition: none; }
 }
 
-
 /* Live formulation maps beside the guided reflection */
 @media (min-width: 1121px) {
   .lab-workspace-grid {
@@ -1473,7 +1460,6 @@ a { color: inherit; }
   .lab-live-map-panel { padding: 15px 13px; }
   .lab-live-map-nodes { grid-template-columns: 1fr; }
 }
-
 
 /* Neuroscience & emotions: explain shared systems, then link them to practical skills */
 .neuroscience-nav-link .nav-glyph { color: var(--red); }
@@ -1579,7 +1565,6 @@ a { color: inherit; }
   .neuro-exercise-link, .neuro-atlas-item, .neuro-profile-accordion { transition: none; }
 }
 
-
 .home-neuro-teaser {
   display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 25px 0 33px;
   padding: 19px 22px; border: 1px solid #eae2e0; border-radius: 13px; background: #fff;
@@ -1590,7 +1575,6 @@ a { color: inherit; }
 @media (max-width: 650px) {
   .home-neuro-teaser { align-items: flex-start; flex-direction: column; padding: 17px 15px; }
 }
-
 
 /* Guided breathing workspace */
 .breathing-page { max-width: 1220px; margin: 0 auto; padding: 4px 0 34px; }
@@ -1728,7 +1712,6 @@ a { color: inherit; }
   .breathing-shape-option, .breathing-stage-actions button { transition: none; }
 }
 
-
 /* December 2026 usability, privacy and disclosure refinements */
 .home-start-path { margin: 28px 0 38px; }
 .home-start-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
@@ -1769,11 +1752,9 @@ a { color: inherit; }
   .practice-safety-notice p { font-size: 15px; }
 }
 
-
 /* Minimum mobile touch targets for compact navigation and search controls */
 .icon-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 .search-result { min-height: 44px; }
-
 
 /* December 2026 interaction, contrast and responsive refinements */
 .sidebar-home, .emotion-link, .sidebar-link { transition: color .12s ease; }
@@ -1887,7 +1868,6 @@ a { color: inherit; }
   .evidence-guide-content p, .evidence-guide-content ul { font-size: 15px; }
 }
 
-
 /* Focused layout, breathing and local-first tool refinements */
 .emotion-nav {
   flex: 1 1 auto;
@@ -1981,30 +1961,8 @@ a { color: inherit; }
   font-size: 10px;
   line-height: 1.35;
 }
-.attention-training-card {
-  display: grid;
-  grid-template-columns: minmax(0,1.2fr) minmax(160px,.75fr) auto;
-  align-items: center;
-  gap: 16px;
-  margin: 17px 0;
-  padding: 18px 20px;
-  border: 1px solid #e9e2e0;
-  border-radius: 13px;
-  background: #fff;
-}
-.attention-training-card h3 { margin: 4px 0 5px; color: #403638; font: 800 16px Manrope,sans-serif; }
-.attention-training-card p { margin: 0; max-width: 540px; color: #827779; font-size: 11px; line-height: 1.65; }
-.attention-training-visual { display: grid; gap: 5px; min-width: 0; }
-.attention-training-visual span { color: #8b7d7f; font: 700 10px Manrope,sans-serif; }
-.attention-training-visual strong { color: #56494b; font: 800 20px Manrope,sans-serif; font-variant-numeric: tabular-nums; }
-.attention-progress-track { height: 5px; overflow: hidden; border-radius: 9px; background: #f0e9e7; }
-.attention-progress-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: #9b777c; transition: width .2s linear; }
-.attention-training-actions { display: flex; align-items: center; gap: 10px; }
-.attention-training-actions .outline-button { white-space: nowrap; }
 @media (max-width: 950px) {
   .emotion-nav { min-height: 280px; }
-  .attention-training-card { grid-template-columns: 1fr 180px; }
-  .attention-training-actions { grid-column: 1 / -1; }
 }
 @media (max-width: 650px) {
   .topbar { gap: 6px; }
@@ -2017,8 +1975,6 @@ a { color: inherit; }
   .breathing-canvas-wrap { min-height: 230px; }
   .breathing-stage-message { width: 100%; }
   .breathing-stage-message small { font-size: 10px; }
-  .attention-training-card { grid-template-columns: 1fr; padding: 15px; }
-  .attention-training-actions { grid-column: auto; }
 }
 .psych-tools-hub { display: grid; gap: 15px; margin-top: 24px; }
 .psych-tools-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 2px; }
@@ -2200,406 +2156,7 @@ a { color: inherit; }
 
 .calibration-svg { display: block; width: 100%; max-width: 340px; height: auto; overflow: visible; }
 
-.attention-visual-orbit { position: relative; display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 4px; border: 1px solid #d9cccd; border-radius: 50%; transition: transform 1.2s ease, border-color 1.2s ease; }
-.attention-visual-orbit::before { content: ""; width: 15px; height: 15px; border: 1px solid #9d7c81; border-radius: 50%; background: #cbb4b6; transition: width 1.2s ease, height 1.2s ease, background .5s ease; }
-.attention-visual-orbit span { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #6c858b; transform: translate(-50%,-50%); transition: transform 1.2s ease; }
-.attention-visual-orbit[data-stage="expand"] { transform: scale(1.35); border-color: #a88e92; }
-.attention-visual-orbit[data-stage="expand"]::before { width: 31px; height: 31px; background: #eee3e3; }
-.attention-visual-orbit[data-stage="switch"] span { transform: translate(11px,-11px); }
-.attention-visual-orbit[data-stage="complete"] { opacity: .65; }
 .worry-review-action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 9px 0 12px; }
 .worry-review-action-row .worry-window-note { margin: 0; }
 #worry-review-countdown { color: #76686b; font: 700 10px Manrope,sans-serif; font-variant-numeric: tabular-nums; }
 
-
-/* Attention-shifting practice — an immersive, visual-first companion exercise. */
-.attention-training-card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  gap: 22px;
-  overflow: hidden;
-  margin: 22px 0;
-  padding: clamp(20px, 3vw, 30px);
-  border: 1px solid rgba(223, 190, 205, .22);
-  border-radius: 22px;
-  color: #fff7f8;
-  background:
-    radial-gradient(circle at 10% 16%, rgba(164, 83, 117, .26), transparent 38%),
-    radial-gradient(circle at 88% 14%, rgba(104, 104, 157, .22), transparent 34%),
-    linear-gradient(142deg, #21151f 0%, #19141e 57%, #11121b 100%);
-  box-shadow: 0 22px 54px rgba(39, 18, 29, .16);
-}
-.attention-training-card::before {
-  position: absolute;
-  z-index: -1;
-  top: -170px;
-  right: -120px;
-  width: 360px;
-  height: 360px;
-  border: 1px solid rgba(255,255,255,.055);
-  border-radius: 50%;
-  content: "";
-  box-shadow: 0 0 0 34px rgba(255,255,255,.018), 0 0 0 68px rgba(255,255,255,.012);
-  pointer-events: none;
-}
-.attention-training-heading { position: relative; max-width: 760px; }
-.attention-training-kicker {
-  color: #d99ba9;
-  font: 800 9px Manrope, sans-serif;
-  letter-spacing: 1.35px;
-}
-.attention-training-heading h3 {
-  margin: 8px 0 8px;
-  color: #fff8fa;
-  font: 800 clamp(23px, 3vw, 30px)/1.14 Manrope, sans-serif;
-  letter-spacing: -.8px;
-}
-.attention-training-heading p {
-  max-width: 690px;
-  margin: 0;
-  color: rgba(255,239,244,.72);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.attention-training-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(240px, .92fr);
-  align-items: stretch;
-  gap: clamp(16px, 2.4vw, 26px);
-}
-.attention-art-panel {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  min-height: 310px;
-  align-content: center;
-  justify-items: center;
-  gap: 14px;
-  overflow: hidden;
-  padding: 20px 14px 15px;
-  border: 1px solid rgba(255,231,238,.13);
-  border-radius: 17px;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(180,105,139,.16), transparent 49%),
-    linear-gradient(150deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
-}
-.attention-art-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: radial-gradient(rgba(255,239,245,.23) .7px, transparent .7px);
-  background-size: 18px 18px;
-  opacity: .14;
-  content: "";
-  pointer-events: none;
-}
-.attention-visual-orbit {
-  position: relative;
-  display: block;
-  width: clamp(190px, 24vw, 278px);
-  aspect-ratio: 1;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255,235,242,.27);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 31% 25%, rgba(255,255,255,.16), transparent 27%),
-    radial-gradient(circle at 50% 52%, rgba(207,124,153,.26), transparent 54%),
-    radial-gradient(circle at 50% 50%, #382a3b 0%, #292131 62%, #1c1924 100%);
-  box-shadow: 0 24px 65px rgba(4,3,10,.38), inset 0 0 34px rgba(255,255,255,.045);
-  transition: background 1.1s ease, border-color 1.1s ease, box-shadow 1.1s ease;
-}
-.attention-visual-orbit::before,
-.attention-visual-orbit::after {
-  position: absolute;
-  inset: 8%;
-  border: 1px solid rgba(255,242,247,.16);
-  border-radius: 50%;
-  content: "";
-  transition: inset 1.2s ease, opacity 1.2s ease, border-color 1.2s ease;
-}
-.attention-visual-orbit::after {
-  inset: 18%;
-  border-style: dashed;
-  border-color: rgba(255,242,247,.20);
-  opacity: .7;
-}
-.attention-visual-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  border: 1px solid rgba(255,234,242,.32);
-  border-radius: 50%;
-  transform: translate(-50%,-50%) scale(.72);
-  transition: width 1.35s cubic-bezier(.2,.7,.2,1), height 1.35s cubic-bezier(.2,.7,.2,1), transform 1.35s cubic-bezier(.2,.7,.2,1), border-color 1.2s ease, opacity 1.2s ease;
-}
-.attention-visual-ring--outer {
-  width: 84%;
-  height: 84%;
-  box-shadow: 0 0 28px rgba(215,151,177,.08);
-}
-.attention-visual-ring--inner {
-  width: 58%;
-  height: 58%;
-  border-color: rgba(255,239,245,.25);
-}
-.attention-visual-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 27px;
-  height: 27px;
-  border: 1px solid rgba(255,255,255,.7);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff5f7, #e8a7bb 47%, #ad657f 100%);
-  box-shadow: 0 0 18px rgba(239,171,194,.55), 0 0 48px rgba(210,124,160,.28);
-  transform: translate(-50%,-50%);
-  transition: width 1.35s cubic-bezier(.2,.7,.2,1), height 1.35s cubic-bezier(.2,.7,.2,1), top 1.35s ease, left 1.35s ease, box-shadow 1.2s ease;
-}
-.attention-visual-marker {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 9px;
-  height: 9px;
-  border: 2px solid rgba(255,255,255,.95);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 7px rgba(255,231,240,.13), 0 0 18px rgba(255,255,255,.9);
-  transform: translate(-50%,-50%);
-  transition: top 1.2s cubic-bezier(.2,.7,.2,1), left 1.2s cubic-bezier(.2,.7,.2,1), opacity 1s ease;
-}
-.attention-visual-spark {
-  position: absolute;
-  top: 25%;
-  left: 29%;
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255,248,250,.9);
-  box-shadow: 0 0 12px rgba(255,255,255,.75);
-  transition: top 1.2s ease, left 1.2s ease, opacity 1s ease;
-}
-.attention-visual-orbit[data-stage="focus"] .attention-visual-ring {
-  transform: translate(-50%,-50%) scale(.70);
-}
-.attention-visual-orbit[data-stage="focus"] .attention-visual-core {
-  width: 28px;
-  height: 28px;
-}
-.attention-visual-orbit[data-stage="expand"] {
-  border-color: rgba(246,204,219,.46);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(233,166,190,.30), transparent 59%),
-    radial-gradient(circle at 31% 25%, rgba(255,255,255,.16), transparent 27%),
-    linear-gradient(145deg, #443448, #282238 72%, #24202e);
-  box-shadow: 0 24px 65px rgba(4,3,10,.38), 0 0 50px rgba(200,126,158,.14), inset 0 0 42px rgba(255,255,255,.06);
-}
-.attention-visual-orbit[data-stage="expand"]::before { inset: 2%; border-color: rgba(255,238,246,.31); }
-.attention-visual-orbit[data-stage="expand"]::after { inset: 12%; opacity: 1; }
-.attention-visual-orbit[data-stage="expand"] .attention-visual-ring--outer {
-  transform: translate(-50%,-50%) scale(1);
-  border-color: rgba(255,225,238,.62);
-}
-.attention-visual-orbit[data-stage="expand"] .attention-visual-ring--inner {
-  transform: translate(-50%,-50%) scale(1.12);
-  border-color: rgba(255,235,243,.42);
-}
-.attention-visual-orbit[data-stage="expand"] .attention-visual-core {
-  width: 116px;
-  height: 116px;
-  box-shadow: 0 0 35px rgba(239,171,194,.5), 0 0 95px rgba(210,124,160,.25);
-}
-.attention-visual-orbit[data-stage="expand"] .attention-visual-marker { opacity: .45; }
-.attention-visual-orbit[data-stage="switch"] .attention-visual-ring {
-  transform: translate(-50%,-50%) scale(.94);
-  border-color: rgba(255,230,240,.36);
-}
-.attention-visual-orbit[data-stage="switch"] .attention-visual-core {
-  top: 34%;
-  left: 70%;
-  width: 31px;
-  height: 31px;
-}
-.attention-visual-orbit[data-stage="switch"] .attention-visual-marker {
-  top: 34%;
-  left: 70%;
-}
-.attention-visual-orbit[data-stage="switch"] .attention-visual-spark { top: 69%; left: 28%; opacity: .5; }
-.attention-visual-orbit[data-stage="complete"] {
-  border-color: rgba(213,194,224,.44);
-  box-shadow: 0 24px 65px rgba(4,3,10,.38), 0 0 48px rgba(155,157,208,.16), inset 0 0 44px rgba(255,255,255,.06);
-}
-.attention-visual-orbit[data-stage="complete"] .attention-visual-core {
-  width: 46px;
-  height: 46px;
-  background: radial-gradient(circle at 32% 28%, #fff, #c9c4e7 58%, #817fae);
-}
-.attention-art-caption {
-  color: rgba(255,236,243,.62);
-  font: 800 8px Manrope, sans-serif;
-  letter-spacing: 2px;
-}
-.attention-art-caption i { padding: 0 5px; color: #d89bad; font-style: normal; }
-.attention-practice-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  min-width: 0;
-  padding: clamp(4px, 1.4vw, 16px);
-}
-.attention-practice-kicker {
-  color: #d99ba9;
-  font: 800 9px Manrope, sans-serif;
-  letter-spacing: 1.3px;
-}
-#attention-stage-label {
-  display: block;
-  margin-top: 10px;
-  color: #fff7f8;
-  font: 800 clamp(18px, 2vw, 23px)/1.25 Manrope, sans-serif;
-}
-.attention-countdown-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  margin: 15px 0 8px;
-}
-#attention-countdown {
-  color: #fff;
-  font: 800 clamp(35px, 4vw, 47px)/1 Manrope, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -1.8px;
-}
-.attention-countdown-wrap > span {
-  color: rgba(255,236,242,.48);
-  font-size: 11px;
-}
-#attention-stage-guidance {
-  min-height: 67px;
-  max-width: 340px;
-  margin: 0 0 17px;
-  color: rgba(255,239,244,.73);
-  font-size: 12px;
-  line-height: 1.7;
-}
-.attention-progress-track {
-  width: 100%;
-  height: 6px;
-  overflow: hidden;
-  margin: 0 0 20px;
-  border-radius: 99px;
-  background: rgba(255,255,255,.12);
-}
-.attention-progress-track i {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #d48ba2, #f0c3d0);
-  box-shadow: 0 0 12px rgba(233,170,192,.45);
-  transition: width .25s linear;
-}
-.attention-training-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-}
-.attention-training-actions button {
-  min-height: 43px;
-  border-radius: 9px;
-  font: 700 11px Manrope, sans-serif;
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.attention-start-button {
-  padding: 0 18px;
-  border: 1px solid #f1c5d2;
-  background: linear-gradient(135deg, #f0c0cf, #d58ca4);
-  color: #2b1822;
-  box-shadow: 0 7px 20px rgba(210,128,157,.18);
-}
-.attention-start-button:hover { transform: translateY(-1px); background: linear-gradient(135deg, #f6d4df, #dfa1b5); }
-.attention-reset-button {
-  padding: 0 14px;
-  border: 1px solid rgba(255,239,244,.22);
-  background: rgba(255,255,255,.045);
-  color: rgba(255,241,245,.83);
-}
-.attention-reset-button:hover { border-color: rgba(255,239,244,.45); background: rgba(255,255,255,.09); }
-.attention-training-actions button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-.attention-stage-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.attention-stage-step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 3px 9px;
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid rgba(255,238,244,.12);
-  border-radius: 11px;
-  background: rgba(255,255,255,.035);
-  transition: border-color .35s ease, background .35s ease, opacity .35s ease;
-}
-.attention-stage-step b {
-  grid-row: span 2;
-  color: rgba(255,229,238,.48);
-  font: 800 10px Manrope, sans-serif;
-}
-.attention-stage-step span {
-  color: rgba(255,246,249,.82);
-  font: 700 11px Manrope, sans-serif;
-}
-.attention-stage-step small {
-  color: rgba(255,233,240,.45);
-  font-size: 9px;
-}
-.attention-stage-step.is-current {
-  border-color: rgba(227,164,185,.58);
-  background: rgba(197,117,149,.13);
-  box-shadow: inset 0 0 0 1px rgba(227,164,185,.08);
-}
-.attention-stage-step.is-current b,
-.attention-stage-step.is-current small { color: #e8adbf; }
-.attention-stage-step.is-complete { opacity: .64; }
-.attention-stage-step.is-complete b { color: #c7a1b0; }
-@media (max-width: 760px) {
-  .attention-training-layout { grid-template-columns: 1fr; }
-  .attention-art-panel { min-height: 280px; }
-  .attention-visual-orbit { width: clamp(198px, 58vw, 250px); }
-  .attention-practice-panel { padding: 4px 2px 6px; }
-  #attention-stage-guidance { min-height: 0; }
-}
-@media (max-width: 430px) {
-  .attention-training-card { gap: 17px; padding: 17px 14px; border-radius: 17px; }
-  .attention-training-heading p { font-size: 12px; }
-  .attention-art-panel { min-height: 248px; }
-  .attention-visual-orbit { width: min(66vw, 226px); }
-  .attention-stage-steps { gap: 6px; }
-  .attention-stage-step { grid-template-columns: 1fr; gap: 3px; padding: 10px 8px; }
-  .attention-stage-step b { grid-row: auto; }
-  .attention-stage-step span { font-size: 10px; }
-  .attention-stage-step small { font-size: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .attention-visual-orbit,
-  .attention-visual-orbit *,
-  .attention-stage-step,
-  .attention-progress-track i,
-  .attention-training-actions button { transition: none !important; }
-}
