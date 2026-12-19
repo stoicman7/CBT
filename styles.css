@@ -1846,3 +1846,54 @@ a { color: inherit; }
   .breathing-shape-options > :nth-child(5) { width: 100%; }
   .library-toolbar { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Evidence and safety guide — rendered inside the shared accessible dialog. */
+.home-disclaimer button {
+  border: 0; padding: 0; background: transparent; color: #9c5e51;
+  font: inherit; font-size: 11px; font-weight: 700; text-align: left; cursor: pointer;
+}
+.home-disclaimer button:hover { text-decoration: underline; }
+.review-link {
+  border: 0; padding: 0; background: transparent; font: inherit;
+  text-align: left; cursor: pointer;
+}
+.review-link:hover { text-decoration: underline; }
+.evidence-guide { color: #5c5254; font-size: 16px; line-height: 1.7; }
+.evidence-guide-head {
+  position: sticky; top: -1px; z-index: 5; padding-top: 2px;
+  background: rgba(255,255,255,.98); backdrop-filter: blur(8px);
+}
+.evidence-guide-head h2 { font-size: 25px; line-height: 1.25; }
+.evidence-guide-head p { max-width: 650px; }
+.evidence-guide-content { display: grid; gap: 19px; padding: 4px 0 8px; }
+.evidence-guide-content section {
+  padding: 0 0 17px; border-bottom: 1px solid #eee7e5;
+}
+.evidence-guide-content section:last-child { border-bottom: 0; }
+.evidence-guide-content h3 {
+  margin: 0 0 9px; color: #403638;
+  font: 800 18px/1.35 Manrope,sans-serif; letter-spacing: -.2px;
+}
+.evidence-guide-content p {
+  margin: 0 0 11px; color: #655b5d; font-size: 16px; line-height: 1.75;
+}
+.evidence-guide-content p:last-child { margin-bottom: 0; }
+.evidence-guide-content ul {
+  display: grid; gap: 8px; margin: 0 0 12px; padding-left: 23px;
+  color: #655b5d; font-size: 15px; line-height: 1.7;
+}
+.evidence-guide-content li::marker { color: var(--red); }
+.evidence-guide-content strong { color: #473d3f; }
+.evidence-guide-content a {
+  color: #8e303a; text-decoration: underline; text-decoration-color: #dec2c4;
+  text-underline-offset: 3px;
+}
+.evidence-guide-content a:hover { color: var(--red); text-decoration-color: currentColor; }
+.evidence-guide-content .evidence-guide-links { margin-bottom: 13px; }
+@media (max-width: 650px) {
+  .evidence-guide-head { gap: 10px; }
+  .evidence-guide-head h2 { font-size: 22px; }
+  .evidence-guide-content { gap: 16px; }
+  .evidence-guide-content h3 { font-size: 17px; }
+  .evidence-guide-content p, .evidence-guide-content ul { font-size: 15px; }
+}

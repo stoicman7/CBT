@@ -298,7 +298,7 @@ function overview(e) {
     <div class="plan-preview"><div class="progress-track"><span style="width:${done*25}%"></span></div>${e.plan.slice(0,2).map((p,i) => `<div class="plan-preview-item"><span class="plan-step-number">0${i+1}</span><div><strong>${esc(p.title)}</strong><p>${esc(p.detail)}</p></div></div>`).join("")}<button class="plan-link" type="button" data-tab="plan">Open the full plan →</button></div>
   </div><aside class="workspace-aside">
     <article class="side-panel focus-panel"><div class="panel-kicker">YOUR FOCUS</div><h3>What to practice</h3><ul class="focus-list">${e.focus.map(x => `<li><span class="focus-check">✓</span>${esc(x)}</li>`).join("")}</ul><div class="panel-divider"></div><p class="small-note">Choose one skill at a time. Repetition and reflection are more useful than doing everything at once.</p></article>
-    <article class="side-panel evidence-panel"><div class="panel-kicker">EVIDENCE SNAPSHOT</div><div class="evidence-score evidence-word">${esc(e.evidence.level.toUpperCase())}<span>/ EVIDENCE</span></div><p>${esc(e.evidence.note)}</p><div class="evidence-links">${links(e.tools.flatMap(t => t.sources))}</div><a class="review-link" href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence labels & safety ↗</a></article>
+    <article class="side-panel evidence-panel"><div class="panel-kicker">EVIDENCE SNAPSHOT</div><div class="evidence-score evidence-word">${esc(e.evidence.level.toUpperCase())}<span>/ EVIDENCE</span></div><p>${esc(e.evidence.note)}</p><div class="evidence-links">${links(e.tools.flatMap(t => t.sources))}</div><button class="review-link" type="button" data-action="evidence-safety">Evidence labels & safety</button></article>
     <article class="caution-panel"><span class="caution-icon">!</span><div><strong>Important boundaries</strong><p>${esc(e.caution)}</p></div></article>
   </aside></div>`;
 }
@@ -334,7 +334,7 @@ function homePage() {
   ${renderHomePatternTools()}
   <section class="home-neuro-teaser"><div><div class="eyebrow muted">BRAIN, BODY & EMOTION</div><h2>Explore the neuroscience behind emotional patterns.</h2><p>Understand the interacting systems involved in each workspace—and practice skills that support more flexible responses.</p></div><button type="button" class="outline-button" data-tab="neuroscience">Explore neuroscience ↗</button></section>
   ${groups.map(([group,items], index) => `<section class="home-section ${group === "Focused care" ? "focus-section" : ""}" data-home-section="${group === "Emotions" ? "emotions" : group === "Patterns" ? "patterns" : "focused-care"}"><div class="home-section-heading"><div><div class="eyebrow muted">${index === 0 ? "START WITH WHAT YOU FEEL" : index === 1 ? "RECURRING THINKING PATTERNS" : "SPECIALISED PATTERNS"}</div><h2>${group === "Emotions" ? "Choose an emotion" : group === "Patterns" ? "Work with a pattern" : "Condition-focused spaces"}</h2><p>${group === "Focused care" ? "Disorder-specific methods with stronger clinical boundaries." : "Explore explanations, practical tools, and a structured plan."}</p></div><span>0${index+1} / ${group.toUpperCase()}</span></div><div class="${group === "Focused care" ? "focus-card-grid" : "emotion-card-grid"}">${items.map(e => group === "Focused care" ? `<button type="button" class="focus-card" data-emotion="${e.id}"><span class="focus-card-code">${e.initials}</span><strong>${esc(e.name)}</strong><small>${esc(e.evidence.label)}</small><span class="card-arrow">↗</span></button>` : `<button type="button" class="emotion-card" data-emotion="${e.id}"><span class="emotion-card-initial">${e.initials}</span><span class="emotion-card-copy"><strong>${esc(e.name)}</strong><small>${esc(e.subtitle)}</small></span><span class="emotion-card-arrow">↗</span></button>`).join("")}</div></section>`).join("")}
-  <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalized care. Some methods on this site are intended to be used with a trained practitioner.</p><a href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety guide ↗</a></div></section>`;
+  <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalized care. Some methods on this site are intended to be used with a trained practitioner.</p><button type="button" data-action="evidence-safety">Evidence & safety guide</button></div></section>`;
 }
 
 function getLabDraft(id) {
@@ -617,6 +617,17 @@ function openCheckin() {
   const range = $("#mood-range", dialog);
   range?.addEventListener("input", () => { $("#mood-output", dialog).textContent = range.value + " / 10"; });
 }
+function openEvidenceSafety() {
+  const template = $("#evidence-safety-template");
+  if (!template || !template.content) {
+    toast("The evidence and safety guide could not be opened.");
+    return;
+  }
+  $("#sidebar")?.classList.remove("sidebar-open");
+  $("#sidebar-scrim")?.classList.remove("visible");
+  dialogContent.replaceChildren(template.content.cloneNode(true));
+  showDialogWithFocus();
+}
 function openPrivacy() {
   dialogContent.innerHTML = '<div class="dialog-head"><div><div class="eyebrow muted">DATA & PRIVACY</div><h2 id="dialog-title">Your notes are stored locally, not encrypted.</h2><p>This application has no account system, server-side journal, or analytics. Your reflections are not uploaded by the application.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close">×</button></div><div class="privacy-details"><div><strong>Where your data is stored</strong><p>Saved exercises, unfinished drafts, check-ins, and plan progress are kept in this browser\'s local storage on this device.</p></div><div><strong>Local storage is not encrypted</strong><p>Anyone who can access the same browser profile or device may be able to read your entries. Use a personal device rather than a shared or monitored device, and do not save details that could put you at risk.</p></div><div><strong>Exports are not encrypted either</strong><p>JSON exports contain your reflections and drafts in readable form. Keep exported files somewhere private and delete copies you no longer need.</p></div><div><strong>External requests</strong><p>The page may request font files from Google Fonts. Journal content and worksheet responses are not included in those font requests.</p></div><div><strong>Your controls</strong><p>Export your data from My notes, resume unfinished reflections there, or clear local data at any time. Private browsing, clearing site data, or switching devices may remove or hide saved entries.</p></div></div><div class="dialog-actions"><button type="button" class="primary-button" data-action="close-dialog">Understood</button></div>';
   showDialogWithFocus();
@@ -655,6 +666,7 @@ function exportData() {
 }
 function action(name) {
   if (name === "checkin") openCheckin();
+  if (name === "evidence-safety") openEvidenceSafety();
   if (name === "privacy") openPrivacy();
   if (name === "export") exportData();
   if (name === "close-dialog") dialog.close();

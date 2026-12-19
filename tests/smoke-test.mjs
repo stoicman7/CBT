@@ -437,6 +437,7 @@ assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourc
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
+const indexSource = await readSource("index.html");
 const breathingEvidenceAudit = await readSource("docs/BREATHING_EVIDENCE_REVIEW.md");
 assert.match(breathingEvidenceAudit, /4:6-versus-5:5/);
 assert.match(breathingEvidenceAudit, /p=0\.07/);
@@ -447,7 +448,11 @@ for (const internalPhrase of ["Product decision", "Implementation audit", "Remai
 }
 assert.match(publicGuide, /What the evidence labels mean/);
 assert.match(publicGuide, /When to seek professional support/);
-assert.ok(appSource.includes("Evidence & safety guide ↗"), "The public-facing review link must use a reader-friendly label.");
+assert.ok(appSource.includes("function openEvidenceSafety()") && appSource.includes('name === "evidence-safety"'), "The Evidence & Safety action must open the in-app guide dialog.");
+assert.ok(indexSource.includes('<template id="evidence-safety-template">'), "The complete evidence and safety guide must be available in the page without a GitHub redirect.");
+assert.ok((indexSource.match(/data-action="evidence-safety"/g) || []).length >= 2, "Both the sidebar and footer must open the in-app guide.");
+assert.ok(indexSource.includes("Trusted further reading") && indexSource.includes("When to seek professional support"), "The in-app guide must include its key safety and reference sections.");
+assert.ok(!indexSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md") && !appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The public Evidence & Safety controls must not redirect users to GitHub.");
 assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
 
 const breathingMarkup = renderBreathingPage();
@@ -484,5 +489,5 @@ assert.match(breathingMarkup, /No hold/, "Both hold phases must offer a no-hold 
 assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing page must include a comfort and stop instruction.");
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 
-assert.ok(appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "Public guide links must use a rendered GitHub destination.");
+assert.ok(!appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The in-app guide must not contain a GitHub navigation link.");
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");
