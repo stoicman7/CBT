@@ -1,4 +1,4 @@
-export function renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULATION_TOOLS, THOUGHT_SPOTTING_GUIDE, groupExercises, EXERCISE_FAMILY_NOTES, renderLabHubCards, esc, links }) {
+export function renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULATION_TOOLS, THOUGHT_SPOTTING_GUIDE, groupExercises, EXERCISE_FAMILY_NOTES, renderLabHubCards, renderLaboratoryWorkspace, toolCard, esc, links }) {
   if (state.activeLab) return renderLaboratoryWorkspace();
   const levels = FORMULATION_SECTIONS.find(x => x.id === "levels");
   const g = THOUGHT_SPOTTING_GUIDE;
@@ -6,6 +6,7 @@ export function renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULAT
   return '<section class="formulation-hero thought-guide-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>COGNITIVE CONCEPTUALIZATION / PRACTICAL FIELD GUIDE</div><h1>Thoughts, beliefs & schemas<span class="title-period">.</span></h1><p>A practical system for noticing the cognition behind an emotional shift, separating it from feelings and facts, exploring its meaning, and deciding when a deeper belief formulation is actually useful.</p><div class="formulation-hero-metrics"><span><strong>' + FORMULATION_TOOLS.length + '</strong> guided tools</span><span><strong>' + g.protocol.length + '</strong> capture stages</span><span><strong>' + g.workedExamples.length + '</strong> worked examples</span></div></section>' +
   '<div class="formulation-notice"><strong>Start with a specific episode—not a diagnosis or a search for a hidden belief.</strong><p>Automatic thoughts may be words, images, predictions, memories or meanings. They are hypotheses about how a situation was appraised. A blank answer is acceptable. The goal is accurate observation and useful choice, not finding something negative in every feeling.</p></div>' +
   renderLabHubCards() +
+  '<section class="formulation-tool-shortcut"><div><strong>Review a prediction against what happened</strong><p>Open the personal Predicted vs. actual ledger and compare expectations with later outcomes.</p></div><button type="button" class="outline-button compact" data-journal-anchor="prediction-ledger-card">Open prediction ledger ↗</button></section>' +
   '<section class="thought-recognition-section"><div class="section-heading"><div><div class="eyebrow muted">01 / NOTICE THE CUE</div><h2>Where automatic thoughts show up</h2><p>Look for a shift in the response. The cue helps you locate the moment; it does not prove which thought occurred.</p></div><span class="section-index">RECOGNITION</span></div><div class="thought-cue-grid">' +
   g.recognitionCues.map((x,i)=>'<article class="thought-cue-card"><span class="cue-number">'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.detail)+'</p></article>').join("") +
   '</div></section>' +
@@ -41,7 +42,7 @@ export function renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULAT
   '<section class="formulation-tools"><div class="section-heading"><div><div class="eyebrow muted">11 / Practice AND APPLY</div><h2>Tools for each stage</h2><p>Choose a tool that matches the question. You do not need to complete every worksheet.</p></div><span class="family-count">'+FORMULATION_TOOLS.length+' TOOLS</span></div>' +
   families.map(([family,tools])=>'<section class="exercise-family"><header class="exercise-family-heading"><div><span class="eyebrow muted">METHOD FAMILY</span><h3>'+esc(family)+'</h3><p>'+esc(EXERCISE_FAMILY_NOTES[family])+'</p></div><span class="family-count">'+tools.length+' TOOLS</span></header><div class="tool-grid">'+tools.map((tool,index)=>toolCard(tool,index,family)).join("")+'</div></section>').join("") +
   '</section>' +
-  '<section class="formulation-boundary"><strong>Clinical boundaries and quality checks</strong><ul>'+g.clinicalBoundaries.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><div class="technique-sources">'+links(g.sources)+'</div><a href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety guide ↗</a></section>';
+  '<section class="formulation-boundary"><strong>Clinical boundaries and quality checks</strong><ul>'+g.clinicalBoundaries.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><div class="technique-sources">'+links(g.sources)+'</div><button type="button" class="review-link" data-action="evidence-safety">Evidence & safety guide</button></section>';
 }
 
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { esc, normalizeCoupleCategory } from "../helpers.js";
-import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS } from "../state.js";
+import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
 
@@ -16,6 +16,9 @@ import { EMOTIONS, SOURCES, WORKSHEETS } from "../data.js";
 import { CORE_TECHNIQUES } from "../technique-library.js";
 import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "../formulation.js";
 import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "../psychological-labs.js";
+import { calculateCalibration, pearsonCorrelation, calculateSymptomNetwork, calculateDistancingDelta, routePBT, PBT_PROCESS_METHODS } from "../modules/psychological-metrics.js";
+import { renderPsychologicalTools, renderPbtRecommendations } from "../views/psychological-tools.js";
+import { renderFormulationHubView } from "../views/formulation.js";
 import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "../neuroscience.js";
 import { TECHNIQUE_GUIDES, getTechniqueGuide } from "../technique-guides.js";
 import { THOUGHT_SPOTTING_GUIDE } from "../automatic-thought-guide.js";
@@ -53,6 +56,12 @@ const sanitised = readState({
     checkins: [...Array.from({ length: 370 }, (_, index) => validCheckin(index)), { createdAt: "bad", level: "NaN" }],
     drafts: { "anger:tool": { emotionId: "anger", toolId: "tool", toolTitle: "Safe draft", values: manyDraftValues, updatedAt: "2026-12-19" }, "invalid key": { values: { note: "discard" } } },
     coupleCategory: "Positive connection",
+    calmSetup: { presetId: "invalid", groundingCues: ["first", "second", "third", "fourth", 5], valuesAnchor: "v".repeat(300), delayMinutes: 99 },
+    predictionTrials: [...Array.from({ length: 205 }, (_, index) => ({ id: "trial-" + index, createdAt: "2026-12-19", situation: "situation", fearedOutcome: "outcome", predictedProbability: 80, expectedSeverity: 7, actualOutcome: "invalid", actualSeverity: 99, takeaway: "t".repeat(1300) })), null],
+    worryItems: [...Array.from({ length: 105 }, (_, index) => ({ id: "worry-" + index, text: "worry " + index, createdAt: "2026-12-19", reviewed: false })), { id: "bad", text: 42 }],
+    worryReviewTime: "99:99",
+    distancingSessions: Array.from({ length: 105 }, (_, index) => ({ id: "distance-" + index, createdAt: "2026-12-19", now: 20, friend: -2, future10d: 4, future10m: 7, future10y: 8 })),
+    sessionBriefNotes: "n".repeat(12000),
     labDrafts: { "cognitive-formulation": { values: { [firstLabField]: "accepted", unknownField: "discarded" }, step: 999, completed: false } }
   }) }, emotions: EMOTIONS, labs: PSYCHOLOGICAL_LABS
 });
@@ -66,6 +75,22 @@ assert.equal(sanitised.drafts["anger:tool"].values.field_0.length, 12000);
 assert.equal(sanitised.coupleCategory, "Positive Connection");
 assert.equal(sanitised.labDrafts["cognitive-formulation"].values.unknownField, undefined);
 assert.equal(sanitised.labDrafts["cognitive-formulation"].step, firstLab.steps.length - 1);
+assert.equal(sanitised.calmSetup.presetId, "longer-exhale");
+assert.equal(sanitised.calmSetup.groundingCues.length, 3);
+assert.equal(sanitised.calmSetup.valuesAnchor.length, 240);
+assert.equal(sanitised.calmSetup.delayMinutes, 5);
+assert.equal(sanitised.predictionTrials.length, MAX_PREDICTION_TRIALS);
+assert.equal(sanitised.predictionTrials[0].actualOutcome, null);
+assert.equal(sanitised.predictionTrials[0].actualSeverity, 10);
+assert.equal(sanitised.predictionTrials[0].takeaway.length, 1200);
+assert.equal(sanitised.worryItems.length, MAX_WORRY_ITEMS);
+assert.equal(sanitised.worryReviewTime, "18:00");
+assert.equal(sanitised.distancingSessions.length, MAX_DISTANCING_SESSIONS);
+assert.equal(sanitised.distancingSessions[0].now, 10);
+assert.equal(sanitised.distancingSessions[0].friend, 0);
+assert.equal(sanitised.sessionBriefNotes.length, 10000);
+assert.deepEqual(readState({ storage: { getItem: () => JSON.stringify({ entries: [], checkins: [] }) }, emotions: EMOTIONS, labs: PSYCHOLOGICAL_LABS }).predictionTrials, []);
+
 const journalMarkupWithLabDraft = renderJournalPage({
   state: {
     entries: [],
@@ -90,6 +115,8 @@ assert.match(journalMarkupWithLabDraft, /<strong>1<\/strong><span>Unfinished dra
 const freshState = cloneDefaults();
 let storedJSON = "";
 assert.equal(saveState(freshState, { storage: { setItem: (_key, value) => { storedJSON = value; } } }), true);
+const exportedState = JSON.parse(storedJSON);
+for (const key of ["calmSetup", "predictionTrials", "worryItems", "worryReviewTime", "distancingSessions", "sessionBriefNotes"]) assert.ok(Object.hasOwn(exportedState, key), "State save/export must preserve new key: " + key);
 assert.equal(JSON.parse(storedJSON).tab, "home");
 let storageFailureReported = false;
 assert.equal(saveState(freshState, { storage: { setItem: () => { throw new Error("quota"); } }, onError: () => { storageFailureReported = true; } }), false);
@@ -104,14 +131,22 @@ resetCandidate.entries.push(validEntry(2));
 resetCandidate.drafts.example = { values: { note: "new" } };
 assert.deepEqual(cloneDefaults().entries, [], "Post-reset edits must not contaminate default entries.");
 assert.deepEqual(cloneDefaults().drafts, {}, "Post-reset edits must not contaminate default drafts.");
+resetCandidate.calmSetup.groundingCues.push("should not leak");
+resetCandidate.worryItems.push({ id: "only-in-reset", text: "private" });
+resetCandidate.distancingSessions.push({ id: "only-in-reset", createdAt: "2026-12-19" });
+resetCandidate.predictionTrials.push({ id: "only-in-reset", createdAt: "2026-12-19", situation: "x", fearedOutcome: "y", predictedProbability: 50, expectedSeverity: 5 });
+assert.deepEqual(cloneDefaults().calmSetup.groundingCues, [], "Calm-state setup must be independently cloned.");
+assert.deepEqual(cloneDefaults().predictionTrials, [], "Prediction records must be independently cloned.");
+assert.deepEqual(cloneDefaults().worryItems, [], "Worry items must be independently cloned.");
+assert.deepEqual(cloneDefaults().distancingSessions, [], "Distancing records must be independently cloned.");
 assert.deepEqual(readState({ storage: { getItem: () => "not-json" }, emotions: EMOTIONS, labs: PSYCHOLOGICAL_LABS }).entries, [], "Malformed saved JSON must reset safely.");
 assert.ok(EMOTIONS.length >= 26, "The library should contain a broad set of emotion spaces.");
 const ids = EMOTIONS.map(item => item.id);
 assert.equal(new Set(ids).size, ids.length, "Emotion IDs must be unique.");
 
 
-assert.equal(PSYCHOLOGICAL_LABS.length, 3, "The product should expose three connected psychological laboratories.");
-assert.equal(new Set(LABORATORY_IDS).size, 3, "Laboratory IDs must be unique.");
+assert.equal(PSYCHOLOGICAL_LABS.length, 4, "The product should expose four connected psychological laboratories.");
+assert.equal(new Set(LABORATORY_IDS).size, 4, "Laboratory IDs must be unique.");
 for (const lab of PSYCHOLOGICAL_LABS) {
   assert.ok(lab.title && lab.shortTitle && lab.description && lab.purpose && lab.safety, "Laboratory needs purpose, description, and safety boundaries: " + lab.id);
   assert.ok(lab.steps.length >= 6, "Each laboratory should offer a meaningful guided sequence: " + lab.id);
@@ -132,6 +167,89 @@ for (const lab of PSYCHOLOGICAL_LABS) {
 assert.ok(getLaboratory("cognitive-formulation").steps.some(step => step.fields.some(field => field.id === "tentativeCycle")), "Cognitive formulation must map a possible maintenance cycle.");
 assert.ok(getLaboratory("thought-restructuring").steps.some(step => step.fields.some(field => field.id === "balancedAlternative")), "Thought restructuring must include a credible balanced alternative.");
 assert.ok(getLaboratory("core-beliefs").steps.some(step => step.fields.some(field => field.id === "exceptionsAndContext")), "Belief exploration must examine exceptions and context.");
+assert.ok(getLaboratory("belief-mismatch").steps.some(step => step.fields.some(field => field.id === "counterMemory1")) && getLaboratory("belief-mismatch").steps.some(step => step.fields.some(field => field.id === "certaintyAfter")), "Mismatch lab must juxtapose lived evidence and re-rate certainty.");
+
+const calibration = calculateCalibration([
+  { predictedProbability: 80, actualOutcome: "no" },
+  { predictedProbability: 20, actualOutcome: "yes" },
+  { predictedProbability: 50, actualOutcome: "partial" }
+]);
+assert.equal(calibration.resolvedCount, 3);
+assert.equal(calibration.predictedRate, 0.5);
+assert.equal(calibration.actualRate, 0.5);
+assert.equal(calibration.biasIndex, 0);
+assert.ok(Math.abs(calibration.brierScore - (1.28 / 3)) < 1e-10);
+assert.equal(calculateCalibration([{ predictedProbability: 80, actualOutcome: "no" }, { predictedProbability: 10, actualOutcome: "yes" }]).brierScore, null, "Brier-style score should not show before three resolved trials.");
+assert.ok(calculateCalibration([{ predictedProbability: 95, actualOutcome: "no" }]).biasIndex > 0, "Positive CBI should indicate overprediction.");
+assert.equal(pearsonCorrelation([1, 2], [2, 4]), null, "Small samples should not return a correlation.");
+assert.equal(pearsonCorrelation([1, 1, 1, 1], [2, 4, 3, 8]), null, "Zero-variance input should not return a correlation.");
+assert.equal(pearsonCorrelation([1, 2, 3, 4], [2, 4, 6, 8]), 1);
+const smallNetwork = calculateSymptomNetwork(
+  ["2026-01-01", "2026-01-02", "2026-01-03"].map((day, index) => ({ createdAt: day + "T12:00:00.000Z", level: index + 1 })),
+  [], EMOTION_INDEX
+);
+assert.equal(smallNetwork.ready, false);
+const recoveredCorrupt = readState({ storage: { getItem: () => "{invalid" }, emotions: EMOTIONS, labs: PSYCHOLOGICAL_LABS });
+assert.deepEqual(recoveredCorrupt.predictionTrials, []);
+assert.deepEqual(recoveredCorrupt.worryItems, []);
+assert.deepEqual(recoveredCorrupt.distancingSessions, []);
+const network = calculateSymptomNetwork(
+  ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05"].map((day, index) => ({ createdAt: day + "T12:00:00.000Z", level: index + 1 })),
+  [
+    { createdAt: "2026-01-01T12:00:00.000Z", emotionId: "anger" },
+    { createdAt: "2026-01-03T12:00:00.000Z", emotionId: "anger" },
+    { createdAt: "2026-01-04T12:00:00.000Z", emotionId: "anger" }
+  ], EMOTION_INDEX
+);
+assert.equal(network.ready, true);
+assert.ok(network.nodes.length >= 2);
+assert.ok(Array.isArray(network.sameDayEdges) && Array.isArray(network.lag1Edges), "Network output must include same-day and lag-1 associations.");
+const distancing = calculateDistancingDelta({ now: 8, friend: 5, future10d: 6, future10m: 4, future10y: 3 });
+assert.deepEqual(distancing.deltas, { friend: 3, future10d: 2, future10m: 4, future10y: 5 });
+assert.equal(distancing.averageDelta, 3.5);
+const libraryIds = new Set(CORE_TECHNIQUES.map(item => item.id));
+for (const ids of Object.values(PBT_PROCESS_METHODS)) for (const id of ids) assert.ok(libraryIds.has(id), "PBT router ID must exist in the technique library: " + id);
+const routed = routePBT({ "old-core-rule": "yes" });
+assert.equal(routed.process, "old-core-rule");
+assert.equal(routed.methodIds.length, 3);
+assert.ok(routed.methodIds.every(id => libraryIds.has(id)));
+assert.equal(routePBT({}).methodIds.length, 0);
+const defaultPsychState = cloneDefaults();
+defaultPsychState.predictionTrials = [
+  { id: "p1", createdAt: "2026-01-01", situation: "A", fearedOutcome: "B", predictedProbability: 80, expectedSeverity: 5, actualOutcome: "no", actualSeverity: 0, takeaway: "", resolvedAt: "2026-01-02" },
+  { id: "p2", createdAt: "2026-01-03", situation: "C", fearedOutcome: "D", predictedProbability: 20, expectedSeverity: 6, actualOutcome: "yes", actualSeverity: 4, takeaway: "", resolvedAt: "2026-01-04" },
+  { id: "p3", createdAt: "2026-01-05", situation: "E", fearedOutcome: "F", predictedProbability: 50, expectedSeverity: 3, actualOutcome: "partial", actualSeverity: 2, takeaway: "", resolvedAt: "2026-01-06" }
+];
+const psychologicalMarkup = renderPsychologicalTools({
+  state: defaultPsychState,
+  esc,
+  formatDate: value => String(value),
+  calculateCalibration,
+  calculateSymptomNetwork,
+  EMOTION_INDEX
+});
+for (const label of ["Calm-state setup", "Predicted vs. actual", "Personal pattern map", "Choose a process to work with", "Worry-postponement box", "Perspective and time-distance practice", "Prepare a session brief"]) assert.ok(psychologicalMarkup.includes(label), "Journal psychological tools missing: " + label);
+assert.ok(psychologicalMarkup.includes("Quick reset") === false, "Quick reset should stay in the compact overlay, not expand the journal.");
+assert.ok(psychologicalMarkup.includes('<svg class="calibration-svg"') && psychologicalMarkup.includes("Catastrophizing Bias Index (CBI)") && psychologicalMarkup.includes("Brier-style score"), "Calibration metrics must be visible and labelled.");
+const activeFormulationMarkup = renderFormulationHubView({
+  state: { activeLab: "cognitive-formulation" },
+  renderLaboratoryWorkspace: () => '<div id="formulation-workspace-rendered">Loaded formulation</div>'
+});
+assert.ok(activeFormulationMarkup.includes('id="formulation-workspace-rendered"'), "The formulation sub-view must call its renderer and replace the stale workspace.");
+const idleFormulationMarkup = renderFormulationHubView({
+  state: { activeLab: null },
+  FORMULATION_SECTIONS,
+  FORMULATION_TOOLS,
+  THOUGHT_SPOTTING_GUIDE,
+  groupExercises,
+  EXERCISE_FAMILY_NOTES: {},
+  renderLabHubCards: () => "<div>Lab cards</div>",
+  toolCard: () => "<div>Tool card</div>",
+  esc,
+  links: () => ""
+});
+assert.ok(idleFormulationMarkup.includes("Thoughts, beliefs & schemas"));
+
 const labsAppSource = await readSource("app.js");
 assert.ok(labsAppSource.includes("function renderLaboratoryWorkspace"), "Dedicated guided laboratory workspace must render.");
 assert.ok(labsAppSource.includes("function renderLabLiveMap") && labsAppSource.includes("function updateLabLiveMap"), "Laboratories must show live, editable working maps.");
@@ -269,6 +387,8 @@ assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs 
 assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
 assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
 assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be included in user exports.");
+assert.ok(appSource.includes("predictionTrials:state.predictionTrials") && appSource.includes("distancingSessions:state.distancingSessions"), "New local-first tool records must be included in JSON export.");
+assert.ok(appSource.includes("worksheetThoughtField"), "Over-analysis nudge must monitor standard automatic-thought worksheet drafts.");
 assert.ok(appSource.includes("Local storage is not encrypted"), "The privacy dialog must explain that local storage is not encrypted.");
 assert.ok(!indexSource.includes('role="combobox"') && !indexSource.includes('role="listbox"'), "Search should use standard input and button semantics, not a partial ARIA combobox.");
 assert.ok(appSource.includes('data-home-target="start"') && appSource.includes('data-home-target="focused-care"'), "The home page should provide clear starting routes.");
@@ -436,6 +556,7 @@ assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceMod
 assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or color filter.");
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
+assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
 const indexSource = await readSource("index.html");
 const breathingEvidenceAudit = await readSource("docs/BREATHING_EVIDENCE_REVIEW.md");
@@ -455,7 +576,29 @@ assert.ok(indexSource.includes("Trusted further reading") && indexSource.include
 assert.ok(!indexSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md") && !appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The public Evidence & Safety controls must not redirect users to GitHub.");
 assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
 
+
+const formulationViewSource = await readSource("views/formulation.js");
+const journalViewSource = await readSource("views/journal.js");
+const appSourceForRendering = await readSource("app.js");
+const stylesheetForVisuals = await readSource("styles.css");
+const indexSourceForControls = await readSource("index.html");
+assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
+assert.ok(appSourceForRendering.includes("Workspace render failed") && appSourceForRendering.includes("data-action=\\"retry-workspace\\""), "Render errors must replace stale content and show a retry action.");
+assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
+assert.ok(!formulationViewSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "Evidence & Safety should remain inside the app.");
+assert.ok(indexSourceForControls.includes('data-action="quick-reset"') && indexSourceForControls.includes("Quick reset"), "The top-bar Quick reset action must be present.");
+assert.ok(appSourceForRendering.includes('data-journal-anchor="pbt-router-card"'), "The functional process router must be reachable from Overview.");
+assert.ok(formulationViewSource.includes('data-journal-anchor="prediction-ledger-card"'), "The prediction ledger must be linked from Thoughts, beliefs & schemas.");
+assert.ok(stylesheetForVisuals.includes(".topbar-quiet-button") && stylesheetForVisuals.includes("color: #62585a"), "Quick reset should use neutral styling.");
+assert.ok(appSourceForRendering.includes("function renderQuickResetStep()") && appSourceForRendering.includes("defaultCues"), "Quick reset must include safe default steps.");
+assert.ok(stylesheetForVisuals.includes("#daily-checkin-button") && stylesheetForVisuals.includes("white-space: nowrap"), "Daily check-in button must never wrap.");
+assert.ok(stylesheetForVisuals.includes(".model-step") && stylesheetForVisuals.includes("overflow-wrap: anywhere"), "Anger model-step content must stay within card padding.");
+assert.ok(stylesheetForVisuals.includes(".emotion-nav") && stylesheetForVisuals.includes("min-height: 280px"), "Emotion sidebar list needs additional usable height.");
+assert.ok(stylesheetForVisuals.includes(".lab-navigation [data-lab-prev]") && stylesheetForVisuals.includes("white-space: nowrap"), "Previous navigation button must not wrap its arrow.");
+assert.ok(stylesheetForVisuals.includes("@media print") && stylesheetForVisuals.includes("#clinician-brief-print"), "Clinician brief must have a dedicated print layout.");
+assert.ok(appSourceForRendering.includes("pendingQuickPresetId") && appSourceForRendering.includes("applyBreathingPreset(pendingQuickPresetId)"), "Quick reset must transfer the selected breathing preset.");
 const breathingMarkup = renderBreathingPage();
+
 assert.ok(breathingMarkup.includes('<summary>See more</summary>'), "Breathing explanations should be collapsed behind a See more disclosure.");
 assert.ok(breathingSourceModule.includes("breathing-card-more-content"), "Breathing evidence and explanatory text should remain available inside disclosures.");
 const breathingEditorStart = breathingMarkup.indexOf('<aside class="breathing-control-card"');
@@ -463,6 +606,7 @@ const breathingEditorEnd = breathingMarkup.indexOf("</aside>", breathingEditorSt
 const breathingEvidenceStart = breathingMarkup.indexOf('<section class="breathing-evidence-section"');
 assert.ok(breathingEditorStart >= 0 && breathingEditorEnd > breathingEditorStart && breathingEvidenceStart > breathingEditorEnd, "Breathing evidence papers must sit below the compact settings panel.");
 assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, color and rhythm controls.");
+assert.ok(breathingMarkup.includes("attention-training-card") && breathingMarkup.includes("data-attention-start"), "Breathing must include the audio-free attention pacing exercise.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
@@ -476,6 +620,8 @@ for (const phase of ["inhale", "exhale"]) {
 }
 assert.ok(!breathingMarkup.includes('type="color"'), "The breathing control must not invoke the native HSV picker.");
 assert.equal((breathingMarkup.match(/data-breath-color-choice="inhale"/g) || []).length, 22, "The existing 22-color quick palette must remain intact.");
+assert.ok(breathingSourceModule.includes("devicePixelRatio || 1, 3") && breathingSourceModule.includes("Math.min(width, height) * 0.36"), "Canvas must retain HiDPI scaling and proportional drawing dimensions.");
+assert.ok(breathingSourceModule.includes("export function applyBreathingPreset"), "Breathing presets must be callable from Quick reset.");
 assert.ok(breathingSourceModule.includes("restoreStoredBreathingColors") && breathingSourceModule.includes("persistBreathingColors"), "Personalized breathing colors must persist across visits.");
 assert.ok(breathingSourceModule.includes('cbt-breathing-colors-v1'), "Breathing color preferences must use a stable browser storage key.");
 assert.ok(!breathingMarkup.includes('class="breathing-hex-input"'), "Users must not have to type HEX values manually.");

@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219-psych-tools-1";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -76,6 +76,8 @@ let resizeHandler = null;
 let canvasWidth = 0;
 let canvasHeight = 0;
 let canvasDpr = 1;
+let attentionTimer = 0;
+let attentionStartedAt = 0;
 let reduceMotion = false;
 let activeColorDrag = null;
 const attachedRoots = new WeakSet();
@@ -195,6 +197,11 @@ export function renderBreathingPage() {
         '</div>' +
       '</aside>' +
     '</div>' +
+    '<section class="attention-training-card" aria-label="Audio-free attention training">' +
+      '<div><div class="breathing-control-kicker">AUDIO-FREE · 2½ MINUTES</div><h3>Attention pacing</h3><p>Move attention deliberately: focus on one point, expand to the wider scene, then switch to a different detail.</p></div>' +
+      '<div class="attention-training-visual" aria-live="polite"><span id="attention-stage-label">Ready to begin</span><strong id="attention-countdown">2:30</strong><div class="attention-progress-track"><i id="attention-progress"></i></div></div>' +
+      '<div class="attention-training-actions"><button type="button" class="outline-button compact" data-attention-start>Start 2½-minute practice</button><button type="button" class="text-action" data-attention-reset>Reset</button></div>' +
+    '</section>' +
     '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
       '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3 id="breathing-evidence-title">Breathing patterns</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
       '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
@@ -432,6 +439,10 @@ function syncBreathingColorReadout(phase) {
 }
 
 function handleBreathingClick(event) {
+  const attentionStart = event.target.closest("[data-attention-start]");
+  if (attentionStart && activeRoot && activeRoot.contains(attentionStart)) { startAttentionPractice(); return; }
+  const attentionReset = event.target.closest("[data-attention-reset]");
+  if (attentionReset && activeRoot && activeRoot.contains(attentionReset)) { resetAttentionPractice(); return; }
   const closeButton = event.target.closest("[data-breath-color-close]");
   if (closeButton && activeRoot && activeRoot.contains(closeButton)) { closeBreathingColorPickers(); return; }
   const choice = event.target.closest("[data-breath-color-choice]");
@@ -535,7 +546,7 @@ function resizeCanvas() {
   if (!activeCanvas || !activeContext) return;
   const rect = activeCanvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  canvasDpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
   canvasWidth = rect.width;
   canvasHeight = rect.height;
   activeCanvas.width = Math.round(canvasWidth * canvasDpr);
@@ -831,7 +842,7 @@ function drawFrame(now) {
 
   const x = width / 2;
   const y = height / 2;
-  const unit = Math.min(width, height) * 0.31;
+  const unit = Math.min(width, height) * 0.36;
   const phaseColor = currentPhaseColor();
   const ambient = ctx.createRadialGradient(x, y, unit * 0.12, x, y, unit * 2.1);
   ambient.addColorStop(0, rgbaFromHex(phaseColor, 0.20));
@@ -859,10 +870,10 @@ function drawFrame(now) {
     else if (session.phase === "holdOut") breathAmount = 0;
   }
   const eased = reduceMotion ? (breathAmount < 0.5 ? 0.15 : 0.85) : breathAmount * breathAmount * (3 - 2 * breathAmount);
-  const scale = phaseIsActive || !session.running ? 0.48 + 0.43 * eased : 0.67;
-  const innerRadius = unit * (phaseIsActive || session.paused ? scale : 0.67);
+  const scale = phaseIsActive ? 0.62 + 0.30 * eased : 0.82;
+  const innerRadius = unit * (phaseIsActive || session.paused ? scale : 0.82);
 
-  const outerRadius = unit * 1.13;
+  const outerRadius = unit * 1.08;
   drawOuterGuide(ctx, x, y, outerRadius, now, phaseColor);
   if (session.shape === "liquid_bar") drawLiquidBar(ctx, x, y, unit * 0.88, breathAmount, phaseColor);
   else if (session.shape === "ring") {
@@ -881,7 +892,40 @@ function drawFrame(now) {
   animationFrame = requestAnimationFrame(drawFrame);
 }
 
+function startAttentionPractice() {
+  resetAttentionPractice();
+  attentionStartedAt = performance.now();
+  const update = () => {
+    const elapsed = Math.max(0, (performance.now() - attentionStartedAt) / 1000);
+    const duration = 150;
+    const node = activeRoot?.querySelector("#attention-stage-label");
+    const countdown = activeRoot?.querySelector("#attention-countdown");
+    const progress = activeRoot?.querySelector("#attention-progress");
+    const stage = elapsed < 50 ? "Focus · one point" : elapsed < 100 ? "Expand · wider scene" : elapsed < duration ? "Switch · another detail" : "Practice complete";
+    const remaining = Math.max(0, Math.ceil(duration - elapsed));
+    if (node) node.textContent = stage;
+    if (countdown) countdown.textContent = Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
+    if (progress) progress.style.width = Math.min(100, (elapsed / duration) * 100) + "%";
+    if (elapsed >= duration) { clearInterval(attentionTimer); attentionTimer = 0; }
+  };
+  update();
+  attentionTimer = window.setInterval(update, 250);
+}
+function resetAttentionPractice() {
+  if (attentionTimer) window.clearInterval(attentionTimer);
+  attentionTimer = 0;
+  attentionStartedAt = 0;
+  if (!activeRoot) return;
+  const label = activeRoot.querySelector("#attention-stage-label");
+  const countdown = activeRoot.querySelector("#attention-countdown");
+  const progress = activeRoot.querySelector("#attention-progress");
+  if (label) label.textContent = "Ready to begin";
+  if (countdown) countdown.textContent = "2:30";
+  if (progress) progress.style.width = "0%";
+}
 function stopCanvasLoop() {
+  if (attentionTimer) window.clearInterval(attentionTimer);
+  attentionTimer = 0;
   if (animationFrame) cancelAnimationFrame(animationFrame);
   animationFrame = 0;
   if (resizeObserver) resizeObserver.disconnect();
@@ -889,6 +933,21 @@ function stopCanvasLoop() {
   if (resizeHandler) window.removeEventListener("resize", resizeHandler);
   resizeHandler = null;
   document.removeEventListener("visibilitychange", handleVisibilityChange);
+}
+
+export function applyBreathingPreset(presetId) {
+  const preset = BREATHING_PRESETS.find(item => item.id === presetId);
+  if (!preset || !preset.rhythm) return false;
+  if (session.running) pauseSession(performance.now());
+  PHASE_ORDER.forEach(phase => { session[phase] = preset.rhythm[phase]; });
+  session.cycles = 0;
+  session.phaseStartedAt = 0;
+  session.phase = "ready";
+  session.phaseElapsed = 0;
+  session.running = false;
+  session.paused = false;
+  updateControls();
+  return true;
 }
 
 export function mountBreathingExperience(root) {

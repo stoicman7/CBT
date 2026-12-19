@@ -1,12 +1,14 @@
-import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261219";
-import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261219";
-import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219";
-import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261219";
-import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261219";
-import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261219";
-import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261219";
-import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261219";
-import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261219";
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261219-psych-tools-1";
+import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261219-psych-tools-1";
+import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219-psych-tools-1";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261219-psych-tools-1";
+import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261219-psych-tools-1";
+import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261219-psych-tools-1";
+import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261219-psych-tools-1";
+import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261219-psych-tools-1";
+import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261219-psych-tools-1";
+import { calculateCalibration, calculateSymptomNetwork, calculateDistancingDelta, routePBT } from "./modules/psychological-metrics.js?v=cbt-release-20261219-psych-tools-1";
+import { renderPsychologicalTools as renderPsychologicalToolsView, renderPbtRecommendations } from "./views/psychological-tools.js?v=cbt-release-20261219-psych-tools-1";
 
 let EMOTIONS = EMOTION_INDEX;
 let SOURCES = {};
@@ -32,6 +34,8 @@ let COUPLE_EXERCISES = [];
 let renderBreathingPage = () => '<section class="workspace-loading" role="status">Loading breathing space…</section>';
 let mountBreathingExperience = () => {};
 let unmountBreathingExperience = () => {};
+let applyBreathingPreset = () => false;
+let pendingQuickPresetId = null;
 
 const moduleCache = new Map();
 const modulePromises = new Map();
@@ -51,14 +55,14 @@ function loadModule(name, importer, apply) {
   return modulePromises.get(name);
 }
 function ensureCoreData() {
-  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261219"), module => {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261219-psych-tools-1"), module => {
     EMOTIONS = module.EMOTIONS;
     SOURCES = module.SOURCES;
     WORKSHEETS = module.WORKSHEETS;
   });
 }
 function ensureTaxonomy() {
-  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261219"), module => {
+  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261219-psych-tools-1"), module => {
     EXERCISE_FAMILY_ORDER = module.EXERCISE_FAMILY_ORDER;
     EXERCISE_FAMILY_NOTES = module.EXERCISE_FAMILY_NOTES;
     exerciseFamily = module.exerciseFamily;
@@ -69,11 +73,11 @@ function ensureFormulation() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261219"), module => {
+    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261219-psych-tools-1"), module => {
       FORMULATION_SECTIONS = module.FORMULATION_SECTIONS;
       FORMULATION_TOOLS = module.FORMULATION_TOOLS;
     }),
-    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261219"), module => {
+    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261219-psych-tools-1"), module => {
       THOUGHT_SPOTTING_GUIDE = module.THOUGHT_SPOTTING_GUIDE;
     })
   ]);
@@ -82,10 +86,10 @@ function ensureLibrary() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261219"), module => {
+    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261219-psych-tools-1"), module => {
       CORE_TECHNIQUES = module.CORE_TECHNIQUES;
     }),
-    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261219"), module => {
+    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261219-psych-tools-1"), module => {
       TECHNIQUE_GUIDES = module.TECHNIQUE_GUIDES;
       getTechniqueGuide = module.getTechniqueGuide;
     })
@@ -94,10 +98,10 @@ function ensureLibrary() {
 function ensureCouples() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("couples", () => import("./couples.js?v=cbt-release-20261219"), module => {
+    loadModule("couples", () => import("./couples.js?v=cbt-release-20261219-psych-tools-1"), module => {
       CORE_COUPLE_EXERCISES = module.COUPLE_EXERCISES;
     }),
-    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261219"), module => {
+    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261219-psych-tools-1"), module => {
       COUPLE_ADVANCED_EXERCISES = module.COUPLE_ADVANCED_EXERCISES;
     })
   ]).then(() => {
@@ -107,7 +111,7 @@ function ensureCouples() {
 function ensureNeuroscience() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261219"), module => {
+    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261219-psych-tools-1"), module => {
       NEUROSCIENCE_PROFILES = module.NEUROSCIENCE_PROFILES;
       NEURAL_NETWORKS = module.NEURAL_NETWORKS;
       NEUROSCIENCE_SOURCES = module.NEUROSCIENCE_SOURCES;
@@ -117,10 +121,11 @@ function ensureNeuroscience() {
   ]);
 }
 function ensureBreathing() {
-  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261219"), module => {
+  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261219-psych-tools-1"), module => {
     renderBreathingPage = module.renderBreathingPage;
     mountBreathingExperience = module.mountBreathingExperience;
     unmountBreathingExperience = module.unmountBreathingExperience;
+    applyBreathingPreset = module.applyBreathingPreset;
   });
 }
 function ensureSearchModules() {
@@ -145,6 +150,10 @@ let state = readStoredState({
 });
 let toastTimer;
 let dialogReturnFocus = null;
+let quickResetStep = 0;
+let quickResetInterval = 0;
+const automaticThoughtEdits = new Map();
+const dismissedAnalysisNudges = new Set();
 const $ = (s, root = document) => root.querySelector(s);
 const page = $("#page-content");
 const nav = $("#emotion-nav");
@@ -316,14 +325,253 @@ function planPage(e) {
   const done = e.plan.filter((_,i) => state.completed[`${e.id}:${i}`]).length;
   return `<section class="plan-page"><div class="tab-intro"><div><div class="eyebrow muted">PROGRESSIVE PRACTICE</div><h2>A plan you can work through</h2><p>This is a flexible skills-practice sequence, not a fixed clinical treatment protocol. Repeat or adapt each step.</p></div><div class="plan-progress"><strong>${done}/4</strong><span>steps complete</span></div></div><div class="large-progress-track"><span style="width:${done*25}%"></span></div><div class="plan-steps">${e.plan.map((p,i) => { const checked = !!state.completed[`${e.id}:${i}`]; return `<article class="plan-step ${checked ? "completed" : ""}"><button type="button" class="step-check ${checked ? "checked" : ""}" data-plan="${i}" aria-label="${checked ? "Mark as not complete" : "Mark as complete"}">${checked ? "✓" : ""}</button><div class="step-content"><div class="step-meta">STEP 0${i+1}</div><h3>${esc(p.title)}</h3><p>${esc(p.detail)}</p></div><span class="step-state">${checked ? "COMPLETED" : "UP NEXT"}</span></article>`; }).join("")}</div><div class="plan-note"><span>↗</span><p>Progress is saved only in this browser. Completion is a personal reminder, not a clinical measure of recovery.</p></div></section>`;
 }
+function renderPsychologicalToolsPanel() {
+  return renderPsychologicalToolsView({ state, esc, formatDate, calculateCalibration, calculateSymptomNetwork, EMOTION_INDEX });
+}
+function createLocalId() {
+  return window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+}
+function stopQuickResetTimer() {
+  if (quickResetInterval) window.clearInterval(quickResetInterval);
+  quickResetInterval = 0;
+}
+function quickResetPresetLabel(id) {
+  const labels = {
+    "longer-exhale": "Gentle longer exhale · 4 seconds in / 6 seconds out",
+    "slow-even": "Even pace · inhale and exhale at a comfortable, similar length",
+    box: "Box pattern · equal phases, with optional holds",
+    "four-seven-eight": "4–7–8 pattern · use only if comfortable"
+  };
+  return labels[id] || "Gentle, comfortable breathing";
+}
+function renderQuickResetStep() {
+  stopQuickResetTimer();
+  const setup = state.calmSetup || {};
+  const defaultCues = ["Feel both feet supported by the floor.", "Name three things you can see around you.", "Notice one sound, without needing to change it."];
+  const savedCues = (setup.groundingCues || []).filter(Boolean);
+  const shownCues = (savedCues.length ? savedCues : defaultCues).slice(0, 3);
+  const anchor = setup.valuesAnchor || "Choose one response that reflects what matters to you.";
+  const delay = [2, 5, 10].includes(Number(setup.delayMinutes)) ? Number(setup.delayMinutes) : 5;
+  const names = ["Breathe", "Anchor cues", "Short timer"];
+  let body = "";
+  if (quickResetStep === 0) {
+    body = '<div class="quick-reset-step"><span class="quick-reset-step-number">1</span><div><h3>Breathe</h3><p>' + esc(quickResetPresetLabel(setup.presetId || "longer-exhale")) + '</p><p class="quick-reset-muted">Let the breath stay comfortable. You can use the full breathing space when that is more useful.</p><button type="button" class="text-action" data-quick-open-breathing>Open breathing space ↗</button></div></div>';
+  } else if (quickResetStep === 1) {
+    body = '<div class="quick-reset-step"><span class="quick-reset-step-number">2</span><div><h3>Anchor cues</h3><ul>' + shownCues.map(cue => '<li>' + esc(cue) + '</li>').join("") + '</ul><blockquote>' + esc(anchor) + '</blockquote></div></div>';
+  } else {
+    body = '<div class="quick-reset-step"><span class="quick-reset-step-number">3</span><div><h3>Short timer</h3><p>Take a brief pause before returning to the next task. No action is required while the timer runs.</p><div class="quick-reset-timer"><strong id="quick-reset-countdown">' + delay + ':00</strong><span>' + delay + ' minute pause</span></div><button type="button" class="outline-button" data-quick-start-timer data-seconds="' + (delay * 60) + '">Start timer</button></div></div>';
+  }
+  const progress = names.map((name, index) => '<span class="' + (index === quickResetStep ? "active" : index < quickResetStep ? "done" : "") + '">' + (index + 1) + ". " + name + "</span>").join("");
+  dialogContent.innerHTML = '<div class="dialog-head quick-reset-head"><div><div class="eyebrow muted">A SHORT, PREPARED SEQUENCE</div><h2 id="dialog-title">Quick reset</h2><p>Move through the steps at your own pace. You can stop at any point.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close quick reset">×</button></div><div class="quick-reset-progress" aria-label="Step ' + (quickResetStep + 1) + ' of 3">' + progress + '</div>' + body + '<div class="dialog-actions quick-reset-actions"><button type="button" class="outline-button" data-quick-back ' + (quickResetStep === 0 ? "disabled" : "") + '>Back</button><button type="button" class="primary-button" data-quick-next>' + (quickResetStep === 2 ? "Finish" : "Continue") + '</button></div><p class="quick-reset-local-note">Uses the calm-state setup saved in this browser. Default cues are shown when no setup has been saved.</p>';
+}
+function openQuickReset() {
+  quickResetStep = 0;
+  renderQuickResetStep();
+  showDialogWithFocus();
+}
+function startQuickResetTimer(button) {
+  stopQuickResetTimer();
+  const total = Math.max(60, Math.min(600, Number(button.dataset.seconds) || 300));
+  const started = Date.now();
+  const update = () => {
+    const remaining = Math.max(0, total - Math.floor((Date.now() - started) / 1000));
+    const output = $("#quick-reset-countdown");
+    if (output) output.textContent = Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
+    if (remaining <= 0) {
+      stopQuickResetTimer();
+      if (output) output.textContent = "Complete";
+      toast("Your pause timer is complete.");
+    }
+  };
+  update();
+  quickResetInterval = window.setInterval(update, 250);
+}
+function buildSessionBrief(days) {
+  const cutoff = Date.now() - days * 86400000;
+  const recent = value => {
+    const time = new Date(value).getTime();
+    return Number.isFinite(time) && time >= cutoff;
+  };
+  const checkins = state.checkins.filter(item => recent(item.createdAt)).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+  const entries = state.entries.filter(item => recent(item.createdAt));
+  const trials = (state.predictionTrials || []).filter(item => recent(item.createdAt) || (item.resolvedAt && recent(item.resolvedAt)));
+  const calibration = calculateCalibration(trials);
+  const average = checkins.length ? checkins.reduce((sum, item) => sum + Number(item.level || 0), 0) / checkins.length : null;
+  const midpoint = checkins.length ? Math.ceil(checkins.length / 2) : 0;
+  const firstHalf = midpoint ? checkins.slice(0, midpoint) : [];
+  const secondHalf = checkins.slice(midpoint);
+  const mean = rows => rows.length ? rows.reduce((sum, item) => sum + Number(item.level || 0), 0) / rows.length : null;
+  const firstAverage = mean(firstHalf), secondAverage = mean(secondHalf);
+  const emotionCounts = {};
+  for (const entry of entries) {
+    if (entry.emotionId && entry.emotionId !== "formulation" && entry.emotionId !== "couples") emotionCounts[entry.emotionId] = (emotionCounts[entry.emotionId] || 0) + 1;
+  }
+  const emotionSummary = Object.entries(emotionCounts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, count]) => {
+    const emotion = EMOTION_INDEX.find(item => item.id === id);
+    return (emotion ? emotion.name : id) + " (" + count + ")";
+  });
+  const orderedEmotionEntries = [...entries].filter(item => item.emotionId && item.emotionId !== "formulation" && item.emotionId !== "couples").sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+  const emotionMidpoint = Math.ceil(orderedEmotionEntries.length / 2);
+  const emotionFirstHalf = orderedEmotionEntries.slice(0, emotionMidpoint);
+  const emotionSecondHalf = orderedEmotionEntries.slice(emotionMidpoint);
+  const emotionTrend = Object.entries(emotionCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => {
+    const name = EMOTION_INDEX.find(item => item.id === id)?.name || id;
+    const first = emotionFirstHalf.filter(item => item.emotionId === id).length;
+    const second = emotionSecondHalf.filter(item => item.emotionId === id).length;
+    return name + ": " + first + " → " + second + " notes (first / second half)";
+  });
+  const openLabs = PSYCHOLOGICAL_LABS.filter(lab => state.labDrafts[lab.id] && state.labDrafts[lab.id].updatedAt && !state.labDrafts[lab.id].completed).map(lab => {
+    const values = state.labDrafts[lab.id].values || {};
+    const rules = ["implicitRule", "intermediateRule", "candidateBelief", "flexibleBelief", "automaticThought"].map(key => values[key]).filter(value => String(value || "").trim());
+    return { title: lab.shortTitle, rules };
+  });
+  let calibrationText = "No resolved prediction trials in this period.";
+  if (calibration.resolvedCount) {
+    calibrationText = calibration.resolvedCount + " resolved predictions; predicted rate " + Math.round(calibration.predictedRate * 100) + "%; actual rate " + Math.round(calibration.actualRate * 100) + "%; prediction bias " + (calibration.biasIndex >= 0 ? "+" : "") + Math.round(calibration.biasIndex * 100) + " percentage points" + (calibration.brierScore === null ? "; Brier-style score available after three outcomes" : "; Brier-style score " + calibration.brierScore.toFixed(3));
+  }
+  const generated = new Date().toLocaleDateString();
+  return '<section id="clinician-brief-print" class="clinician-brief-print" aria-labelledby="clinician-brief-title">' +
+    '<header class="brief-print-header"><div><span class="eyebrow muted">PERSONAL SUMMARY · ' + days + ' DAYS</span><h1 id="clinician-brief-title">Session preparation brief</h1><p>Generated ' + esc(generated) + '. This is a self-reported summary, not a clinical assessment.</p></div><button type="button" class="outline-button" data-action="close-brief">Close brief</button></header>' +
+    '<section class="brief-print-section"><h2>Check-ins</h2><p>' + checkins.length + ' check-ins recorded. Average manageability: ' + (average === null ? "No data" : average.toFixed(1) + " / 10") + '.' + (firstAverage !== null && secondAverage !== null ? " First-half average " + firstAverage.toFixed(1) + "; second-half average " + secondAverage.toFixed(1) + "." : "") + '</p></section>' +
+    '<section class="brief-print-section"><h2>Emotion-related notes & trends</h2><p>' + (emotionSummary.length ? emotionSummary.map(esc).join(" · ") : "No emotion-related exercise notes in this period.") + '</p>' + (emotionTrend.length ? '<ul>' + emotionTrend.map(item => '<li>' + esc(item) + '</li>').join("") + '</ul>' : "") + '</section>' +
+    '<section class="brief-print-section"><h2>Prediction review</h2><p>' + esc(calibrationText) + '</p></section>' +
+    '<section class="brief-print-section"><h2>Open reflections and working rules</h2>' + (openLabs.length ? openLabs.map(lab => '<article><h3>' + esc(lab.title) + '</h3><ul>' + (lab.rules.length ? lab.rules.map(rule => '<li>' + esc(rule) + '</li>').join("") : "<li>No protective rule or working note recorded.</li>") + '</ul></article>').join("") : "<p>No open laboratory drafts in this period.</p>") + '</section>' +
+    '<section class="brief-print-section"><h2>Notes and questions for the session</h2><textarea id="brief-notes" class="brief-notes" rows="7" maxlength="10000" placeholder="What would be useful to discuss? What questions do you want to ask?">' + esc(state.sessionBriefNotes || "") + '</textarea></section>' +
+    '<footer class="brief-print-footer">Prepared locally in this browser. Review the details before sharing. This brief may contain private information and is not encrypted.</footer>' +
+    '<div class="brief-print-actions"><button type="button" class="primary-button" data-action="print-brief">Print / save as PDF</button><button type="button" class="outline-button" data-action="close-brief">Close</button></div>' +
+    '</section>';
+}
+function prepareSessionBrief() {
+  const days = Number($("#brief-period") && $("#brief-period").value) === 30 ? 30 : 14;
+  const previous = $("#clinician-brief-print");
+  if (previous) previous.remove();
+  page.insertAdjacentHTML("beforeend", buildSessionBrief(days));
+  $("#clinician-brief-print")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function handlePsychForm(form) {
+  const data = Object.fromEntries(new FormData(form).entries());
+  const now = new Date().toISOString();
+  const kind = form.dataset.psychForm;
+  if (kind === "calm-setup") {
+    state.calmSetup = {
+      presetId: ["slow-even", "longer-exhale", "box", "four-seven-eight"].includes(data.presetId) ? data.presetId : "longer-exhale",
+      groundingCues: [data.cue1, data.cue2, data.cue3].map(value => String(value || "").trim().slice(0, 120)).filter(Boolean).slice(0, 3),
+      valuesAnchor: String(data.valuesAnchor || "").trim().slice(0, 240),
+      delayMinutes: [2, 5, 10].includes(Number(data.delayMinutes)) ? Number(data.delayMinutes) : 5
+    };
+    if (saveState()) { render(); toast("Calm-state setup saved in this browser."); }
+    return;
+  }
+  if (kind === "prediction-create") {
+    if (!String(data.situation || "").trim() || !String(data.fearedOutcome || "").trim()) return;
+    state.predictionTrials.unshift({
+      id: createLocalId(), createdAt: now, situation: String(data.situation).trim().slice(0, 600),
+      fearedOutcome: String(data.fearedOutcome).trim().slice(0, 600),
+      predictedProbability: Math.max(0, Math.min(100, Number(data.predictedProbability) || 0)),
+      expectedSeverity: Math.max(0, Math.min(10, Number(data.expectedSeverity) || 0)),
+      actualOutcome: null, actualSeverity: null, takeaway: "", resolvedAt: null
+    });
+    state.predictionTrials = state.predictionTrials.slice(0, 200);
+    if (saveState()) { render(); toast("Prediction saved."); }
+    return;
+  }
+  if (kind === "prediction-resolve") {
+    const trial = state.predictionTrials.find(item => item.id === data.trialId);
+    if (!trial || !["yes", "no", "partial"].includes(data.actualOutcome)) return;
+    trial.actualOutcome = data.actualOutcome;
+    trial.actualSeverity = Math.max(0, Math.min(10, Number(data.actualSeverity) || 0));
+    trial.takeaway = String(data.takeaway || "").trim().slice(0, 1200);
+    trial.resolvedAt = now;
+    if (saveState()) { render(); toast("Outcome saved."); }
+    return;
+  }
+  if (kind === "worry-add") {
+    const value = String(data.text || "").trim();
+    if (!value) return;
+    state.worryItems.unshift({ id: createLocalId(), text: value.slice(0, 1200), createdAt: now, reviewed: false });
+    state.worryItems = state.worryItems.slice(0, 100);
+    if (/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(data.reviewTime || "")) state.worryReviewTime = data.reviewTime;
+    if (saveState()) { render(); toast("Added to your planned review window."); }
+    return;
+  }
+  if (kind === "distancing-save") {
+    const ratings = {
+      now: Number(data.now), friend: Number(data.friend), future10d: Number(data.future10d),
+      future10m: Number(data.future10m), future10y: Number(data.future10y)
+    };
+    state.distancingSessions.unshift({
+      id: createLocalId(), createdAt: now, ...ratings,
+      reflections: {
+        now: String(data.reflectionNow || "").slice(0, 600), friend: String(data.reflectionFriend || "").slice(0, 600),
+        future10d: String(data.reflection10d || "").slice(0, 600), future10m: String(data.reflection10m || "").slice(0, 600),
+        future10y: String(data.reflection10y || "").slice(0, 600)
+      }
+    });
+    state.distancingSessions = state.distancingSessions.slice(0, 100);
+    if (saveState()) { render(); toast("Perspective comparison saved."); }
+    return;
+  }
+  if (kind === "pbt-router") {
+    try {
+      await ensureLibrary();
+      const route = routePBT(data);
+      const host = $("#pbt-recommendations");
+      if (host) host.innerHTML = renderPbtRecommendations(route, CORE_TECHNIQUES, esc);
+    } catch (error) {
+      const host = $("#pbt-recommendations");
+      if (host) host.textContent = "The technique list could not be loaded. Try again when the connection is available.";
+    }
+  }
+}
+function trackAutomaticThoughtEdit(field) {
+  const target = field.dataset.labField === "automaticThought" || (field.name === "automaticThought" && field.closest('form[data-form="worksheet"]'));
+  if (!target) return;
+  const form = field.closest("form");
+  const labContainer = field.closest("[data-lab-id]");
+  const key = labContainer ? "lab:" + labContainer.dataset.labId : (form && form.dataset.draftKey) || "thought-draft";
+  const now = Date.now();
+  const times = (automaticThoughtEdits.get(key) || []).filter(time => now - time < 90000);
+  times.push(now);
+  automaticThoughtEdits.set(key, times);
+  if (times.length < 8 || dismissedAnalysisNudges.has(key)) return;
+  const container = field.closest(".lab-field, .form-field") || field.parentElement;
+  if (!container || container.nextElementSibling?.classList.contains("analysis-nudge")) return;
+  const nudge = document.createElement("p");
+  nudge.className = "analysis-nudge";
+  nudge.dataset.nudgeKey = key;
+  nudge.textContent = "A brief pause may be useful. Your current wording is saved; you can return to it later. ";
+  const dismiss = document.createElement("button");
+  dismiss.type = "button";
+  dismiss.dataset.dismissAnalysisNudge = "";
+  dismiss.textContent = "Dismiss";
+  nudge.append(dismiss);
+  container.after(nudge);
+}
+function updateDistancingDisplay(form) {
+  const values = {};
+  ["now", "friend", "future10d", "future10m", "future10y"].forEach(key => {
+    const input = form.elements.namedItem(key);
+    values[key] = Number(input && input.value) || 0;
+    const output = form.querySelector('[data-distancing-output="' + key + '"]');
+    if (output) output.textContent = values[key] + " / 10";
+  });
+  const delta = calculateDistancingDelta(values);
+  const host = form.querySelector("#distancing-delta");
+  if (host) {
+    const labels = { friend: "Close friend", future10d: "10 days", future10m: "10 months", future10y: "10 years" };
+    host.textContent = Object.entries(delta.deltas).map(([key, value]) => labels[key] + ": " + (value > 0 ? "+" : "") + value + " points").join(" · ");
+  }
+}
+
+
 function journalPage() {
-  return renderJournalPage({ state, EMOTION_INDEX, esc, formatDate, renderCaseFilePanel });
+  return renderJournalPage({ state, EMOTION_INDEX, esc, formatDate, renderCaseFilePanel, renderPsychologicalTools: renderPsychologicalToolsPanel });
 }
 function homePage() {
   const notes = state.entries.length;
   const done = Object.values(state.completed).filter(Boolean).length;
   const groups = [["Emotions", EMOTION_INDEX.filter(e => e.group === "Emotions")], ["Patterns", EMOTION_INDEX.filter(e => e.group === "Patterns")], ["Focused care", EMOTION_INDEX.filter(e => e.group === "Focused care")]];
-  return `<section class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL SKILLS SPACE</div><h1>Make room for a<br><span>different response.</span></h1><p>Understand what you feel. Explore the patterns around it. Practice a more deliberate way forward.</p><div class="home-hero-actions"><button class="primary-button" type="button" data-home-target="start">Choose a starting point →</button><button class="home-text-button" type="button" data-action="checkin">Start a daily check-in</button></div><div class="home-hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">CBT<span>.</span></div></div></section>
+  return `<section class="home-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL SKILLS SPACE</div><h1>Make room for a<br><span>different response.</span></h1><p>Understand what you feel. Explore the patterns around it. Practice a more deliberate way forward.</p><div class="home-hero-actions"><button class="primary-button" type="button" data-home-target="start">Choose a starting point →</button><button class="home-text-button" type="button" data-action="checkin">Start a daily check-in</button><button class="home-text-button" type="button" data-journal-anchor="pbt-router-card">Choose a process</button></div><div class="home-hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">CBT<span>.</span></div></div></section>
   <section class="home-start-path" id="home-start-path"><div class="home-section-heading"><div><div class="eyebrow muted">START HERE</div><h2>What would you like to work on?</h2><p>You do not need to know a therapy term or choose the perfect exercise.</p></div></div><div class="home-start-grid">
     <button type="button" class="home-start-card" data-home-target="emotions"><span class="home-start-number">01</span><strong>Understand an emotion</strong><small>Explore anger, anxiety, sadness, fear, and other emotional experiences.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
     <button type="button" class="home-start-card" data-home-target="patterns"><span class="home-start-number">02</span><strong>Explore a recurring pattern</strong><small>Work with rumination, self-esteem, perfectionism, beliefs, and habits.</small><span class="home-start-arrow" aria-hidden="true">↗</span></button>
@@ -363,7 +611,7 @@ function renderLabCard(lab, compact = false) {
 function renderHomePatternTools() {
   const saved = PSYCHOLOGICAL_LABS.filter(lab => state.labDrafts[lab.id]?.updatedAt).sort((a,b) => (state.labDrafts[b.id].updatedAt || "").localeCompare(state.labDrafts[a.id].updatedAt || ""));
   return `<section class="home-pattern-section">
-    <div class="home-section-heading"><div><div class="eyebrow muted">WORK WITH A RECURRING PATTERN</div><h2>Understand what keeps happening</h2><p>Go beyond an emotion label. Map an episode, examine an interpretation, or explore a theme that appears across situations.</p></div><span>THREE CONNECTED LABS</span></div>
+    <div class="home-section-heading"><div><div class="eyebrow muted">WORK WITH A RECURRING PATTERN</div><h2>Understand what keeps happening</h2><p>Go beyond an emotion label. Map an episode, examine an interpretation, or explore a theme that appears across situations.</p></div><span>FOUR CONNECTED LABS</span></div>
     <div class="lab-hub-grid home-lab-grid">${PSYCHOLOGICAL_LABS.map(lab => renderLabCard(lab, true)).join("")}</div>
     ${saved.length ? `<div class="home-continue-row"><div><strong>Continue your case file</strong><p>Your latest work is saved in this browser.</p></div><button class="outline-button" type="button" data-lab-open="${saved[0].id}">Continue ${esc(saved[0].shortTitle)} ↗</button></div>` : ""}
   </section>`;
@@ -371,8 +619,8 @@ function renderHomePatternTools() {
 function renderCaseFilePanel() {
   const saved = PSYCHOLOGICAL_LABS.filter(lab => state.labDrafts[lab.id]?.updatedAt).sort((a,b) => (state.labDrafts[b.id].updatedAt || "").localeCompare(state.labDrafts[a.id].updatedAt || ""));
   return `<section class="case-file-panel">
-    <div class="case-file-heading"><div><span class="eyebrow muted">PRIVATE WORKSPACE</span><h3>Your psychological case file</h3><p>These are your saved reflections and working hypotheses—not diagnoses or clinical scores.</p></div><span class="case-file-count">${saved.length} / 3 LABS USED</span></div>
-    ${saved.length ? `<div class="case-file-list">${saved.map(lab => `<article class="case-file-item"><div><strong>${esc(lab.shortTitle)}</strong><span>${esc(labProgressLabel(lab))} · ${formatDate(state.labDrafts[lab.id].updatedAt)}</span></div><button type="button" class="text-action" data-lab-open="${lab.id}">Continue ↗</button></article>`).join("")}</div>` : `<div class="case-file-empty"><p>Your three guided laboratories will appear here as you save work.</p><button type="button" class="outline-button" data-tab="formulation">Explore the laboratories ↗</button></div>`}
+    <div class="case-file-heading"><div><span class="eyebrow muted">PRIVATE WORKSPACE</span><h3>Your psychological case file</h3><p>These are your saved reflections and working hypotheses—not diagnoses or clinical scores.</p></div><span class="case-file-count">${saved.length} / ${PSYCHOLOGICAL_LABS.length} LABS USED</span></div>
+    ${saved.length ? `<div class="case-file-list">${saved.map(lab => `<article class="case-file-item"><div><strong>${esc(lab.shortTitle)}</strong><span>${esc(labProgressLabel(lab))} · ${formatDate(state.labDrafts[lab.id].updatedAt)}</span></div><button type="button" class="text-action" data-lab-open="${lab.id}">Continue ↗</button></article>`).join("")}</div>` : `<div class="case-file-empty"><p>Your guided laboratories will appear here as you save work.</p><button type="button" class="outline-button" data-tab="formulation">Explore the laboratories ↗</button></div>`}
   </section>`;
 }
 function renderLabField(lab, field, values) {
@@ -416,11 +664,17 @@ function renderLabLiveMap(lab, draft) {
       ["03","Rules & assumptions","intermediateRule|fearedConsequence"],
       ["04","Coping & needs","copingPattern|needsAndContext"],
       ["05","Exceptions & flexible view","exceptionsAndContext|flexibleBelief"]
+    ],
+    "belief-mismatch": [
+      ["01","Protective rule","implicitRule"], ["02","Starting certainty","certaintyBefore"],
+      ["03","Lived experiences","counterMemory1|counterMemory2|counterMemory3"],
+      ["04","Side-by-side mismatch","rulePrediction|memoryEvidence|mismatchReflection"],
+      ["05","Updated certainty","certaintyAfter"], ["06","Flexible working view","flexibleRule|nextStep|whatToTakeForward"]
     ]
   };
   const nodes = maps[lab.id] || [];
   return `<aside class="lab-live-map-panel" aria-label="Live working map">
-    <div class="lab-live-map-heading"><span class="eyebrow muted">LIVE WORKING MAP</span><h3>${lab.id === "cognitive-formulation" ? "How the episode connects" : lab.id === "thought-restructuring" ? "Thought review" : "Belief pattern"}</h3><p>Updates as you write. Treat each item as a working note, not a conclusion.</p></div>
+    <div class="lab-live-map-heading"><span class="eyebrow muted">LIVE WORKING MAP</span><h3>${lab.id === "cognitive-formulation" ? "How the episode connects" : lab.id === "thought-restructuring" ? "Thought review" : lab.id === "belief-mismatch" ? "Rule and lived evidence" : "Belief pattern"}</h3><p>Updates as you write. Treat each item as a working note, not a conclusion.</p></div>
     <div class="lab-live-map-nodes">${nodes.map(([number,label,keys],index) => `<article class="lab-live-node"><span>${number} / ${esc(label)}</span><p data-lab-map-value="${keys}">${esc(labMapText(draft.values,keys.split("|")))}</p></article>`).join("")}</div>
     <div class="lab-live-map-foot">Provisional · editable · not diagnostic</div>
   </aside>`;
@@ -521,11 +775,11 @@ function completeLaboratory() {
   render(); toast("Reflection saved to your psychological case file.");
 }
 function renderLabHubCards() {
-  return `<section class="lab-hub-section"><div class="section-heading"><div><div class="eyebrow muted">THREE CONNECTED LABORATORIES</div><h2>Choose the kind of work you need</h2><p>Each laboratory has a guided sequence. Your notes are carried between related tools and remain in this browser.</p></div><span class="section-index">PRACTICE</span></div><div class="lab-hub-grid">${PSYCHOLOGICAL_LABS.map(lab => renderLabCard(lab)).join("")}</div></section>`;
+  return `<section class="lab-hub-section"><div class="section-heading"><div><div class="eyebrow muted">FOUR CONNECTED LABORATORIES</div><h2>Choose the kind of work you need</h2><p>Each laboratory has a guided sequence. Your notes are carried between related tools and remain in this browser.</p></div><span class="section-index">PRACTICE</span></div><div class="lab-hub-grid">${PSYCHOLOGICAL_LABS.map(lab => renderLabCard(lab)).join("")}</div></section>`;
 }
 
 function renderFormulationHub() {
-  return renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULATION_TOOLS, THOUGHT_SPOTTING_GUIDE, groupExercises, EXERCISE_FAMILY_NOTES, renderLabHubCards, esc, links });
+  return renderFormulationHubView({ state, FORMULATION_SECTIONS, FORMULATION_TOOLS, THOUGHT_SPOTTING_GUIDE, groupExercises, EXERCISE_FAMILY_NOTES, renderLabHubCards, renderLaboratoryWorkspace, toolCard, esc, links });
 }
 function renderNeuroscienceHub() {
   return renderNeuroscienceHubView({ state, EMOTIONS, NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuralNetwork, esc, links });
@@ -553,21 +807,34 @@ function render({ resetScroll = false } = {}) {
       if (revision === renderRevision) render();
     }).catch(() => {
       if (revision !== renderRevision) return;
-      page.innerHTML = '<section class="workspace-loading" role="alert"><strong>This workspace could not be loaded.</strong><p>Check your connection and select the workspace again.</p></section>';
+      page.innerHTML = '<section class="workspace-loading" role="alert"><strong>This workspace could not be loaded.</strong><p>Check your connection and select the workspace again, then retry.</p><button type="button" class="outline-button" data-action="retry-workspace">Try again</button></section>';
       toast("The workspace could not be loaded. Please try again.");
     });
     return;
   }
-  if (state.tab === "home") page.innerHTML = homePage();
-  else if (state.tab === "journal") page.innerHTML = journalPage();
-  else if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
-  else if (state.tab === "formulation") page.innerHTML = renderFormulationHub();
-  else if (state.tab === "couples") page.innerHTML = renderCouplesPage();
-  else if (state.tab === "neuroscience") page.innerHTML = renderNeuroscienceHub();
-  else if (state.tab === "breathing") { page.innerHTML = renderBreathingPage(); mountBreathingExperience(page); }
-  else {
-    const emotion = activeEmotion();
-    page.innerHTML = hero(emotion) + tabs() + (state.tab === "techniques" ? techniques(emotion) : state.tab === "plan" ? planPage(emotion) : state.tab === "brain" ? renderEmotionNeuroscience(emotion) : overview(emotion));
+  try {
+    let markup = "";
+    if (state.tab === "home") markup = homePage();
+    else if (state.tab === "journal") markup = journalPage();
+    else if (state.tab === "library") markup = renderTechniqueLibrary();
+    else if (state.tab === "formulation") markup = renderFormulationHub();
+    else if (state.tab === "couples") markup = renderCouplesPage();
+    else if (state.tab === "neuroscience") markup = renderNeuroscienceHub();
+    else if (state.tab === "breathing") markup = renderBreathingPage();
+    else {
+      const emotion = activeEmotion();
+      markup = hero(emotion) + tabs() + (state.tab === "techniques" ? techniques(emotion) : state.tab === "plan" ? planPage(emotion) : state.tab === "brain" ? renderEmotionNeuroscience(emotion) : overview(emotion));
+    }
+    page.innerHTML = markup;
+    if (state.tab === "breathing") {
+      mountBreathingExperience(page);
+      if (pendingQuickPresetId) { applyBreathingPreset(pendingQuickPresetId); pendingQuickPresetId = null; }
+    }
+  } catch (error) {
+    if (state.tab === "breathing") unmountBreathingExperience();
+    page.innerHTML = '<section class="workspace-loading" role="alert"><strong>This workspace could not be rendered.</strong><p>A view encountered an error. Your saved work has not been deleted. Retry the workspace or return to the overview.</p><button type="button" class="outline-button" data-action="retry-workspace">Try again</button></section>';
+    toast("The workspace could not be rendered. Your saved data is unchanged.");
+    console.error("Workspace render failed:", error);
   }
 }
 async function openTool(id) {
@@ -657,7 +924,7 @@ function saveCheckin(form) {
   dialog.close(); render(); toast("Daily check-in saved.");
 }
 function exportData() {
-  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections and is not encrypted.", entries:state.entries, checkins:state.checkins, drafts:state.drafts, completed:state.completed, labDrafts:state.labDrafts },null,2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), description:"CBT workspace export. This file may contain sensitive personal reflections and is not encrypted.", entries:state.entries, checkins:state.checkins, drafts:state.drafts, completed:state.completed, labDrafts:state.labDrafts, calmSetup:state.calmSetup, predictionTrials:state.predictionTrials, worryItems:state.worryItems, worryReviewTime:state.worryReviewTime, distancingSessions:state.distancingSessions, sessionBriefNotes:state.sessionBriefNotes },null,2)], {type:"application/json"});
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = "cbt-workspace-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.append(a); a.click(); a.remove();
@@ -666,6 +933,11 @@ function exportData() {
 }
 function action(name) {
   if (name === "checkin") openCheckin();
+  if (name === "quick-reset") openQuickReset();
+  if (name === "retry-workspace") render();
+  if (name === "session-brief") prepareSessionBrief();
+  if (name === "close-brief") $("#clinician-brief-print")?.remove();
+  if (name === "print-brief") window.print();
   if (name === "evidence-safety") openEvidenceSafety();
   if (name === "privacy") openPrivacy();
   if (name === "export") exportData();
@@ -678,6 +950,43 @@ function action(name) {
   }
 }
 document.addEventListener("click", event => {
+  const quickNext = event.target.closest("[data-quick-next]");
+  if (quickNext) {
+    if (quickResetStep < 2) { quickResetStep += 1; renderQuickResetStep(); }
+    else { stopQuickResetTimer(); dialog.close(); }
+    return;
+  }
+  const quickBack = event.target.closest("[data-quick-back]");
+  if (quickBack && quickResetStep > 0) { quickResetStep -= 1; renderQuickResetStep(); return; }
+  const quickTimer = event.target.closest("[data-quick-start-timer]");
+  if (quickTimer) { startQuickResetTimer(quickTimer); return; }
+  if (event.target.closest("[data-quick-open-breathing]")) {
+    stopQuickResetTimer(); pendingQuickPresetId = state.calmSetup?.presetId || "longer-exhale"; dialog.close(); state.tab = "breathing"; saveState(); render({ resetScroll: true }); return;
+  }
+  const dismissNudge = event.target.closest("[data-dismiss-analysis-nudge]");
+  if (dismissNudge) {
+    const nudge = dismissNudge.closest(".analysis-nudge");
+    if (nudge?.dataset.nudgeKey) dismissedAnalysisNudges.add(nudge.dataset.nudgeKey);
+    nudge?.remove(); return;
+  }
+  const worryReviewed = event.target.closest("[data-worry-reviewed]");
+  if (worryReviewed) {
+    const item = state.worryItems.find(entry => entry.id === worryReviewed.dataset.worryReviewed);
+    if (item) { item.reviewed = true; if (saveState()) render(); }
+    return;
+  }
+  const libraryMethod = event.target.closest("[data-library-tool]");
+  if (libraryMethod) {
+    const item = CORE_TECHNIQUES.find(entry => entry.id === libraryMethod.dataset.libraryTool);
+    if (item) {
+      state.tab = "library";
+      state.libraryCategory = item.category || "All";
+      state.libraryApproach = item.approach || "All";
+      $("#global-search").value = item.title;
+      saveState(); render({ resetScroll: true });
+    }
+    return;
+  }
   const breathingNav = event.target.closest("[data-breathing-nav]");
   if (breathingNav) {
     event.preventDefault();
@@ -839,11 +1148,32 @@ document.addEventListener("click", event => {
   if (del) { const previous = state.entries; state.entries = previous.filter(x => x.id !== del.dataset.entryDelete); if (!saveState()) { state.entries = previous; return; } render(); toast("Note deleted."); return; }
   const actionButton = event.target.closest("[data-action]");
   if (actionButton) { action(actionButton.dataset.action); return; }
+  const journalAnchor = event.target.closest("[data-journal-anchor]");
+  if (journalAnchor) {
+    const targetId = journalAnchor.dataset.journalAnchor;
+    state.tab = "journal";
+    saveState();
+    render({ resetScroll: true });
+    window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return;
+  }
   if (event.target.closest("[data-home]")) { state.tab = "home"; saveState(); render({ resetScroll: true }); }
 });
 document.addEventListener("input", event => {
   const field = event.target.closest("[data-lab-field]");
+  const worksheetThoughtField = event.target.closest('form[data-form="worksheet"] [name="automaticThought"]');
   if (field) updateLabField(field);
+  if (field) trackAutomaticThoughtEdit(field);
+  else if (worksheetThoughtField) trackAutomaticThoughtEdit(worksheetThoughtField);
+  const distancingRange = event.target.closest("[data-distancing-rating]");
+  if (distancingRange) updateDistancingDisplay(distancingRange.closest("form"));
+  const rangeInput = event.target.closest('input[type="range"]');
+  if (rangeInput && !rangeInput.hasAttribute("data-distancing-rating")) {
+    const output = rangeInput.closest("label")?.querySelector("output");
+    if (output) output.textContent = rangeInput.value + (rangeInput.name === "predictedProbability" ? "%" : " / 10");
+  }
+  const briefNotes = event.target.closest("#brief-notes");
+  if (briefNotes) { state.sessionBriefNotes = briefNotes.value.slice(0, 10000); saveState(); }
   const worksheet = event.target.closest('form[data-form="worksheet"]');
   if (worksheet && worksheet.dataset.draftKey) {
     const values = Object.fromEntries(new FormData(worksheet).entries());
@@ -860,7 +1190,13 @@ document.addEventListener("input", event => {
     saveState();
   }
 });
-document.addEventListener("submit", event => {
+document.addEventListener("submit", async event => {
+  const psychForm = event.target.closest("form[data-psych-form]");
+  if (psychForm) {
+    event.preventDefault();
+    await handlePsychForm(psychForm);
+    return;
+  }
   const form = event.target.closest("form[data-form]");
   if (!form) return;
   event.preventDefault();
@@ -918,7 +1254,15 @@ $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add
 $("#close-sidebar").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 $("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("close", stopQuickResetTimer);
 document.addEventListener("keydown", event => {
+  const tag = document.activeElement?.tagName;
+  const isEditing = ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || document.activeElement?.isContentEditable;
+  if (event.shiftKey && event.key.toLowerCase() === "r" && !event.altKey && !event.ctrlKey && !event.metaKey && !isEditing) {
+    event.preventDefault();
+    openQuickReset();
+    return;
+  }
   if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { event.preventDefault(); $("#global-search").focus(); }
   if (event.key === "Escape") { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); }
 });

@@ -207,6 +207,76 @@ export const PSYCHOLOGICAL_LABS = [
         ]
       }
     ]
+  }  ,
+  {
+    id: "belief-mismatch",
+    number: "04",
+    title: "Belief & counter-evidence mismatch",
+    shortTitle: "Belief mismatch",
+    subtitle: "Place a protective rule beside specific experiences that complicate it.",
+    description: "Explore one recurring protective rule and compare it with ordinary, concrete experiences that do not fit. The result is a working perspective, not proof that a belief has been changed.",
+    purpose: "Create space to consider more than one piece of lived evidence. Ratings are subjective snapshots, not a validated scale or a measure of memory accuracy.",
+    safety: "Use manageable, ordinary memories rather than trauma details or events that feel destabilising. Do not force a positive interpretation or reinterpret actual harm as safe. Stop when the exercise becomes repetitive or uncomfortable; clinician-guided work is preferable for trauma-linked beliefs.",
+    related: [
+      { id: "core-beliefs", label: "Explore a recurring belief", reason: "Use the broader belief map when a rule appears across different situations." },
+      { id: "cognitive-formulation", label: "Return to one specific episode", reason: "Check whether the proposed rule fits the concrete situation and its context." }
+    ],
+    steps: [
+      {
+        title: "Name the protective rule",
+        intro: "Write the rule in your own words. It may have developed to help you anticipate difficulty or protect something important. Keep the wording tentative.",
+        fields: [
+          { id: "implicitRule", label: "What rule seems to guide your response?", question: "Examples: “I must not make mistakes”, “I need to handle everything alone”, or “If I disagree, the relationship will end”.", placeholder: "A rule I sometimes follow is…", rows: 4 }
+        ]
+      },
+      {
+        title: "Rate the starting certainty",
+        intro: "Rate how strongly the rule feels true at this moment. This is a personal rating, not a diagnostic score.",
+        fields: [
+          { id: "certaintyBefore", label: "How certain does this rule feel?", question: "Use 0 for not at all certain and 10 for completely certain.", type: "range", min: 0, max: 10, defaultValue: 5, suffix: "/10" }
+        ]
+      },
+      {
+        title: "Recall concrete experiences that complicate it",
+        intro: "Choose two or three specific, manageable experiences that do not fit the rule completely. Avoid forcing memories or searching for perfect counterexamples.",
+        fields: [
+          { id: "counterMemory1", label: "Experience 1", question: "What happened, and what does it show that the rule may leave out?", placeholder: "A specific moment when the rule did not fully describe what happened…", rows: 3 },
+          { id: "counterMemory2", label: "Experience 2", question: "Choose a separate situation if one comes to mind.", placeholder: "Another ordinary example…", rows: 3 },
+          { id: "counterMemory3", label: "Experience 3 (optional)", question: "A third example is optional. Two clear memories are enough.", placeholder: "An additional example, if useful…", rows: 3 }
+        ]
+      },
+      {
+        title: "Place the rule and experiences side by side",
+        intro: "Compare what the rule predicts with what the memories actually show. Both supporting and complicating evidence can coexist.",
+        fields: [
+          { id: "rulePrediction", label: "What does the rule predict?", question: "State the general conclusion the rule tends to make.", placeholder: "The rule predicts that…", rows: 3 },
+          { id: "memoryEvidence", label: "What do the experiences show?", question: "Describe only what these specific experiences support; avoid generalising beyond them.", placeholder: "These examples suggest that…", rows: 4 },
+          { id: "mismatchReflection", label: "What is the mismatch?", question: "Where does the rule fit, partly fit, or fail to capture the full picture?", placeholder: "The rule may protect me in some situations, but it leaves out…", rows: 4 }
+        ]
+      },
+      {
+        title: "Re-rate the certainty",
+        intro: "Look again at the same rule after considering both sides. No change is a valid result.",
+        fields: [
+          { id: "certaintyAfter", label: "How certain does the rule feel now?", question: "Use the same 0–10 scale. A rating that stays the same is still useful information.", type: "range", min: 0, max: 10, defaultValue: 5, suffix: "/10" }
+        ]
+      },
+      {
+        title: "Write a more flexible working view",
+        intro: "Do not replace a rigid rule with a rigid positive statement. Include what remains true, what is uncertain, and where context matters.",
+        fields: [
+          { id: "flexibleRule", label: "What is a fairer, more flexible version?", question: "Keep the statement credible and connected to the evidence you recorded.", placeholder: "A more complete way to put it might be…", rows: 4 },
+          { id: "nextStep", label: "What small, safe action could inform this view?", question: "Choose an everyday observation or practical action. Do not create a high-stakes test.", placeholder: "One small action I can try…", rows: 3 }
+        ]
+      },
+      {
+        title: "Close the exercise",
+        intro: "Summarise what you want to keep. You can return later; there is no need to settle the belief today.",
+        fields: [
+          { id: "whatToTakeForward", label: "What would you like to remember?", question: "Write one balanced sentence or note for later.", placeholder: "The point I want to carry forward is…", rows: 3 }
+        ]
+      }
+    ]
   }
 ];
 
