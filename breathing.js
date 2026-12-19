@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-ux-privacy-20261217";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -9,7 +9,7 @@ export const BREATHING_SHAPES = Object.freeze([
 ]);
 
 export const BREATHING_DEFAULT_RHYTHM = Object.freeze({ inhale: 4, holdIn: 0, exhale: 6, holdOut: 0 });
-export const BREATHING_DEFAULT_COLORS = Object.freeze({ inhale: "#FC0303", exhale: "#0602C0" });
+export const BREATHING_DEFAULT_COLORS = Object.freeze({ inhale: "#BF6570", exhale: "#7187C5" });
 const BREATH_OPTIONS = Array.from({ length: 11 }, (_, index) => index + 2);
 const HOLD_OPTIONS = Array.from({ length: 11 }, (_, index) => index);
 const PHASE_ORDER = ["inhale", "holdIn", "exhale", "holdOut"];
@@ -41,7 +41,11 @@ function restoreStoredBreathingColors() {
     ["inhale", "exhale"].forEach(function (phase) {
       const value = colors && colors[phase];
       if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
-        session[phase + "Color"] = value.toUpperCase();
+        const legacyDefaults = { inhale: "#FC0303", exhale: "#0602C0" };
+        const savedColor = value.toUpperCase();
+        session[phase + "Color"] = savedColor === legacyDefaults[phase]
+          ? BREATHING_DEFAULT_COLORS[phase]
+          : savedColor;
       }
     });
   } catch (error) {

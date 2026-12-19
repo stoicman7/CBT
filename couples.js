@@ -70,7 +70,7 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-rebt-abcde",
     title: "REBT: Examine Your Own Demands",
-    category: "Cognitive and REBT",
+    category: "Cognitive & REBT",
     approach: "REBT-informed shared practice",
     duration: "20–25 minutes",
     description: "Use the ABCDE framework to identify rigid demands, awfulising, low frustration tolerance, or global ratings in your own response to a relationship event. Each partner works on their own beliefs.",
@@ -163,7 +163,7 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-positive-exchange",
     title: "Positive Behaviour Exchange",
-    category: "Positive connection",
+    category: "Positive Connection",
     approach: "Behavioural couple skills",
     duration: "10–15 minutes, then practise for one week",
     description: "Notice specific helpful behaviours and choose one small, freely offered action each person can take to support the relationship. This is about building positive interactions, not keeping score or trading affection.",
@@ -246,7 +246,7 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-connection-plan",
     title: "Plan a Shared Positive Activity",
-    category: "Positive connection",
+    category: "Positive Connection",
     approach: "Behavioural activation and relationship education",
     duration: "15 minutes to plan; choose a mutually acceptable activity",
     description: "Protect a small period for an activity that both people find enjoyable, meaningful, or restorative. The activity is for connection, not a disguised meeting to settle conflict.",
