@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219-attention-design-1";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219-remove-attention-practice-1";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -76,8 +76,6 @@ let resizeHandler = null;
 let canvasWidth = 0;
 let canvasHeight = 0;
 let canvasDpr = 1;
-let attentionTimer = 0;
-let attentionStartedAt = 0;
 let reduceMotion = false;
 let activeColorDrag = null;
 const attachedRoots = new WeakSet();
@@ -197,41 +195,6 @@ export function renderBreathingPage() {
         '</div>' +
       '</aside>' +
     '</div>' +
-    '<section class="attention-training-card" id="attention-training" data-stage="focus" aria-label="Optional visual attention exercise">' +
-      '<header class="attention-training-heading">' +
-        '<div class="attention-training-kicker">OPTIONAL VISUAL PRACTICE · 2½ MINUTES</div>' +
-        '<h3>Shift your attention.</h3>' +
-        '<p>Give your mind a gentle change of focus. Notice one detail, take in the wider scene, then choose a different detail. Keep breathing normally; no audio is used.</p>' +
-      '</header>' +
-      '<div class="attention-training-layout">' +
-        '<div class="attention-art-panel" aria-label="Visual guide for the three stages">' +
-          '<div class="attention-visual-orbit" id="attention-visual-orbit" data-stage="focus" aria-hidden="true">' +
-            '<b class="attention-visual-ring attention-visual-ring--outer"></b>' +
-            '<b class="attention-visual-ring attention-visual-ring--inner"></b>' +
-            '<span class="attention-visual-core"></span>' +
-            '<i class="attention-visual-marker"></i>' +
-            '<em class="attention-visual-spark"></em>' +
-          '</div>' +
-          '<span class="attention-art-caption">NOTICE <i>·</i> WIDEN <i>·</i> SHIFT</span>' +
-        '</div>' +
-        '<div class="attention-practice-panel">' +
-          '<span class="attention-practice-kicker">YOUR PRACTICE</span>' +
-          '<strong id="attention-stage-label" aria-live="polite">Ready to begin</strong>' +
-          '<div class="attention-countdown-wrap"><strong id="attention-countdown" role="timer" aria-label="Time remaining">2:30</strong><span>remaining</span></div>' +
-          '<p id="attention-stage-guidance">When you start, choose one small detail in front of you. There is no need to change your breathing.</p>' +
-          '<div class="attention-progress-track"><i id="attention-progress"></i></div>' +
-          '<div class="attention-training-actions">' +
-            '<button type="button" class="attention-start-button" data-attention-start>Begin exercise</button>' +
-            '<button type="button" class="attention-reset-button" data-attention-reset>Reset</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="attention-stage-steps" role="list" aria-label="Three stages of the exercise">' +
-        '<div class="attention-stage-step is-current" role="listitem" data-attention-step="focus" aria-current="step"><b>01</b><span>One detail</span><small>Notice</small></div>' +
-        '<div class="attention-stage-step" role="listitem" data-attention-step="expand"><b>02</b><span>Wider scene</span><small>Open your focus</small></div>' +
-        '<div class="attention-stage-step" role="listitem" data-attention-step="switch"><b>03</b><span>New detail</span><small>Shift your focus</small></div>' +
-      '</div>' +
-    '</section>' +
     '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
       '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3 id="breathing-evidence-title">Breathing patterns</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
       '<div class="breathing-preset-grid">' + BREATHING_PRESETS.map(breathingPresetCard).join("") + '</div>' +
@@ -469,10 +432,6 @@ function syncBreathingColorReadout(phase) {
 }
 
 function handleBreathingClick(event) {
-  const attentionStart = event.target.closest("[data-attention-start]");
-  if (attentionStart && activeRoot && activeRoot.contains(attentionStart)) { startAttentionPractice(); return; }
-  const attentionReset = event.target.closest("[data-attention-reset]");
-  if (attentionReset && activeRoot && activeRoot.contains(attentionReset)) { resetAttentionPractice(); return; }
   const closeButton = event.target.closest("[data-breath-color-close]");
   if (closeButton && activeRoot && activeRoot.contains(closeButton)) { closeBreathingColorPickers(); return; }
   const choice = event.target.closest("[data-breath-color-choice]");
@@ -922,77 +881,7 @@ function drawFrame(now) {
   animationFrame = requestAnimationFrame(drawFrame);
 }
 
-function startAttentionPractice() {
-  resetAttentionPractice();
-  attentionStartedAt = performance.now();
-  const stageCopy = {
-    focus: ["Focus · one detail", "Let your gaze rest on one small detail. Notice its edge, colour, or texture."],
-    expand: ["Expand · wider scene", "Soften your gaze and take in the wider scene around that detail."],
-    switch: ["Shift · a new detail", "Move your gaze to a different detail and notice it with fresh attention."],
-    complete: ["Practice complete", "You have completed all three stages. Take a moment before returning to your day."]
-  };
-  const update = () => {
-    const elapsed = Math.max(0, (performance.now() - attentionStartedAt) / 1000);
-    const duration = 150;
-    const node = activeRoot?.querySelector("#attention-stage-label");
-    const guidance = activeRoot?.querySelector("#attention-stage-guidance");
-    const countdown = activeRoot?.querySelector("#attention-countdown");
-    const progress = activeRoot?.querySelector("#attention-progress");
-    const orbit = activeRoot?.querySelector("#attention-visual-orbit");
-    const card = activeRoot?.querySelector("#attention-training");
-    const steps = activeRoot?.querySelectorAll("[data-attention-step]");
-    const stageKey = elapsed < 50 ? "focus" : elapsed < 100 ? "expand" : elapsed < duration ? "switch" : "complete";
-    const stageIndex = stageKey === "focus" ? 0 : stageKey === "expand" ? 1 : stageKey === "switch" ? 2 : -1;
-    if (orbit) orbit.dataset.stage = stageKey;
-    if (card) card.dataset.stage = stageKey;
-    if (steps) steps.forEach((step, index) => {
-      step.classList.toggle("is-current", index === stageIndex);
-      step.classList.toggle("is-complete", stageIndex === -1 || index < stageIndex);
-      if (index === stageIndex) step.setAttribute("aria-current", "step");
-      else step.removeAttribute("aria-current");
-    });
-    const [stage, stageGuidance] = stageCopy[stageKey];
-    const remaining = Math.max(0, Math.ceil(duration - elapsed));
-    if (node) node.textContent = stage;
-    if (guidance) guidance.textContent = stageGuidance;
-    if (countdown) countdown.textContent = Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
-    if (progress) progress.style.width = Math.min(100, (elapsed / duration) * 100) + "%";
-    if (elapsed >= duration) { clearInterval(attentionTimer); attentionTimer = 0; }
-  };
-  update();
-  attentionTimer = window.setInterval(update, 250);
-}
-function resetAttentionPractice() {
-  if (attentionTimer) window.clearInterval(attentionTimer);
-  attentionTimer = 0;
-  attentionStartedAt = 0;
-  if (!activeRoot) return;
-  const label = activeRoot.querySelector("#attention-stage-label");
-  const guidance = activeRoot.querySelector("#attention-stage-guidance");
-  const countdown = activeRoot.querySelector("#attention-countdown");
-  const progress = activeRoot.querySelector("#attention-progress");
-  const orbit = activeRoot.querySelector("#attention-visual-orbit");
-  const card = activeRoot.querySelector("#attention-training");
-  const steps = activeRoot.querySelectorAll("[data-attention-step]");
-  if (orbit) orbit.dataset.stage = "focus";
-  if (card) card.dataset.stage = "focus";
-  steps.forEach(step => {
-    step.classList.remove("is-current", "is-complete");
-    step.removeAttribute("aria-current");
-  });
-  const firstStep = activeRoot.querySelector('[data-attention-step="focus"]');
-  if (firstStep) {
-    firstStep.classList.add("is-current");
-    firstStep.setAttribute("aria-current", "step");
-  }
-  if (label) label.textContent = "Ready to begin";
-  if (guidance) guidance.textContent = "When you start, choose one small detail in front of you. There is no need to change your breathing.";
-  if (countdown) countdown.textContent = "2:30";
-  if (progress) progress.style.width = "0%";
-}
 function stopCanvasLoop() {
-  if (attentionTimer) window.clearInterval(attentionTimer);
-  attentionTimer = 0;
   if (animationFrame) cancelAnimationFrame(animationFrame);
   animationFrame = 0;
   if (resizeObserver) resizeObserver.disconnect();
