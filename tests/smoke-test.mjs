@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
+import { renderJournalPage } from "../views/journal.js";
 
 const sourceCache = new Map();
 async function readSource(path) {
@@ -65,6 +66,27 @@ assert.equal(sanitised.drafts["anger:tool"].values.field_0.length, 12000);
 assert.equal(sanitised.coupleCategory, "Positive Connection");
 assert.equal(sanitised.labDrafts["cognitive-formulation"].values.unknownField, undefined);
 assert.equal(sanitised.labDrafts["cognitive-formulation"].step, firstLab.steps.length - 1);
+const journalMarkupWithLabDraft = renderJournalPage({
+  state: {
+    entries: [],
+    checkins: [],
+    drafts: {},
+    completed: {},
+    labDrafts: {
+      "cognitive-formulation": {
+        values: {},
+        step: 0,
+        completed: false,
+        updatedAt: "2026-12-19T00:00:00.000Z"
+      }
+    }
+  },
+  EMOTION_INDEX,
+  esc,
+  formatDate: () => "Dec 19, 2026",
+  renderCaseFilePanel: () => ""
+});
+assert.match(journalMarkupWithLabDraft, /<strong>1<\/strong><span>Unfinished drafts<\/span>/, "The journal KPI must count an unfinished laboratory draft.");
 const freshState = cloneDefaults();
 let storedJSON = "";
 assert.equal(saveState(freshState, { storage: { setItem: (_key, value) => { storedJSON = value; } } }), true);
@@ -222,7 +244,7 @@ for (const requiredId of ["anger","stress","fear","anxiety"]) {
 
 
 assert.ok(EMOTIONS.length >= 25, "The expanded specialist-workspace set should be present.");
-for (const required of ["chronic-pain","adult-adhd","body-focused-repetitive-behaviors","substance-use","eating-disorder-cbt","prolonged-grief","psychosis-cbt"]) {
+for (const required of ["chronic-pain","adult-adhd","body-focused-repetitive-behaviours","substance-use","eating-disorder-cbt","prolonged-grief","psychosis-cbt"]) {
   assert.ok(EMOTIONS.find(item => item.id === required), "Missing specialist workspace: " + required);
 }
 assert.ok(EMOTIONS.find(item => item.id === "psychosis-cbt").caution.toLowerCase().includes("not self-help treatment"));
@@ -235,6 +257,10 @@ const appSource = await readSource("app.js");
 const libraryViewSource = await readSource("views/technique-library.js");
 const formulationViewSource = await readSource("views/formulation.js");
 const couplesViewSource = await readSource("views/couples.js");
+assert.ok(appSource.includes('$("#daily-checkin-button").addEventListener'), "The header check-in button must have an explicit handler.");
+assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
+assert.ok(appSource.includes("function resetScrollPosition()"), "Navigation should expose the scroll reset helper.");
+assert.ok(appSource.includes('target.classList.remove("active")') && appSource.includes('target.removeAttribute("aria-current")'), "Sidebar active states must be cleared before applying a new one.");
 assert.ok(appSource.includes("state = resetState(previous);"), "The clear-data action must use independent default state.");
 assert.ok(appSource.includes("if (!saveState()) { state = previous; return; }"), "Failed clear-data persistence must roll back to the prior state.");
 const indexSource = await readSource("index.html");
