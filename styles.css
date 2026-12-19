@@ -1796,17 +1796,6 @@ a { color: inherit; }
 .lab-stepper-item:disabled > span { color: #6a6062; background: #f1eceb; }
 .case-file-item .text-action { margin-top: 0; padding-top: 0; border-top: 0; box-shadow: none; }
 .breathing-shape-options > :nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
-.breathing-stage-message {
-  width: min(62%, 280px);
-  min-height: 126px;
-  padding: 13px 17px;
-  border: 1px solid rgba(255,255,255,.24);
-  border-radius: 14px;
-  background: rgba(24,14,19,.88);
-  box-shadow: 0 12px 32px rgba(0,0,0,.28);
-  color: #fff;
-  backdrop-filter: blur(8px);
-}
 .breathing-phase, .breathing-countdown, .breathing-stage-message small {
   color: #fff8f8;
   -webkit-text-stroke: 0;
@@ -1957,17 +1946,41 @@ a { color: inherit; }
   max-width: 100%;
 }
 .breathing-stage-message {
-  width: min(54%, 250px);
-  min-height: 120px;
+  position: static;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 10px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 7px 12px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
   color: #fff5f6;
+  text-align: center;
+  pointer-events: none;
 }
 .breathing-phase, .breathing-countdown, .breathing-stage-message small {
   color: #fff5f6;
   -webkit-text-stroke: 0;
   text-shadow: 0 2px 10px rgba(0,0,0,.34);
 }
-.breathing-countdown { color: #fff; }
-.breathing-stage-message small { color: rgba(255,246,247,.94); font-size: 11px; max-width: 210px; }
+.breathing-phase { font: 800 9px Manrope,sans-serif; letter-spacing: 1.6px; }
+.breathing-countdown { margin: 0; color: #fff; font: 800 25px/1 Manrope,sans-serif; letter-spacing: -1px; }
+.breathing-stage-message small {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  color: rgba(255,246,247,.94);
+  font-size: 10px;
+  line-height: 1.35;
+}
 .attention-training-card {
   display: grid;
   grid-template-columns: minmax(0,1.2fr) minmax(160px,.75fr) auto;
@@ -2002,7 +2015,7 @@ a { color: inherit; }
   .topbar-checkin, #daily-checkin-button { min-height: 33px; padding: 7px 8px; gap: 4px; font-size: 10px; }
   .emotion-nav { min-height: 280px; }
   .breathing-canvas-wrap { min-height: 230px; }
-  .breathing-stage-message { width: 58%; }
+  .breathing-stage-message { width: 100%; }
   .breathing-stage-message small { font-size: 10px; }
   .attention-training-card { grid-template-columns: 1fr; padding: 15px; }
   .attention-training-actions { grid-column: auto; }

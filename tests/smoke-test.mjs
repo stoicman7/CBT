@@ -557,6 +557,15 @@ assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceMod
 assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or color filter.");
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
+const breathingStylesSource = await readSource("styles.css");
+const breathingPageMarkup = renderBreathingPage();
+const breathingCanvasStart = breathingPageMarkup.indexOf('<div class="breathing-canvas-wrap">');
+const breathingCanvasEnd = breathingPageMarkup.indexOf('</div>', breathingCanvasStart);
+const breathingStatusStart = breathingPageMarkup.indexOf('<div class="breathing-stage-message"');
+assert.ok(breathingCanvasEnd > breathingCanvasStart && breathingStatusStart > breathingCanvasEnd, "The breathing phase and countdown must sit outside the animated canvas.");
+assert.match(breathingStylesSource, /\\.breathing-stage-message\\s*\\{[^}]*position:\\s*static;[^}]*background:\\s*transparent;/s, "The breathing status must not render as an opaque overlay.");
+assert.ok(breathingPageMarkup.includes("Attention-shifting exercise") && breathingPageMarkup.includes("Keep breathing normally"), "The optional attention exercise must explain what to do and clarify that it is separate from breathing.");
+
 assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
 const breathingEvidenceAudit = await readSource("docs/BREATHING_EVIDENCE_REVIEW.md");

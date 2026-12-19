@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219-psych-tools-1";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261219-breathing-visual-fix-1";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
@@ -160,12 +160,12 @@ export function renderBreathingPage() {
         '<div class="breathing-stage-top"><span>YOUR BREATHING SPACE</span><span class="breathing-stage-live"><i></i> READY WHEN YOU ARE</span></div>' +
         '<div class="breathing-canvas-wrap">' +
           '<canvas id="breathing-canvas" aria-hidden="true"></canvas>' +
-          '<div class="breathing-stage-message">' +
-            '<span class="breathing-phase" id="breathing-phase">READY</span>' +
-            '<strong class="breathing-countdown" id="breathing-countdown">4</strong>' +
-            '<small id="breathing-hint">Press start and follow the circle</small>' +
-          '</div>' +
           '<span class="breathing-sr-only" id="breathing-announcement" aria-live="polite" aria-atomic="true">Ready to begin.</span>' +
+        '</div>' +
+        '<div class="breathing-stage-message" aria-label="Current breathing phase">' +
+          '<span class="breathing-phase" id="breathing-phase">READY</span>' +
+          '<strong class="breathing-countdown" id="breathing-countdown">4</strong>' +
+          '<small id="breathing-hint">Press start and follow the circle</small>' +
         '</div>' +
         '<div class="breathing-stage-actions">' +
           '<button class="breathing-start-button" id="breathing-start" type="button" data-breath-action="start">Start practice</button>' +
@@ -197,10 +197,10 @@ export function renderBreathingPage() {
         '</div>' +
       '</aside>' +
     '</div>' +
-    '<section class="attention-training-card" aria-label="Audio-free attention training">' +
-      '<div><div class="breathing-control-kicker">AUDIO-FREE · 2½ MINUTES</div><h3>Attention pacing</h3><p>Move attention deliberately: focus on one point, expand to the wider scene, then switch to a different detail.</p></div>' +
+    '<section class="attention-training-card" aria-label="Optional visual attention exercise">' +
+      '<div><div class="breathing-control-kicker">OPTIONAL PRACTICE · SEPARATE FROM BREATHING · 2½ MINUTES</div><h3>Attention-shifting exercise</h3><p>Practise moving your visual focus on purpose. Spend 50 seconds noticing one small detail, 50 seconds taking in the wider scene, then 50 seconds choosing a different detail. Keep breathing normally; no audio is used.</p></div>' +
       '<div class="attention-training-visual" aria-live="polite"><div class="attention-visual-orbit" id="attention-visual-orbit" data-stage="focus" aria-hidden="true"><span></span><i></i></div><span id="attention-stage-label">Ready to begin</span><strong id="attention-countdown">2:30</strong><div class="attention-progress-track"><i id="attention-progress"></i></div></div>' +
-      '<div class="attention-training-actions"><button type="button" class="outline-button compact" data-attention-start>Start 2½-minute practice</button><button type="button" class="text-action" data-attention-reset>Reset</button></div>' +
+      '<div class="attention-training-actions"><button type="button" class="outline-button compact" data-attention-start>Start attention exercise</button><button type="button" class="text-action" data-attention-reset>Reset</button></div>' +
     '</section>' +
     '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
       '<div class="breathing-evidence-heading"><div class="breathing-control-kicker">SCIENCE-GUIDED STARTING POINTS</div><h3 id="breathing-evidence-title">Breathing patterns</h3><p>Research supports slow, comfortable breathing more consistently than any one special ratio. These patterns are options, not prescriptions.</p></div>' +
