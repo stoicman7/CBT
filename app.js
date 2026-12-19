@@ -127,16 +127,15 @@ function ensureSearchModules() {
   return Promise.all([ensureCoreData(),ensureTaxonomy(),ensureFormulation(),ensureLibrary(),ensureCouples(),ensureNeuroscience()]);
 }
 function pageModuleLoad() {
-  if (state.tab === "library") return ensureLibrary();
-  if (state.tab === "formulation") return ensureFormulation();
-  if (state.tab === "couples") return ensureCouples();
-  if (state.tab === "neuroscience") return ensureNeuroscience();
-  if (state.tab === "breathing") return ensureBreathing();
-  if (["overview","techniques","plan"].includes(state.tab)) return Promise.all([ensureCoreData(),ensureTaxonomy()]);
-  if (state.tab === "brain") return ensureNeuroscience();
+  if (state.tab === "library" && (!moduleCache.has("coreData") || !moduleCache.has("taxonomy") || !moduleCache.has("techniqueLibrary") || !moduleCache.has("techniqueGuides"))) return ensureLibrary();
+  if (state.tab === "formulation" && (!moduleCache.has("coreData") || !moduleCache.has("taxonomy") || !moduleCache.has("formulation") || !moduleCache.has("thoughtGuide"))) return ensureFormulation();
+  if (state.tab === "couples" && (!moduleCache.has("coreData") || !moduleCache.has("couples") || !moduleCache.has("couplesAdvanced"))) return ensureCouples();
+  if (state.tab === "neuroscience" && (!moduleCache.has("coreData") || !moduleCache.has("neuroscience"))) return ensureNeuroscience();
+  if (state.tab === "breathing" && !moduleCache.has("breathing")) return ensureBreathing();
+  if (["overview","techniques","plan"].includes(state.tab) && (!moduleCache.has("coreData") || !moduleCache.has("taxonomy"))) return Promise.all([ensureCoreData(),ensureTaxonomy()]);
+  if (state.tab === "brain" && (!moduleCache.has("coreData") || !moduleCache.has("neuroscience"))) return ensureNeuroscience();
   return null;
 }
-
 const KEY = STATE_KEY;
 let state = readStoredState({
   key: KEY,
@@ -534,9 +533,31 @@ function renderNeuroscienceHub() {
 function renderEmotionNeuroscience(emotion) {
   return renderEmotionNeuroscienceView(emotion, { state, NEUROSCIENCE_PROFILES, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork, esc, links });
 }
-function render() {
-  renderSidebar(); renderHeader(); renderSearchResults();
+function resetScrollPosition() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+let renderRevision = 0;
+function render({ resetScroll = false } = {}) {
+  if (resetScroll) resetScrollPosition();
+  const revision = ++renderRevision;
+  renderSidebar();
+  renderHeader();
+  renderSearchResults();
+  const pendingModules = pageModuleLoad();
   if (state.tab !== "breathing") unmountBreathingExperience();
+  if (pendingModules) {
+    page.innerHTML = '<section class="workspace-loading" role="status" aria-live="polite"><span class="loading-dot"></span>Loading this workspace…</section>';
+    pendingModules.then(() => {
+      if (revision === renderRevision) render();
+    }).catch(() => {
+      if (revision !== renderRevision) return;
+      page.innerHTML = '<section class="workspace-loading" role="alert"><strong>This workspace could not be loaded.</strong><p>Check your connection and select the workspace again.</p></section>';
+      toast("The workspace could not be loaded. Please try again.");
+    });
+    return;
+  }
   if (state.tab === "home") page.innerHTML = homePage();
   else if (state.tab === "journal") page.innerHTML = journalPage();
   else if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
@@ -545,11 +566,16 @@ function render() {
   else if (state.tab === "neuroscience") page.innerHTML = renderNeuroscienceHub();
   else if (state.tab === "breathing") { page.innerHTML = renderBreathingPage(); mountBreathingExperience(page); }
   else {
-    const e = activeEmotion();
-    page.innerHTML = hero(e) + tabs() + (state.tab === "techniques" ? techniques(e) : state.tab === "plan" ? planPage(e) : state.tab === "brain" ? renderEmotionNeuroscience(e) : overview(e));
+    const emotion = activeEmotion();
+    page.innerHTML = hero(emotion) + tabs() + (state.tab === "techniques" ? techniques(emotion) : state.tab === "plan" ? planPage(emotion) : state.tab === "brain" ? renderEmotionNeuroscience(emotion) : overview(emotion));
   }
 }
-function openTool(id) {
+async function openTool(id) {
+  const isFormulation = state.tab === "formulation";
+  const isCouples = state.tab === "couples";
+  if (isCouples) await ensureCouples();
+  else if (isFormulation) await ensureFormulation();
+  else await Promise.all([ensureCoreData(), ensureTaxonomy()]);
   const isFormulation = state.tab === "formulation";
   const isCouples = state.tab === "couples";
   const e = isFormulation ? { id:"formulation", name:"Thoughts, beliefs & schemas" } : isCouples ? { id:"couples", name:"Couples practice" } : activeEmotion();
@@ -636,9 +662,9 @@ function action(name) {
   if (name === "close-dialog") dialog.close();
   if (name === "clear-data" && confirm("Delete all saved notes, check-ins, and plan progress from this browser? This cannot be undone.")) {
     const previous = state;
-    state = { ...defaults, active:previous.active, tab:"journal" };
+    state = resetState(previous);
     if (!saveState()) { state = previous; return; }
-    render(); toast("Local workspace data cleared.");
+    render({ resetScroll: true }); toast("Local workspace data cleared.");
   }
 }
 document.addEventListener("click", event => {
