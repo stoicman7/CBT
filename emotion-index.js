@@ -50,7 +50,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Emotions",
     "initials": "LM",
     "subtitle": "Reconnect with meaningful action before waiting for motivation.",
-    "description": "Low mood can narrow attention and reduce activity, connection, and reward. behavioral activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
+    "description": "Low mood can narrow attention and reduce activity, connection, and reward. Behavioral activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
     "evidence": {
       "label": "Strong for depression treatment; assess severity and risk"
     }
@@ -233,7 +233,7 @@ export const EMOTION_INDEX = Object.freeze([
   },
   {
     "id": "body-focused-repetitive-behaviours",
-    "name": "Body-focused repetitive behaviors",
+    "name": "Body-focused repetitive behaviours",
     "group": "Focused care",
     "initials": "BR",
     "subtitle": "Notice pulling or picking patterns and practice safer competing responses.",
