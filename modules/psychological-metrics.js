@@ -134,7 +134,7 @@ export function calculateDistancingDelta(ratings = {}) {
   const deltas = Object.fromEntries(comparisons.map(key => [key, now - clamp(ratings[key] ?? now, 0, 10)]));
   return {
     deltas,
-    averageDelta: Object.values(deltas).reduce((sum, value) => sum + value, 0) / deltas.length,
+    averageDelta: Object.values(deltas).reduce((sum, value) => sum + value, 0) / comparisons.length,
     meaning: "Positive values indicate a lower rating from that perspective; they do not prove the situation is harmless."
   };
 }
