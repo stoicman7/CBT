@@ -563,7 +563,7 @@ const breathingCanvasStart = breathingPageMarkup.indexOf('<div class="breathing-
 const breathingCanvasEnd = breathingPageMarkup.indexOf('</div>', breathingCanvasStart);
 const breathingStatusStart = breathingPageMarkup.indexOf('<div class="breathing-stage-message"');
 assert.ok(breathingCanvasEnd > breathingCanvasStart && breathingStatusStart > breathingCanvasEnd, "The breathing phase and countdown must sit outside the animated canvas.");
-assert.match(breathingStylesSource, /\\.breathing-stage-message\\s*\\{[^}]*position:\\s*static;[^}]*background:\\s*transparent;/s, "The breathing status must not render as an opaque overlay.");
+assert.ok(breathingStylesSource.includes(".breathing-stage-message {\n  position: static;") && breathingStylesSource.includes("background: transparent;\n  box-shadow: none;"), "The breathing status must not render as an opaque overlay.");
 assert.ok(breathingPageMarkup.includes("Attention-shifting exercise") && breathingPageMarkup.includes("Keep breathing normally"), "The optional attention exercise must explain what to do and clarify that it is separate from breathing.");
 
 assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
