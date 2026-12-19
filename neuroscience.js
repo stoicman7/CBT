@@ -183,14 +183,14 @@ export const NEUROSCIENCE_PROFILES = [
     summary: "Social anxiety can involve threat learning, attention to possible evaluation, interoceptive signals, self-focused attention, and memory for social outcomes. Social cognition systems contribute to interpreting other people's reactions, while defensive responses and safety behaviors may maintain fear.",
     researchNote: "Social-anxiety research points to distributed systems. Neural explanations do not replace the disorder-specific CBT formulation or treatment protocol.",
     practice: ["Shift attention toward the conversation rather than continuous self-monitoring.","Use clinician-informed behavioral experiments to test predictions and reduce safety behaviors."],
-    exercises: [{id:"social-attention",why:"Practice flexible attention and reduce excessive self-focus."},{id:"social-experiment",why:"Test a specific prediction through a safe behavioral experiment."},{id:"social-safety-behaviors",why:"Identify behaviors that may prevent new learning."}]
+    exercises: [{id:"social-attention",why:"Practice flexible attention and reduce excessive self-focus."},{id:"social-experiment",why:"Test a specific prediction through a safe behavioral experiment."},{id:"social-safety-behaviours",why:"Identify behaviors that may prevent new learning."}]
   },
   {
     id: "panic", name: "Panic", category: "Focused care", networks: ["interoception","threat","regulation"],
     summary: "Panic can involve intense interpretation of internal sensations, autonomic arousal, threat processing, and attention to bodily changes. Insula and cingulate systems are relevant to interoception; brainstem and autonomic pathways contribute to physical responses.",
     researchNote: "A body sensation, autonomic response, and conscious fear are related but distinct processes. Brain-network descriptions cannot establish that a new symptom is panic.",
     practice: ["Practice describing sensations without immediately assigning a catastrophic meaning.","Use panic-focused CBT with a trained clinician when indicated; interoceptive exposure should not be improvised from this page."],
-    exercises: [{id:"panic-reappraisal",why:"Examine the interpretation attached to a bodily sensation."},{id:"panic-coping-card",why:"Prepare a realistic coping response for a panic episode."},{id:"panic-safety-behaviors",why:"Review safety behaviors within an appropriate treatment plan."}]
+    exercises: [{id:"panic-reappraisal",why:"Examine the interpretation attached to a bodily sensation."},{id:"panic-coping-card",why:"Prepare a realistic coping response for a panic episode."},{id:"panic-safety-behaviours",why:"Review safety behaviors within an appropriate treatment plan."}]
   },
   {
     id: "ocd", name: "OCD patterns", category: "Focused care", networks: ["habit","threat","regulation","interoception"],
