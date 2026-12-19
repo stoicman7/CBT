@@ -258,12 +258,13 @@ const libraryViewSource = await readSource("views/technique-library.js");
 const formulationViewSource = await readSource("views/formulation.js");
 const couplesViewSource = await readSource("views/couples.js");
 assert.ok(appSource.includes('$("#daily-checkin-button").addEventListener'), "The header check-in button must have an explicit handler.");
-assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
+
 assert.ok(appSource.includes("function resetScrollPosition()"), "Navigation should expose the scroll reset helper.");
 assert.ok(appSource.includes('target.classList.remove("active")') && appSource.includes('target.removeAttribute("aria-current")'), "Sidebar active states must be cleared before applying a new one.");
 assert.ok(appSource.includes("state = resetState(previous);"), "The clear-data action must use independent default state.");
 assert.ok(appSource.includes("if (!saveState()) { state = previous; return; }"), "Failed clear-data persistence must roll back to the prior state.");
 const indexSource = await readSource("index.html");
+assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
 assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
 assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
 assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
