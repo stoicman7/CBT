@@ -5,7 +5,7 @@ export const PSYCHOLOGICAL_LABS = [
     title: "Interactive cognitive formulation",
     shortTitle: "Cognitive formulation",
     subtitle: "Map one real episode from trigger to consequence.",
-    description: "Build a working map of the situation, appraisals, emotional and physical responses, behaviours, and what may keep the pattern going.",
+    description: "Build a working map of the situation, appraisals, emotional and physical responses, behaviors, and what may keep the pattern going.",
     purpose: "Understand how a specific situation was interpreted and responded to. The map is a revisable hypothesis, not a diagnosis or a search for a hidden belief.",
     safety: "Keep the account present-focused. Include real external pressures, unsafe conditions, discrimination, health factors, and practical problems. Do not reinterpret actual harm as merely a thinking error.",
     related: [
@@ -43,7 +43,7 @@ export const PSYCHOLOGICAL_LABS = [
         title: "Map behaviour and urges",
         intro: "Notice what you did or felt pulled to do. Consider both overt actions and quieter strategies such as checking, rehearsing, pleasing, withdrawing, or monitoring.",
         fields: [
-          { id: "behaviour", label: "What did you do or want to do?", question: "Describe the response without judging it as weak, irrational, or wrong.", placeholder: "I went quiet, checked the slide repeatedly, and avoided asking for feedback.", rows: 4 },
+          { id: "behavior", label: "What did you do or want to do?", question: "Describe the response without judging it as weak, irrational, or wrong.", placeholder: "I went quiet, checked the slide repeatedly, and avoided asking for feedback.", rows: 4 },
           { id: "copingResponse", label: "What were you trying to prevent, manage, or obtain?", question: "This may be protection, certainty, respect, connection, relief, or something practical.", placeholder: "I was trying to avoid another visible mistake.", rows: 3 }
         ]
       },
@@ -77,7 +77,7 @@ export const PSYCHOLOGICAL_LABS = [
     safety: "Do not use repeated analysis to seek certainty or reassurance. Do not dismiss real danger, injustice, new physical symptoms, or appropriate medical advice. Stop if the exercise becomes repetitive or destabilising.",
     related: [
       { id: "core-beliefs", label: "Explore a repeated belief", reason: "Use a broader belief map only if the same theme appears across several contexts." },
-      { id: "cognitive-formulation", label: "Map the full episode", reason: "Return to the situation, emotion, behaviour, and consequences if the thought record feels incomplete." }
+      { id: "cognitive-formulation", label: "Map the full episode", reason: "Return to the situation, emotion, behavior, and consequences if the thought record feels incomplete." }
     ],
     steps: [
       {
@@ -177,7 +177,7 @@ export const PSYCHOLOGICAL_LABS = [
       },
       {
         title: "Search for exceptions and context",
-        intro: "Look for counterexamples and contextual factors. The purpose is not to force a positive conclusion or minimise harm.",
+        intro: "Look for counterexamples and contextual factors. The purpose is not to force a positive conclusion or minimize harm.",
         fields: [
           { id: "exceptionsAndContext", label: "What does not fit the belief?", question: "Include exceptions, supportive relationships, different environments, strengths, discrimination, unsafe conditions, health, culture, and economic pressures where relevant.", placeholder: "There are people who value my input even when I make mistakes…", rows: 5 }
         ]

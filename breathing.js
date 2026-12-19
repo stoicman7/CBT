@@ -4,7 +4,7 @@ export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },
   { id: "bubble", label: "Glass bubble", description: "A luminous glass sphere gently grows and settles with each breath." },
   { id: "liquid_bar", label: "Liquid bar", description: "A liquid surface rises on the inhale and falls on the exhale." },
-  { id: "ring", label: "Breathing ring", description: "A glowing ring marks the rhythm around a softly breathing centre." },
+  { id: "ring", label: "Breathing ring", description: "A glowing ring marks the rhythm around a softly breathing center." },
   { id: "sand_sphere", label: "Sand sphere", description: "A warm horizon moves through a softly lit glass-like sphere." }
 ]);
 
@@ -109,12 +109,12 @@ function breathingColorControl(phase, label) {
   return '<div class="breathing-color-field">' +
     '<span class="breathing-color-label">' + label + '</span>' +
     '<div class="breathing-color-picker">' +
-      '<button class="breathing-color-swatch" type="button" data-breath-color-open="' + phase + '" style="--swatch-color:' + color + '" aria-label="Choose ' + label.toLowerCase() + ' colour" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true"></span></button>' +
+      '<button class="breathing-color-swatch" type="button" data-breath-color-open="' + phase + '" style="--swatch-color:' + color + '" aria-label="Choose ' + label.toLowerCase() + ' color" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true"></span></button>' +
       '<output class="breathing-color-hex" data-breath-color-value="' + phase + '">' + color + '</output>' +
     '</div>' +
-    '<div class="breathing-color-panel" data-breath-color-panel="' + phase + '" role="dialog" aria-label="Choose ' + label.toLowerCase() + ' colour" hidden>' +
-      '<div class="breathing-color-spectrum" data-breath-color-spectrum="' + phase + '" role="group" tabindex="0" aria-label="Colour spectrum. Use the arrow keys to adjust hue and tone."><span class="breathing-color-spectrum-marker" aria-hidden="true"></span></div>' +
-      '<div class="breathing-color-palette" aria-label="Quick colour choices">' + choices + '</div>' +
+    '<div class="breathing-color-panel" data-breath-color-panel="' + phase + '" role="dialog" aria-label="Choose ' + label.toLowerCase() + ' color" hidden>' +
+      '<div class="breathing-color-spectrum" data-breath-color-spectrum="' + phase + '" role="group" tabindex="0" aria-label="color spectrum. Use the arrow keys to adjust hue and tone."><span class="breathing-color-spectrum-marker" aria-hidden="true"></span></div>' +
+      '<div class="breathing-color-palette" aria-label="Quick color choices">' + choices + '</div>' +
       '<button class="breathing-color-close" type="button" data-breath-color-close="' + phase + '">Close</button>' +
     '</div>' +
   '</div>';
@@ -183,7 +183,7 @@ export function renderBreathingPage() {
         '<div class="breathing-control-kicker">VISUAL SHAPE</div>' +
         '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
         '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">COLOURS</div>' +
+        '<div class="breathing-control-kicker">colors</div>' +
         '<div class="breathing-color-grid">' + breathingColorControl("inhale", "Inhale") + breathingColorControl("exhale", "Exhale") + '</div>' +
         '<div class="breathing-control-divider"></div>' +
         '<div class="breathing-control-kicker">RHYTHM</div>' +
@@ -359,7 +359,7 @@ function updateControls() {
   }
   ["inhale", "exhale"].forEach(syncBreathingColorReadout);
   if (start) {
-    start.textContent = session.paused ? "Resume practice" : session.running ? "Practising…" : "Start practice";
+    start.textContent = session.paused ? "Resume practice" : session.running ? "Practicing…" : "Start practice";
     start.disabled = session.running;
   }
   if (pause) pause.disabled = !session.running;
