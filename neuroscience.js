@@ -242,7 +242,7 @@ export const NEUROSCIENCE_PROFILES = [
     exercises: [{id:"adhd-task-capture",why:"Move intentions out of working memory into a trusted external system."},{id:"adhd-starting",why:"Practice starting with a defined first action."},{id:"adhd-implementation-intention",why:"Link a predictable cue to a specific response."}]
   },
   {
-    id: "body-focused-repetitive-behaviours", name: "Body-focused repetitive behaviours", category: "Focused care", networks: ["habit","interoception","regulation"],
+    id: "body-focused-repetitive-behaviours", name: "Body-focused repetitive behaviors", category: "Focused care", networks: ["habit","interoception","regulation"],
     summary: "Hair-pulling and skin-picking research examines habit learning, sensory urges, emotional states, attention, and response control. Cortico-striatal learning systems may contribute alongside interoceptive and contextual cues.",
     researchNote: "BFRBs are not simply bad habits or a failure of willpower. Neural models are not a diagnostic test or a complete explanation.",
     practice: ["Increase awareness of the cue, context, and action sequence without self-criticism.","Use habit-reversal components such as stimulus control and a competing response as part of appropriate care."],
