@@ -152,6 +152,7 @@ let toastTimer;
 let dialogReturnFocus = null;
 let quickResetStep = 0;
 let quickResetInterval = 0;
+let worryReviewInterval = 0;
 const automaticThoughtEdits = new Map();
 const dismissedAnalysisNudges = new Set();
 const $ = (s, root = document) => root.querySelector(s);
@@ -330,6 +331,24 @@ function renderPsychologicalToolsPanel() {
 }
 function createLocalId() {
   return window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+}
+function startWorryReview() {
+  if (worryReviewInterval) window.clearInterval(worryReviewInterval);
+  const duration = 15 * 60;
+  const startedAt = Date.now();
+  const update = () => {
+    const remaining = Math.max(0, duration - Math.floor((Date.now() - startedAt) / 1000));
+    const output = $("#worry-review-countdown");
+    if (output) output.textContent = Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0") + " remaining";
+    if (remaining <= 0) {
+      window.clearInterval(worryReviewInterval);
+      worryReviewInterval = 0;
+      if (output) output.textContent = "Review window complete";
+      toast("Your 15-minute review window is complete.");
+    }
+  };
+  update();
+  worryReviewInterval = window.setInterval(update, 1000);
 }
 function stopQuickResetTimer() {
   if (quickResetInterval) window.clearInterval(quickResetInterval);
@@ -936,6 +955,7 @@ function action(name) {
   if (name === "quick-reset") openQuickReset();
   if (name === "retry-workspace") render();
   if (name === "session-brief") prepareSessionBrief();
+  if (name === "start-worry-review") startWorryReview();
   if (name === "close-brief") $("#clinician-brief-print")?.remove();
   if (name === "print-brief") window.print();
   if (name === "evidence-safety") openEvidenceSafety();

@@ -129,7 +129,7 @@ export function renderPsychologicalTools({ state, esc, formatDate, calculateCali
         <label>Daily review window starts at<input type="time" name="reviewTime" value="${escapeText(esc, state.worryReviewTime || "18:00")}"></label>
         <div class="psych-form-actions"><button class="outline-button compact" type="submit">Add to review window</button><span>Suggested window: 15 minutes, at a time that fits your day.</span></div>
       </form>
-      <p class="worry-window-note">Your planned review window: <strong>${escapeText(esc, state.worryReviewTime || "18:00")}</strong> · 15 minutes</p>
+      <div class="worry-review-action-row"><p class="worry-window-note">Your planned daily window: <strong>${escapeText(esc, state.worryReviewTime || "18:00")}</strong> · 15 minutes</p><button type="button" class="outline-button compact" data-action="start-worry-review">Start 15-minute review</button><strong id="worry-review-countdown" aria-live="polite">Not started</strong></div>
       <div class="worry-item-list">${worryList.length ? worryList.map(item => `<article class="worry-item"><p>${escapeText(esc, item.text)}</p><button type="button" class="text-action" data-worry-reviewed="${escapeText(esc, item.id)}">Mark reviewed</button></article>`).join("") : '<p class="psych-empty-note">Nothing parked for review.</p>'}</div>
     </section>
     <section class="psych-tool-card distancing-card">

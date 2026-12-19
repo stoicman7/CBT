@@ -199,7 +199,7 @@ export function renderBreathingPage() {
     '</div>' +
     '<section class="attention-training-card" aria-label="Audio-free attention training">' +
       '<div><div class="breathing-control-kicker">AUDIO-FREE · 2½ MINUTES</div><h3>Attention pacing</h3><p>Move attention deliberately: focus on one point, expand to the wider scene, then switch to a different detail.</p></div>' +
-      '<div class="attention-training-visual" aria-live="polite"><span id="attention-stage-label">Ready to begin</span><strong id="attention-countdown">2:30</strong><div class="attention-progress-track"><i id="attention-progress"></i></div></div>' +
+      '<div class="attention-training-visual" aria-live="polite"><div class="attention-visual-orbit" id="attention-visual-orbit" data-stage="focus" aria-hidden="true"><span></span><i></i></div><span id="attention-stage-label">Ready to begin</span><strong id="attention-countdown">2:30</strong><div class="attention-progress-track"><i id="attention-progress"></i></div></div>' +
       '<div class="attention-training-actions"><button type="button" class="outline-button compact" data-attention-start>Start 2½-minute practice</button><button type="button" class="text-action" data-attention-reset>Reset</button></div>' +
     '</section>' +
     '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
@@ -901,6 +901,9 @@ function startAttentionPractice() {
     const node = activeRoot?.querySelector("#attention-stage-label");
     const countdown = activeRoot?.querySelector("#attention-countdown");
     const progress = activeRoot?.querySelector("#attention-progress");
+    const orbit = activeRoot?.querySelector("#attention-visual-orbit");
+    const stageKey = elapsed < 50 ? "focus" : elapsed < 100 ? "expand" : elapsed < duration ? "switch" : "complete";
+    if (orbit) orbit.dataset.stage = stageKey;
     const stage = elapsed < 50 ? "Focus · one point" : elapsed < 100 ? "Expand · wider scene" : elapsed < duration ? "Switch · another detail" : "Practice complete";
     const remaining = Math.max(0, Math.ceil(duration - elapsed));
     if (node) node.textContent = stage;
@@ -919,6 +922,8 @@ function resetAttentionPractice() {
   const label = activeRoot.querySelector("#attention-stage-label");
   const countdown = activeRoot.querySelector("#attention-countdown");
   const progress = activeRoot.querySelector("#attention-progress");
+  const orbit = activeRoot.querySelector("#attention-visual-orbit");
+  if (orbit) orbit.dataset.stage = "focus";
   if (label) label.textContent = "Ready to begin";
   if (countdown) countdown.textContent = "2:30";
   if (progress) progress.style.width = "0%";

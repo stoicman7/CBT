@@ -214,6 +214,7 @@ assert.equal(routed.process, "old-core-rule");
 assert.equal(routed.methodIds.length, 3);
 assert.ok(routed.methodIds.every(id => libraryIds.has(id)));
 assert.equal(routePBT({}).methodIds.length, 0);
+assert.equal(routePBT({ "rigid-repeating-thoughts": "yes", avoidance: "yes", "body-threat-low-energy": "yes", "old-core-rule": "yes" }).methodIds.length, 3, "Multiple selected processes must still produce only 2–3 methods.");
 const defaultPsychState = cloneDefaults();
 defaultPsychState.predictionTrials = [
   { id: "p1", createdAt: "2026-01-01", situation: "A", fearedOutcome: "B", predictedProbability: 80, expectedSeverity: 5, actualOutcome: "no", actualSeverity: 0, takeaway: "", resolvedAt: "2026-01-02" },
@@ -558,7 +559,6 @@ assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
 assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
-const indexSource = await readSource("index.html");
 const breathingEvidenceAudit = await readSource("docs/BREATHING_EVIDENCE_REVIEW.md");
 assert.match(breathingEvidenceAudit, /4:6-versus-5:5/);
 assert.match(breathingEvidenceAudit, /p=0\.07/);
@@ -577,7 +577,6 @@ assert.ok(!indexSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTI
 assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
 
 
-const formulationViewSource = await readSource("views/formulation.js");
 const journalViewSource = await readSource("views/journal.js");
 const appSourceForRendering = await readSource("app.js");
 const stylesheetForVisuals = await readSource("styles.css");
@@ -596,6 +595,7 @@ assert.ok(stylesheetForVisuals.includes(".model-step") && stylesheetForVisuals.i
 assert.ok(stylesheetForVisuals.includes(".emotion-nav") && stylesheetForVisuals.includes("min-height: 280px"), "Emotion sidebar list needs additional usable height.");
 assert.ok(stylesheetForVisuals.includes(".lab-navigation [data-lab-prev]") && stylesheetForVisuals.includes("white-space: nowrap"), "Previous navigation button must not wrap its arrow.");
 assert.ok(stylesheetForVisuals.includes("@media print") && stylesheetForVisuals.includes("#clinician-brief-print"), "Clinician brief must have a dedicated print layout.");
+assert.ok(appSourceForRendering.includes("function startWorryReview()") && appSourceForRendering.includes('data-action="start-worry-review"'), "Worry parking must expose the scheduled 15-minute review timer.");
 assert.ok(appSourceForRendering.includes("pendingQuickPresetId") && appSourceForRendering.includes("applyBreathingPreset(pendingQuickPresetId)"), "Quick reset must transfer the selected breathing preset.");
 const breathingMarkup = renderBreathingPage();
 
@@ -606,7 +606,7 @@ const breathingEditorEnd = breathingMarkup.indexOf("</aside>", breathingEditorSt
 const breathingEvidenceStart = breathingMarkup.indexOf('<section class="breathing-evidence-section"');
 assert.ok(breathingEditorStart >= 0 && breathingEditorEnd > breathingEditorStart && breathingEvidenceStart > breathingEditorEnd, "Breathing evidence papers must sit below the compact settings panel.");
 assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, color and rhythm controls.");
-assert.ok(breathingMarkup.includes("attention-training-card") && breathingMarkup.includes("data-attention-start"), "Breathing must include the audio-free attention pacing exercise.");
+assert.ok(breathingMarkup.includes("attention-training-card") && breathingMarkup.includes("attention-visual-orbit") && breathingMarkup.includes("data-attention-start"), "Breathing must include the audio-free attention pacing exercise.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");

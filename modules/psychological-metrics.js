@@ -119,10 +119,12 @@ export function routePBT(answers = {}) {
   const choices = ["rigid-repeating-thoughts", "avoidance", "body-threat-low-energy", "old-core-rule"];
   const score = Object.fromEntries(choices.map(key => [key, 0]));
   for (const key of choices) if (answers[key] === "yes" || answers[key] === true) score[key] += 1;
-  const selected = choices.filter(key => score[key] === 1);
-  const ranked = selected;
-  const process = ranked.length === 1 ? ranked[0] : ranked.length > 1 ? "mixed" : "no-dominant-process";
-  const methodIds = [...new Set(ranked.flatMap(key => PBT_PROCESS_METHODS[key] || []).slice(0, 6))];
+  const ranked = choices.filter(key => score[key] === 1);
+  const processes = ranked.slice(0, 2);
+  const process = processes.length === 1 ? processes[0] : processes.length > 1 ? "mixed" : "no-dominant-process";
+  const methodIds = processes.length === 1
+    ? (PBT_PROCESS_METHODS[processes[0]] || []).slice(0, 3)
+    : processes.flatMap((key, index) => (PBT_PROCESS_METHODS[key] || []).slice(0, index === 0 ? 2 : 1)).slice(0, 3);
   return { process, processes: ranked, methodIds, scores: score };
 }
 
