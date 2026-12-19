@@ -89,7 +89,7 @@ export const THOUGHT_SPOTTING_GUIDE = {
       "example": "Warm face, tense jaw, racing heart or a sinking stomach."
     },
     {
-      "label": "Behaviour / urge",
+      "label": "behavior / urge",
       "test": "What did I do or feel pulled to do?",
       "example": "Avoid eye contact, check messages, argue, leave or seek reassurance."
     },
@@ -122,11 +122,11 @@ export const THOUGHT_SPOTTING_GUIDE = {
     },
     {
       "title": "Select the most emotionally relevant thought",
-      "body": "When several appear, mark the one most closely linked to the selected emotion or behaviour. Rate conviction in that thought separately from emotion intensity. Do not automatically choose the most dramatic sentence."
+      "body": "When several appear, mark the one most closely linked to the selected emotion or behavior. Rate conviction in that thought separately from emotion intensity. Do not automatically choose the most dramatic sentence."
     },
     {
       "title": "Decide what kind of work is useful",
-      "body": "A specific appraisal may suit a thought record; a repeated rule may call for belief mapping; a testable prediction may suit a behavioural experiment; a worry loop may need attention or metacognitive work. Sometimes no further analysis is useful."
+      "body": "A specific appraisal may suit a thought record; a repeated rule may call for belief mapping; a testable prediction may suit a behavioral experiment; a worry loop may need attention or metacognitive work. Sometimes no further analysis is useful."
     }
   ],
   "questionBank": [
@@ -278,7 +278,7 @@ export const THOUGHT_SPOTTING_GUIDE = {
       "meaning": "“If people see my anxiety, I will be rejected.”",
       "behaviour": "Monitoring the face, looking down and ending the conversation early.",
       "balanced": "I notice facial warmth. I do not yet know how visible it is or what anyone thinks. Monitoring and hiding may keep attention fixed on the fear. I can return attention to the conversation and test specific predictions within an appropriate treatment plan.",
-      "learning": "The image, bodily sensation, prediction and safety behaviours are related but distinct. For clinical social anxiety, use a condition-specific CBT formulation rather than an improvised exposure task."
+      "learning": "The image, bodily sensation, prediction and safety behaviors are related but distinct. For clinical social anxiety, use a condition-specific CBT formulation rather than an improvised exposure task."
     }
   ],
   "beliefBridge": [
@@ -319,7 +319,7 @@ export const THOUGHT_SPOTTING_GUIDE = {
     "Do not direct users to relive traumatic memories, conduct imagery rescripting, or repeatedly re-enter scenes that become overwhelming.",
     "For OCD, health anxiety and other compulsive loops, repeated thought evaluation may reinforce checking or reassurance. Use condition-specific clinical guidance.",
     "New, severe or worsening physical symptoms require appropriate medical assessment; an automatic-thought exercise must not relabel them as anxiety.",
-    "Where there is risk of harm, coercion, abuse, severe impairment or destabilisation, prioritise safety and professional support over self-guided cognitive work."
+    "Where there is risk of harm, coercion, abuse, severe impairment or destabilisation, prioritize safety and professional support over self-guided cognitive work."
   ],
   "sources": [
     "beckBook2020",

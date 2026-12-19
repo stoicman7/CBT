@@ -3,7 +3,7 @@ export const FORMULATION_SECTIONS = [
     "id": "levels",
     "title": "The levels of cognition",
     "kicker": "A working map, not a diagnostic ladder",
-    "body": "A specific situation can trigger an automatic thought or image. That thought may connect to a personal meaning, an intermediate assumption or rule, and a broader core belief. Schemas are wider organising patterns that influence attention, memory, expectations, emotion, and coping. The links are hypotheses to test collaboratively; not every situation reveals a deep belief.",
+    "body": "A specific situation can trigger an automatic thought or image. That thought may connect to a personal meaning, an intermediate assumption or rule, and a broader core belief. Schemas are wider organizing patterns that influence attention, memory, expectations, emotion, and coping. The links are hypotheses to test collaboratively; not every situation reveals a deep belief.",
     "points": [
       [
         "Situation",
@@ -75,7 +75,7 @@ export const FORMULATION_SECTIONS = [
     "id": "beliefs",
     "title": "Intermediate beliefs and rules",
     "kicker": "Assumptions · attitudes · standards",
-    "body": "Intermediate beliefs often organise behaviour between a core belief and a moment-specific automatic thought. They can be conditional assumptions (“If I disagree, people will reject me”), attitudes (“Failure is unbearable”), or rules (“I must never show uncertainty”). The aim is not to remove standards; it is to test whether a rule is accurate, flexible, useful, and compatible with real needs.",
+    "body": "Intermediate beliefs often organise behavior between a core belief and a moment-specific automatic thought. They can be conditional assumptions (“If I disagree, people will reject me”), attitudes (“Failure is unbearable”), or rules (“I must never show uncertainty”). The aim is not to remove standards; it is to test whether a rule is accurate, flexible, useful, and compatible with real needs.",
     "points": [
       [
         "Conditional assumptions",
@@ -109,7 +109,7 @@ export const FORMULATION_SECTIONS = [
     "id": "core",
     "title": "Core beliefs and schemas",
     "kicker": "Patterns across time and situations",
-    "body": "Core beliefs are broad conclusions about the self, others, or the world. A schema is a wider organising pattern: it may shape what is noticed, remembered, expected, felt, and done. Schema therapy identifies early maladaptive schemas and schema modes, and uses cognitive, behavioural, relational, and experiential interventions. Do not infer a schema or childhood cause from one event or a checklist result.",
+    "body": "Core beliefs are broad conclusions about the self, others, or the world. A schema is a wider organizing pattern: it may shape what is noticed, remembered, expected, felt, and done. Schema therapy identifies early maladaptive schemas and schema modes, and uses cognitive, behavioral, relational, and experiential interventions. Do not infer a schema or childhood cause from one event or a checklist result.",
     "points": [
       [
         "Look for repetition",
@@ -186,12 +186,12 @@ export const FORMULATION_SECTIONS = [
   {
     "id": "maintenance",
     "title": "What keeps a belief going?",
-    "kicker": "Cognitive, behavioural, emotional, and environmental loops",
-    "body": "A belief can persist because of selective attention, memory, interpretation, avoidance, reassurance, checking, perfectionistic rules, or compensatory behaviour. Immediate relief can reinforce a coping strategy even when it has long-term costs. Formulation should also identify real-world factors that continue to maintain distress.",
+    "kicker": "Cognitive, behavioral, emotional, and environmental loops",
+    "body": "A belief can persist because of selective attention, memory, interpretation, avoidance, reassurance, checking, perfectionistic rules, or compensatory behavior. Immediate relief can reinforce a coping strategy even when it has long-term costs. Formulation should also identify real-world factors that continue to maintain distress.",
     "points": [
       [
-        "Safety behaviours",
-        "Actions intended to prevent a feared outcome may block new information or make success seem due only to the safety behaviour."
+        "Safety behaviors",
+        "Actions intended to prevent a feared outcome may block new information or make success seem due only to the safety behavior."
       ],
       [
         "Avoidance and withdrawal",
@@ -225,7 +225,7 @@ export const FORMULATION_SECTIONS = [
     "points": [
       [
         "Traditional CBT",
-        "Collaboratively identifies appraisals, meanings, beliefs, and maintaining behaviours; uses evidence review, guided discovery, and behavioural experiments."
+        "Collaboratively identifies appraisals, meanings, beliefs, and maintaining behaviors; uses evidence review, guided discovery, and behavioral experiments."
       ],
       [
         "REBT",
@@ -241,7 +241,7 @@ export const FORMULATION_SECTIONS = [
       ],
       [
         "Schema therapy",
-        "Works with early maladaptive schemas and modes using cognitive, experiential, behavioural, and relational strategies; more intensive experiential work is clinician-led."
+        "Works with early maladaptive schemas and modes using cognitive, experiential, behavioral, and relational strategies; more intensive experiential work is clinician-led."
       ],
       [
         "Metacognitive therapy",
@@ -340,17 +340,17 @@ export const FORMULATION_TOOLS = [
     "family": "Cognitive methods",
     "approach": "CBT",
     "description": "Identify the conditional rules that shape what you do to stay safe, accepted, competent, or in control.",
-    "when": "Use when a repeated “must”, “should”, “if…then…”, or perfectionistic rule seems to organise behaviour.",
+    "when": "Use when a repeated “must”, “should”, “if…then…”, or perfectionistic rule seems to organise behavior.",
     "steps": [
       "Write the rule in the language that naturally comes to mind.",
       "Translate it into an if–then prediction where relevant.",
       "Identify the feared consequence of breaking it.",
-      "Map the coping behaviour used to obey it or prevent the consequence.",
+      "Map the coping behavior used to obey it or prevent the consequence.",
       "Evaluate whether the rule is realistic, flexible, and helpful in the current context.",
       "Develop a more flexible alternative and a low-risk way to test it."
     ],
     "worksheet": "assumptionMap",
-    "evidence": "Intermediate beliefs include assumptions, attitudes, and rules in cognitive conceptualization; behavioural experiments can test their predictions.",
+    "evidence": "Intermediate beliefs include assumptions, attitudes, and rules in cognitive conceptualization; behavioral experiments can test their predictions.",
     "sources": [
       "beckBook2020",
       "beckConceptualizationDiagram",
@@ -369,11 +369,11 @@ export const FORMULATION_TOOLS = [
       "Write a tentative belief using the person's own words.",
       "Identify the situations and experiences that seem to support it.",
       "Search fairly for exceptions, counterexamples, and contextual explanations.",
-      "Notice how the belief changes attention, memory, emotion, and behaviour.",
+      "Notice how the belief changes attention, memory, emotion, and behavior.",
       "Create a more nuanced working belief and decide what further evidence would matter."
     ],
     "worksheet": "beliefMap",
-    "evidence": "Beck's cognitive conceptualization diagram connects life history, core beliefs, intermediate beliefs, coping strategies, and situation-specific thought/emotion/behaviour chains. The map is an evolving hypothesis, not a personality label.",
+    "evidence": "Beck's cognitive conceptualization diagram connects life history, core beliefs, intermediate beliefs, coping strategies, and situation-specific thought/emotion/behavior chains. The map is an evolving hypothesis, not a personality label.",
     "sources": [
       "beckBook2020",
       "beckConceptualizationDiagram",
@@ -384,7 +384,7 @@ export const FORMULATION_TOOLS = [
     "id": "formulation-coping-loop",
     "title": "Map the belief-maintenance loop",
     "family": "Assessment & formulation",
-    "approach": "CBT / behavioural analysis",
+    "approach": "CBT / behavioral analysis",
     "description": "Understand how a coping response may protect you short term while keeping a belief untested over time.",
     "when": "Use when avoidance, reassurance, checking, pleasing, overwork, withdrawal, or overcompensation repeats.",
     "steps": [
@@ -396,7 +396,7 @@ export const FORMULATION_TOOLS = [
       "Choose one safe alternative response or environmental adjustment to review."
     ],
     "worksheet": "copingLoop",
-    "evidence": "Cognitive formulation and functional analysis connect triggers, beliefs, coping behaviours, and maintaining consequences. Avoidance and safety behaviours are especially relevant in anxiety protocols.",
+    "evidence": "Cognitive formulation and functional analysis connect triggers, beliefs, coping behaviors, and maintaining consequences. Avoidance and safety behaviors are especially relevant in anxiety protocols.",
     "sources": [
       "beckBook2020",
       "socialNICE",
@@ -419,7 +419,7 @@ export const FORMULATION_TOOLS = [
       "Discuss recurring or destabilising patterns with a schema-trained professional."
     ],
     "worksheet": "schemaModeMap",
-    "evidence": "Schema therapy includes schema assessment, modes, cognitive strategies, experiential strategies, behavioural pattern-breaking, and therapeutic relationship work. This tool omits intensive experiential and trauma-processing procedures.",
+    "evidence": "Schema therapy includes schema assessment, modes, cognitive strategies, experiential strategies, behavioral pattern-breaking, and therapeutic relationship work. This tool omits intensive experiential and trauma-processing procedures.",
     "sources": [
       "schemaTherapyBook2003",
       "schemaTherapyMeta2023"
@@ -435,13 +435,13 @@ export const FORMULATION_TOOLS = [
     "steps": [
       "A — describe the activating event without adding interpretations.",
       "B — identify the belief, especially rigid demands, awfulising, low frustration tolerance, or global rating.",
-      "C — record the emotional and behavioural consequences.",
+      "C — record the emotional and behavioral consequences.",
       "D — dispute the belief for logic, evidence, and usefulness; avoid arguing against real needs or harm.",
       "E — formulate a flexible preference, high frustration tolerance, and unconditional acceptance.",
       "Choose an effective action that fits the situation and your values."
     ],
     "worksheet": "rebtABCDE",
-    "evidence": "REBT is a distinct cognitive-behavioural approach. A 2024 systematic review assessed REBT intervention studies and reported methodological and outcome heterogeneity; this short worksheet is educational, not REBT therapy.",
+    "evidence": "REBT is a distinct cognitive-behavioral approach. A 2024 systematic review assessed REBT intervention studies and reported methodological and outcome heterogeneity; this short worksheet is educational, not REBT therapy.",
     "sources": [
       "rebtPracticeBook",
       "rebtSystematicReview2024"
@@ -463,7 +463,7 @@ export const FORMULATION_TOOLS = [
       "Review whether the action moved you towards the life direction you chose, regardless of whether the thought disappeared."
     ],
     "worksheet": "actChoicePoint",
-    "evidence": "ACT is organised around psychological flexibility processes: acceptance, defusion, present-moment contact, self-as-context, values, and committed action. It is not a disguised thought-disputation exercise. A 2026 meta-analysis of 34 trials found full-model ACT was not superior to other bona fide psychotherapies in head-to-head comparisons; this is not evidence that ACT is ineffective, but it does not justify claims of universal superiority.",
+    "evidence": "ACT is organized around psychological flexibility processes: acceptance, defusion, present-moment contact, self-as-context, values, and committed action. It is not a disguised thought-disputation exercise. A 2026 meta-analysis of 34 trials found full-model ACT was not superior to other bona fide psychotherapies in head-to-head comparisons; this is not evidence that ACT is ineffective, but it does not justify claims of universal superiority.",
     "sources": [
       "actCoreProcesses",
       "actMeta2024",
@@ -475,18 +475,18 @@ export const FORMULATION_TOOLS = [
     "title": "DBT: analyse a behaviour chain",
     "family": "Assessment & formulation",
     "approach": "DBT",
-    "description": "Map vulnerabilities, a prompting event, links, target behaviour, and consequences to locate useful skill points.",
-    "when": "Use as an educational chain analysis after a manageable behaviour sequence; high-risk target behaviours require comprehensive DBT or clinical support.",
+    "description": "Map vulnerabilities, a prompting event, links, target behavior, and consequences to locate useful skill points.",
+    "when": "Use as an educational chain analysis after a manageable behavior sequence; high-risk target behaviors require comprehensive DBT or clinical support.",
     "steps": [
-      "Name the target behaviour specifically and without moral judgement.",
+      "Name the target behavior specifically and without moral judgement.",
       "List vulnerability factors and the prompting event.",
       "Trace each link in order: thoughts, feelings, sensations, urges, actions, and environmental responses.",
       "Record immediate and delayed consequences.",
       "Identify missing links or points where a skill, support, or environmental change could intervene.",
-      "Plan a repair and a future skill rehearsal; seek professional help for self-harm, suicidality, violence, or other high-risk behaviours."
+      "Plan a repair and a future skill rehearsal; seek professional help for self-harm, suicidality, violence, or other high-risk behaviors."
     ],
     "worksheet": "dbtChain",
-    "evidence": "Behaviour-chain analysis is a core DBT strategy described in Linehan's skills training materials. A worksheet alone is not comprehensive DBT treatment or crisis care. A 2026 review found promising changes in structured stand-alone DBT skills groups for borderline personality disorder, but only seven studies met criteria, five entered meta-analysis, and heterogeneity was substantial; this does not validate a single app worksheet.",
+    "evidence": "behavior-chain analysis is a core DBT strategy described in Linehan's skills training materials. A worksheet alone is not comprehensive DBT treatment or crisis care. A 2026 review found promising changes in structured stand-alone DBT skills groups for borderline personality disorder, but only seven studies met criteria, five entered meta-analysis, and heterogeneity was substantial; this does not validate a single app worksheet.",
     "sources": [
       "dbtManual2025",
       "dbtHandouts2025",
@@ -519,20 +519,20 @@ export const FORMULATION_TOOLS = [
   {
     "id": "formulation-schema-pattern-break",
     "title": "Schema therapy: plan a safe pattern break",
-    "family": "Behavioural methods",
+    "family": "behavioral methods",
     "approach": "Schema therapy",
-    "description": "Translate a recurring coping pattern into one realistic behavioural alternative while keeping intensive experiential work within therapy.",
+    "description": "Translate a recurring coping pattern into one realistic behavioral alternative while keeping intensive experiential work within therapy.",
     "when": "Use to plan a safe present-day action after identifying a recurring coping response.",
     "steps": [
       "Describe the recurring trigger and response.",
       "Identify the need or value the response is trying to protect.",
       "Name the short-term function and longer-term cost of the coping pattern.",
-      "Choose one small behaviour that moves away from the old pattern without abandoning legitimate safety.",
+      "Choose one small behavior that moves away from the old pattern without abandoning legitimate safety.",
       "Predict what may feel difficult and identify support or boundaries.",
       "Review what happened and consider whether clinician-guided schema work is appropriate."
     ],
     "worksheet": "schemaPatternBreak",
-    "evidence": "Schema therapy explicitly combines behavioural pattern-breaking with cognitive, experiential, and relationship methods. The product offers only a low-risk planning aid, not limited reparenting, chair work, or trauma-memory processing.",
+    "evidence": "Schema therapy explicitly combines behavioral pattern-breaking with cognitive, experiential, and relationship methods. The product offers only a low-risk planning aid, not limited reparenting, chair work, or trauma-memory processing.",
     "sources": [
       "schemaTherapyBook2003",
       "schemaTherapyMeta2023"
@@ -541,7 +541,7 @@ export const FORMULATION_TOOLS = [
   {
     "id": "formulation-belief-experiment",
     "title": "Test a belief with a behavioural experiment",
-    "family": "Behavioural methods",
+    "family": "behavioral methods",
     "approach": "CBT",
     "description": "Turn a belief into a specific, observable prediction and gather new evidence in a safe, ethical situation.",
     "when": "Use when verbal analysis has become repetitive and a low-risk real-world test is possible.",
@@ -554,7 +554,7 @@ export const FORMULATION_TOOLS = [
       "Update the belief proportionately and identify what remains uncertain."
     ],
     "worksheet": "beliefExperiment",
-    "evidence": "Behavioural experiments are a central CBT method for testing automatic thoughts, assumptions, and core beliefs. They are not equivalent to exposure challenges or a requirement to enter unsafe settings.",
+    "evidence": "behavioral experiments are a central CBT method for testing automatic thoughts, assumptions, and core beliefs. They are not equivalent to exposure challenges or a requirement to enter unsafe settings.",
     "sources": [
       "beckBook2020",
       "mindOverMood2015",
@@ -600,7 +600,7 @@ export const FORMULATION_TOOLS = [
       "Check which links are supported and what remains a hypothesis."
     ],
     "worksheet": "thoughtSort",
-    "evidence": "Distinguishing situation, automatic thoughts/images, emotions, behaviour and physiology is central to the Beck cognitive model. The categories are a formulation aid, not a claim that every response follows a simple linear chain.",
+    "evidence": "Distinguishing situation, automatic thoughts/images, emotions, behavior and physiology is central to the Beck cognitive model. The categories are a formulation aid, not a claim that every response follows a simple linear chain.",
     "sources": [
       "beckCognitiveModel",
       "beckConceptualizationDiagram",
@@ -640,10 +640,10 @@ export const FORMULATION_TOOLS = [
     "steps": [
       "Describe the initial trigger.",
       "Record the first thought, image or prediction.",
-      "Record the first emotional, bodily or behavioural response.",
+      "Record the first emotional, bodily or behavioral response.",
       "Notice whether a second thought arose about that response.",
       "Record any new emotion or action urge following the second thought.",
-      "Summarise the sequence without assuming every link is certain."
+      "summarize the sequence without assuming every link is certain."
     ],
     "worksheet": "multipleThoughts",
     "evidence": "Cognitive therapy recognises that thoughts can be followed by additional thoughts and reactions. Mapping the sequence can clarify the point where a maintaining loop develops.",
@@ -659,7 +659,7 @@ export const FORMULATION_TOOLS = [
     "family": "Cognitive methods",
     "approach": "CBT",
     "description": "Compare separate episodes to identify a possible conditional assumption, attitude or rule that organises predictions and coping.",
-    "when": "Use when different situations appear to trigger similar fears, self-judgements or protective behaviours.",
+    "when": "Use when different situations appear to trigger similar fears, self-judgements or protective behaviors.",
     "steps": [
       "Collect examples from at least two different situations.",
       "Record the specific automatic thought in each example before generalising.",
@@ -669,7 +669,7 @@ export const FORMULATION_TOOLS = [
       "Record exceptions and formulate a more flexible alternative to test."
     ],
     "worksheet": "assumptionTracker",
-    "evidence": "Intermediate beliefs in cognitive conceptualization include assumptions, attitudes and rules. Padesky and Greenberger distinguish underlying assumptions from situation-specific automatic thoughts and link them to behavioural experiments.",
+    "evidence": "Intermediate beliefs in cognitive conceptualization include assumptions, attitudes and rules. Padesky and Greenberger distinguish underlying assumptions from situation-specific automatic thoughts and link them to behavioral experiments.",
     "sources": [
       "beckBook2020",
       "beckConceptualizationDiagram",
@@ -685,7 +685,7 @@ export const FORMULATION_TOOLS = [
     "when": "Use when a belief is expressed in all-or-nothing terms such as 'I am completely incompetent' or 'people are always cruel'.",
     "steps": [
       "Write the belief in the words that appear.",
-      "Define what the endpoints would look like in specific observable behaviour.",
+      "Define what the endpoints would look like in specific observable behavior.",
       "Create intermediate anchors using real examples.",
       "Place relevant experiences on the scale using evidence.",
       "Notice whether exceptions and context change the original all-or-nothing conclusion.",
@@ -712,7 +712,7 @@ export const FORMULATION_TOOLS = [
       "Look for evidence that complicates it or information still missing.",
       "Generate alternative explanations that fit the same facts.",
       "Consider a fair-minded outside perspective without forcing reassurance.",
-      "Write a balanced conclusion and decide whether action or a behavioural experiment is needed."
+      "Write a balanced conclusion and decide whether action or a behavioral experiment is needed."
     ],
     "worksheet": "socraticMap",
     "evidence": "Socratic questioning and guided discovery are core CBT methods. The quality of the process depends on collaboration, timing and avoiding leading questions.",

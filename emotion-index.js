@@ -6,9 +6,9 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Emotions",
     "initials": "AN",
     "subtitle": "Respond deliberately without denying what matters to you.",
-    "description": "Anger can signal a blocked goal, perceived unfairness, threat, or violated boundary. The aim is not to eliminate anger; it is to understand what activates it and choose behaviour that protects your values and safety.",
+    "description": "Anger can signal a blocked goal, perceived unfairness, threat, or violated boundary. The aim is not to eliminate anger; it is to understand what activates it and choose behavior that protects your values and safety.",
     "evidence": {
-      "label": "Moderate; effects vary by programme and population"
+      "label": "Moderate; effects vary by program and population"
     }
   },
   {
@@ -50,7 +50,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Emotions",
     "initials": "LM",
     "subtitle": "Reconnect with meaningful action before waiting for motivation.",
-    "description": "Low mood can narrow attention and reduce activity, connection, and reward. Behavioural activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
+    "description": "Low mood can narrow attention and reduce activity, connection, and reward. behavioral activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
     "evidence": {
       "label": "Strong for depression treatment; assess severity and risk"
     }
@@ -105,7 +105,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Patterns",
     "initials": "JE",
     "subtitle": "Separate observable facts from threat stories and controlling urges.",
-    "description": "Jealousy can involve fear of loss, comparison, uncertainty, and interpretations about a relationship. The goal is not to dismiss concerns but to respond to evidence, communicate clearly, and avoid behaviours that violate another person's privacy or autonomy.",
+    "description": "Jealousy can involve fear of loss, comparison, uncertainty, and interpretations about a relationship. The goal is not to dismiss concerns but to respond to evidence, communicate clearly, and avoid behaviors that violate another person's privacy or autonomy.",
     "evidence": {
       "label": "No established universal jealousy-specific CBT protocol identified"
     }
@@ -127,7 +127,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Patterns",
     "initials": "SE",
     "subtitle": "Test global beliefs about your worth with real-life evidence.",
-    "description": "Low self-esteem often involves rigid core beliefs such as 'I am not good enough' and rules for earning acceptance. CBT approaches examine the origins and maintenance of these beliefs and test them through balanced evidence and behaviour.",
+    "description": "Low self-esteem often involves rigid core beliefs such as 'I am not good enough' and rules for earning acceptance. CBT approaches examine the origins and maintenance of these beliefs and test them through balanced evidence and behavior.",
     "evidence": {
       "label": "Promising; dedicated CBT model has meta-analytic support"
     }
@@ -138,7 +138,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "SA",
     "subtitle": "Reduce self-focused attention and test feared social predictions.",
-    "description": "Social anxiety is maintained by threat predictions, inward attention, self-imagery, safety behaviours, and post-event processing. Disorder-specific CBT targets these processes rather than simply telling someone to socialise more.",
+    "description": "Social anxiety is maintained by threat predictions, inward attention, self-imagery, safety behaviors, and post-event processing. Disorder-specific CBT targets these processes rather than simply telling someone to socialise more.",
     "evidence": {
       "label": "Strong; NICE-recommended disorder-specific CBT"
     }
@@ -160,7 +160,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "OC",
     "subtitle": "Understand obsessions, compulsions, and the relief cycle.",
-    "description": "Obsessive-compulsive disorder involves obsessions and/or compulsions that can consume time or impair life. Exposure and response prevention (ERP) is a specialised behavioural treatment; generic thought disputation or reassurance can sometimes strengthen the cycle.",
+    "description": "Obsessive-compulsive disorder involves obsessions and/or compulsions that can consume time or impair life. Exposure and response prevention (ERP) is a specialised behavioral treatment; generic thought disputation or reassurance can sometimes strengthen the cycle.",
     "evidence": {
       "label": "Strong; ERP is a first-line specialised intervention"
     }
@@ -181,7 +181,7 @@ export const EMOTION_INDEX = Object.freeze([
     "name": "Sleep difficulties",
     "group": "Focused care",
     "initials": "SL",
-    "subtitle": "Use sleep-specific behavioural methods, not sleep tips alone.",
+    "subtitle": "Use sleep-specific behavioral methods, not sleep tips alone.",
     "description": "Chronic insomnia is maintained by interactions among sleep timing, conditioned arousal, time in bed, worry about sleep, and daytime responses. CBT for insomnia (CBT-I) is a structured, multicomponent treatment.",
     "evidence": {
       "label": "Strong; multicomponent CBT-I is guideline-recommended"
@@ -195,7 +195,7 @@ export const EMOTION_INDEX = Object.freeze([
     "subtitle": "Replace rigid standards with flexible, testable rules.",
     "description": "Unhelpful perfectionism is not simply caring about quality. It involves rigid standards, self-worth tied to performance, fear of mistakes, checking, procrastination, and difficulty stopping.",
     "evidence": {
-      "label": "Moderate; specific CBT programmes have trial and meta-analytic support"
+      "label": "Moderate; specific CBT programs have trial and meta-analytic support"
     }
   },
   {
@@ -226,18 +226,18 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "AD",
     "subtitle": "Externalise tasks, reduce friction, and build workable routines.",
-    "description": "CBT-informed ADHD interventions focus on practical functioning: organising, planning, prioritising, managing time, coping with procrastination, and revising unhelpful beliefs after repeated setbacks. These skills support care; they do not diagnose ADHD or replace medication review and comprehensive treatment.",
+    "description": "CBT-informed ADHD interventions focus on practical functioning: organizing, planning, prioritising, managing time, coping with procrastination, and revising unhelpful beliefs after repeated setbacks. These skills support care; they do not diagnose ADHD or replace medication review and comprehensive treatment.",
     "evidence": {
       "label": "Guideline-supported structured psychological intervention"
     }
   },
   {
     "id": "body-focused-repetitive-behaviours",
-    "name": "Body-focused repetitive behaviours",
+    "name": "Body-focused repetitive behaviors",
     "group": "Focused care",
     "initials": "BR",
-    "subtitle": "Notice pulling or picking patterns and practise safer competing responses.",
-    "description": "Body-focused repetitive behaviours (BFRBs), such as hair-pulling and skin-picking, can involve automatic or focused urges, sensory cues, and repeated patterns that are difficult to interrupt. Habit reversal training (HRT) is a specialised behavioural approach that includes awareness training, stimulus control, and competing-response practice.",
+    "subtitle": "Notice pulling or picking patterns and practice safer competing responses.",
+    "description": "Body-focused repetitive behaviors (BFRBs), such as hair-pulling and skin-picking, can involve automatic or focused urges, sensory cues, and repeated patterns that are difficult to interrupt. Habit reversal training (HRT) is a specialised behavioral approach that includes awareness training, stimulus control, and competing-response practice.",
     "evidence": {
       "label": "Strong support for habit reversal in trichotillomania; condition-specific evidence differs"
     }
@@ -248,7 +248,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "SU",
     "subtitle": "Understand triggers, plan coping responses, and protect recovery.",
-    "description": "CBT for substance-use disorders uses collaborative functional analysis, coping-skills training, and relapse-prevention planning. It can include identifying high-risk situations, managing cravings, refusing offers, building alternative rewards, and responding constructively to a lapse. CBT is often part of a broader personalised treatment and recovery plan.",
+    "description": "CBT for substance-use disorders uses collaborative functional analysis, coping-skills training, and relapse-prevention planning. It can include identifying high-risk situations, managing cravings, refusing offers, building alternative rewards, and responding constructively to a lapse. CBT is often part of a broader personalized treatment and recovery plan.",
     "evidence": {
       "label": "Evidence supports CBT as one treatment option; not superior to all active treatments"
     }
@@ -259,7 +259,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "ED",
     "subtitle": "Understand eating-related cycles within specialist, medically informed care.",
-    "description": "CBT-ED is a set of condition-specific treatment protocols for eating disorders. Depending on the diagnosis, treatment may address regular eating, binge cues, dietary restraint, emotional triggers, body-image concerns, self-esteem, cognitive restructuring, behavioural experiments, and relapse prevention. The correct care pathway depends on medical and psychological assessment.",
+    "description": "CBT-ED is a set of condition-specific treatment protocols for eating disorders. Depending on the diagnosis, treatment may address regular eating, binge cues, dietary restraint, emotional triggers, body-image concerns, self-esteem, cognitive restructuring, behavioral experiments, and relapse prevention. The correct care pathway depends on medical and psychological assessment.",
     "evidence": {
       "label": "Strong guideline support for specific CBT-ED pathways; specialist care required"
     }
@@ -270,7 +270,7 @@ export const EMOTION_INDEX = Object.freeze([
     "group": "Focused care",
     "initials": "PG",
     "subtitle": "Make space for loss while rebuilding connection with life.",
-    "description": "Grief is a human response to loss and does not follow a fixed timetable. Prolonged grief disorder involves persistent, impairing grief symptoms that warrant assessment. Grief-focused CBT may combine cognitive restructuring, behavioural activation, exposure to avoided loss-related reminders, and restoration of social and valued functioning.",
+    "description": "Grief is a human response to loss and does not follow a fixed timetable. Prolonged grief disorder involves persistent, impairing grief symptoms that warrant assessment. Grief-focused CBT may combine cognitive restructuring, behavioral activation, exposure to avoided loss-related reminders, and restoration of social and valued functioning.",
     "evidence": {
       "label": "Evidence supports grief-focused CBT for prolonged grief; assessment is essential"
     }
