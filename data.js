@@ -125,7 +125,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1038/s41598-025-91646-0"
   },
   "ba2026": {
-    "label": "Behavioural activation comprehensive meta-analysis (2026)",
+    "label": "Behavioral activation comprehensive meta-analysis (2026)",
     "citation": "Cuijpers et al. (2026). Behavioral activation for depression: A comprehensive systematic review and meta-analysis. Clinical Psychology Review, 128, 102783. Included 105 trials and 13,933 patients; adult outpatient SMD 0.67 versus controls, with high heterogeneity.",
     "url": "https://doi.org/10.1016/j.cpr.2026.102783"
   },
@@ -215,7 +215,7 @@ export const SOURCES = {
     "url": "https://www.nice.org.uk/guidance/cg159/chapter/recommendations"
   },
   "exposureSafetyMeta": {
-    "label": "Safety-seeking behaviours during exposure meta-analysis (2016)",
+    "label": "Safety-seeking behaviors during exposure meta-analysis (2016)",
     "citation": "The use of safety-seeking behavior in exposure-based treatments for fear and anxiety: Benefit or burden? A meta-analytic review. Clinical Psychology Review (2016).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26905473/"
   },
@@ -280,7 +280,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1007/s11920-020-01152-5"
   },
   "fearBlushingTrial1993": {
-    "label": "Cognitive and behavioural treatments for fear of visible symptoms (1993)",
+    "label": "Cognitive and behavioral treatments for fear of visible symptoms (1993)",
     "citation": "Scholing, A., & Emmelkamp, P. M. G. (1993). Cognitive and behavioural treatments of fear of blushing, sweating or trembling. Behaviour Research and Therapy, 31(2), 155–170.",
     "url": "https://doi.org/10.1016/0005-7967(93)90067-5"
   },
@@ -340,12 +340,12 @@ export const SOURCES = {
     "url": "https://pubmed.ncbi.nlm.nih.gov/37402124/"
   },
   "rebtPracticeBook": {
-    "label": "Rational Emotive Behaviour Therapy: A Therapist's Guide",
+    "label": "Rational Emotive Behavior Therapy: A Therapist's Guide",
     "citation": "Ellis, A., & Dryden, W. (1997). The Practice of Rational Emotive Behaviour Therapy (2nd ed.). Springer. A foundational practitioner text on the REBT model, assessment, cognitive disputation, imagery, and behavioural methods.",
     "url": "https://www.arebt.org/rebt-publications.html"
   },
   "rebtSystematicReview2024": {
-    "label": "Systematic review of Rational Emotive Behaviour Therapy (2024)",
+    "label": "Systematic review of Rational Emotive Behavior Therapy (2024)",
     "citation": "King, A. M., Plateau, C. R., Turner, M. J., Young, P., & Barker, J. B. (2024). A systematic review of the nature and efficacy of Rational Emotive Behaviour Therapy interventions. PLOS ONE, 19(7), e0306835.",
     "url": "https://doi.org/10.1371/journal.pone.0306835"
   },
@@ -450,7 +450,7 @@ export const SOURCES = {
     "url": "https://www.padesky.com/wp-content/uploads/2023/07/002-Incorporating-Imagery-Thought-Records-Increase-Engagement-Balanced-Thoughts.pdf"
   },
   "behaviouralExperiments2025": {
-    "label": "Driving cognitive change: a guide to behavioural experiments in cognitive therapy (2025)",
+    "label": "Driving cognitive change: a guide to behavioral experiments in cognitive therapy (2025)",
     "citation": "Clark, D. M., & colleagues (2025). Driving cognitive change: a guide to behavioural experiments in cognitive therapy for anxiety disorders and PTSD. Cognitive Behaviour Therapy. Describes formulation-driven experiments, observable predictions, safety behaviours, outcome review, and troubleshooting for panic, social anxiety and PTSD.",
     "url": "https://doi.org/10.1080/16506073.2025.2518427"
   },
@@ -485,7 +485,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1177/00332941221139994"
   },
   "coupleCBCTAanger": {
-    "label": "Cognitive-behavioural anger intervention in couples (2019)",
+    "label": "Cognitive-behavioral anger intervention in couples (2019)",
     "citation": "Askari, I. (2019). The Role of the Belief System for Anger Management of Couples with Anger and Aggression: A Cognitive-Behavioral Perspective. Journal of Rational-Emotive & Cognitive-Behavior Therapy, 37, 223–240.",
     "url": "https://doi.org/10.1007/s10942-018-0307-5"
   },
@@ -511,7 +511,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1037/fam0000257"
   },
   "ibctCommunicationStudy": {
-    "label": "IBCT and behavioural couple therapy communication study (2015)",
+    "label": "IBCT and behavioral couple therapy communication study (2015)",
     "citation": "Baucom, K. J. W., Baucom, B. R., & Christensen, A. (2015). Changes in Dyadic Communication During and After Integrative and Traditional Behavioral Couple Therapy. Behaviour Research and Therapy, 65, 18–28.",
     "url": "https://doi.org/10.1016/j.brat.2014.12.004"
   },
@@ -4740,7 +4740,7 @@ export const EMOTIONS = [
   },
   {
     "id": "body-focused-repetitive-behaviours",
-    "name": "Body-focused repetitive behaviours",
+    "name": "Body-focused repetitive behaviors",
     "group": "Focused care",
     "initials": "BR",
     "subtitle": "Notice pulling or picking patterns and practice safer competing responses.",
