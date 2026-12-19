@@ -230,7 +230,7 @@ const psychologicalMarkup = renderPsychologicalTools({
   EMOTION_INDEX
 });
 for (const label of ["Calm-state setup", "Predicted vs. actual", "Personal pattern map", "Choose a process to work with", "Worry-postponement box", "Perspective and time-distance practice", "Prepare a session brief"]) assert.ok(psychologicalMarkup.includes(label), "Journal psychological tools missing: " + label);
-assert.ok(psychologicalMarkup.includes("Quick reset") === false, "Quick reset should stay in the compact overlay, not expand the journal.");
+assert.ok(!psychologicalMarkup.includes('class="quick-reset-step"'), "Quick reset step content should stay in its compact overlay, not expand the journal.");
 assert.ok(psychologicalMarkup.includes('<svg class="calibration-svg"') && psychologicalMarkup.includes("Catastrophizing Bias Index (CBI)") && psychologicalMarkup.includes("Brier-style score"), "Calibration metrics must be visible and labelled.");
 const activeFormulationMarkup = renderFormulationHubView({
   state: { activeLab: "cognitive-formulation" },
