@@ -121,7 +121,7 @@ function ensureNeuroscience() {
   ]);
 }
 function ensureBreathing() {
-  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261219-attention-design-1"), module => {
+  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261219-remove-attention-practice-1"), module => {
     renderBreathingPage = module.renderBreathingPage;
     mountBreathingExperience = module.mountBreathingExperience;
     unmountBreathingExperience = module.unmountBreathingExperience;
