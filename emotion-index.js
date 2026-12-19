@@ -233,7 +233,7 @@ export const EMOTION_INDEX = Object.freeze([
   },
   {
     "id": "body-focused-repetitive-behaviours",
-    "name": "Body-focused repetitive behaviours",
+    "name": "Body-focused repetitive behaviors",
     "group": "Focused care",
     "initials": "BR",
     "subtitle": "Notice pulling or picking patterns and practice safer competing responses.",
