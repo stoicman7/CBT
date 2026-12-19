@@ -1,4 +1,4 @@
-import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219-attention-design-1";
+import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219-remove-attention-practice-1";
 
 export const STATE_KEY = "cbt-workspace-v1";
 export const MAX_SAVED_ENTRIES = 500;
