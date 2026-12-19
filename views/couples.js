@@ -7,14 +7,14 @@ export function renderCouplesPageView({ state, exercises: COUPLE_EXERCISES, esc,
   const cards = visibleExercises.map(tool => {
     const index = COUPLE_EXERCISES.indexOf(tool);
     return `<article class="couple-exercise-card">
-      <div class="couple-card-top"><span class="couple-card-number">${String(index + 1).padStart(2, "0")}</span><span class="couple-card-category">${esc(tool.category)}</span><span class="couple-card-duration">${esc(tool.duration)}</span></div>
+      <div class="couple-card-top"><span class="couple-card-number">${String(index + 1).padStart(2, "0")}</span><span class="couple-card-category">${esc(normalizeCoupleCategory(tool.category))}</span><span class="couple-card-duration">${esc(tool.duration)}</span></div>
       <h3>${esc(tool.title)}</h3><p>${esc(tool.description)}</p>
       <div class="couple-card-method"><span>${esc(tool.approach)}</span><p><b>Useful when</b> ${esc(tool.when)}</p></div>
       <button type="button" class="text-action" data-tool="${esc(tool.id)}"><span>Open guided tool</span><span aria-hidden="true">↗</span></button>
     </article>`;
   }).join("");
   const filterButtons = categories.map(category => {
-    const count = category === "All" ? COUPLE_EXERCISES.length : COUPLE_EXERCISES.filter(tool => tool.category === category).length;
+    const count = category === "All" ? COUPLE_EXERCISES.length : COUPLE_EXERCISES.filter(tool => normalizeCoupleCategory(tool.category) === category).length;
     return `<button type="button" class="couples-filter-chip ${selectedCategory === category ? "selected" : ""}" data-couple-category="${esc(category)}" aria-pressed="${selectedCategory === category}">${esc(category)} <span>${count}</span></button>`;
   }).join("");
   const sourceIds = [...new Set(COUPLE_EXERCISES.flatMap(tool => tool.sources))];

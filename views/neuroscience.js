@@ -1,4 +1,6 @@
+let viewContext = {};
 function renderNeuroExerciseButtons(profile) {
+  const { EMOTIONS, esc } = viewContext;
   const emotion = EMOTIONS.find(item => item.id === profile.id);
   if (!emotion) return "";
   return profile.exercises.map(item => {
@@ -8,6 +10,7 @@ function renderNeuroExerciseButtons(profile) {
   }).join("");
 }
 function renderNeuroNetworkCard(network, compact = false) {
+  const { esc } = viewContext;
   return `<article class="neuro-network-card ${compact ? "compact" : ""}">
     <div class="neuro-network-title"><span class="neuro-network-mark">${esc(network.id.slice(0,2).toUpperCase())}</span><h3>${esc(network.title)}</h3></div>
     <p class="neuro-network-structures"><strong>Structures often studied</strong> ${esc(network.structures)}</p>
@@ -17,6 +20,7 @@ function renderNeuroNetworkCard(network, compact = false) {
   </article>`;
 }
 function renderNeuroProfileDetail(profile, compact = false) {
+  const { getNeuralNetwork, esc } = viewContext;
   const networks = profile.networks.map(getNeuralNetwork).filter(Boolean);
   return `<div class="neuro-profile-detail">
     <p class="neuro-profile-summary">${esc(profile.summary)}</p>
@@ -29,7 +33,9 @@ function renderNeuroProfileDetail(profile, compact = false) {
     <aside class="neuro-evidence-note"><strong>What the neuroscience does—and does not—say</strong><p>${esc(profile.researchNote)}</p></aside>
   </div>`;
 }
-export function renderNeuroscienceHubView({ state, EMOTIONS, NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuralNetwork, esc, links }) {
+export function renderNeuroscienceHubView(context) {
+  viewContext = context;
+  const { state, EMOTIONS, NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuralNetwork, esc, links } = context;
   const groups = ["Emotions","Patterns","Focused care"];
   return `<section class="neuro-page">
     <header class="neuro-hero">
@@ -53,10 +59,11 @@ export function renderNeuroscienceHubView({ state, EMOTIONS, NEUROSCIENCE_PROFIL
         return `<details class="neuro-profile-accordion"><summary><span class="neuro-profile-summary-title"><b>${esc(profile.name)}</b><small>${esc(nets.map(network=>network.title).join(" · "))}</small></span><span class="neuro-profile-open">Explore <span aria-hidden="true">＋</span></span></summary>${renderNeuroProfileDetail(profile,true)}<div class="neuro-profile-footer"><button type="button" class="outline-button" data-neuro-emotion="${esc(profile.id)}">Open ${esc(profile.name)} workspace ↗</button></div></details>`;
       }).join("")}</div></section>`;
     }).join("")}
-    <section class="neuro-method-note"><strong>How to use this section</strong><p>Use neuroscience as an explanatory map, not as an individual assessment. Neuroimaging studies describe average patterns across groups and tasks; they cannot tell you which region is “causing” your emotion. Choose exercises because they train a useful, evidence-informed skill—not because they are advertised as brain training.</p><div class="technique-sources">${links(NEUROSCIENCE_SOURCES)}</div><a href="./docs/NEUROSCIENCE_REVIEW.md" target="_blank" rel="noopener">Read the neuroscience evidence and limitations ↗</a></section>
+    <section class="neuro-method-note"><strong>How to use this section</strong><p>Use neuroscience as an explanatory map, not as an individual assessment. Neuroimaging studies describe average patterns across groups and tasks; they cannot tell you which region is “causing” your emotion. Choose exercises because they train a useful, evidence-informed skill—not because they are advertised as brain training.</p><div class="technique-sources">${links(NEUROSCIENCE_SOURCES)}</div><a href="https://github.com/stoicman7/CBT/blob/main/docs/NEUROSCIENCE_REVIEW.md" target="_blank" rel="noopener">Read the neuroscience evidence and limitations ↗</a></section>
   </section>`;
 }
-function renderEmotionNeuroscience(emotion) {
+function renderEmotionNeuroscienceInternal(emotion) {
+  const { getNeuroscienceProfile, NEUROSCIENCE_SOURCES, esc, links } = viewContext;
   const profile = getNeuroscienceProfile(emotion.id);
   if (!profile) return `<section class="neuro-emotion-page"><div class="empty-state"><h3>Neuroscience profile not available</h3><p>This workspace does not yet have a dedicated neuroscience profile.</p><button type="button" class="outline-button" data-tab="neuroscience">Explore the neuroscience library</button></div></section>`;
   return `<section class="neuro-emotion-page">
@@ -67,3 +74,8 @@ function renderEmotionNeuroscience(emotion) {
 }
 
 
+
+export function renderEmotionNeuroscienceView(emotion, context) {
+  viewContext = context;
+  return renderEmotionNeuroscienceInternal(emotion);
+}
