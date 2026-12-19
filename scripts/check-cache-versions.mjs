@@ -1,7 +1,10 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-const expectedVersion = "cbt-release-20261219";
+const releaseScript = await readFile("scripts/update-cache-version.mjs", "utf8");
+const versionMatch = releaseScript.match(/const RELEASE_VERSION = "([^"]+)";/);
+if (!versionMatch) throw new Error("Could not read RELEASE_VERSION from scripts/update-cache-version.mjs.");
+const expectedVersion = versionMatch[1];
 const runtimeFiles = ["index.html"];
 
 async function collect(directory) {
