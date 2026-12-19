@@ -298,7 +298,7 @@ function overview(e) {
     <div class="plan-preview"><div class="progress-track"><span style="width:${done*25}%"></span></div>${e.plan.slice(0,2).map((p,i) => `<div class="plan-preview-item"><span class="plan-step-number">0${i+1}</span><div><strong>${esc(p.title)}</strong><p>${esc(p.detail)}</p></div></div>`).join("")}<button class="plan-link" type="button" data-tab="plan">Open the full plan →</button></div>
   </div><aside class="workspace-aside">
     <article class="side-panel focus-panel"><div class="panel-kicker">YOUR FOCUS</div><h3>What to practise</h3><ul class="focus-list">${e.focus.map(x => `<li><span class="focus-check">✓</span>${esc(x)}</li>`).join("")}</ul><div class="panel-divider"></div><p class="small-note">Choose one skill at a time. Repetition and reflection are more useful than doing everything at once.</p></article>
-    <article class="side-panel evidence-panel"><div class="panel-kicker">EVIDENCE SNAPSHOT</div><div class="evidence-score evidence-word">${esc(e.evidence.level.toUpperCase())}<span>/ EVIDENCE</span></div><p>${esc(e.evidence.note)}</p><div class="evidence-links">${links(e.tools.flatMap(t => t.sources))}</div><a class="review-link" href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence labels & safety ↗</a></article>
+    <article class="side-panel evidence-panel"><div class="panel-kicker">EVIDENCE SNAPSHOT</div><div class="evidence-score evidence-word">${esc(e.evidence.level.toUpperCase())}<span>/ EVIDENCE</span></div><p>${esc(e.evidence.note)}</p><div class="evidence-links">${links(e.tools.flatMap(t => t.sources))}</div><a class="review-link" href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence labels & safety ↗</a></article>
     <article class="caution-panel"><span class="caution-icon">!</span><div><strong>Important boundaries</strong><p>${esc(e.caution)}</p></div></article>
   </aside></div>`;
 }
@@ -334,7 +334,7 @@ function homePage() {
   ${renderHomePatternTools()}
   <section class="home-neuro-teaser"><div><div class="eyebrow muted">BRAIN, BODY & EMOTION</div><h2>Explore the neuroscience behind emotional patterns.</h2><p>Understand the interacting systems involved in each workspace—and practise skills that support more flexible responses.</p></div><button type="button" class="outline-button" data-tab="neuroscience">Explore neuroscience ↗</button></section>
   ${groups.map(([group,items], index) => `<section class="home-section ${group === "Focused care" ? "focus-section" : ""}" data-home-section="${group === "Emotions" ? "emotions" : group === "Patterns" ? "patterns" : "focused-care"}"><div class="home-section-heading"><div><div class="eyebrow muted">${index === 0 ? "START WITH WHAT YOU FEEL" : index === 1 ? "RECURRING THINKING PATTERNS" : "SPECIALISED PATTERNS"}</div><h2>${group === "Emotions" ? "Choose an emotion" : group === "Patterns" ? "Work with a pattern" : "Condition-focused spaces"}</h2><p>${group === "Focused care" ? "Disorder-specific methods with stronger clinical boundaries." : "Explore explanations, practical tools, and a structured plan."}</p></div><span>0${index+1} / ${group.toUpperCase()}</span></div><div class="${group === "Focused care" ? "focus-card-grid" : "emotion-card-grid"}">${items.map(e => group === "Focused care" ? `<button type="button" class="focus-card" data-emotion="${e.id}"><span class="focus-card-code">${e.initials}</span><strong>${esc(e.name)}</strong><small>${esc(e.evidence.label)}</small><span class="card-arrow">↗</span></button>` : `<button type="button" class="emotion-card" data-emotion="${e.id}"><span class="emotion-card-initial">${e.initials}</span><span class="emotion-card-copy"><strong>${esc(e.name)}</strong><small>${esc(e.subtitle)}</small></span><span class="emotion-card-arrow">↗</span></button>`).join("")}</div></section>`).join("")}
-  <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalised care. Some methods on this site are intended to be used with a trained practitioner.</p><a href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety guide ↗</a></div></section>`;
+  <section class="home-disclaimer"><span class="disclaimer-mark">i</span><div><strong>Use this as a skills workspace, not a diagnosis.</strong><p>Self-guided exercises can support reflection and practice, but cannot assess risk, diagnose a condition, or replace personalised care. Some methods on this site are intended to be used with a trained practitioner.</p><a href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety guide ↗</a></div></section>`;
 }
 
 function getLabDraft(id) {
@@ -481,8 +481,7 @@ function openLaboratory(id) {
   state.tab = "formulation";
   target.step = Math.max(0,Math.min(lab.steps.length - 1,target.step || 0));
   target.updatedAt = target.updatedAt || new Date().toISOString();
-  saveState(); render();
-  page.scrollIntoView({ behavior: "smooth", block: "start" });
+  saveState(); render({ resetScroll: true });
 }
 function updateLabField(field) {
   const id = field.dataset.labId, key = field.dataset.labField;
@@ -673,7 +672,7 @@ document.addEventListener("click", event => {
     event.preventDefault();
     state.tab = "breathing";
     saveState();
-    render();
+    render({ resetScroll: true });
     $("#sidebar").classList.remove("sidebar-open");
     $("#sidebar-scrim").classList.remove("visible");
     return;
@@ -704,7 +703,7 @@ document.addEventListener("click", event => {
     } else {
       state.active = searchEmotion; state.tab = "overview"; $("#global-search").value = "";
     }
-    saveState(); render();
+    saveState(); render({ resetScroll: true });
     if (toolId && searchKind !== "library") openTool(toolId);
     return;
   }
@@ -717,8 +716,7 @@ document.addEventListener("click", event => {
     if (target === "methods") {
       state.tab = "library";
       saveState();
-      render();
-      page.scrollIntoView({ behavior:"smooth", block:"start" });
+      render({ resetScroll: true });
     } else {
       const selector = target === "start" ? "#home-start-path" : '[data-home-section="' + target + '"]';
       document.querySelector(selector)?.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -729,26 +727,26 @@ document.addEventListener("click", event => {
   if (tab) {
     state.tab = tab.dataset.tab;
     if (state.tab === "formulation") state.activeLab = null;
-    saveState(); render(); return;
+    saveState(); render({ resetScroll: true }); return;
   }
   const neuroTool = event.target.closest("[data-neuro-tool]");
   if (neuroTool) {
     state.active = neuroTool.dataset.neuroEmotion;
     state.tab = "overview";
-    saveState(); render(); openTool(neuroTool.dataset.neuroTool);
+    saveState(); render({ resetScroll: true }); openTool(neuroTool.dataset.neuroTool);
     return;
   }
   const neuroEmotion = event.target.closest("[data-neuro-emotion]");
   if (neuroEmotion) {
     state.active = neuroEmotion.dataset.neuroEmotion;
     state.tab = "brain";
-    saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" });
+    saveState(); render({ resetScroll: true });
     return;
   }
   const labOpen = event.target.closest("[data-lab-open]");
   if (labOpen) { openLaboratory(labOpen.dataset.labOpen); return; }
   const labBack = event.target.closest("[data-lab-back]");
-  if (labBack) { state.activeLab = null; saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  if (labBack) { state.activeLab = null; saveState(); render({ resetScroll: true }); return; }
   const labStep = event.target.closest("[data-lab-step]");
   if (labStep && !labStep.disabled) {
     const lab = getLaboratory(state.activeLab), nextStep = Number(labStep.dataset.labStep);
@@ -783,7 +781,7 @@ document.addEventListener("click", event => {
   }
   const emotion = event.target.closest("[data-emotion]");
   if (emotion) {
-    state.active = emotion.dataset.emotion; state.tab = "overview"; saveState(); render();
+    state.active = emotion.dataset.emotion; state.tab = "overview"; saveState(); render({ resetScroll: true });
     $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); return;
   }
   const libraryCategory = event.target.closest("[data-library-category]");
@@ -795,7 +793,7 @@ document.addEventListener("click", event => {
   const libraryApproach = event.target.closest("[data-library-approach]");
   if (libraryApproach) { state.libraryApproach = libraryApproach.dataset.libraryApproach; render(); return; }
   const coupleCategory = event.target.closest("[data-couple-category]");
-  if (coupleCategory) { state.coupleCategory = coupleCategory.dataset.coupleCategory; saveState(); render(); return; }
+  if (coupleCategory) { state.coupleCategory = normalizeCoupleCategory(coupleCategory.dataset.coupleCategory); saveState(); render(); return; }
   const tool = event.target.closest("[data-tool]");
   if (tool) { openTool(tool.dataset.tool); return; }
   const plan = event.target.closest("[data-plan]");
@@ -812,7 +810,7 @@ document.addEventListener("click", event => {
       state.tab = "overview";
     }
     saveState();
-    render();
+    render({ resetScroll: true });
     openTool(draft.toolId);
     return;
   }
@@ -830,7 +828,7 @@ document.addEventListener("click", event => {
   if (del) { const previous = state.entries; state.entries = previous.filter(x => x.id !== del.dataset.entryDelete); if (!saveState()) { state.entries = previous; return; } render(); toast("Note deleted."); return; }
   const actionButton = event.target.closest("[data-action]");
   if (actionButton) { action(actionButton.dataset.action); return; }
-  if (event.target.closest("[data-home]")) { state.tab = "home"; saveState(); render(); }
+  if (event.target.closest("[data-home]")) { state.tab = "home"; saveState(); render({ resetScroll: true }); }
 });
 document.addEventListener("input", event => {
   const field = event.target.closest("[data-lab-field]");
@@ -858,7 +856,24 @@ document.addEventListener("submit", event => {
   if (form.dataset.form === "worksheet") saveWorksheet(form);
   if (form.dataset.form === "checkin") saveCheckin(form);
 });
-$("#global-search").addEventListener("input", () => { renderSearchResults(); if (state.tab === "library") page.innerHTML = renderTechniqueLibrary(); });
+$("#global-search").addEventListener("input", async () => {
+  const input = $("#global-search");
+  if (!input.value.trim()) {
+    renderSearchResults();
+    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
+    return;
+  }
+  const results = $("#search-results");
+  results.hidden = false;
+  results.innerHTML = '<div class="search-no-results">Loading searchable workspaces…</div>';
+  try {
+    await ensureSearchModules();
+    renderSearchResults();
+    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
+  } catch {
+    results.innerHTML = '<div class="search-no-results">Search could not be loaded. Please try again.</div>';
+  }
+});
 $("#global-search").addEventListener("keydown", event => {
   if (event.key === "ArrowDown") {
     const first = $(".search-result", $("#search-results"));
@@ -887,6 +902,7 @@ $("#search-results").addEventListener("keydown", event => {
     
   }
 });
+$("#daily-checkin-button").addEventListener("click", event => { event.preventDefault(); openCheckin(); });
 $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });
 $("#close-sidebar").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 $("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
