@@ -564,11 +564,8 @@ const breathingCanvasEnd = breathingPageMarkup.indexOf('</div>', breathingCanvas
 const breathingStatusStart = breathingPageMarkup.indexOf('<div class="breathing-stage-message"');
 assert.ok(breathingCanvasEnd > breathingCanvasStart && breathingStatusStart > breathingCanvasEnd, "The breathing phase and countdown must sit outside the animated canvas.");
 assert.ok(breathingStylesSource.includes(".breathing-stage-message {\n  position: static;") && breathingStylesSource.includes("background: transparent;\n  box-shadow: none;"), "The breathing status must not render as an opaque overlay.");
-assert.ok(breathingPageMarkup.includes("Shift your attention.") && breathingPageMarkup.includes("OPTIONAL VISUAL PRACTICE") && breathingPageMarkup.includes("Keep breathing normally"), "The optional attention exercise must explain its purpose and remain separate from breathing.");
-assert.ok(breathingPageMarkup.includes('class="attention-visual-ring attention-visual-ring--outer"') && breathingPageMarkup.includes('class="attention-visual-ring attention-visual-ring--inner"'), "Attention shifting must render the large layered visual.");
-assert.ok(breathingPageMarkup.includes('id="attention-stage-guidance"') && breathingPageMarkup.includes('data-attention-step="focus"') && breathingPageMarkup.includes('data-attention-step="expand"') && breathingPageMarkup.includes('data-attention-step="switch"'), "The exercise must show stage-specific guidance and all three steps.");
-assert.ok(breathingSourceModule.includes("const stageCopy =") && breathingSourceModule.includes('card.dataset.stage = stageKey'), "The large attention visual and stage guidance must update together.");
-assert.ok(breathingStylesSource.includes(".attention-training-layout") && breathingStylesSource.includes(".attention-visual-orbit[data-stage=\"expand\"] .attention-visual-core") && breathingStylesSource.includes("@media (max-width: 760px)"), "The attention-shifting visual must be large, animated, and responsive.");
+assert.ok(!breathingPageMarkup.includes("attention-training-card") && !breathingPageMarkup.includes("attention-visual-orbit") && !breathingPageMarkup.includes("data-attention-start"), "The breathing page must not render the removed visual attention exercise.");
+assert.ok(!breathingSourceModule.includes("startAttentionPractice") && !breathingSourceModule.includes("attentionTimer") && !breathingStylesSource.includes(".attention-training-card"), "The removed attention exercise must leave no timer logic or dedicated styling behind.");
 
 
 assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
@@ -620,7 +617,7 @@ const breathingEditorEnd = breathingMarkup.indexOf("</aside>", breathingEditorSt
 const breathingEvidenceStart = breathingMarkup.indexOf('<section class="breathing-evidence-section"');
 assert.ok(breathingEditorStart >= 0 && breathingEditorEnd > breathingEditorStart && breathingEvidenceStart > breathingEditorEnd, "Breathing evidence papers must sit below the compact settings panel.");
 assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, color and rhythm controls.");
-assert.ok(breathingMarkup.includes("attention-training-card") && breathingMarkup.includes("attention-visual-orbit") && breathingMarkup.includes("data-attention-start"), "Breathing must include the audio-free attention pacing exercise.");
+assert.ok(!breathingMarkup.includes("attention-training-card") && !breathingMarkup.includes("data-attention-start"), "Breathing must not include the removed audio-free visual attention exercise.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
