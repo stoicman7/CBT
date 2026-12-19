@@ -576,8 +576,6 @@ async function openTool(id) {
   if (isCouples) await ensureCouples();
   else if (isFormulation) await ensureFormulation();
   else await Promise.all([ensureCoreData(), ensureTaxonomy()]);
-  const isFormulation = state.tab === "formulation";
-  const isCouples = state.tab === "couples";
   const e = isFormulation ? { id:"formulation", name:"Thoughts, beliefs & schemas" } : isCouples ? { id:"couples", name:"Couples practice" } : activeEmotion();
   const tool = isCouples ? COUPLE_EXERCISES.find(t => t.id === id) : isFormulation ? FORMULATION_TOOLS.find(t=>t.id===id) : e.tools.find(t => t.id === id);
   if (!tool) return;
