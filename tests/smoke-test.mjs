@@ -582,7 +582,7 @@ const appSourceForRendering = await readSource("app.js");
 const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
 assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
-assert.ok(appSourceForRendering.includes("Workspace render failed") && appSourceForRendering.includes("data-action=\\"retry-workspace\\""), "Render errors must replace stale content and show a retry action.");
+assert.ok(appSourceForRendering.includes("Workspace render failed") && appSourceForRendering.includes('data-action="retry-workspace"'), "Render errors must replace stale content and show a retry action.");
 assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
 assert.ok(!formulationViewSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "Evidence & Safety should remain inside the app.");
 assert.ok(indexSourceForControls.includes('data-action="quick-reset"') && indexSourceForControls.includes("Quick reset"), "The top-bar Quick reset action must be present.");
