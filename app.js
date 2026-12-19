@@ -1,19 +1,149 @@
-import { EMOTIONS, SOURCES, WORKSHEETS } from "./data.js";
-import { CORE_TECHNIQUES } from "./technique-library.js";
-import { FORMULATION_SECTIONS, FORMULATION_TOOLS } from "./formulation.js";
-import { EXERCISE_FAMILY_ORDER, EXERCISE_FAMILY_NOTES, exerciseFamily, groupExercises } from "./exercise-taxonomy.js";
-import { TECHNIQUE_GUIDES, getTechniqueGuide } from "./technique-guides.js";
-import { THOUGHT_SPOTTING_GUIDE } from "./automatic-thought-guide.js";
-import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js";
-import { NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork } from "./neuroscience.js";
-import { COUPLE_EXERCISES as CORE_COUPLE_EXERCISES } from "./couples.js";
-import { COUPLE_ADVANCED_EXERCISES } from "./couples-advanced.js";
-import { renderBreathingPage, mountBreathingExperience, unmountBreathingExperience } from "./breathing.js?v=cbt-sidebar-emotions-20261217";
-const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261219";
+import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261219";
+import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261219";
+import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261219";
+import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261219";
+import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261219";
+import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261219";
+import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261219";
 
-const KEY = "cbt-workspace-v1";
-const defaults = { active: "anger", tab: "home", entries: [], checkins: [], drafts: {}, completed: {}, libraryCategory: "All", libraryApproach: "All", coupleCategory: "All", labDrafts: {}, activeLab: null };
-let state = readState();
+let EMOTIONS = EMOTION_INDEX;
+let SOURCES = {};
+let WORKSHEETS = {};
+let CORE_TECHNIQUES = [];
+let FORMULATION_SECTIONS = [];
+let FORMULATION_TOOLS = [];
+let EXERCISE_FAMILY_ORDER = [];
+let EXERCISE_FAMILY_NOTES = {};
+let exerciseFamily = () => "Other";
+let groupExercises = () => [];
+let TECHNIQUE_GUIDES = {};
+let getTechniqueGuide = () => null;
+let THOUGHT_SPOTTING_GUIDE = {};
+let NEUROSCIENCE_PROFILES = [];
+let NEURAL_NETWORKS = [];
+let NEUROSCIENCE_SOURCES = [];
+let getNeuroscienceProfile = () => null;
+let getNeuralNetwork = () => null;
+let CORE_COUPLE_EXERCISES = [];
+let COUPLE_ADVANCED_EXERCISES = [];
+let COUPLE_EXERCISES = [];
+let renderBreathingPage = () => '<section class="workspace-loading" role="status">Loading breathing space…</section>';
+let mountBreathingExperience = () => {};
+let unmountBreathingExperience = () => {};
+
+const moduleCache = new Map();
+const modulePromises = new Map();
+function loadModule(name, importer, apply) {
+  if (moduleCache.has(name)) return Promise.resolve(moduleCache.get(name));
+  if (!modulePromises.has(name)) {
+    const request = importer().then(module => {
+      moduleCache.set(name, module);
+      if (apply) apply(module);
+      return module;
+    }).catch(error => {
+      modulePromises.delete(name);
+      throw error;
+    });
+    modulePromises.set(name, request);
+  }
+  return modulePromises.get(name);
+}
+function ensureCoreData() {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261219"), module => {
+    EMOTIONS = module.EMOTIONS;
+    SOURCES = module.SOURCES;
+    WORKSHEETS = module.WORKSHEETS;
+  });
+}
+function ensureTaxonomy() {
+  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261219"), module => {
+    EXERCISE_FAMILY_ORDER = module.EXERCISE_FAMILY_ORDER;
+    EXERCISE_FAMILY_NOTES = module.EXERCISE_FAMILY_NOTES;
+    exerciseFamily = module.exerciseFamily;
+    groupExercises = module.groupExercises;
+  });
+}
+function ensureFormulation() {
+  return Promise.all([
+    ensureCoreData(),
+    ensureTaxonomy(),
+    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261219"), module => {
+      FORMULATION_SECTIONS = module.FORMULATION_SECTIONS;
+      FORMULATION_TOOLS = module.FORMULATION_TOOLS;
+    }),
+    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261219"), module => {
+      THOUGHT_SPOTTING_GUIDE = module.THOUGHT_SPOTTING_GUIDE;
+    })
+  ]);
+}
+function ensureLibrary() {
+  return Promise.all([
+    ensureCoreData(),
+    ensureTaxonomy(),
+    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261219"), module => {
+      CORE_TECHNIQUES = module.CORE_TECHNIQUES;
+    }),
+    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261219"), module => {
+      TECHNIQUE_GUIDES = module.TECHNIQUE_GUIDES;
+      getTechniqueGuide = module.getTechniqueGuide;
+    })
+  ]);
+}
+function ensureCouples() {
+  return Promise.all([
+    ensureCoreData(),
+    loadModule("couples", () => import("./couples.js?v=cbt-release-20261219"), module => {
+      CORE_COUPLE_EXERCISES = module.COUPLE_EXERCISES;
+    }),
+    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261219"), module => {
+      COUPLE_ADVANCED_EXERCISES = module.COUPLE_ADVANCED_EXERCISES;
+    })
+  ]).then(() => {
+    COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
+  });
+}
+function ensureNeuroscience() {
+  return Promise.all([
+    ensureCoreData(),
+    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261219"), module => {
+      NEUROSCIENCE_PROFILES = module.NEUROSCIENCE_PROFILES;
+      NEURAL_NETWORKS = module.NEURAL_NETWORKS;
+      NEUROSCIENCE_SOURCES = module.NEUROSCIENCE_SOURCES;
+      getNeuroscienceProfile = module.getNeuroscienceProfile;
+      getNeuralNetwork = module.getNeuralNetwork;
+    })
+  ]);
+}
+function ensureBreathing() {
+  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261219"), module => {
+    renderBreathingPage = module.renderBreathingPage;
+    mountBreathingExperience = module.mountBreathingExperience;
+    unmountBreathingExperience = module.unmountBreathingExperience;
+  });
+}
+function ensureSearchModules() {
+  return Promise.all([ensureCoreData(),ensureTaxonomy(),ensureFormulation(),ensureLibrary(),ensureCouples(),ensureNeuroscience()]);
+}
+function pageModuleLoad() {
+  if (state.tab === "library") return ensureLibrary();
+  if (state.tab === "formulation") return ensureFormulation();
+  if (state.tab === "couples") return ensureCouples();
+  if (state.tab === "neuroscience") return ensureNeuroscience();
+  if (state.tab === "breathing") return ensureBreathing();
+  if (["overview","techniques","plan"].includes(state.tab)) return Promise.all([ensureCoreData(),ensureTaxonomy()]);
+  if (state.tab === "brain") return ensureNeuroscience();
+  return null;
+}
+
+const KEY = STATE_KEY;
+let state = readStoredState({
+  key: KEY,
+  storage: () => window.localStorage,
+  emotions: EMOTION_INDEX,
+  labs: PSYCHOLOGICAL_LABS
+});
 let toastTimer;
 let dialogReturnFocus = null;
 const $ = (s, root = document) => root.querySelector(s);
@@ -22,79 +152,18 @@ const nav = $("#emotion-nav");
 const dialog = $("#tool-dialog");
 const dialogContent = $("#dialog-content");
 
-function cloneDefaults() { return JSON.parse(JSON.stringify(defaults)); }
-function readState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return cloneDefaults();
-    const validTabs = new Set(["home", "journal", "library", "formulation", "couples", "neuroscience", "breathing", "overview", "techniques", "plan", "brain"]);
-    const entries = Array.isArray(saved.entries)
-      ? saved.entries.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && typeof item.toolTitle === "string" && item.values && typeof item.values === "object")
-      : [];
-    const checkins = Array.isArray(saved.checkins)
-      ? saved.checkins.filter(item => item && typeof item === "object" && typeof item.createdAt === "string" && Number.isFinite(Number(item.level)))
-      : [];
-    const drafts = {};
-    if (saved.drafts && typeof saved.drafts === "object" && !Array.isArray(saved.drafts)) {
-      for (const [key, draft] of Object.entries(saved.drafts).slice(-30)) {
-        if (!/^[a-z0-9-]+:[a-z0-9-]+$/i.test(key) || !draft || typeof draft !== "object" || Array.isArray(draft)) continue;
-        if (!draft.values || typeof draft.values !== "object" || Array.isArray(draft.values)) continue;
-        const values = Object.fromEntries(Object.entries(draft.values)
-          .filter(([field,value]) => /^[a-zA-Z0-9_-]+$/.test(field) && typeof value === "string")
-          .slice(0,40).map(([field,value]) => [field,value.slice(0,12000)]));
-        if (Object.keys(values).length) drafts[key] = {
-          emotionId: typeof draft.emotionId === "string" ? draft.emotionId : key.split(":")[0],
-          toolId: typeof draft.toolId === "string" ? draft.toolId : key.split(":").slice(1).join(":"),
-          toolTitle: typeof draft.toolTitle === "string" ? draft.toolTitle.slice(0,200) : "Unfinished reflection",
-          values, updatedAt: typeof draft.updatedAt === "string" ? draft.updatedAt : null
-        };
-      }
-    }
-    const labDrafts = {};
-    if (saved.labDrafts && typeof saved.labDrafts === "object" && !Array.isArray(saved.labDrafts)) {
-      for (const lab of PSYCHOLOGICAL_LABS) {
-        const draft = saved.labDrafts[lab.id];
-        if (!draft || typeof draft !== "object" || Array.isArray(draft)) continue;
-        const allowedFields = new Set(lab.steps.flatMap(step => step.fields.map(field => field.id)));
-        const values = draft.values && typeof draft.values === "object" && !Array.isArray(draft.values)
-          ? Object.fromEntries(Object.entries(draft.values).filter(([key, value]) => allowedFields.has(key) && (typeof value === "string" || typeof value === "number")).map(([key, value]) => [key, String(value)]))
-          : {};
-        labDrafts[lab.id] = {
-          values,
-          step: Number.isInteger(draft.step) ? Math.max(0, Math.min(lab.steps.length - 1, draft.step)) : 0,
-          completed: draft.completed === true,
-          updatedAt: typeof draft.updatedAt === "string" ? draft.updatedAt : null,
-          completedAt: typeof draft.completedAt === "string" ? draft.completedAt : null
-        };
-      }
-    }
-    return {
-      ...defaults,
-      ...saved,
-      active: EMOTIONS.some(item => item.id === saved.active) ? saved.active : defaults.active,
-      tab: validTabs.has(saved.tab) ? saved.tab : defaults.tab,
-      entries,
-      checkins,
-      drafts,
-      completed: saved.completed && typeof saved.completed === "object" && !Array.isArray(saved.completed) ? saved.completed : {},
-      libraryCategory: typeof saved.libraryCategory === "string" ? saved.libraryCategory : defaults.libraryCategory,
-      libraryApproach: typeof saved.libraryApproach === "string" ? saved.libraryApproach : defaults.libraryApproach,
-      coupleCategory: saved.coupleCategory === "All" || COUPLE_EXERCISES.some(tool => tool.category === saved.coupleCategory) ? saved.coupleCategory : defaults.coupleCategory,
-      labDrafts,
-      activeLab: LABORATORY_IDS.includes(saved.activeLab) ? saved.activeLab : null
-    };
-  } catch { return cloneDefaults(); }
-}
-function saveState() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
-  catch { toast("Storage is unavailable or full. Export your notes."); return false; }
-}
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+function saveState(nextState = state) {
+  return writeStoredState(nextState, {
+    key: KEY,
+    storage: () => window.localStorage,
+    onError: () => toast("Storage is unavailable or full. Export your notes.")
+  });
 }
 function showDialogWithFocus() {
-  dialogReturnFocus = document.activeElement;
-  dialog.showModal();
+  if (!dialog.open) {
+    dialogReturnFocus = document.activeElement;
+    dialog.showModal();
+  }
   const title = $("#dialog-title", dialogContent);
   if (title) { title.setAttribute("tabindex", "-1"); title.focus(); }
 }
