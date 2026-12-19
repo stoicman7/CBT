@@ -565,6 +565,11 @@ const breathingStatusStart = breathingPageMarkup.indexOf('<div class="breathing-
 assert.ok(breathingCanvasEnd > breathingCanvasStart && breathingStatusStart > breathingCanvasEnd, "The breathing phase and countdown must sit outside the animated canvas.");
 assert.ok(breathingStylesSource.includes(".breathing-stage-message {\n  position: static;") && breathingStylesSource.includes("background: transparent;\n  box-shadow: none;"), "The breathing status must not render as an opaque overlay.");
 assert.ok(breathingPageMarkup.includes("Attention-shifting exercise") && breathingPageMarkup.includes("Keep breathing normally"), "The optional attention exercise must explain what to do and clarify that it is separate from breathing.");
+assert.ok(breathingPageMarkup.includes('class="attention-visual-ring attention-visual-ring--outer"') && breathingPageMarkup.includes('class="attention-visual-ring attention-visual-ring--inner"'), "Attention shifting must render the large layered visual.");
+assert.ok(breathingPageMarkup.includes('id="attention-stage-guidance"') && breathingPageMarkup.includes('data-attention-step="focus"') && breathingPageMarkup.includes('data-attention-step="expand"') && breathingPageMarkup.includes('data-attention-step="switch"'), "The exercise must show stage-specific guidance and all three steps.");
+assert.ok(breathingSourceModule.includes("const stageCopy =") && breathingSourceModule.includes('card.dataset.stage = stageKey'), "The large attention visual and stage guidance must update together.");
+assert.ok(breathingStylesSource.includes(".attention-training-layout") && breathingStylesSource.includes(".attention-visual-orbit[data-stage=\"expand\"] .attention-visual-core") && breathingStylesSource.includes("@media (max-width: 760px)"), "The attention-shifting visual must be large, animated, and responsive.");
+
 
 assert.ok(appSource.includes("emotionTrend") && appSource.includes("Emotion-related notes & trends"), "The session brief must include descriptive emotion trends.");
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
