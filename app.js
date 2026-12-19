@@ -344,18 +344,19 @@ function labProgressLabel(lab) {
   const draft = getLabDraft(lab.id);
   const answered = Object.values(draft.values).filter(value => String(value).trim()).length;
   if (draft.completed) return "Reflection saved to your case file";
-  if (answered) return `In progress · stage ${Math.min(draft.step + 1, lab.steps.length)} of ${lab.steps.length}`;
+  if (answered || draft.updatedAt || draft.step > 0) return `In progress · stage ${Math.min(draft.step + 1, lab.steps.length)} of ${lab.steps.length}`;
   return "Not started";
 }
 function renderLabCard(lab, compact = false) {
   const draft = getLabDraft(lab.id);
   const answered = Object.values(draft.values).filter(value => String(value).trim()).length;
-  const progress = draft.completed ? 100 : Math.round((Math.min(draft.step + 1, lab.steps.length) / lab.steps.length) * 100 * (answered ? 1 : 0));
+  const hasProgress = answered > 0 || Boolean(draft.updatedAt) || draft.step > 0;
+  const progress = draft.completed ? 100 : Math.round((Math.min(draft.step + 1, lab.steps.length) / lab.steps.length) * 100 * (hasProgress ? 1 : 0));
   return `<article class="lab-hub-card ${compact ? "lab-hub-card-compact" : ""}">
-    <div class="lab-hub-card-top"><span class="lab-number">${lab.number}</span><span class="lab-card-status">${draft.completed ? "SAVED" : answered ? "IN PROGRESS" : "GUIDED WORKSPACE"}</span></div>
+    <div class="lab-hub-card-top"><span class="lab-number">${lab.number}</span><span class="lab-card-status">${draft.completed ? "SAVED" : hasProgress ? "IN PROGRESS" : "GUIDED WORKSPACE"}</span></div>
     <h3>${esc(lab.title)}</h3><p>${esc(lab.subtitle)}</p>
     <div class="lab-card-progress" aria-label="${progress}% of stages"><span style="width:${progress}%"></span></div>
-    <div class="lab-card-meta"><span>${labProgressLabel(lab)}</span><span>${lab.steps.length} stages</span></div>
+    <div class="lab-card-meta"><span>${labProgressLabel(lab)}</span></div>
     <button class="text-action" type="button" data-lab-open="${lab.id}"><span>${answered || draft.completed ? "Continue laboratory" : "Open laboratory"}</span><span aria-hidden="true">↗</span></button>
   </article>`;
 }
@@ -751,18 +752,18 @@ document.addEventListener("click", event => {
   if (labStep && !labStep.disabled) {
     const lab = getLaboratory(state.activeLab), nextStep = Number(labStep.dataset.labStep);
     if (lab && Number.isInteger(nextStep) && nextStep >= 0 && nextStep <= getLabDraft(lab.id).step) {
-      getLabDraft(lab.id).step = nextStep; saveState(); render();
+      getLabDraft(lab.id).step = nextStep; saveState(); render({ resetScroll: true });
     }
     return;
   }
   if (event.target.closest("[data-lab-prev]")) {
     const lab = getLaboratory(state.activeLab);
-    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.max(0,draft.step - 1); draft.updatedAt = new Date().toISOString(); saveState(); render(); }
+    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.max(0,draft.step - 1); draft.updatedAt = new Date().toISOString(); saveState(); render({ resetScroll: true }); }
     return;
   }
   if (event.target.closest("[data-lab-next]")) {
     const lab = getLaboratory(state.activeLab);
-    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.min(lab.steps.length - 1,draft.step + 1); draft.updatedAt = new Date().toISOString(); saveState(); render(); page.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    if (lab) { const draft = getLabDraft(lab.id); draft.step = Math.min(lab.steps.length - 1,draft.step + 1); draft.updatedAt = new Date().toISOString(); saveState(); render({ resetScroll: true }); }
     return;
   }
   if (event.target.closest("[data-lab-complete]")) { completeLaboratory(); return; }
@@ -775,7 +776,7 @@ document.addEventListener("click", event => {
       state.entries = state.entries.filter(entry => entry.toolId !== "lab-" + lab.id);
       state.activeLab = null;
       if (!saveState()) { state.labDrafts[lab.id] = previousDraft; state.entries = previousEntries; state.activeLab = lab.id; return; }
-      render(); toast("Laboratory draft reset.");
+      render({ resetScroll: true }); toast("Laboratory draft reset.");
     }
     return;
   }
