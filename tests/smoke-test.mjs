@@ -250,7 +250,7 @@ for (const required of ["chronic-pain","adult-adhd","body-focused-repetitive-beh
 assert.ok(EMOTIONS.find(item => item.id === "psychosis-cbt").caution.toLowerCase().includes("not self-help treatment"));
 assert.ok(EMOTIONS.find(item => item.id === "eating-disorder-cbt").caution.toLowerCase().includes("calorie"));
 assert.ok(EMOTIONS.find(item => item.id === "substance-use").caution.toLowerCase().includes("withdrawal"));
-assert.ok(EMOTIONS.find(item => item.id === "body-focused-repetitive-behaviors").tools.some(tool => tool.id === "bfrb-competing-response"));
+assert.ok(EMOTIONS.find(item => item.id === "body-focused-repetitive-behaviours").tools.some(tool => tool.id === "bfrb-competing-response"));
 
 assert.ok(CORE_TECHNIQUES.length >= 91, "The searchable technique directory should contain at least 91 methods.");
 const appSource = await readSource("app.js");
