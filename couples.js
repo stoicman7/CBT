@@ -11,10 +11,10 @@ export const COUPLE_EXERCISES = [
     id: "couple-listening-turns",
     title: "Speaker–Listener Rotation",
     category: "Communication",
-    approach: "Behavioural couple skills",
+    approach: "Behavioral couple skills",
     duration: "15–20 minutes",
     description: "Take turns describing one manageable concern while the other listens, reflects the meaning and feeling, and checks whether they understood. Both people get equal time as speaker and listener.",
-    when: "When conversations quickly turn into interruptions, defence, advice, or competing versions of what happened.",
+    when: "When conversations quickly turn into interruptions, defense, advice, or competing versions of what happened.",
     intro: "Complete the prompts in parallel. Then take turns: one person speaks while the other listens and reflects. Switch roles so both people are heard.",
     steps: [
       "Choose one specific, manageable topic. Avoid starting with the most painful issue or trying to settle several arguments at once.",
@@ -23,7 +23,7 @@ export const COUPLE_EXERCISES = [
       "Switch roles. Partner B speaks and Partner A listens, summarizes, and checks understanding.",
       "Together, identify one point you understand better and one small next step. Stop if either person feels unsafe or the conversation escalates."
     ],
-    evidence: "Speaker–listener skills are used in evaluated couple relationship-education programmes. A study of 365 couples found that attentive listening during a partner's stress disclosure was associated with better dyadic coping and higher relationship satisfaction. This association does not prove that one short exercise will improve a relationship.",
+    evidence: "Speaker–listener skills are used in evaluated couple relationship-education programs. A study of 365 couples found that attentive listening during a partner's stress disclosure was associated with better dyadic coping and higher relationship satisfaction. This association does not prove that one short exercise will improve a relationship.",
     sources: ["cbctCoupleReview", "coupleEducationReview", "coupleListeningStudy"],
     fields: [
       ["a_topic", "Partner A — the specific situation I want to explain"],
@@ -40,7 +40,7 @@ export const COUPLE_EXERCISES = [
     id: "couple-cycle-map",
     title: "Map the Shared Conflict Cycle",
     category: "Understanding patterns",
-    approach: "Cognitive-behavioural formulation",
+    approach: "Cognitive-behavioral formulation",
     duration: "20 minutes",
     description: "Map how each person's interpretation, emotion, and protective response can unintentionally trigger the next response. The target is the repeating cycle, not a guilty partner.",
     when: "When the same disagreement repeats even though both people want it to stop.",
@@ -50,7 +50,7 @@ export const COUPLE_EXERCISES = [
       "Partner A records the trigger, the meaning they gave it, their emotion, and what they did to protect themselves or get a need met.",
       "Partner B completes the same sequence independently. Try not to read or edit the other person's answers while they are writing.",
       "Compare the sequences. Notice how one response may be interpreted by the other person and become the next trigger.",
-      "Give the cycle a neutral name, such as “pursue–withdraw” or “criticism–defence”. Each partner identifies one point where they could try a different response."
+      "Give the cycle a neutral name, such as “pursue–withdraw” or “criticism–defense”. Each partner identifies one point where they could try a different response."
     ],
     evidence: "Contemporary couple interventions commonly use a relational or dyadic frame, helping partners view distress as a contextual interaction pattern rather than locating the whole problem in one person. This worksheet is a self-guided formulation aid, not a formal clinical assessment.",
     sources: ["cbctCoupleReview", "coupleInterventionReview"],
@@ -70,7 +70,7 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-rebt-abcde",
     title: "REBT: Examine Your Own Demands",
-    category: "Cognitive and REBT",
+    category: "Cognitive & REBT",
     approach: "REBT-informed shared practice",
     duration: "20–25 minutes",
     description: "Use the ABCDE framework to identify rigid demands, awfulising, low frustration tolerance, or global ratings in your own response to a relationship event. Each partner works on their own beliefs.",
@@ -78,7 +78,7 @@ export const COUPLE_EXERCISES = [
     intro: "Choose a manageable event. Each partner independently examines their own belief about it. The goal is flexible thinking and clearer requests—not proving that the other person's feelings or boundaries are irrational.",
     steps: [
       "A — Activating event: describe the observable event without adding motives. You may both use the same event, but write your own interpretation.",
-      "C — Consequences: note your emotion, bodily response, urge, and behaviour. Distinguish healthy disappointment or concern from overwhelming rage, panic, or despair.",
+      "C — Consequences: note your emotion, bodily response, urge, and behavior. Distinguish healthy disappointment or concern from overwhelming rage, panic, or despair.",
       "B — Belief: identify the evaluation underneath your reaction. Look for rigid demands (“must”, “should”), awfulising, “I cannot stand it”, or rating a whole person from one action.",
       "D — Dispute your own belief in three ways: empirical (what evidence supports it?), logical (does wanting something make it an absolute necessity?), and pragmatic (does holding this belief help you act toward your values?).",
       "E — Effective alternative: replace the demand with a strong preference, such as “I deeply want consideration, and I can tolerate disappointment; I can make a clear request and decide what boundary I need.”",
@@ -89,12 +89,12 @@ export const COUPLE_EXERCISES = [
     fields: [
       ["a_event", "Partner A — A: the observable activating event"],
       ["b_belief", "Partner A — B: the belief or demand I noticed"],
-      ["c_consequence", "Partner A — C: my emotion, urge, and behaviour"],
+      ["c_consequence", "Partner A — C: my emotion, urge, and behavior"],
       ["d_dispute", "Partner A — D: evidence, logic, and usefulness questions"],
       ["e_alternative", "Partner A — E: a flexible, rational alternative"],
       ["a_event_b", "Partner B — A: the observable activating event"],
       ["b_belief_b", "Partner B — B: the belief or demand I noticed"],
-      ["c_consequence_b", "Partner B — C: my emotion, urge, and behaviour"],
+      ["c_consequence_b", "Partner B — C: my emotion, urge, and behavior"],
       ["d_dispute_b", "Partner B — D: evidence, logic, and usefulness questions"],
       ["e_alternative_b", "Partner B — E: a flexible, rational alternative"],
       ["joint_action", "Together — one respectful action or request we can agree on"]
@@ -104,7 +104,7 @@ export const COUPLE_EXERCISES = [
     id: "couple-problem-solving",
     title: "Collaborative Problem-Solving",
     category: "Problem-solving",
-    approach: "Behavioural couple skills",
+    approach: "Behavioral couple skills",
     duration: "20–30 minutes",
     description: "Turn a broad disagreement into one specific, solvable problem. Generate options before evaluating them, then agree on a small trial plan with clear responsibilities and a review date.",
     when: "When you are stuck repeating complaints but have not reached a workable, shared plan.",
@@ -117,7 +117,7 @@ export const COUPLE_EXERCISES = [
       "Choose one small plan. Specify who will do what, when it will happen, and what would count as a useful result.",
       "Set a review date. If the plan does not work, treat that as information and revise it together rather than as proof that one partner failed."
     ],
-    evidence: "Problem definition, brainstorming, option evaluation, negotiation, and follow-up are standard components of behavioural couple interventions and relationship-education programmes. The worksheet structures practice; it does not replace professional help for entrenched or unsafe conflict.",
+    evidence: "Problem definition, brainstorming, option evaluation, negotiation, and follow-up are standard components of behavioral couple interventions and relationship-education programs. The worksheet structures practice; it does not replace professional help for entrenched or unsafe conflict.",
     sources: ["cbctCoupleReview", "coupleInterventionReview", "coupleEducationReview"],
     fields: [
       ["a_problem", "Partner A — what specific problem needs solving?"],
@@ -136,17 +136,17 @@ export const COUPLE_EXERCISES = [
     category: "Communication",
     approach: "CBT and communication skills",
     duration: "15–20 minutes",
-    description: "Practise expressing a feeling, the observable situation, the need or value underneath it, and one specific request. Then switch roles and check that the request leaves room for a real answer.",
+    description: "Practice expressing a feeling, the observable situation, the need or value underneath it, and one specific request. Then switch roles and check that the request leaves room for a real answer.",
     when: "When needs come out as criticism, mind-reading, hints, or global statements about the relationship.",
     intro: "Each partner prepares one request. A request is an invitation to negotiate, not a command. A boundary describes what you will do to protect your wellbeing; it is not a way to control the other person.",
     steps: [
-      "Partner A completes: “I feel… when… because I value/need… Would you be willing to…?” Keep the description behavioural and specific.",
+      "Partner A completes: “I feel… when… because I value/need… Would you be willing to…?” Keep the description behavioral and specific.",
       "Partner B paraphrases the request and checks what they understood before answering. They may ask for clarification without attacking.",
       "Partner B gives an honest response: yes, no, or a specific alternative they can genuinely offer. Both people can negotiate timing and feasibility.",
       "Switch roles so Partner B makes a request and Partner A listens and responds.",
       "Write down any agreement in observable terms. Respect a no; discuss compatibility or boundaries without threats, pressure, or punishment."
     ],
-    evidence: "Constructive communication, specific positive requests, validation, and negotiation are common components of behavioural and cognitive-behavioural couple interventions. The format here is a practice scaffold rather than a stand-alone treatment protocol.",
+    evidence: "Constructive communication, specific positive requests, validation, and negotiation are common components of behavioral and cognitive-behavioral couple interventions. The format here is a practice scaffold rather than a stand-alone treatment protocol.",
     sources: ["cbctCoupleReview", "coupleInterventionReview", "coupleEducationReview"],
     fields: [
       ["a_feeling_situation", "Partner A — I feel… when…"],
@@ -163,10 +163,10 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-positive-exchange",
     title: "Positive Behaviour Exchange",
-    category: "Positive connection",
-    approach: "Behavioural couple skills",
-    duration: "10–15 minutes, then practise for one week",
-    description: "Notice specific helpful behaviours and choose one small, freely offered action each person can take to support the relationship. This is about building positive interactions, not keeping score or trading affection.",
+    category: "Positive Connection",
+    approach: "Behavioral couple skills",
+    duration: "10–15 minutes, then practice for one week",
+    description: "Notice specific helpful behaviors and choose one small, freely offered action each person can take to support the relationship. This is about building positive interactions, not keeping score or trading affection.",
     when: "When daily stress has crowded out appreciation, warmth, and practical support.",
     intro: "Each partner names something concrete they appreciated and chooses one realistic action they are willing to offer. Neither person owes a matching action, affection, sex, or agreement in return.",
     steps: [
@@ -176,11 +176,11 @@ export const COUPLE_EXERCISES = [
       "Check whether either action depends on an assumption, creates an unfair burden, or crosses a boundary. Adjust or remove it if needed.",
       "At the end of the week, discuss what felt helpful and what you learned. Do not treat the exercise as a debt ledger."
     ],
-    evidence: "Behavioural couple therapy includes behavioural exchange and efforts to increase constructive, mutually meaningful behaviour. Couple relationship-education reviews also identify positive connection as a major pillar. The effect of any one suggested action will depend on the couple and context.",
+    evidence: "Behavioral couple therapy includes behavioral exchange and efforts to increase constructive, mutually meaningful behavior. Couple relationship-education reviews also identify positive connection as a major pillar. The effect of any one suggested action will depend on the couple and context.",
     sources: ["coupleInterventionReview", "coupleEducationReview"],
     fields: [
-      ["a_appreciation", "Partner A — one specific behaviour from B I appreciated"],
-      ["b_appreciation", "Partner B — one specific behaviour from A I appreciated"],
+      ["a_appreciation", "Partner A — one specific behavior from B I appreciated"],
+      ["b_appreciation", "Partner B — one specific behavior from A I appreciated"],
       ["a_offer", "Partner A — one small action I freely choose to offer"],
       ["b_offer", "Partner B — one small action I freely choose to offer"],
       ["joint_check", "Together — are these actions realistic, voluntary, and respectful of boundaries?"],
@@ -203,7 +203,7 @@ export const COUPLE_EXERCISES = [
       "During the pause, each person uses a non-harmful calming activity and avoids rehearsing accusations, sending hostile messages, or recruiting others to escalate the dispute.",
       "When you return, each person states one thing they understand, one thing they regret if applicable, and one specific issue to address. Resume only if both freely agree."
     ],
-    evidence: "Time-out and emotion-regulation skills are taught in some evaluated relationship-education programmes to manage conflict. This is a general de-escalation scaffold, not a safety plan for violence, coercion, stalking, or intimidation.",
+    evidence: "Time-out and emotion-regulation skills are taught in some evaluated relationship-education programs to manage conflict. This is a general de-escalation scaffold, not a safety plan for violence, coercion, stalking, or intimidation.",
     sources: ["coupleEducationReview", "coupleInterventionReview", "coupleSafety"],
     fields: [
       ["a_early_signs", "Partner A — my early signs that I am becoming overwhelmed"],
@@ -218,8 +218,8 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-expectation-test",
     title: "Test a Relationship Prediction",
-    category: "Behavioural experiments",
-    approach: "CBT behavioural experiment",
+    category: "Behavioral experiments",
+    approach: "CBT behavioral experiment",
     duration: "Plan 15 minutes; review after a small agreed trial",
     description: "Identify a prediction about an everyday interaction and test it with a low-risk, transparent, mutually agreed action. Compare the prediction with what actually happens.",
     when: "When assumptions about what a partner will think or do are driving avoidance, resentment, or repeated misunderstandings.",
@@ -231,7 +231,7 @@ export const COUPLE_EXERCISES = [
       "Decide in advance what you will observe and when you will review it. Do not move the goalposts after seeing the result.",
       "Compare the result with the prediction. Update the belief proportionately; one outcome does not prove a universal rule about your partner or relationship."
     ],
-    evidence: "Behavioural experiments are an established CBT method for testing predictions. Their use here is adapted to everyday relationship expectations; this specific worksheet has not itself been evaluated as a couples intervention.",
+    evidence: "Behavioral experiments are an established CBT method for testing predictions. Their use here is adapted to everyday relationship expectations; this specific worksheet has not itself been evaluated as a couples intervention.",
     sources: ["cbctCoupleReview", "coupleInterventionReview"],
     fields: [
       ["a_prediction", "Partner A — my prediction and how strongly I believe it"],
@@ -246,8 +246,8 @@ export const COUPLE_EXERCISES = [
   {
     id: "couple-connection-plan",
     title: "Plan a Shared Positive Activity",
-    category: "Positive connection",
-    approach: "Behavioural activation and relationship education",
+    category: "Positive Connection",
+    approach: "Behavioral activation and relationship education",
     duration: "15 minutes to plan; choose a mutually acceptable activity",
     description: "Protect a small period for an activity that both people find enjoyable, meaningful, or restorative. The activity is for connection, not a disguised meeting to settle conflict.",
     when: "When the relationship has become dominated by logistics, stress, or problem-focused conversations.",
@@ -259,7 +259,7 @@ export const COUPLE_EXERCISES = [
       "During the activity, avoid turning it into a relationship review unless both people explicitly want that. Be present and curious.",
       "Afterwards, each partner says what they enjoyed and whether they would like to repeat, adapt, or choose something different next time."
     ],
-    evidence: "Relationship-education reviews identify strengthening positive connection, friendship, and shared rewarding experiences as common programme targets. This planning tool is an educational prompt; it does not imply that enjoyable activities alone resolve serious relationship distress.",
+    evidence: "Relationship-education reviews identify strengthening positive connection, friendship, and shared rewarding experiences as common program targets. This planning tool is an educational prompt; it does not imply that enjoyable activities alone resolve serious relationship distress.",
     sources: ["coupleEducationReview", "coupleInterventionReview"],
     fields: [
       ["a_activities", "Partner A — activities I would genuinely enjoy"],

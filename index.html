@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#950606">
+  <!-- For each release, update RELEASE_VERSION in scripts/update-cache-version.mjs and run npm run cache:release. -->
   <meta name="description" content="An evidence-informed CBT workspace for understanding emotions, practising structured skills, and tracking personal reflections.">
   <title>CBT — A workspace for emotional skills</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=cbt-sidebar-emotions-20261217">
+  <link rel="stylesheet" href="./styles.css?v=cbt-release-20261219">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="app-shell" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand">
-        <a class="brand-mark" href="./" aria-label="CBT home">c<span>.</span></a>
+        <a class="brand-mark" href="./" aria-label="CBT home">C</a>
         <div class="brand-copy">
           <strong>CBT workspace</strong>
           <span>Evidence-informed tools</span>
@@ -54,7 +55,7 @@
       <div class="sidebar-bottom">
         <div class="privacy-mini"><span class="privacy-dot"></span><span>Notes stored locally · not encrypted</span></div>
         <button class="sidebar-link" type="button" data-tab="journal"><span class="nav-glyph">▤</span> My journal</button>
-        <a class="sidebar-link" href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener"><span class="nav-glyph">⌁</span> Evidence & safety guide</a>
+        <a class="sidebar-link" href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener"><span class="nav-glyph">⌁</span> Evidence & safety guide</a>
         <div class="sidebar-version">CBT WORKSPACE <span>·</span> 1.0</div>
       </div>
     </aside>
@@ -64,17 +65,17 @@
     <div class="main-frame">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-button menu-button" id="open-sidebar" type="button" aria-label="Open navigation">☰</button>
+          <button class="icon-button menu-button" id="open-sidebar" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2.2"></rect><path d="M9 4v16M12.5 8h4M12.5 12h4M12.5 16h4"></path></svg></button>
           <span class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumb-current">OVERVIEW</b></span>
         </div>
         <div class="topbar-actions">
           <label class="search-wrap" for="global-search">
             <span class="search-icon">⌕</span>
-            <input id="global-search" type="search" aria-label="Search the workspace" placeholder="Find an emotion, brain network, method, or belief tool..." autocomplete="off" aria-controls="search-results">
+            <input id="global-search" type="search" aria-label="Search the workspace" placeholder="Find an emotion, method, or belief…" autocomplete="off" aria-controls="search-results">
             <kbd>/</kbd>
           </label>
           <div class="search-results" id="search-results" role="region" aria-label="Search results" aria-live="polite" hidden></div>
-          <button class="topbar-checkin" type="button" data-action="checkin"><span>＋</span> Daily check-in</button>
+          <button class="topbar-checkin" id="daily-checkin-button" type="button"><span>＋</span> Daily check-in</button>
         </div>
       </header>
 
@@ -83,7 +84,7 @@
         <footer class="site-footer">
           <div><strong>CBT workspace</strong><span>Skills practice, not a diagnosis or a substitute for care.</span></div>
           <nav aria-label="Footer">
-            <a href="./docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety</a>
+            <a href="https://github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md" target="_blank" rel="noopener">Evidence & safety</a>
             <a href="https://www.nice.org.uk/" target="_blank" rel="noopener">Clinical guidance</a>
             <button type="button" data-action="privacy">Privacy</button>
           </nav>
@@ -97,6 +98,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=cbt-sidebar-emotions-20261217"></script>
+  <script type="module" src="./app.js?v=cbt-release-20261219"></script>
 </body>
 </html>

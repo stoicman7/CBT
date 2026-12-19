@@ -1,4 +1,4 @@
-import { CORE_TECHNIQUES } from "./technique-library.js";
+import { CORE_TECHNIQUES } from "./technique-library.js?v=cbt-release-20261219";
 
 export const TECHNIQUE_GUIDES = {
   "formulation-5areas": {
@@ -20,19 +20,19 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not make the five areas a one-way causal claim or imply that external adversity is only a thinking problem."
   },
   "functional-analysis": {
-    "aim": "Understand what precedes and follows a behaviour, including the function it serves in context.",
+    "aim": "Understand what precedes and follows a behavior, including the function it serves in context.",
     "steps": [
-      "Define the behaviour precisely, without a moral label.",
+      "Define the behavior precisely, without a moral label.",
       "Record the antecedent: setting, event, internal cue and vulnerabilities.",
       "Describe the action itself in observable terms.",
       "Map immediate and delayed consequences separately.",
-      "Ask what the behaviour obtains, avoids, changes or communicates.",
+      "Ask what the behavior obtains, avoids, changes or communicates.",
       "Identify a feasible alternative response or environmental adjustment and review its effects."
     ],
     "questions": [
       "What happened just before?",
       "What changed immediately after?",
-      "What need or function did the behaviour serve?"
+      "What need or function did the behavior serve?"
     ],
     "review": "Look for a repeatable pattern across examples while preserving exceptions and context.",
     "pitfalls": "Do not infer motive from one incident or ignore reinforcement, access, power, sensory needs or material conditions."
@@ -63,7 +63,7 @@ export const TECHNIQUE_GUIDES = {
       "Explore evidence that supports the thought and evidence that complicates it.",
       "Ask what another fair-minded perspective might notice without supplying the answer.",
       "Consider implications of each interpretation and what remains uncertain.",
-      "Summarise the person's own conclusion and decide whether action or an experiment is needed."
+      "summarize the person's own conclusion and decide whether action or an experiment is needed."
     ],
     "questions": [
       "What makes that conclusion seem true?",
@@ -92,7 +92,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "There is no guaranteed hidden answer. Do not force childhood explanations or repeatedly probe painful meanings."
   },
   "core-belief-map": {
-    "aim": "Map recurring global conclusions and the conditional rules and coping strategies organised around them.",
+    "aim": "Map recurring global conclusions and the conditional rules and coping strategies organized around them.",
     "steps": [
       "Collect examples from different situations, relationships and time periods.",
       "Write the recurring self-, other- or world-related conclusion in the person's own language.",
@@ -184,7 +184,7 @@ export const TECHNIQUE_GUIDES = {
   "continuum": {
     "aim": "Replace a global, all-or-nothing judgement with a specific scale anchored in observable examples.",
     "steps": [
-      "Define the exact quality or behaviour being judged.",
+      "Define the exact quality or behavior being judged.",
       "Set realistic lower and upper anchors without making them moral judgements.",
       "Create intermediate anchors using concrete examples.",
       "Place the current example using observable evidence.",
@@ -194,15 +194,15 @@ export const TECHNIQUE_GUIDES = {
     "questions": [
       "What would 0 and 100 actually look like?",
       "What examples belong in the middle?",
-      "What does this rating say about one behaviour—not your worth?"
+      "What does this rating say about one behavior—not your worth?"
     ],
     "review": "The person should describe the issue with more precision and less global language.",
     "pitfalls": "Do not turn the scale into a score of human value or compare people as if worth were measurable."
   },
   "advantages-disadvantages": {
-    "aim": "Make the short- and long-term functions of a belief or behaviour visible before deciding whether to change it.",
+    "aim": "Make the short- and long-term functions of a belief or behavior visible before deciding whether to change it.",
     "steps": [
-      "Define the belief, rule or behaviour being considered.",
+      "Define the belief, rule or behavior being considered.",
       "List immediate advantages and costs of keeping it.",
       "List immediate advantages and costs of changing it.",
       "Add delayed consequences for relationships, functioning, health and values.",
@@ -239,7 +239,7 @@ export const TECHNIQUE_GUIDES = {
     "aim": "Collect specific counterexamples that gradually test a broad negative belief.",
     "steps": [
       "State the core belief in neutral, tentative language.",
-      "Choose a behaviour or experience that would count as relevant evidence against it.",
+      "Choose a behavior or experience that would count as relevant evidence against it.",
       "Record concrete actions, not generic praise or ratings from others.",
       "Include context, effort, impact and limitations honestly.",
       "Review entries periodically and compare them with the global belief.",
@@ -277,7 +277,7 @@ export const TECHNIQUE_GUIDES = {
       "Specify the belief and why it matters in the person's formulation.",
       "Translate it into a prediction an observer could verify.",
       "Design the smallest relevant, ethical experiment with clear boundaries.",
-      "Identify safety behaviours or biases that could invalidate the test; change them only when safe and agreed.",
+      "Identify safety behaviors or biases that could invalidate the test; change them only when safe and agreed.",
       "Carry out the action and record what actually happened.",
       "Compare prediction and outcome, identify alternative explanations and plan follow-up learning."
     ],
@@ -322,7 +322,7 @@ export const TECHNIQUE_GUIDES = {
       "What is the obstacle: clarity, energy, skill, fear or access?",
       "What would make the next step one level easier?"
     ],
-    "review": "Progress is measured by completed behaviours and learning about barriers, not perfect productivity.",
+    "review": "Progress is measured by completed behaviors and learning about barriers, not perfect productivity.",
     "pitfalls": "Do not keep shrinking goals without examining structural barriers, fatigue, executive-function needs or unrealistic demands."
   },
   "structured-problem-solving": {
@@ -349,13 +349,13 @@ export const TECHNIQUE_GUIDES = {
       "Define the feared prediction and situations being avoided.",
       "Assess actual hazards separately from anxiety and identify sensible precautions.",
       "Build a collaborative hierarchy or choose a suitable experiment linked to the formulation.",
-      "Agree how to approach the situation and which nonessential safety behaviours are maintaining fear.",
+      "Agree how to approach the situation and which nonessential safety behaviors are maintaining fear.",
       "Repeat the approach and attend to what happens, not only anxiety level.",
       "Review prediction, outcome, learning and how the learning may generalise."
     ],
     "questions": [
       "What does the person predict will happen?",
-      "What safety behaviour might prevent learning?",
+      "What safety behavior might prevent learning?",
       "What did the situation show, even if anxiety remained?"
     ],
     "review": "Track expectancy violation, new learning, approach and functioning—not just habituation.",
@@ -369,7 +369,7 @@ export const TECHNIQUE_GUIDES = {
       "Select a protocol-specific exercise and agree precautions and monitoring.",
       "Make a clear prediction before the exercise.",
       "Conduct the exercise only under the clinician's agreed plan and observe the outcome.",
-      "Review the feared meaning, new learning and remaining safety behaviours."
+      "Review the feared meaning, new learning and remaining safety behaviors."
     ],
     "questions": [
       "What sensation is feared?",
@@ -420,7 +420,7 @@ export const TECHNIQUE_GUIDES = {
     "steps": [
       "Use only within an appropriate insomnia assessment and CBT-I plan.",
       "Review sleep pattern, sleep opportunity, routines, safety and relevant health factors.",
-      "Agree specific stimulus-control instructions from the validated programme.",
+      "Agree specific stimulus-control instructions from the validated program.",
       "Apply the agreed plan consistently while recording only information needed for review.",
       "Review adherence, sleep pattern and daytime effects with the clinician.",
       "Adjust for comorbidities, disability, medication, shift work or safety-sensitive occupations."
@@ -436,11 +436,11 @@ export const TECHNIQUE_GUIDES = {
   "habit-reversal": {
     "aim": "Reduce a repetitive habit through awareness of early links, competing responses and cue/environment changes.",
     "steps": [
-      "Define the behaviour and its early warning signs without shame.",
+      "Define the behavior and its early warning signs without shame.",
       "Record context, sensory cues, urges and what happens immediately before it.",
       "Identify a safe competing response that is physically incompatible with the habit.",
       "Adjust stimuli or access to cues without punishment or painful restraint.",
-      "Practise the response early and consistently, with agreed support.",
+      "practice the response early and consistently, with agreed support.",
       "Review frequency, tissue damage, distress and barriers; seek specialist care when needed."
     ],
     "questions": [
@@ -448,11 +448,11 @@ export const TECHNIQUE_GUIDES = {
       "What competing response is safe and feasible?",
       "Which environmental cue can be changed?"
     ],
-    "review": "Monitor behaviour and functional impact without excessive tracking.",
+    "review": "Monitor behavior and functional impact without excessive tracking.",
     "pitfalls": "Avoid punitive strategies, restraints, injury or treating the habit as a moral failure."
   },
   "role-play": {
-    "aim": "Rehearse an interaction or skill in a controlled setting and use feedback to refine behaviour.",
+    "aim": "Rehearse an interaction or skill in a controlled setting and use feedback to refine behavior.",
     "steps": [
       "Define the interaction and the outcome the person wants.",
       "Identify relevant words, tone, posture and boundaries.",
@@ -466,7 +466,7 @@ export const TECHNIQUE_GUIDES = {
       "What response do you expect, and how could you respond?",
       "What would make the rehearsal more realistic?"
     ],
-    "review": "Look for greater clarity, confidence and behavioural flexibility—not perfect performance.",
+    "review": "Look for greater clarity, confidence and behavioral flexibility—not perfect performance.",
     "pitfalls": "Do not rehearse confrontation where it could increase danger; choose safety planning instead."
   },
   "assertiveness": {
@@ -506,13 +506,13 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not let rehearsal become repeated mental checking, perfectionistic preparation or avoidance."
   },
   "relaxation-training": {
-    "aim": "Practise a chosen relaxation skill as an adjunct for tension or arousal when suitable.",
+    "aim": "practice a chosen relaxation skill as an adjunct for tension or arousal when suitable.",
     "steps": [
       "Explain that relaxation is a skill, not a requirement to become calm.",
       "Choose a suitable method such as progressive muscle relaxation or gentle breathing.",
       "Learn the sequence with comfortable intensity and without straining.",
       "Notice tension and release or observe breathing without forcing it.",
-      "Practise briefly at planned times, not only during crisis.",
+      "practice briefly at planned times, not only during crisis.",
       "Review comfort, usefulness and adverse reactions; adapt or stop if needed."
     ],
     "questions": [
@@ -524,14 +524,14 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Relaxation is not suitable for everyone and should not replace problem-solving, exposure learning or medical care."
   },
   "applied-relaxation": {
-    "aim": "Use a structured applied-relaxation programme to recognise tension and deploy relaxation in everyday situations.",
+    "aim": "Use a structured applied-relaxation program to recognize tension and deploy relaxation in everyday situations.",
     "steps": [
       "Complete clinical assessment and agree the treatment model with a trained practitioner.",
       "Learn progressive relaxation and identify early signs of tension.",
-      "Practise shorter and more portable relaxation procedures under guidance.",
+      "practice shorter and more portable relaxation procedures under guidance.",
       "Apply the skill to progressively more realistic situations as directed.",
       "Review use, context and outcomes rather than relying on relaxation only at peak anxiety.",
-      "Revise the programme with the practitioner if response is inadequate."
+      "Revise the program with the practitioner if response is inadequate."
     ],
     "questions": [
       "What is the earliest cue of tension?",
@@ -539,10 +539,10 @@ export const TECHNIQUE_GUIDES = {
       "Is relaxation becoming a condition for facing situations?"
     ],
     "review": "Review skill acquisition and everyday functioning as part of structured treatment.",
-    "pitfalls": "This is a treatment programme, not an isolated deep-breathing tip or universal substitute for CBT."
+    "pitfalls": "This is a treatment program, not an isolated deep-breathing tip or universal substitute for CBT."
   },
   "activity-pacing": {
-    "aim": "Balance activity and rest to reduce boom–bust cycles while preserving meaningful function in a personalised pain-care plan.",
+    "aim": "Balance activity and rest to reduce boom–bust cycles while preserving meaningful function in a personalized pain-care plan.",
     "steps": [
       "Map a typical activity pattern, including overactivity on good days and crashes afterwards.",
       "Select a meaningful activity and establish a sustainable starting level with the care team.",
@@ -582,18 +582,18 @@ export const TECHNIQUE_GUIDES = {
     "steps": [
       "Use only with an eating-disorder clinician and an agreed treatment plan.",
       "Clarify which eating pattern is being addressed and what medical monitoring is required.",
-      "Follow the personalised structure set by the care team rather than app-generated targets.",
+      "Follow the personalized structure set by the care team rather than app-generated targets.",
       "Record relevant thoughts, feelings and barriers only as directed.",
-      "Discuss restriction, bingeing, compensatory behaviour or physical symptoms promptly with the team.",
+      "Discuss restriction, bingeing, compensatory behavior or physical symptoms promptly with the team.",
       "Review adherence and adjustments collaboratively; do not change the plan independently."
     ],
     "questions": [
-      "What does the clinical plan ask you to practise?",
+      "What does the clinical plan ask you to practice?",
       "What barrier needs practical support?",
       "What should be reported to the care team?"
     ],
     "review": "Review recovery, safety and adherence to specialist treatment, not app-generated weight or calorie metrics.",
-    "pitfalls": "The app must not prescribe calories, weights, meal plans, dieting or compensatory behaviours."
+    "pitfalls": "The app must not prescribe calories, weights, meal plans, dieting or compensatory behaviors."
   },
   "imagery-rescripting": {
     "aim": "A clinician-guided imagery procedure that updates the meaning and emotional response of a distressing image within a clear formulation.",
@@ -653,7 +653,7 @@ export const TECHNIQUE_GUIDES = {
     "aim": "Review whether the formulation, goals and intervention are producing meaningful change.",
     "steps": [
       "Return to agreed goals and identify what matters to the person now.",
-      "Review repeated indicators of symptoms, functioning, quality of life and behaviour.",
+      "Review repeated indicators of symptoms, functioning, quality of life and behavior.",
       "Compare progress over time rather than one isolated good or bad day.",
       "Ask what has helped, what has not and what remains unexplained.",
       "Consider whether the formulation or treatment focus needs to change.",
@@ -668,11 +668,11 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not use a single score as a verdict or continue an ineffective approach without review."
   },
   "attention-training": {
-    "aim": "In MCT, practise flexible control over attention rather than trying to force calm or suppress thoughts.",
+    "aim": "In MCT, practice flexible control over attention rather than trying to force calm or suppress thoughts.",
     "steps": [
       "Explain the target: rigid self-focused attention and repetitive threat monitoring.",
       "Select a brief auditory environment with several distinct, safe sounds.",
-      "Practise shifting attention deliberately between sounds and then widening attention.",
+      "practice shifting attention deliberately between sounds and then widening attention.",
       "Notice the ability to shift and sustain attention, not whether anxiety disappears.",
       "Repeat only as prescribed within a coherent MCT formulation.",
       "Review whether the person can disengage from internal monitoring more flexibly."
@@ -704,9 +704,9 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "If the exercise becomes another effort to neutralise thoughts, revisit the MCT rationale with a trained practitioner."
   },
   "cognitive-defusion": {
-    "aim": "Change the relationship to a thought so it has less automatic control over behaviour.",
+    "aim": "Change the relationship to a thought so it has less automatic control over behavior.",
     "steps": [
-      "Identify a thought pulling behaviour away from a chosen direction.",
+      "Identify a thought pulling behavior away from a chosen direction.",
       "Name it as a thought: 'I am noticing the thought that…'.",
       "Experiment with a defusion method that feels useful and respectful.",
       "Notice the thought's words and effects without debating whether it is true.",
@@ -718,7 +718,7 @@ export const TECHNIQUE_GUIDES = {
       "Can you notice the thought as a thought?",
       "What action would serve your values even if the thought stays?"
     ],
-    "review": "Review whether behaviour became more flexible, not whether the thought vanished.",
+    "review": "Review whether behavior became more flexible, not whether the thought vanished.",
     "pitfalls": "Defusion is not denial, forced distancing or ignoring accurate warnings."
   },
   "values-clarification": {
@@ -728,7 +728,7 @@ export const TECHNIQUE_GUIDES = {
       "Describe qualities of action the person wants to embody in each domain.",
       "Distinguish values from goals and rules imposed by others.",
       "Choose one value that matters in the present context.",
-      "Identify a small behaviour that expresses it within real constraints.",
+      "Identify a small behavior that expresses it within real constraints.",
       "Review whether the action felt chosen and meaningful; revise if it was compliance."
     ],
     "questions": [
@@ -745,7 +745,7 @@ export const TECHNIQUE_GUIDES = {
       "Check immediate safety and whether urgent help is needed.",
       "Name the emotion, urge and problem that can or cannot be changed now.",
       "Choose one safe distress-tolerance skill that matches the situation.",
-      "Practise it for a defined period and notice its effect without demanding calm.",
+      "practice it for a defined period and notice its effect without demanding calm.",
       "Return to problem-solving or interpersonal action when the crisis intensity has passed.",
       "Review which skill was tolerable and update a broader plan with support if episodes recur."
     ],
@@ -758,7 +758,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Skills are not crisis care. High-risk distress, self-harm or suicidality require professional or emergency support."
   },
   "mindfulness-decentering": {
-    "aim": "Practise noticing thoughts and feelings as passing experiences rather than facts or commands.",
+    "aim": "practice noticing thoughts and feelings as passing experiences rather than facts or commands.",
     "steps": [
       "Choose a brief, tolerable mindfulness practice and explain its purpose.",
       "Notice present sensations, thoughts and feelings as they arise.",
@@ -801,7 +801,7 @@ export const TECHNIQUE_GUIDES = {
       "Turn broad concerns into one or two workable topics.",
       "Agree the order and expected use of the time.",
       "Check whether the agenda reflects the person's priorities.",
-      "Summarise decisions and leave space for emerging concerns."
+      "summarize decisions and leave space for emerging concerns."
     ],
     "questions": [
       "What would make this time useful?",
@@ -836,7 +836,7 @@ export const TECHNIQUE_GUIDES = {
       "Check whether there is an urgent action or safety issue now.",
       "If not urgent, return to the present task and defer detailed thinking to the agreed worry period.",
       "At that time, separate solvable problems from hypothetical uncertainty.",
-      "Take a concrete problem-solving step where possible; practise allowing uncertainty where no action is available.",
+      "Take a concrete problem-solving step where possible; practice allowing uncertainty where no action is available.",
       "Review whether postponement helps or becomes another checking ritual."
     ],
     "questions": [
@@ -848,10 +848,10 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not defer urgent medical or safeguarding action. Worry postponement differs across CBT and MCT."
   },
   "systematic-desensitisation": {
-    "aim": "A clinician-guided behaviour-therapy method pairing graded approach with a relaxation response in selected presentations.",
+    "aim": "A clinician-guided behavior-therapy method pairing graded approach with a relaxation response in selected presentations.",
     "steps": [
       "Assess the target fear and confirm the protocol is suitable.",
-      "Teach and practise a tolerable relaxation procedure if part of the model.",
+      "Teach and practice a tolerable relaxation procedure if part of the model.",
       "Construct a graded hierarchy of objectively safe cues or situations.",
       "Approach items in the planned sequence with practitioner guidance.",
       "Review fear, expectancy and approach while avoiding real hazards.",
@@ -868,9 +868,9 @@ export const TECHNIQUE_GUIDES = {
   "coping-skills-training": {
     "aim": "Teach, model and rehearse a specific skill that addresses a defined vulnerability or situation.",
     "steps": [
-      "Identify the behaviour or capability that needs development.",
+      "Identify the behavior or capability that needs development.",
       "Explain and demonstrate the skill in concrete terms.",
-      "Break it into observable components and practise each part.",
+      "Break it into observable components and practice each part.",
       "Use feedback and repeat in a supportive setting.",
       "Plan a real-world practice opportunity and identify likely barriers.",
       "Review use and outcome, then refine the skill."
@@ -884,11 +884,11 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not teach generic coping tips without linking them to a formulation or reviewing transfer."
   },
   "rebt-abcde": {
-    "aim": "Use the REBT ABCDE framework to identify the belief process behind an emotional or behavioural consequence.",
+    "aim": "Use the REBT ABCDE framework to identify the belief process behind an emotional or behavioral consequence.",
     "steps": [
       "A: describe the activating event without adding interpretation.",
       "B: identify beliefs, especially rigid demands, awfulising, low frustration tolerance or global rating.",
-      "C: describe emotional and behavioural consequences.",
+      "C: describe emotional and behavioral consequences.",
       "D: dispute the belief for logic, evidence and practical usefulness.",
       "E: formulate a flexible preference, tolerance and unconditional acceptance.",
       "Choose effective action while preserving boundaries and realistic needs."
@@ -899,7 +899,7 @@ export const TECHNIQUE_GUIDES = {
       "What preference could replace the demand?"
     ],
     "review": "Review both the belief and the action that follows; rational beliefs need not produce pleasant emotions immediately.",
-    "pitfalls": "Do not dispute real harm or use acceptance to excuse abusive behaviour."
+    "pitfalls": "Do not dispute real harm or use acceptance to excuse abusive behavior."
   },
   "rebt-disputation": {
     "aim": "Examine a rigid belief through logical, empirical and pragmatic questions and build a flexible alternative.",
@@ -909,7 +909,7 @@ export const TECHNIQUE_GUIDES = {
       "Test its evidence: what facts support and challenge it?",
       "Test its usefulness: does holding it help achieve chosen goals?",
       "Formulate a flexible preference and a high-frustration-tolerance response.",
-      "Practise the new philosophy in a concrete situation."
+      "practice the new philosophy in a concrete situation."
     ],
     "questions": [
       "Where is the must or demand?",
@@ -923,11 +923,11 @@ export const TECHNIQUE_GUIDES = {
     "aim": "Separate the worth of a human being from the evaluation of a specific action, trait or outcome.",
     "steps": [
       "Identify the global rating being applied to self or another person.",
-      "Specify the behaviour, consequence or quality that can legitimately be evaluated.",
+      "Specify the behavior, consequence or quality that can legitimately be evaluated.",
       "Notice how one action is being generalised to the whole person.",
       "Replace global worth-rating with a specific, nuanced evaluation.",
       "Preserve accountability, boundaries, repair and the right to disengage.",
-      "Practise a statement accepting human fallibility without approving harmful behaviour."
+      "practice a statement accepting human fallibility without approving harmful behavior."
     ],
     "questions": [
       "What exactly was wrong or harmful?",
@@ -938,12 +938,12 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Acceptance does not mean approval, reconciliation, permissiveness or remaining unsafe."
   },
   "rebt-rational-imagery": {
-    "aim": "Practise a flexible emotional response to an imagined activating event within REBT, ideally with trained guidance.",
+    "aim": "practice a flexible emotional response to an imagined activating event within REBT, ideally with trained guidance.",
     "steps": [
       "Choose a manageable situation and define the emotional target.",
       "Identify the rigid belief and the emotion it produces.",
       "Imagine the event briefly while noticing the belief and response.",
-      "Practise shifting the belief towards a rational preference and adaptive emotion.",
+      "practice shifting the belief towards a rational preference and adaptive emotion.",
       "Keep the imagined situation realistic and the new response believable.",
       "Review whether the rational philosophy can be applied in real life."
     ],
@@ -956,32 +956,32 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Imagery can intensify distress; do not use self-guided trauma reliving or emotional flooding."
   },
   "act-acceptance-willingness": {
-    "aim": "Practise making room for internal experiences when struggling with them is narrowing behaviour.",
+    "aim": "practice making room for internal experiences when struggling with them is narrowing behavior.",
     "steps": [
       "Identify the private experience and efforts being used to suppress or control it.",
       "Check whether there is an external problem or safety issue requiring action first.",
       "Notice sensations and thoughts with openness and choice.",
       "Distinguish willingness from liking, approving or resigning yourself.",
       "Choose a safe, values-consistent action with discomfort present.",
-      "Review workability and behavioural flexibility."
+      "Review workability and behavioral flexibility."
     ],
     "questions": [
       "What are you trying not to feel or think?",
       "What does the struggle cost?",
       "What action matters even if discomfort remains?"
     ],
-    "review": "Review whether life becomes less organised around avoiding internal experiences.",
+    "review": "Review whether life becomes less organized around avoiding internal experiences.",
     "pitfalls": "Acceptance is not submission, tolerating abuse or abandoning medical treatment."
   },
   "act-choice-point": {
-    "aim": "Map triggers, hooks, away-moves and toward-moves to clarify behavioural choice.",
+    "aim": "Map triggers, hooks, away-moves and toward-moves to clarify behavioral choice.",
     "steps": [
       "Name the difficult situation or internal trigger.",
       "Identify the thought, feeling, memory or urge that hooks attention.",
       "Describe the away-move used to escape, control or avoid the experience.",
       "Identify the value or quality of action that matters here.",
       "Choose a small toward-move that is safe and feasible.",
-      "Review the direction of behaviour, not whether the feeling disappeared."
+      "Review the direction of behavior, not whether the feeling disappeared."
     ],
     "questions": [
       "What is the hook?",
@@ -1010,12 +1010,12 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not use this to detach from relationships and responsibilities."
   },
   "act-committed-action": {
-    "aim": "Translate chosen values into sustained, observable behaviour with flexible problem-solving around barriers.",
+    "aim": "Translate chosen values into sustained, observable behavior with flexible problem-solving around barriers.",
     "steps": [
       "Choose a value direction that is genuinely the person's own.",
-      "Define a behaviour that expresses it and is within current influence.",
+      "Define a behavior that expresses it and is within current influence.",
       "Break it into specific near-term steps and a realistic schedule.",
-      "Anticipate internal barriers and practise acceptance or defusion as needed.",
+      "Anticipate internal barriers and practice acceptance or defusion as needed.",
       "Act, review and adjust the route without abandoning the value.",
       "Build a sustainable pattern and revisit whether the direction remains chosen."
     ],
@@ -1028,9 +1028,9 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Values are not productivity quotas; adapt for illness, access, disability, poverty and caregiving."
   },
   "dbt-chain-analysis": {
-    "aim": "Analyse a target behaviour in sequence to identify vulnerability factors, links and intervention points.",
+    "aim": "analyze a target behavior in sequence to identify vulnerability factors, links and intervention points.",
     "steps": [
-      "Name the target behaviour operationally and without judgement.",
+      "Name the target behavior operationally and without judgement.",
       "List vulnerability factors and the prompting event.",
       "Trace links in order: thoughts, sensations, emotions, urges, actions and environmental events.",
       "Record immediate and delayed consequences and what reinforced the pattern.",
@@ -1038,12 +1038,12 @@ export const TECHNIQUE_GUIDES = {
       "Create a prevention or repair plan and review it with the DBT team when relevant."
     ],
     "questions": [
-      "What happened immediately before the behaviour?",
+      "What happened immediately before the behavior?",
       "What was the first link you could notice?",
       "Where could a skill realistically be used?"
     ],
     "review": "The chain should reveal specific change points and inform a solution analysis.",
-    "pitfalls": "For self-harm, suicidal behaviour or violence, an app worksheet is insufficient; use clinical safety support."
+    "pitfalls": "For self-harm, suicidal behavior or violence, an app worksheet is insufficient; use clinical safety support."
   },
   "dbt-check-facts": {
     "aim": "Examine whether an emotion and its action urge fit observable facts before selecting a DBT response.",
@@ -1105,7 +1105,7 @@ export const TECHNIQUE_GUIDES = {
       "Confirm the person is safe and this is not a medical emergency.",
       "Select only the TIPP element suitable for the person's health and clinician plan.",
       "Review contraindications before temperature, breathing or intense-exercise components.",
-      "Practise the agreed skill briefly and monitor tolerance.",
+      "practice the agreed skill briefly and monitor tolerance.",
       "Stop immediately if symptoms worsen or the practice feels unsafe.",
       "Follow with problem-solving or support once arousal permits."
     ],
@@ -1154,7 +1154,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not encourage acceptance of abuse, injustice or preventable danger as if it must be endured."
   },
   "dbt-willingness": {
-    "aim": "Practise choosing effective participation over rigid resistance when action is needed.",
+    "aim": "practice choosing effective participation over rigid resistance when action is needed.",
     "steps": [
       "Notice the moment of wilfulness, refusal or rigid insistence.",
       "Identify the fear, value or need behind the resistance without judgement.",
@@ -1247,7 +1247,7 @@ export const TECHNIQUE_GUIDES = {
   "dbt-cope-ahead": {
     "aim": "Rehearse a plan for a foreseeable difficult situation and identify skills to use at likely decision points.",
     "steps": [
-      "Choose an upcoming situation and define the desired effective behaviour.",
+      "Choose an upcoming situation and define the desired effective behavior.",
       "Identify likely triggers, links, urges and environmental complications.",
       "Select specific skills for the points where they are most useful.",
       "Imagine carrying out the plan realistically, including obstacles.",
@@ -1263,7 +1263,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not turn rehearsal into exhaustive worry or assume it guarantees success."
   },
   "dbt-mindfulness-observe-describe": {
-    "aim": "Practise noticing an event and describing it without adding judgement or inference.",
+    "aim": "practice noticing an event and describing it without adding judgement or inference.",
     "steps": [
       "Choose a present-moment cue or manageable situation.",
       "Observe what is occurring in the body, mind and environment.",
@@ -1367,17 +1367,17 @@ export const TECHNIQUE_GUIDES = {
       "What does it need or fear?",
       "What would a healthy adult response communicate?"
     ],
-    "review": "Learning is integrated into schema formulation and future behaviour.",
+    "review": "Learning is integrated into schema formulation and future behavior.",
     "pitfalls": "Chair work can be emotionally intense; it is not a self-guided performance or a substitute therapist."
   },
   "schema-pattern-breaking": {
-    "aim": "Replace a familiar coping response with a small, safe behaviour that meets the underlying need more directly.",
+    "aim": "Replace a familiar coping response with a small, safe behavior that meets the underlying need more directly.",
     "steps": [
       "Identify the recurring trigger and usual coping response.",
       "Clarify what the response protects against and what it costs.",
       "Identify the legitimate need, value or boundary under the pattern.",
-      "Choose a small alternative behaviour that is safe and realistic.",
-      "Plan support and obstacles; keep essential protective behaviour.",
+      "Choose a small alternative behavior that is safe and realistic.",
+      "Plan support and obstacles; keep essential protective behavior.",
       "Review what happened and what was learned about the pattern."
     ],
     "questions": [
@@ -1385,8 +1385,8 @@ export const TECHNIQUE_GUIDES = {
       "What need is underneath it?",
       "What alternative protects the need with fewer costs?"
     ],
-    "review": "Review real-world behaviour and whether the new response is sustainable.",
-    "pitfalls": "Do not remove genuine safety behaviours, accommodations or boundaries."
+    "review": "Review real-world behavior and whether the new response is sustainable.",
+    "pitfalls": "Do not remove genuine safety behaviors, accommodations or boundaries."
   },
   "schema-limited-reparenting": {
     "aim": "A bounded therapist-delivered relational strategy within schema therapy, governed by treatment frame and ethics.",
@@ -1421,7 +1421,7 @@ export const TECHNIQUE_GUIDES = {
       "What is a fairer and more nuanced response?",
       "What action reflects that response?"
     ],
-    "review": "Review whether the card supports different behaviour and gradually becomes less necessary.",
+    "review": "Review whether the card supports different behavior and gradually becomes less necessary.",
     "pitfalls": "Do not use cards as forced affirmations or reassurance rituals."
   },
   "cft-compassionate-imagery": {
@@ -1453,7 +1453,7 @@ export const TECHNIQUE_GUIDES = {
       "Read once, notice the response and revise language that feels false or shaming."
     ],
     "questions": [
-      "What would a fair and caring perspective recognise?",
+      "What would a fair and caring perspective recognize?",
       "What responsibility remains?",
       "What supportive action is realistic?"
     ],
@@ -1461,7 +1461,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not use compassion to excuse harm or force positivity that feels false."
   },
   "mbct-three-minute-space": {
-    "aim": "Use brief mindfulness to notice current experience and widen attention, as one element of an MBCT programme.",
+    "aim": "Use brief mindfulness to notice current experience and widen attention, as one element of an MBCT program.",
     "steps": [
       "Pause and notice what is present in thoughts, emotions and body sensations.",
       "Narrow attention gently to a chosen anchor if comfortable.",
@@ -1479,7 +1479,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "This is not full MBCT or relapse prevention; adapt if breath or body focus is uncomfortable."
   },
   "mbct-body-scan": {
-    "aim": "Develop nonjudgmental awareness of bodily sensations within a structured mindfulness programme.",
+    "aim": "Develop nonjudgmental awareness of bodily sensations within a structured mindfulness program.",
     "steps": [
       "Choose a comfortable posture and short agreed duration.",
       "Move attention through body regions without trying to change sensations.",
@@ -1535,7 +1535,7 @@ export const TECHNIQUE_GUIDES = {
   "dbt-pros-cons": {
     "aim": "Compare acting on an urge with choosing an alternative, including short- and long-term consequences.",
     "steps": [
-      "Define the urge and the behaviour it pulls towards.",
+      "Define the urge and the behavior it pulls towards.",
       "List short- and long-term consequences of acting on the urge.",
       "List short- and long-term consequences of not acting on it.",
       "Include impact on values, safety, relationships and future choices.",
@@ -1551,13 +1551,13 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "Do not use the worksheet to delay emergency action or ignore valid self-protection."
   },
   "dbt-mindfulness-what-how": {
-    "aim": "Practise DBT mindfulness WHAT skills and HOW skills as separate but complementary components.",
+    "aim": "practice DBT mindfulness WHAT skills and HOW skills as separate but complementary components.",
     "steps": [
       "Choose a manageable activity or moment.",
       "Observe what is present without immediately changing it.",
       "Describe the experience in factual language.",
       "Participate fully in the chosen activity when safe.",
-      "Practise HOW skills: nonjudgmental, one-mindful and effective.",
+      "practice HOW skills: nonjudgmental, one-mindful and effective.",
       "Review which component was useful and adapt if attention becomes uncomfortable."
     ],
     "questions": [
@@ -1571,7 +1571,7 @@ export const TECHNIQUE_GUIDES = {
   "dbt-diary-card": {
     "aim": "Use brief, agreed clinical monitoring to support structured DBT treatment review.",
     "steps": [
-      "Agree target behaviours, urges, emotions and skills with the DBT clinician.",
+      "Agree target behaviors, urges, emotions and skills with the DBT clinician.",
       "Keep the recording schedule short and consistent with the treatment plan.",
       "Record only agreed measures, without unnecessary narrative.",
       "Bring the card to the planned review and discuss missing or difficult entries openly.",
@@ -1587,7 +1587,7 @@ export const TECHNIQUE_GUIDES = {
     "pitfalls": "A diary card is not crisis monitoring or a secure place for high-risk disclosures in an unprotected app."
   },
   "dbt-self-validation": {
-    "aim": "Recognise the understandable context of an emotion while retaining accuracy and responsibility.",
+    "aim": "recognize the understandable context of an emotion while retaining accuracy and responsibility.",
     "steps": [
       "Name the emotion and describe its intensity without judgement.",
       "Identify facts and context that make the response understandable.",
@@ -1643,96 +1643,96 @@ export const TECHNIQUE_GUIDES = {
 };
 
 const EVIDENCE_SCOPE = {
-  "formulation-5areas": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "functional-analysis": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "self-monitoring": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "guided-discovery": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "downward-arrow": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "core-belief-map": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "cognitive-distortions": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "thought-record": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "decatastrophising": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "reattribution": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "continuum": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "advantages-disadvantages": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "coping-cards": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "positive-data": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "imagery-elicitation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "behavioural-experiment": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "behavioural-activation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "graded-task": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "structured-problem-solving": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "graded-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "interoceptive-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "imaginal-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "response-prevention": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "stimulus-control": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "habit-reversal": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "role-play": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "assertiveness": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "cognitive-rehearsal": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "relaxation-training": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "applied-relaxation": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "activity-pacing": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "craving-coping": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "regular-eating": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "imagery-rescripting": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "relapse-prevention": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "between-session-practice": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "progress-review": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
+  "formulation-5areas": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "functional-analysis": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "self-monitoring": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "guided-discovery": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "downward-arrow": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "core-belief-map": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "cognitive-distortions": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "thought-record": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "decatastrophising": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "reattribution": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "continuum": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "advantages-disadvantages": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "coping-cards": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "positive-data": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "imagery-elicitation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "behavioural-experiment": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "behavioural-activation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "graded-task": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "structured-problem-solving": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "graded-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "interoceptive-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "imaginal-exposure": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "response-prevention": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "stimulus-control": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "habit-reversal": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "role-play": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "assertiveness": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "cognitive-rehearsal": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "relaxation-training": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "applied-relaxation": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "activity-pacing": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "craving-coping": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "regular-eating": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "imagery-rescripting": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "relapse-prevention": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "between-session-practice": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "progress-review": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
   "attention-training": "An MCT procedure. Use within a coherent metacognitive formulation; brief practice alone is not a complete MCT protocol.",
   "detached-mindfulness": "An MCT procedure. Use within a coherent metacognitive formulation; brief practice alone is not a complete MCT protocol.",
-  "cognitive-defusion": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "values-clarification": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "distress-tolerance": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "mindfulness-decentering": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session programme, not the isolated practice alone.",
-  "psychoeducation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "collaborative-agenda": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "session-feedback": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "scheduled-worry": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
-  "systematic-desensitisation": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "coping-skills-training": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programmes does not mean this technique works alone or is suitable for every problem.",
+  "cognitive-defusion": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "values-clarification": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "distress-tolerance": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "mindfulness-decentering": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session program, not the isolated practice alone.",
+  "psychoeducation": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "collaborative-agenda": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "session-feedback": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "scheduled-worry": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
+  "systematic-desensitisation": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "coping-skills-training": "A core CBT procedure commonly used within formulation-driven treatment. Evidence for CBT programs does not mean this technique works alone or is suitable for every problem.",
   "rebt-abcde": "An REBT procedure. Evidence is interpreted in the context of REBT interventions; a single worksheet is not a full REBT treatment.",
   "rebt-disputation": "An REBT procedure. Evidence is interpreted in the context of REBT interventions; a single worksheet is not a full REBT treatment.",
   "rebt-unconditional-acceptance": "An REBT procedure. Evidence is interpreted in the context of REBT interventions; a single worksheet is not a full REBT treatment.",
   "rebt-rational-imagery": "An REBT procedure. Evidence is interpreted in the context of REBT interventions; a single worksheet is not a full REBT treatment.",
-  "act-acceptance-willingness": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "act-choice-point": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "act-self-as-context": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "act-committed-action": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
-  "dbt-chain-analysis": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-check-facts": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-opposite-action": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-stop": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-tipp": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-self-soothe": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-radical-acceptance": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-willingness": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-dear-man": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-give": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-fast": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-please": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-cope-ahead": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-mindfulness-observe-describe": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-validation": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-dialectical-synthesis": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
+  "act-acceptance-willingness": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "act-choice-point": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "act-self-as-context": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "act-committed-action": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
+  "dbt-chain-analysis": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-check-facts": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-opposite-action": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-stop": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-tipp": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-self-soothe": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-radical-acceptance": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-willingness": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-dear-man": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-give": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-fast": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-please": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-cope-ahead": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-mindfulness-observe-describe": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-validation": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-dialectical-synthesis": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
   "schema-mode-map": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
   "schema-imagery-rescripting": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
   "schema-chair-work": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
   "schema-pattern-breaking": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
   "schema-limited-reparenting": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
   "schema-flashcards": "A schema-therapy method or concept. Clinical outcomes are associated with structured treatment and trained delivery; experiential and relational work requires specialist competence.",
-  "cft-compassionate-imagery": "A compassion-focused practice. Evidence varies by population and programme; do not infer stand-alone efficacy from inclusion in a broader approach.",
-  "cft-compassionate-letter": "A compassion-focused practice. Evidence varies by population and programme; do not infer stand-alone efficacy from inclusion in a broader approach.",
-  "mbct-three-minute-space": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session programme, not the isolated practice alone.",
-  "mbct-body-scan": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session programme, not the isolated practice alone.",
-  "dbt-wise-mind": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-improve": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-pros-cons": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-mindfulness-what-how": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "dbt-diary-card": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised programme and trained delivery; they do not validate this isolated procedure as self-help.",
-  "dbt-self-validation": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programmes does not establish the effectiveness of this one skill in isolation.",
-  "act-drop-anchor": "An ACT process or exercise. Evidence is primarily about coherent ACT programmes and process models; this single exercise is not equivalent to ACT treatment.",
+  "cft-compassionate-imagery": "A compassion-focused practice. Evidence varies by population and program; do not infer stand-alone efficacy from inclusion in a broader approach.",
+  "cft-compassionate-letter": "A compassion-focused practice. Evidence varies by population and program; do not infer stand-alone efficacy from inclusion in a broader approach.",
+  "mbct-three-minute-space": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session program, not the isolated practice alone.",
+  "mbct-body-scan": "A practice drawn from MBCT. Evidence for MBCT concerns a structured multi-session program, not the isolated practice alone.",
+  "dbt-wise-mind": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-improve": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-pros-cons": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-mindfulness-what-how": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "dbt-diary-card": "A component of a condition-specific protocol. Evidence and indications apply to the complete manualised program and trained delivery; they do not validate this isolated procedure as self-help.",
+  "dbt-self-validation": "A DBT skill or treatment component. Evidence for comprehensive DBT or structured skills programs does not establish the effectiveness of this one skill in isolation.",
+  "act-drop-anchor": "An ACT process or exercise. Evidence is primarily about coherent ACT programs and process models; this single exercise is not equivalent to ACT treatment.",
   "rebt-rational-coping-statements": "An REBT procedure. Evidence is interpreted in the context of REBT interventions; a single worksheet is not a full REBT treatment."
 };
 

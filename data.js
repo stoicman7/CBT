@@ -125,7 +125,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1038/s41598-025-91646-0"
   },
   "ba2026": {
-    "label": "Behavioural activation comprehensive meta-analysis (2026)",
+    "label": "Behavioral activation comprehensive meta-analysis (2026)",
     "citation": "Cuijpers et al. (2026). Behavioral activation for depression: A comprehensive systematic review and meta-analysis. Clinical Psychology Review, 128, 102783. Included 105 trials and 13,933 patients; adult outpatient SMD 0.67 versus controls, with high heterogeneity.",
     "url": "https://doi.org/10.1016/j.cpr.2026.102783"
   },
@@ -215,7 +215,7 @@ export const SOURCES = {
     "url": "https://www.nice.org.uk/guidance/cg159/chapter/recommendations"
   },
   "exposureSafetyMeta": {
-    "label": "Safety-seeking behaviours during exposure meta-analysis (2016)",
+    "label": "Safety-seeking behaviors during exposure meta-analysis (2016)",
     "citation": "The use of safety-seeking behavior in exposure-based treatments for fear and anxiety: Benefit or burden? A meta-analytic review. Clinical Psychology Review (2016).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26905473/"
   },
@@ -280,7 +280,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1007/s11920-020-01152-5"
   },
   "fearBlushingTrial1993": {
-    "label": "Cognitive and behavioural treatments for fear of visible symptoms (1993)",
+    "label": "Cognitive and behavioral treatments for fear of visible symptoms (1993)",
     "citation": "Scholing, A., & Emmelkamp, P. M. G. (1993). Cognitive and behavioural treatments of fear of blushing, sweating or trembling. Behaviour Research and Therapy, 31(2), 155–170.",
     "url": "https://doi.org/10.1016/0005-7967(93)90067-5"
   },
@@ -340,12 +340,12 @@ export const SOURCES = {
     "url": "https://pubmed.ncbi.nlm.nih.gov/37402124/"
   },
   "rebtPracticeBook": {
-    "label": "Rational Emotive Behaviour Therapy: A Therapist's Guide",
+    "label": "Rational Emotive Behavior Therapy: A Therapist's Guide",
     "citation": "Ellis, A., & Dryden, W. (1997). The Practice of Rational Emotive Behaviour Therapy (2nd ed.). Springer. A foundational practitioner text on the REBT model, assessment, cognitive disputation, imagery, and behavioural methods.",
     "url": "https://www.arebt.org/rebt-publications.html"
   },
   "rebtSystematicReview2024": {
-    "label": "Systematic review of Rational Emotive Behaviour Therapy (2024)",
+    "label": "Systematic review of Rational Emotive Behavior Therapy (2024)",
     "citation": "King, A. M., Plateau, C. R., Turner, M. J., Young, P., & Barker, J. B. (2024). A systematic review of the nature and efficacy of Rational Emotive Behaviour Therapy interventions. PLOS ONE, 19(7), e0306835.",
     "url": "https://doi.org/10.1371/journal.pone.0306835"
   },
@@ -450,7 +450,7 @@ export const SOURCES = {
     "url": "https://www.padesky.com/wp-content/uploads/2023/07/002-Incorporating-Imagery-Thought-Records-Increase-Engagement-Balanced-Thoughts.pdf"
   },
   "behaviouralExperiments2025": {
-    "label": "Driving cognitive change: a guide to behavioural experiments in cognitive therapy (2025)",
+    "label": "Driving cognitive change: a guide to behavioral experiments in cognitive therapy (2025)",
     "citation": "Clark, D. M., & colleagues (2025). Driving cognitive change: a guide to behavioural experiments in cognitive therapy for anxiety disorders and PTSD. Cognitive Behaviour Therapy. Describes formulation-driven experiments, observable predictions, safety behaviours, outcome review, and troubleshooting for panic, social anxiety and PTSD.",
     "url": "https://doi.org/10.1080/16506073.2025.2518427"
   },
@@ -485,7 +485,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1177/00332941221139994"
   },
   "coupleCBCTAanger": {
-    "label": "Cognitive-behavioural anger intervention in couples (2019)",
+    "label": "Cognitive-behavioral anger intervention in couples (2019)",
     "citation": "Askari, I. (2019). The Role of the Belief System for Anger Management of Couples with Anger and Aggression: A Cognitive-Behavioral Perspective. Journal of Rational-Emotive & Cognitive-Behavior Therapy, 37, 223–240.",
     "url": "https://doi.org/10.1007/s10942-018-0307-5"
   },
@@ -511,7 +511,7 @@ export const SOURCES = {
     "url": "https://doi.org/10.1037/fam0000257"
   },
   "ibctCommunicationStudy": {
-    "label": "IBCT and behavioural couple therapy communication study (2015)",
+    "label": "IBCT and behavioral couple therapy communication study (2015)",
     "citation": "Baucom, K. J. W., Baucom, B. R., & Christensen, A. (2015). Changes in Dyadic Communication During and After Integrative and Traditional Behavioral Couple Therapy. Behaviour Research and Therapy, 65, 18–28.",
     "url": "https://doi.org/10.1016/j.brat.2014.12.004"
   },
@@ -576,16 +576,16 @@ export const EMOTIONS = [
     "group": "Emotions",
     "initials": "AN",
     "subtitle": "Respond deliberately without denying what matters to you.",
-    "description": "Anger can signal a blocked goal, perceived unfairness, threat, or violated boundary. The aim is not to eliminate anger; it is to understand what activates it and choose behaviour that protects your values and safety.",
-    "model": "Trigger or event → interpretation → body arousal → action urge → behaviour → consequences",
+    "description": "Anger can signal a blocked goal, perceived unfairness, threat, or violated boundary. The aim is not to eliminate anger; it is to understand what activates it and choose behavior that protects your values and safety.",
+    "model": "Trigger or event → interpretation → body arousal → action urge → behavior → consequences",
     "why": "The same event can produce different levels of anger depending on the meaning assigned to it, the body's arousal level, and the response that follows. Tracking the whole sequence creates more options than trying to suppress the feeling.",
     "evidence": {
-      "label": "Moderate; effects vary by programme and population",
+      "label": "Moderate; effects vary by program and population",
       "level": "moderate",
       "note": "Meta-analyses support psychological anger interventions, including CBT approaches, but results vary across anger and aggression outcomes. A separate 2024 meta-analysis supports arousal-reducing activities; high-arousal venting is not a reliable anger strategy."
     },
     "focus": [
-      "Recognise early body cues",
+      "Recognize early body cues",
       "Separate the event from the interpretation",
       "Lower arousal before deciding",
       "Choose a safe, assertive response"
@@ -600,7 +600,7 @@ export const EMOTIONS = [
           "Describe only what an observer could have seen or heard.",
           "Write the meaning your mind assigned to the event.",
           "Notice the first physical signs and the urge that followed.",
-          "Identify what the behaviour achieved immediately and what it cost later.",
+          "Identify what the behavior achieved immediately and what it cost later.",
           "Choose one earlier point in the chain to respond differently next time."
         ],
         "worksheet": "anger",
@@ -635,7 +635,7 @@ export const EMOTIONS = [
         "steps": [
           "Write the exact thought that intensified the anger.",
           "Separate observable facts from assumptions about motive.",
-          "Consider two plausible alternative explanations without excusing harmful behaviour.",
+          "Consider two plausible alternative explanations without excusing harmful behavior.",
           "Decide what information or boundary is actually needed.",
           "Choose a proportionate response."
         ],
@@ -668,7 +668,7 @@ export const EMOTIONS = [
       {
         "id": "anger-early-warning",
         "title": "Build an early-warning signal map",
-        "description": "Recognise the first physical, cognitive, and behavioural signs before anger peaks.",
+        "description": "Recognize the first physical, cognitive, and behavioral signs before anger peaks.",
         "when": "Use when anger seems to escalate too quickly to interrupt.",
         "steps": [
           "List your earliest body signals, such as jaw tension or heat.",
@@ -678,7 +678,7 @@ export const EMOTIONS = [
           "Choose a safe pause cue and rehearse it when calm."
         ],
         "worksheet": "anger",
-        "evidence": "Self-monitoring supports earlier intervention; this is a personalised monitoring aid, not a validated stand-alone treatment.",
+        "evidence": "Self-monitoring supports earlier intervention; this is a personalized monitoring aid, not a validated stand-alone treatment.",
         "sources": [
           "angerSaini",
           "beckManual"
@@ -709,14 +709,14 @@ export const EMOTIONS = [
         "description": "Translate the concern beneath anger into specific, non-threatening communication.",
         "when": "Use when a legitimate need, limit, or unfair situation requires a conversation.",
         "steps": [
-          "Describe the observable behaviour without insults or mind-reading.",
+          "Describe the observable behavior without insults or mind-reading.",
           "Name its impact on you or the situation.",
           "State the boundary or request in one concrete sentence.",
           "Identify what you will do to protect the boundary if it is ignored.",
           "Plan the conversation for a time when everyone can engage safely."
         ],
         "worksheet": "relationship",
-        "evidence": "Assertive communication and rehearsal are established behavioural skills; this does not make unsafe relationships safe.",
+        "evidence": "Assertive communication and rehearsal are established behavioral skills; this does not make unsafe relationships safe.",
         "sources": [
           "angerSaini",
           "beckManual"
@@ -744,17 +744,17 @@ export const EMOTIONS = [
       {
         "id": "anger-repair",
         "title": "Plan repair after an angry reaction",
-        "description": "Take responsibility for harmful behaviour while keeping the original concern available for discussion.",
+        "description": "Take responsibility for harmful behavior while keeping the original concern available for discussion.",
         "when": "Use after you have calmed down and it is safe to make contact.",
         "steps": [
           "Describe what you did, without minimising or blaming the other person.",
           "Identify the impact it may have had.",
-          "Write a direct apology for your behaviour, not for having an emotion.",
+          "Write a direct apology for your behavior, not for having an emotion.",
           "State what you will do differently next time.",
           "Return to the underlying issue separately and respectfully, if appropriate."
         ],
         "worksheet": "relationship",
-        "evidence": "Behavioural rehearsal and problem-solving support repair; this is not a substitute for violence-prevention care.",
+        "evidence": "Behavioral rehearsal and problem-solving support repair; this is not a substitute for violence-prevention care.",
         "sources": [
           "angerSaini",
           "angerReview"
@@ -807,10 +807,10 @@ export const EMOTIONS = [
       {
         "id": "anger-dbt-chain",
         "title": "DBT: trace the anger behaviour chain",
-        "description": "Map vulnerability factors, the prompting event, internal links, behaviour, and consequences to find an earlier point for a different response.",
+        "description": "Map vulnerability factors, the prompting event, internal links, behavior, and consequences to find an earlier point for a different response.",
         "when": "Use after a recurring anger episode has settled, especially when the same pattern repeats.",
         "steps": [
-          "Identify the specific behaviour you want to understand.",
+          "Identify the specific behavior you want to understand.",
           "List vulnerabilities and stressors present beforehand.",
           "Describe the prompting event and each link in sequence.",
           "Include thoughts, body sensations, emotions, urges, and actions.",
@@ -820,7 +820,7 @@ export const EMOTIONS = [
         "worksheet": "dbtChain",
         "family": "Assessment & formulation",
         "approach": "DBT",
-        "evidence": "Behaviour-chain analysis is a core DBT strategy; use professional support for aggression, self-harm, or risk of harm.",
+        "evidence": "Behavior-chain analysis is a core DBT strategy; use professional support for aggression, self-harm, or risk of harm.",
         "sources": [
           "dbtManual2025",
           "dbtHandouts2025",
@@ -830,7 +830,7 @@ export const EMOTIONS = [
       {
         "id": "anger-act-values",
         "title": "ACT: choose a values-based response to anger",
-        "description": "Notice anger without letting it dictate the next action, then choose behaviour consistent with values and safety.",
+        "description": "Notice anger without letting it dictate the next action, then choose behavior consistent with values and safety.",
         "when": "Use when anger is understandable but an impulsive response could damage something important.",
         "steps": [
           "Name the event and emotion without trying to suppress either.",
@@ -871,17 +871,17 @@ export const EMOTIONS = [
       {
         "id": "anger-assertive",
         "title": "Prepare an assertive boundary statement",
-        "description": "Turn an accusation or aggressive urge into a specific statement about the behaviour, its effect, and the change you are requesting.",
+        "description": "Turn an accusation or aggressive urge into a specific statement about the behavior, its effect, and the change you are requesting.",
         "when": "Use only when direct communication is safe and you are calm enough to listen as well as speak.",
         "steps": [
-          "Describe the observable behaviour without labelling the other person.",
+          "Describe the observable behavior without labeling the other person.",
           "State its effect on you or on the task.",
           "Make one specific, realistic request.",
-          "State the boundary you control if the behaviour continues.",
+          "State the boundary you control if the behavior continues.",
           "Keep the exchange non-threatening; leave and seek support if safety is uncertain."
         ],
         "worksheet": "relationship",
-        "evidence": "Assertive communication and problem-solving are CBT-compatible skills within anger programmes. This worksheet is not a validated violence-prevention intervention.",
+        "evidence": "Assertive communication and problem-solving are CBT-compatible skills within anger programs. This worksheet is not a validated violence-prevention intervention.",
         "sources": [
           "angerSaini",
           "angerReview",
@@ -897,7 +897,7 @@ export const EMOTIONS = [
           "Write the event as a camera might record it, without assigning motive.",
           "Write the exact conclusion you reached about the other person's intention.",
           "List the evidence that supports that conclusion and what remains unknown.",
-          "Generate one or two plausible alternatives without excusing harmful behaviour.",
+          "Generate one or two plausible alternatives without excusing harmful behavior.",
           "Decide what information, boundary, or action is actually needed."
         ],
         "worksheet": "angerSkills",
@@ -914,7 +914,7 @@ export const EMOTIONS = [
         "when": "Use when a solvable interpersonal issue needs to be discussed after both people are calm enough to engage.",
         "steps": [
           "Identify what matters to you in the situation: fairness, reliability, respect, space, or another value.",
-          "Describe the observable behaviour and its practical impact.",
+          "Describe the observable behavior and its practical impact.",
           "State the change you are requesting in specific, achievable terms.",
           "Separate your request from what you can control if the other person declines.",
           "Choose a calm time and a safe setting for the conversation."
@@ -958,7 +958,7 @@ export const EMOTIONS = [
           "Review whether the adjustment changes the pattern over time."
         ],
         "worksheet": "angerSkills",
-        "evidence": "Self-monitoring and functional assessment are standard CBT methods. The factors listed are prompts for individual observation, not a diagnostic explanation or an excuse for harmful behaviour.",
+        "evidence": "Self-monitoring and functional assessment are standard CBT methods. The factors listed are prompts for individual observation, not a diagnostic explanation or an excuse for harmful behavior.",
         "sources": [
           "angerSaini",
           "angerRegulation2025"
@@ -992,7 +992,7 @@ export const EMOTIONS = [
     "initials": "ST",
     "subtitle": "Separate what can be changed from what needs to be managed.",
     "description": "Stress is a response to demands appraised as exceeding available resources. CBT work can target both the demands you can influence and the appraisals, habits, and avoidance patterns that amplify the strain.",
-    "model": "Demand → appraisal of threat or resources → body response → coping behaviour → short- and long-term effects",
+    "model": "Demand → appraisal of threat or resources → body response → coping behavior → short- and long-term effects",
     "why": "A useful stress plan distinguishes practical problems from uncertainty, overcommitment, perfectionistic rules, and recovery needs. Relaxation alone cannot solve an unsafe workload or an unchangeable external problem.",
     "evidence": {
       "label": "Evidence-supported; context and follow-up matter",
@@ -1035,7 +1035,7 @@ export const EMOTIONS = [
           "Identify the rule or prediction underneath it.",
           "Ask what evidence supports it and what evidence complicates it.",
           "Write a realistic, useful alternative.",
-          "Choose one small behaviour that tests the alternative."
+          "Choose one small behavior that tests the alternative."
         ],
         "worksheet": "thought",
         "evidence": "Cognitive restructuring is a core CBT procedure; the thought record is a practice aid, not a complete stress treatment.",
@@ -1056,7 +1056,7 @@ export const EMOTIONS = [
           "Return by choosing one next task rather than reopening the entire task list."
         ],
         "worksheet": "reflection",
-        "evidence": "Relaxation is a supported component in some stress programmes, but it does not replace workload changes, problem-solving, or clinical care when needed.",
+        "evidence": "Relaxation is a supported component in some stress programs, but it does not replace workload changes, problem-solving, or clinical care when needed.",
         "sources": [
           "stressICBT",
           "occupationalStress"
@@ -1066,7 +1066,7 @@ export const EMOTIONS = [
         "id": "stress-demand-audit",
         "title": "Audit demands and available resources",
         "description": "Compare current demands with time, control, skills, support, and recovery resources.",
-        "when": "Use when stress feels global or impossible to prioritise.",
+        "when": "Use when stress feels global or impossible to prioritize.",
         "steps": [
           "List current demands across work, relationships, health, and daily tasks.",
           "Estimate which demands are fixed, negotiable, or self-imposed.",
@@ -1094,7 +1094,7 @@ export const EMOTIONS = [
           "Set a review point and update the plan using what happens."
         ],
         "worksheet": "problem",
-        "evidence": "Structured problem-solving is a recognised CBT skill and a component of stress-management programmes.",
+        "evidence": "Structured problem-solving is a recognised CBT skill and a component of stress-management programs.",
         "sources": [
           "stressICBT",
           "occupationalStress",
@@ -1133,7 +1133,7 @@ export const EMOTIONS = [
           "Compare the actual result with the prediction; do not use this for safety-critical work."
         ],
         "worksheet": "thought",
-        "evidence": "Behavioural experiments and cognitive restructuring are established CBT procedures; adapt standards to genuine task risk.",
+        "evidence": "Behavioral experiments and cognitive restructuring are established CBT procedures; adapt standards to genuine task risk.",
         "sources": [
           "perfectionism",
           "cognitiveRestructuring",
@@ -1275,7 +1275,7 @@ export const EMOTIONS = [
           "Choose one action or support route without treating uncontrollable demands as a personal failure."
         ],
         "worksheet": "stressPlan",
-        "evidence": "Problem-solving and cognitive-behavioural coping are common intervention components. Workplace intervention reviews report generally small-to-moderate effects with often low or very low certainty; individual coping cannot replace organisational change where demands are unreasonable.",
+        "evidence": "Problem-solving and cognitive-behavioral coping are common intervention components. Workplace intervention reviews report generally small-to-moderate effects with often low or very low certainty; individual coping cannot replace organisational change where demands are unreasonable.",
         "sources": [
           "workplaceStressUmbrella2023",
           "stressICBT"
@@ -1313,7 +1313,7 @@ export const EMOTIONS = [
           "After the event, compare the plan with what actually happened and revise it."
         ],
         "worksheet": "stressPlan",
-        "evidence": "Anticipatory problem-solving and coping planning are CBT-informed strategies. A 2025 trial found internet CBT was not superior to general health promotion on the primary perceived-stress outcome in its full sample, so this is presented as a self-organisation aid rather than a treatment claim.",
+        "evidence": "Anticipatory problem-solving and coping planning are CBT-informed strategies. A 2025 trial found internet CBT was not superior to general health promotion on the primary perceived-stress outcome in its full sample, so this is presented as a self-organization aid rather than a treatment claim.",
         "sources": [
           "stressCBTRCT2025",
           "stressICBT"
@@ -1367,7 +1367,7 @@ export const EMOTIONS = [
     "subtitle": "Work with worry, avoidance, and uncertainty.",
     "description": "Anxiety involves anticipating threat. A CBT formulation looks at predictions, attention, physical sensations, reassurance, avoidance, and the short-term relief that can keep fear going.",
     "model": "Trigger or uncertainty → threat prediction → anxiety → avoidance or reassurance → short-term relief → threat belief remains untested",
-    "why": "Repeated reassurance and avoidance can reduce anxiety briefly while preventing new learning. CBT therefore combines careful cognitive work with behaviour change and, when appropriate, planned exposure.",
+    "why": "Repeated reassurance and avoidance can reduce anxiety briefly while preventing new learning. CBT therefore combines careful cognitive work with behavior change and, when appropriate, planned exposure.",
     "evidence": {
       "label": "Strong for several anxiety disorders; treatment is condition-specific",
       "level": "strong",
@@ -1376,14 +1376,14 @@ export const EMOTIONS = [
     "focus": [
       "Name the feared prediction",
       "Identify avoidance and reassurance",
-      "Practise tolerating uncertainty",
-      "Choose a graded, safe behavioural test"
+      "Practice tolerating uncertainty",
+      "Choose a graded, safe behavioral test"
     ],
     "tools": [
       {
         "id": "worry-window",
         "title": "Postpone repetitive worry",
-        "description": "Practise noticing a worry, recording it briefly, and returning attention to the present task.",
+        "description": "Practice noticing a worry, recording it briefly, and returning attention to the present task.",
         "when": "Use for repetitive, hypothetical worry—not for urgent solvable problems.",
         "steps": [
           "Write a short label for the worry.",
@@ -1393,7 +1393,7 @@ export const EMOTIONS = [
           "At the review time, decide whether the worry needs action or can remain uncertain."
         ],
         "worksheet": "worry",
-        "evidence": "Worry-management methods are included in CBT protocols for GAD; use a manualised programme for persistent or impairing symptoms.",
+        "evidence": "Worry-management methods are included in CBT protocols for GAD; use a manualised program for persistent or impairing symptoms.",
         "sources": [
           "gad",
           "gadGuideline",
@@ -1413,7 +1413,7 @@ export const EMOTIONS = [
           "Write a balanced prediction and one action."
         ],
         "worksheet": "thought",
-        "evidence": "Cognitive restructuring appears in established CBT protocols; it is usually combined with behavioural methods.",
+        "evidence": "Cognitive restructuring appears in established CBT protocols; it is usually combined with behavioral methods.",
         "sources": [
           "gad",
           "cognitiveRestructuring"
@@ -1446,12 +1446,12 @@ export const EMOTIONS = [
         "steps": [
           "Describe the trigger or uncertainty.",
           "Record the feared prediction and body response.",
-          "Identify avoidance, checking, reassurance, or escape behaviours.",
+          "Identify avoidance, checking, reassurance, or escape behaviors.",
           "Record the immediate relief and the longer-term cost.",
-          "Choose one safe maintaining behaviour to examine with a clinician or through a low-risk experiment."
+          "Choose one safe maintaining behavior to examine with a clinician or through a low-risk experiment."
         ],
         "worksheet": "worry",
-        "evidence": "CBT formulations commonly map threat appraisal, safety behaviours, and short-term relief.",
+        "evidence": "CBT formulations commonly map threat appraisal, safety behaviors, and short-term relief.",
         "sources": [
           "gad",
           "gadGuideline",
@@ -1471,7 +1471,7 @@ export const EMOTIONS = [
           "Record what happened and discuss persistent patterns with a clinician."
         ],
         "worksheet": "reflection",
-        "evidence": "Reducing reassurance and safety behaviours is used in several CBT formulations; medical or safety questions still require appropriate advice.",
+        "evidence": "Reducing reassurance and safety behaviors is used in several CBT formulations; medical or safety questions still require appropriate advice.",
         "sources": [
           "gad",
           "anxietyGuidelines",
@@ -1538,17 +1538,17 @@ export const EMOTIONS = [
       {
         "id": "anxiety-behavioural-experiment",
         "title": "Design a low-risk anxiety experiment",
-        "description": "Test a specific prediction through a safe behaviour rather than relying only on reassurance.",
+        "description": "Test a specific prediction through a safe behavior rather than relying only on reassurance.",
         "when": "Use for ordinary, low-risk situations; severe anxiety and complex exposure need professional planning.",
         "steps": [
           "Write one precise prediction that can be observed.",
           "Rate how strongly you believe it and what you expect to happen.",
           "Choose a small, ethical, low-risk test that does not violate safety guidance.",
-          "Carry it out without adding unnecessary reassurance or escape behaviours.",
+          "Carry it out without adding unnecessary reassurance or escape behaviors.",
           "Compare prediction and outcome, including what you learned about coping."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments are central to CBT and are included in disorder-specific protocols; this is not a substitute for treatment.",
+        "evidence": "Behavioral experiments are central to CBT and are included in disorder-specific protocols; this is not a substitute for treatment.",
         "sources": [
           "gad",
           "socialNICE",
@@ -1563,7 +1563,7 @@ export const EMOTIONS = [
         "steps": [
           "Write the anxious prediction in its exact words.",
           "Prefix it with 'I am noticing the thought that…'.",
-          "Notice how the thought affects attention, body sensations, and behaviour.",
+          "Notice how the thought affects attention, body sensations, and behavior.",
           "Allow some uncertainty where there is no urgent risk to resolve.",
           "Identify the value or goal that matters in the situation.",
           "Choose a small, safe action that moves towards it."
@@ -1609,10 +1609,10 @@ export const EMOTIONS = [
           "Write what you expect the check or reassurance to settle.",
           "Note how much relief follows and how long it lasts.",
           "Separate necessary information-gathering from repeated certainty-seeking.",
-          "Discuss a planned reduction with a clinician if the behaviour is severe, compulsive, or linked to OCD."
+          "Discuss a planned reduction with a clinician if the behavior is severe, compulsive, or linked to OCD."
         ],
         "worksheet": "worry",
-        "evidence": "Reducing reassurance and avoidance is part of some anxiety-focused CBT formulations. In OCD, the same behaviour may be a compulsion requiring specialist ERP; this is not an ERP plan.",
+        "evidence": "Reducing reassurance and avoidance is part of some anxiety-focused CBT formulations. In OCD, the same behavior may be a compulsion requiring specialist ERP; this is not an ERP plan.",
         "sources": [
           "gad",
           "gadGuideline",
@@ -1710,7 +1710,7 @@ export const EMOTIONS = [
           "Review what the action made possible, not only how anxious you felt."
         ],
         "worksheet": "anxietyExperiment",
-        "evidence": "Behavioural experiments and approach-oriented practice are used in CBT for anxiety. This prompt is a planning aid and should not be used to override real danger, medical advice, or specialist treatment plans.",
+        "evidence": "Behavioral experiments and approach-oriented practice are used in CBT for anxiety. This prompt is a planning aid and should not be used to override real danger, medical advice, or specialist treatment plans.",
         "sources": [
           "gadGuideline",
           "anxietyCBTMeta2025"
@@ -1724,7 +1724,7 @@ export const EMOTIONS = [
       },
       {
         "title": "Choose a target",
-        "detail": "Select one low-risk behaviour that keeps the anxiety cycle going."
+        "detail": "Select one low-risk behavior that keeps the anxiety cycle going."
       },
       {
         "title": "Run a small experiment",
@@ -1798,17 +1798,17 @@ export const EMOTIONS = [
       {
         "id": "avoidance-audit",
         "title": "Notice safety behaviours",
-        "description": "Identify behaviours that prevent learning, while retaining reasonable safety precautions.",
+        "description": "Identify behaviors that prevent learning, while retaining reasonable safety precautions.",
         "when": "Use when you repeatedly escape, check, distract, or seek reassurance in low-risk situations.",
         "steps": [
           "Describe the situation you avoid.",
           "List what you do to feel safe.",
-          "Separate sensible precautions from behaviours driven mainly by fear.",
+          "Separate sensible precautions from behaviors driven mainly by fear.",
           "Discuss a small reduction with a clinician if the fear is severe.",
           "Record what you learn."
         ],
         "worksheet": "reflection",
-        "evidence": "Reducing avoidance and safety behaviours is part of several disorder-specific exposure protocols.",
+        "evidence": "Reducing avoidance and safety behaviors is part of several disorder-specific exposure protocols.",
         "sources": [
           "socialNICE",
           "anxietyGuidelines"
@@ -1817,7 +1817,7 @@ export const EMOTIONS = [
       {
         "id": "fear-expectancy-test",
         "title": "Record a fear prediction and its outcome",
-        "description": "Make the feared prediction explicit so a safe behavioural test can generate useful learning.",
+        "description": "Make the feared prediction explicit so a safe behavioral test can generate useful learning.",
         "when": "Use only for a genuine low-risk situation where exposure is appropriate.",
         "steps": [
           "Describe the feared cue and specific outcome.",
@@ -1854,17 +1854,17 @@ export const EMOTIONS = [
       {
         "id": "fear-safety-behaviour-review",
         "title": "Distinguish safety precautions from fear-driven rituals",
-        "description": "Identify behaviours that may block learning without removing sensible protection.",
-        "when": "Use when a repeated behaviour is used mainly to prevent a feared outcome in a safe setting.",
+        "description": "Identify behaviors that may block learning without removing sensible protection.",
+        "when": "Use when a repeated behavior is used mainly to prevent a feared outcome in a safe setting.",
         "steps": [
           "Describe the feared situation and what you do to feel safe.",
-          "Ask what real-world risk the behaviour prevents.",
-          "Separate ordinary precautions from extra behaviours driven by fear.",
-          "Do not remove legitimate precautions; identify only a low-risk behaviour to discuss or test.",
+          "Ask what real-world risk the behavior prevents.",
+          "Separate ordinary precautions from extra behaviors driven by fear.",
+          "Do not remove legitimate precautions; identify only a low-risk behavior to discuss or test.",
           "Review learning and stop if actual danger or medical risk is present."
         ],
         "worksheet": "reflection",
-        "evidence": "Exposure literature examines safety-seeking behaviours; the evidence is nuanced and does not justify removing reasonable safety measures.",
+        "evidence": "Exposure literature examines safety-seeking behaviors; the evidence is nuanced and does not justify removing reasonable safety measures.",
         "sources": [
           "socialNICE",
           "anxietyGuidelines"
@@ -1883,7 +1883,7 @@ export const EMOTIONS = [
           "Record what the step made possible, regardless of whether fear was present."
         ],
         "worksheet": "activity",
-        "evidence": "Values-based behavioural goals can complement exposure; they do not replace disorder-specific CBT protocols.",
+        "evidence": "Values-based behavioral goals can complement exposure; they do not replace disorder-specific CBT protocols.",
         "sources": [
           "transdiagnostic",
           "anxietyGuidelines"
@@ -1962,7 +1962,7 @@ export const EMOTIONS = [
           "Record one learning point and decide with a clinician whether another step is appropriate."
         ],
         "worksheet": "exposure",
-        "evidence": "Modern exposure models emphasise expectancy testing and new learning, not simply waiting for anxiety to disappear. This is a learning record, not a substitute for a clinician-guided hierarchy when fear is severe.",
+        "evidence": "Modern exposure models emphasize expectancy testing and new learning, not simply waiting for anxiety to disappear. This is a learning record, not a substitute for a clinician-guided hierarchy when fear is severe.",
         "sources": [
           "anxietyGuidelines",
           "socialNICE"
@@ -1977,7 +1977,7 @@ export const EMOTIONS = [
           "Name the situation or cue you tend to avoid.",
           "Record the immediate relief avoidance provides.",
           "List longer-term costs to work, relationships, health, or valued activity.",
-          "Separate reasonable precautions from fear-driven safety behaviours.",
+          "Separate reasonable precautions from fear-driven safety behaviors.",
           "Choose one small, safe alternative to discuss or plan."
         ],
         "worksheet": "reflection",
@@ -2019,7 +2019,7 @@ export const EMOTIONS = [
           "Write what you would keep, change, or ask a clinician about before another attempt."
         ],
         "worksheet": "fearPractice",
-        "evidence": "Expectancy review is consistent with behavioural experiments and inhibitory-learning approaches to exposure. The exercise is not a substitute for therapist-guided exposure when the fear is severe or complex.",
+        "evidence": "Expectancy review is consistent with behavioral experiments and inhibitory-learning approaches to exposure. The exercise is not a substitute for therapist-guided exposure when the fear is severe or complex.",
         "sources": [
           "inhibitoryLearningExposure",
           "fearLearningMeta2025"
@@ -2090,13 +2090,13 @@ export const EMOTIONS = [
     "group": "Emotions",
     "initials": "LM",
     "subtitle": "Reconnect with meaningful action before waiting for motivation.",
-    "description": "Low mood can narrow attention and reduce activity, connection, and reward. Behavioural activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
+    "description": "Low mood can narrow attention and reduce activity, connection, and reward. Behavioral activation helps people take small, planned actions linked to values and daily functioning, even when motivation is low.",
     "model": "Low mood → withdrawal or inactivity → fewer rewarding experiences → lower mood and reduced confidence",
-    "why": "Waiting to feel motivated can unintentionally strengthen withdrawal. Behavioural activation changes the activity pattern first and uses the resulting information to update beliefs about capability and reward.",
+    "why": "Waiting to feel motivated can unintentionally strengthen withdrawal. Behavioral activation changes the activity pattern first and uses the resulting information to update beliefs about capability and reward.",
     "evidence": {
       "label": "Strong for depression treatment; assess severity and risk",
       "level": "strong",
-      "note": "NICE includes CBT and behavioural activation among structured depression treatments. These are treatments for depressive disorders, not a substitute for assessment when symptoms are persistent, severe, or risky."
+      "note": "NICE includes CBT and behavioral activation among structured depression treatments. These are treatments for depressive disorders, not a substitute for assessment when symptoms are persistent, severe, or risky."
     },
     "focus": [
       "Monitor activity and mood",
@@ -2118,7 +2118,7 @@ export const EMOTIONS = [
           "Use the result to plan the next activity rather than judging yourself."
         ],
         "worksheet": "activity",
-        "evidence": "Behavioural activation is a structured, guideline-supported treatment option for depression.",
+        "evidence": "Behavioral activation is a structured, guideline-supported treatment option for depression.",
         "sources": [
           "depressionNICE",
           "broadCBT"
@@ -2137,7 +2137,7 @@ export const EMOTIONS = [
           "Review completion as information, not as a verdict on your worth."
         ],
         "worksheet": "activity",
-        "evidence": "Graded task assignment is a behavioural CBT method described in established treatment manuals.",
+        "evidence": "Graded task assignment is a behavioral CBT method described in established treatment manuals.",
         "sources": [
           "beckManual",
           "depressionNICE"
@@ -2156,7 +2156,7 @@ export const EMOTIONS = [
           "Choose one action that fits the balanced statement."
         ],
         "worksheet": "thought",
-        "evidence": "Cognitive restructuring is a core part of CBT for depression, usually combined with behavioural work.",
+        "evidence": "Cognitive restructuring is a core part of CBT for depression, usually combined with behavioral work.",
         "sources": [
           "depressionNICE",
           "cognitiveRestructuring"
@@ -2198,7 +2198,7 @@ export const EMOTIONS = [
           "Use the observations to choose one small activity to schedule."
         ],
         "worksheet": "activity",
-        "evidence": "Activity monitoring is part of behavioural activation. A 2026 meta-analysis included 105 trials and 13,933 patients; behavioural activation improved adult depression outcomes versus control conditions, with substantial heterogeneity.",
+        "evidence": "Activity monitoring is part of behavioral activation. A 2026 meta-analysis included 105 trials and 13,933 patients; behavioral activation improved adult depression outcomes versus control conditions, with substantial heterogeneity.",
         "sources": [
           "ba2026",
           "depressionNICE"
@@ -2315,7 +2315,7 @@ export const EMOTIONS = [
           "Review the outcome."
         ],
         "worksheet": "belief",
-        "evidence": "A CBT-style behavioural experiment; not a frustration-specific validated protocol.",
+        "evidence": "A CBT-style behavioral experiment; not a frustration-specific validated protocol.",
         "sources": [
           "perfectionism",
           "cognitiveRestructuring"
@@ -2329,7 +2329,7 @@ export const EMOTIONS = [
         "steps": [
           "A — describe the obstacle in observable terms.",
           "B — write the demand or rigid expectation.",
-          "C — record the emotional and behavioural consequence.",
+          "C — record the emotional and behavioral consequence.",
           "D — dispute the demand for logic, evidence, and usefulness.",
           "E — write a flexible preference and a workable next action.",
           "Decide whether the goal, method, timeline, or boundary needs adjustment."
@@ -2356,7 +2356,7 @@ export const EMOTIONS = [
           "Choose a next step that preserves the underlying value while accepting the constraint."
         ],
         "worksheet": "problem",
-        "evidence": "Flexible problem-solving and behavioural experiments are CBT-compatible strategies. This is an evidence-informed application to frustration, not a validated frustration-specific protocol.",
+        "evidence": "Flexible problem-solving and behavioral experiments are CBT-compatible strategies. This is an evidence-informed application to frustration, not a validated frustration-specific protocol.",
         "sources": [
           "beckManual",
           "cognitiveRestructuring"
@@ -2365,7 +2365,7 @@ export const EMOTIONS = [
       {
         "id": "frustration-urge",
         "title": "Pause before acting on the urge",
-        "description": "Recognise the action urge that follows frustration and choose a response after a brief pause.",
+        "description": "Recognize the action urge that follows frustration and choose a response after a brief pause.",
         "when": "Use when frustration pushes you towards snapping, quitting, or sending an impulsive message.",
         "steps": [
           "Name the urge without acting on it immediately.",
@@ -2400,7 +2400,7 @@ export const EMOTIONS = [
         "detail": "Use what happened to refine the plan rather than repeat the same reaction."
       }
     ],
-    "caution": "Frustration can be a reasonable response to unfair or unsafe conditions. Do not use cognitive reframing to minimise discrimination, abuse, exploitation, or real harm."
+    "caution": "Frustration can be a reasonable response to unfair or unsafe conditions. Do not use cognitive reframing to minimize discrimination, abuse, exploitation, or real harm."
   },
   {
     "id": "guilt",
@@ -2448,13 +2448,13 @@ export const EMOTIONS = [
         "when": "Use when a specific action or omission can be addressed.",
         "steps": [
           "Ask whether anyone was harmed and what evidence you have.",
-          "Identify whether an apology, correction, or changed behaviour would help.",
+          "Identify whether an apology, correction, or changed behavior would help.",
           "Choose a proportionate action.",
           "Complete it without demanding immediate forgiveness.",
           "If no repair is possible, plan how to act differently in future."
         ],
         "worksheet": "problem",
-        "evidence": "Problem-solving and behavioural change are CBT-consistent; interpersonal repair is context-dependent.",
+        "evidence": "Problem-solving and behavioral change are CBT-consistent; interpersonal repair is context-dependent.",
         "sources": [
           "beckManual"
         ]
@@ -2482,7 +2482,7 @@ export const EMOTIONS = [
         "description": "Acknowledge a specific mistake and its consequences without turning the action into a total rating of your human worth.",
         "when": "Use when guilt becomes 'I am a bad person' rather than a specific appraisal of what happened.",
         "steps": [
-          "Describe the behaviour and its actual impact.",
+          "Describe the behavior and its actual impact.",
           "Identify the global judgement you are making about yourself.",
           "Separate evaluation of an action from the worth of the whole person.",
           "Dispute the global rating while retaining appropriate accountability.",
@@ -2531,7 +2531,7 @@ export const EMOTIONS = [
           "Notice when further self-criticism adds no new information or repair."
         ],
         "worksheet": "reflection",
-        "evidence": "Problem-solving and cognitive restructuring are established CBT methods. This is not a universal guilt treatment and should not minimise serious harm or legal responsibilities.",
+        "evidence": "Problem-solving and cognitive restructuring are established CBT methods. This is not a universal guilt treatment and should not minimize serious harm or legal responsibilities.",
         "sources": [
           "beckManual",
           "cognitiveRestructuring"
@@ -2566,11 +2566,11 @@ export const EMOTIONS = [
     "subtitle": "Question global self-judgements and rebuild perspective.",
     "description": "Shame often turns an event or perceived flaw into a judgement about the whole self. CBT work can examine the evidence for that global conclusion, identify avoidance, and test more balanced ways of relating to others.",
     "model": "Exposure or perceived evaluation → global self-judgement → shame → hiding or withdrawal → belief remains untested",
-    "why": "Avoidance can preserve the belief that being seen will lead to rejection. Carefully chosen behavioural experiments can test specific predictions while respecting genuine privacy and safety.",
+    "why": "Avoidance can preserve the belief that being seen will lead to rejection. Carefully chosen behavioral experiments can test specific predictions while respecting genuine privacy and safety.",
     "evidence": {
       "label": "Limited and condition-dependent as a stand-alone target",
       "level": "foundational",
-      "note": "Shame is addressed within several treatments, including trauma-focused CBT when trauma-related. These general exercises are not a validated shame-specific treatment programme."
+      "note": "Shame is addressed within several treatments, including trauma-focused CBT when trauma-related. These general exercises are not a validated shame-specific treatment program."
     },
     "focus": [
       "Describe the event rather than define the self",
@@ -2600,17 +2600,17 @@ export const EMOTIONS = [
       {
         "id": "shame-prediction",
         "title": "Test a feared social prediction",
-        "description": "Plan a small, safe behaviour that tests a specific prediction about judgement.",
+        "description": "Plan a small, safe behavior that tests a specific prediction about judgement.",
         "when": "Use for ordinary social fears when the situation is safe and the risk is proportionate.",
         "steps": [
           "Write what you predict another person will think or do.",
           "Choose a low-stakes situation.",
           "Decide what information would count as evidence.",
-          "Try the behaviour without excessive impression-management.",
+          "Try the behavior without excessive impression-management.",
           "Review what happened and what remains uncertain."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments are established in social-anxiety CBT; shame-specific evidence is less developed.",
+        "evidence": "Behavioral experiments are established in social-anxiety CBT; shame-specific evidence is less developed.",
         "sources": [
           "socialNICE"
         ]
@@ -2648,7 +2648,7 @@ export const EMOTIONS = [
         "worksheet": "reflection",
         "family": "Cognitive methods",
         "approach": "Compassion-focused methods",
-        "evidence": "Compassionate reappraisal is supportive, not a validated universal shame treatment; it must not minimise abuse or discrimination.",
+        "evidence": "Compassionate reappraisal is supportive, not a validated universal shame treatment; it must not minimize abuse or discrimination.",
         "sources": [
           "beckBook2020",
           "mindOverMood2015"
@@ -2687,7 +2687,7 @@ export const EMOTIONS = [
           "Review whether the alternative supports your values and safety."
         ],
         "worksheet": "reflection",
-        "evidence": "Behavioural experiments and avoidance analysis are CBT methods used in social-anxiety and self-esteem work. Disclosure is optional; this is not an instruction to reveal private information.",
+        "evidence": "Behavioral experiments and avoidance analysis are CBT methods used in social-anxiety and self-esteem work. Disclosure is optional; this is not an instruction to reveal private information.",
         "sources": [
           "socialNICE",
           "selfEsteem"
@@ -2726,7 +2726,7 @@ export const EMOTIONS = [
     "evidence": {
       "label": "Foundational; treatment evidence is mainly for social anxiety",
       "level": "foundational",
-      "note": "Embarrassment has a substantial emotion-science literature, but no universal stand-alone CBT programme is established for ordinary embarrassment. The most direct treatment evidence concerns diagnosed social anxiety with fear of blushing or visible bodily symptoms; those findings should not be generalised to every awkward moment."
+      "note": "Embarrassment has a substantial emotion-science literature, but no universal stand-alone CBT program is established for ordinary embarrassment. The most direct treatment evidence concerns diagnosed social anxiety with fear of blushing or visible bodily symptoms; those findings should not be generalised to every awkward moment."
     },
     "focus": [
       "Describe the event rather than condemn your whole self",
@@ -2769,7 +2769,7 @@ export const EMOTIONS = [
           "Compare the result with the original prediction and decide what remains uncertain."
         ],
         "worksheet": "embarrassment",
-        "evidence": "Attention training and cognitive-behavioural methods have been studied in clinical social anxiety focused on blushing or visible symptoms. This low-risk reflection is not a substitute for clinician-guided social-anxiety treatment.",
+        "evidence": "Attention training and cognitive-behavioral methods have been studied in clinical social anxiety focused on blushing or visible symptoms. This low-risk reflection is not a substitute for clinician-guided social-anxiety treatment.",
         "sources": [
           "fearBlushingReview2020",
           "fearBlushingTrial2006",
@@ -2844,13 +2844,13 @@ export const EMOTIONS = [
     "group": "Patterns",
     "initials": "JE",
     "subtitle": "Separate observable facts from threat stories and controlling urges.",
-    "description": "Jealousy can involve fear of loss, comparison, uncertainty, and interpretations about a relationship. The goal is not to dismiss concerns but to respond to evidence, communicate clearly, and avoid behaviours that violate another person's privacy or autonomy.",
+    "description": "Jealousy can involve fear of loss, comparison, uncertainty, and interpretations about a relationship. The goal is not to dismiss concerns but to respond to evidence, communicate clearly, and avoid behaviors that violate another person's privacy or autonomy.",
     "model": "Ambiguous event → threat interpretation → jealousy → checking, reassurance, accusation, or withdrawal → temporary relief or conflict",
     "why": "Repeated checking and reassurance can temporarily reduce uncertainty while keeping attention locked onto threat. A fact-versus-interpretation exercise can make room for a direct conversation or a boundary decision.",
     "evidence": {
       "label": "No established universal jealousy-specific CBT protocol identified",
       "level": "limited",
-      "note": "The tools are adapted from cognitive restructuring, behavioural analysis, and communication skills. Pathological or delusional jealousy, coercive control, stalking, and relationship violence require professional assessment and safety planning."
+      "note": "The tools are adapted from cognitive restructuring, behavioral analysis, and communication skills. Pathological or delusional jealousy, coercive control, stalking, and relationship violence require professional assessment and safety planning."
     },
     "focus": [
       "Separate observation from interpretation",
@@ -2905,7 +2905,7 @@ export const EMOTIONS = [
           "Use an 'I' statement about your feeling or need.",
           "Ask for one specific conversation or agreement.",
           "Listen to the other person's response.",
-          "Decide what boundary you will set for your own behaviour, not what you will force them to do."
+          "Decide what boundary you will set for your own behavior, not what you will force them to do."
         ],
         "worksheet": "relationship",
         "evidence": "Communication and problem-solving skills; not evidence of a jealousy-specific treatment.",
@@ -2916,7 +2916,7 @@ export const EMOTIONS = [
       {
         "id": "jealousy-response-plan",
         "title": "Plan a response to the checking urge",
-        "description": "Create a pause between an uncertainty trigger and a non-essential checking or reassurance behaviour.",
+        "description": "Create a pause between an uncertainty trigger and a non-essential checking or reassurance behavior.",
         "when": "Use when you feel pulled to repeat a question or seek certainty where no immediate safety issue exists.",
         "steps": [
           "Name the trigger and the urge without acting on it immediately.",
@@ -2935,7 +2935,7 @@ export const EMOTIONS = [
       {
         "id": "jealousy-boundary",
         "title": "Clarify trust, request, and personal boundary",
-        "description": "Separate a request for clarity from a demand to control another person's behaviour.",
+        "description": "Separate a request for clarity from a demand to control another person's behavior.",
         "when": "Use when a relationship concern needs a calm conversation and direct communication is safe.",
         "steps": [
           "Identify the specific event or agreement that concerns you.",
@@ -2970,7 +2970,7 @@ export const EMOTIONS = [
         "detail": "Consider whether trust, compatibility, safety, or professional support needs attention."
       }
     ],
-    "caution": "Do not use this page to justify tracking, threatening, interrogating, isolating, or accessing another person's accounts or devices. If you fear you may harm someone, create distance and seek urgent professional support. If you are being controlled or threatened, prioritise your safety."
+    "caution": "Do not use this page to justify tracking, threatening, interrogating, isolating, or accessing another person's accounts or devices. If you fear you may harm someone, create distance and seek urgent professional support. If you are being controlled or threatened, prioritize your safety."
   },
   {
     "id": "rumination",
@@ -2980,7 +2980,7 @@ export const EMOTIONS = [
     "subtitle": "Shift from repetitive analysis to concrete learning and action.",
     "description": "Rumination is repetitive thinking that revisits distress without producing useful new information or action. It is common across several conditions, so the intervention should target the process and the context maintaining it.",
     "model": "Trigger or mood → repetitive abstract analysis → temporary sense of solving → no new action → more distress and repetition",
-    "why": "Repeatedly asking 'why am I like this?' can keep attention abstract and self-critical. Process-focused CBT helps distinguish useful reflection from repetitive thinking and practise more concrete, behaviour-linked responses.",
+    "why": "Repeatedly asking 'why am I like this?' can keep attention abstract and self-critical. Process-focused CBT helps distinguish useful reflection from repetitive thinking and practice more concrete, behavior-linked responses.",
     "evidence": {
       "label": "Moderate to strong process evidence; protocol still developing",
       "level": "moderate",
@@ -3021,7 +3021,7 @@ export const EMOTIONS = [
           "Write the question that keeps returning.",
           "Classify it as an actionable problem, an uncertainty, or a past event that cannot be changed.",
           "For actionable problems, choose one small step.",
-          "For uncertainty, practise leaving the question open.",
+          "For uncertainty, practice leaving the question open.",
           "For the past, identify one lesson and stop reopening the case unless new information appears."
         ],
         "worksheet": "problem",
@@ -3039,11 +3039,11 @@ export const EMOTIONS = [
           "Identify a common time or cue for rumination.",
           "Choose a short phrase such as 'this is replay, not problem-solving'.",
           "Choose an outward task or concrete action to return to.",
-          "Practise the shift without demanding that the thought disappear.",
-          "Review whether the new behaviour reduced time lost to the loop."
+          "Practice the shift without demanding that the thought disappear.",
+          "Review whether the new behavior reduced time lost to the loop."
         ],
         "worksheet": "reflection",
-        "evidence": "Behavioural and attentional methods are part of rumination-focused approaches; avoid forced thought suppression.",
+        "evidence": "Behavioral and attentional methods are part of rumination-focused approaches; avoid forced thought suppression.",
         "sources": [
           "ruminationFocused",
           "beckManual"
@@ -3100,7 +3100,7 @@ export const EMOTIONS = [
           "Name the recurring thought or question.",
           "Ask what you hope thinking it through will achieve.",
           "Identify whether the process creates a decision or mainly changes your mood temporarily.",
-          "Choose a more direct behaviour that meets the underlying need, if one exists.",
+          "Choose a more direct behavior that meets the underlying need, if one exists.",
           "Record what you learned about the function of the loop."
         ],
         "worksheet": "reflection",
@@ -3137,9 +3137,9 @@ export const EMOTIONS = [
     "group": "Patterns",
     "initials": "SE",
     "subtitle": "Test global beliefs about your worth with real-life evidence.",
-    "description": "Low self-esteem often involves rigid core beliefs such as 'I am not good enough' and rules for earning acceptance. CBT approaches examine the origins and maintenance of these beliefs and test them through balanced evidence and behaviour.",
+    "description": "Low self-esteem often involves rigid core beliefs such as 'I am not good enough' and rules for earning acceptance. CBT approaches examine the origins and maintenance of these beliefs and test them through balanced evidence and behavior.",
     "model": "Core belief → conditional rule → selective attention to failure → avoidance or overcompensation → belief reinforced",
-    "why": "Positive affirmations alone rarely test a core belief. A more useful approach gathers specific evidence, notices disconfirming data, and experiments with behaviour that the old rule discourages.",
+    "why": "Positive affirmations alone rarely test a core belief. A more useful approach gathers specific evidence, notices disconfirming data, and experiments with behavior that the old rule discourages.",
     "evidence": {
       "label": "Promising; dedicated CBT model has meta-analytic support",
       "level": "moderate",
@@ -3173,17 +3173,17 @@ export const EMOTIONS = [
       {
         "id": "core-belief-test",
         "title": "Run a core-belief experiment",
-        "description": "Test a conditional rule through a small behaviour rather than debating it endlessly.",
+        "description": "Test a conditional rule through a small behavior rather than debating it endlessly.",
         "when": "Use when you believe you must perform, please, or hide to be accepted.",
         "steps": [
           "Write the rule and what you predict will happen if you do not follow it.",
           "Choose a low-risk situation.",
-          "Plan a modest alternative behaviour.",
+          "Plan a modest alternative behavior.",
           "Observe the outcome and other people's actual responses.",
           "Update the belief based on evidence."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments are a core CBT method; choose targets carefully and proportionately.",
+        "evidence": "Behavioral experiments are a core CBT method; choose targets carefully and proportionately.",
         "sources": [
           "selfEsteem",
           "beckManual"
@@ -3218,13 +3218,13 @@ export const EMOTIONS = [
           "Write the recurring theme in tentative language.",
           "Identify how you coped, avoided, surrendered, or overcompensated.",
           "Notice evidence that supports and complicates the belief.",
-          "Identify a safe alternative response to practise.",
+          "Identify a safe alternative response to practice.",
           "Discuss persistent or complex patterns with a schema-trained clinician."
         ],
         "worksheet": "schemaModeMap",
         "family": "Assessment & formulation",
         "approach": "Schema therapy",
-        "evidence": "Schema therapy uses schema and mode formulation with cognitive, experiential, and behavioural strategies; this is observation, not diagnosis.",
+        "evidence": "Schema therapy uses schema and mode formulation with cognitive, experiential, and behavioral strategies; this is observation, not diagnosis.",
         "sources": [
           "schemaTherapyBook2003",
           "schemaTherapyMeta2023"
@@ -3233,7 +3233,7 @@ export const EMOTIONS = [
       {
         "id": "self-esteem-continuum",
         "title": "Build a balanced self-evaluation continuum",
-        "description": "Move away from a single global label by evaluating one specific quality or behaviour across a realistic range.",
+        "description": "Move away from a single global label by evaluating one specific quality or behavior across a realistic range.",
         "when": "Use when you treat one shortcoming as proof that you are entirely inadequate.",
         "steps": [
           "Choose one specific quality or skill you are judging.",
@@ -3295,9 +3295,9 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "SA",
     "subtitle": "Reduce self-focused attention and test feared social predictions.",
-    "description": "Social anxiety is maintained by threat predictions, inward attention, self-imagery, safety behaviours, and post-event processing. Disorder-specific CBT targets these processes rather than simply telling someone to socialise more.",
-    "model": "Social situation → negative prediction → self-focused attention and safety behaviour → distorted self-impression → post-event review → stronger fear",
-    "why": "The Clark and Wells model uses behavioural experiments, video feedback, external attention, and work on safety-seeking behaviours. These are structured treatment components, not generic confidence tips.",
+    "description": "Social anxiety is maintained by threat predictions, inward attention, self-imagery, safety behaviors, and post-event processing. Disorder-specific CBT targets these processes rather than simply telling someone to socialise more.",
+    "model": "Social situation → negative prediction → self-focused attention and safety behavior → distorted self-impression → post-event review → stronger fear",
+    "why": "The Clark and Wells model uses behavioral experiments, video feedback, external attention, and work on safety-seeking behaviors. These are structured treatment components, not generic confidence tips.",
     "evidence": {
       "label": "Strong; NICE-recommended disorder-specific CBT",
       "level": "strong",
@@ -3305,7 +3305,7 @@ export const EMOTIONS = [
     },
     "focus": [
       "Shift attention outward",
-      "Identify safety behaviours",
+      "Identify safety behaviors",
       "Test a specific prediction",
       "Reduce post-event processing"
     ],
@@ -3313,7 +3313,7 @@ export const EMOTIONS = [
       {
         "id": "social-attention",
         "title": "Shift attention outward",
-        "description": "Practise attending to the conversation and environment rather than monitoring yourself.",
+        "description": "Practice attending to the conversation and environment rather than monitoring yourself.",
         "when": "Use in a manageable social interaction.",
         "steps": [
           "Notice what you are monitoring internally.",
@@ -3331,17 +3331,17 @@ export const EMOTIONS = [
       {
         "id": "social-experiment",
         "title": "Test a social prediction",
-        "description": "Design a small behavioural experiment with a clear prediction and observable outcome.",
+        "description": "Design a small behavioral experiment with a clear prediction and observable outcome.",
         "when": "Use for a safe social situation that triggers fear of evaluation.",
         "steps": [
           "Write the exact feared prediction.",
-          "Identify the safety behaviour you usually use.",
-          "Choose one modest change to that behaviour.",
+          "Identify the safety behavior you usually use.",
+          "Choose one modest change to that behavior.",
           "Focus outward and observe what actually happens.",
           "Compare the result with your prediction."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments are explicitly included in NICE-recommended individual CBT for social anxiety.",
+        "evidence": "Behavioral experiments are explicitly included in NICE-recommended individual CBT for social anxiety.",
         "sources": [
           "socialNICE"
         ]
@@ -3390,7 +3390,7 @@ export const EMOTIONS = [
       {
         "id": "social-video-feedback",
         "title": "Plan a fair video-feedback review",
-        "description": "Learn how video feedback can compare a feared self-image with observable behaviour in a carefully selected social task.",
+        "description": "Learn how video feedback can compare a feared self-image with observable behavior in a carefully selected social task.",
         "when": "Discuss with a social-anxiety-trained clinician; record only yourself or obtain clear consent from everyone identifiable.",
         "steps": [
           "Write the negative self-image or prediction before recording.",
@@ -3408,17 +3408,17 @@ export const EMOTIONS = [
       {
         "id": "social-safety-behaviours",
         "title": "Select one safety behaviour to test",
-        "description": "Identify a subtle protective behaviour that may prevent you from learning what happens in a social interaction.",
+        "description": "Identify a subtle protective behavior that may prevent you from learning what happens in a social interaction.",
         "when": "Use for a safe social task within a planned social-anxiety CBT approach.",
         "steps": [
           "List what you do to prevent embarrassment, such as rehearsing every sentence.",
-          "Choose one behaviour that is not needed for actual safety or courtesy.",
+          "Choose one behavior that is not needed for actual safety or courtesy.",
           "Write what you predict will happen if you reduce it slightly.",
           "Try the small change in a manageable interaction.",
           "Review observable outcomes and what you learned about the prediction."
         ],
         "worksheet": "exposure",
-        "evidence": "Reducing safety-seeking behaviours and testing predictions are central components of the Clark and Wells model recommended by NICE.",
+        "evidence": "Reducing safety-seeking behaviors and testing predictions are central components of the Clark and Wells model recommended by NICE.",
         "sources": [
           "socialNICE"
         ]
@@ -3431,12 +3431,12 @@ export const EMOTIONS = [
         "steps": [
           "Name a social situation that tends to trigger evaluation fears.",
           "Write what you predict might happen if you did not protect or manage your impression.",
-          "List what you do to feel safer, including internal behaviours such as rehearsing or monitoring.",
-          "Consider how each behaviour might affect attention, spontaneity, or your ability to test the prediction.",
-          "Choose one small, safe behaviour to vary in a planned experiment rather than removing every support at once."
+          "List what you do to feel safer, including internal behaviors such as rehearsing or monitoring.",
+          "Consider how each behavior might affect attention, spontaneity, or your ability to test the prediction.",
+          "Choose one small, safe behavior to vary in a planned experiment rather than removing every support at once."
         ],
         "worksheet": "socialAnxiety",
-        "evidence": "NICE's Clark and Wells CBT protocol explicitly examines safety-seeking behaviours and uses experiential behavioural experiments. This worksheet is an educational map, not the full protocol.",
+        "evidence": "NICE's Clark and Wells CBT protocol explicitly examines safety-seeking behaviors and uses experiential behavioral experiments. This worksheet is an educational map, not the full protocol.",
         "sources": [
           "socialAnxietyNICE",
           "socialAnxietyNMA2025"
@@ -3463,17 +3463,17 @@ export const EMOTIONS = [
       {
         "id": "social-anxiety-conversation-experiment",
         "title": "Run a small conversation experiment",
-        "description": "Test a specific prediction about ordinary interaction using an observable behaviour instead of trying to perform perfectly.",
+        "description": "Test a specific prediction about ordinary interaction using an observable behavior instead of trying to perform perfectly.",
         "when": "Use in a safe, low-stakes conversation where you can choose how much to participate.",
         "steps": [
           "Choose a conversation that matters but is manageable.",
           "Write one specific prediction, such as being judged for a pause or a brief difference of opinion.",
-          "Choose one small behaviour to test, such as asking a genuine question or allowing a natural pause.",
+          "Choose one small behavior to test, such as asking a genuine question or allowing a natural pause.",
           "Place attention on what the other person says rather than continually evaluating yourself.",
           "Record observable events and compare them with the prediction without guessing the other person's private thoughts."
         ],
         "worksheet": "socialAnxiety",
-        "evidence": "Behavioural experiments are a named component of NICE-recommended social-anxiety CBT. This low-stakes practice prompt does not replace a structured treatment protocol for persistent or impairing social anxiety.",
+        "evidence": "Behavioral experiments are a named component of NICE-recommended social-anxiety CBT. This low-stakes practice prompt does not replace a structured treatment protocol for persistent or impairing social anxiety.",
         "sources": [
           "socialAnxietyNICE",
           "socialAnxietyNMA2025"
@@ -3511,7 +3511,7 @@ export const EMOTIONS = [
           "Review what the experiment suggests about flexibility, connection, and the need to be perfect."
         ],
         "worksheet": "socialAnxiety",
-        "evidence": "NICE's individual CBT protocol includes examination and modification of core beliefs and behavioural experiments. This self-reflection aid is not a full core-belief intervention.",
+        "evidence": "NICE's individual CBT protocol includes examination and modification of core beliefs and behavioral experiments. This self-reflection aid is not a full core-belief intervention.",
         "sources": [
           "socialAnxietyNICE",
           "socialAnxietyNMA2025"
@@ -3530,7 +3530,7 @@ export const EMOTIONS = [
           "Record what the feedback changes or does not change in your understanding; do not use a recording to repeatedly scrutinise yourself."
         ],
         "worksheet": "socialAnxiety",
-        "evidence": "Video feedback is explicitly included in the Clark and Wells protocol in NICE CG159. This worksheet is preparation for clinician-guided work, not a recommendation to record or analyse yourself independently.",
+        "evidence": "Video feedback is explicitly included in the Clark and Wells protocol in NICE CG159. This worksheet is preparation for clinician-guided work, not a recommendation to record or analyze yourself independently.",
         "sources": [
           "socialAnxietyNICE"
         ]
@@ -3539,15 +3539,15 @@ export const EMOTIONS = [
     "plan": [
       {
         "title": "Map the social cycle",
-        "detail": "Identify feared predictions, inward attention, safety behaviours, and post-event review."
+        "detail": "Identify feared predictions, inward attention, safety behaviors, and post-event review."
       },
       {
         "title": "Practise external focus",
-        "detail": "Use one manageable interaction to practise attention outside yourself."
+        "detail": "Use one manageable interaction to practice attention outside yourself."
       },
       {
         "title": "Run an experiment",
-        "detail": "Test one specific prediction with a small change to a safety behaviour."
+        "detail": "Test one specific prediction with a small change to a safety behavior."
       },
       {
         "title": "Review learning",
@@ -3563,7 +3563,7 @@ export const EMOTIONS = [
     "initials": "PA",
     "subtitle": "Understand the panic cycle without misreading physical symptoms.",
     "description": "Panic can involve rapid fear escalation and catastrophic interpretations of bodily sensations. Panic-focused CBT combines psychoeducation, self-monitoring, cognitive work, and exposure to feared cues.",
-    "model": "Bodily sensation → catastrophic interpretation → fear and arousal → stronger sensation → escape or safety behaviour",
+    "model": "Bodily sensation → catastrophic interpretation → fear and arousal → stronger sensation → escape or safety behavior",
     "why": "The goal is to learn that anxiety sensations can be experienced without automatically treating them as evidence of catastrophe. Interoceptive exposure is a specific clinical technique and should not be improvised from a website.",
     "evidence": {
       "label": "Strong for panic disorder; assessment and protocol fidelity matter",
@@ -3586,7 +3586,7 @@ export const EMOTIONS = [
           "Write the first sensation or cue.",
           "Record the meaning you assigned to it.",
           "Note how fear changed the sensation.",
-          "Identify escape, checking, or reassurance behaviours.",
+          "Identify escape, checking, or reassurance behaviors.",
           "Discuss recurring episodes with a healthcare professional."
         ],
         "worksheet": "thought",
@@ -3624,8 +3624,8 @@ export const EMOTIONS = [
           "Ask your clinician which sensations or cues maintain fear.",
           "Review medical and physical contraindications.",
           "Agree on a graded protocol and monitoring plan.",
-          "Practise only the exercises selected with your clinician.",
-          "Review new learning and reduce unnecessary safety behaviours."
+          "Practice only the exercises selected with your clinician.",
+          "Review new learning and reduce unnecessary safety behaviors."
         ],
         "worksheet": "reflection",
         "evidence": "Interoceptive exposure was associated with better outcomes in a component network meta-analysis; its implementation is clinical, not a do-it-yourself challenge.",
@@ -3667,11 +3667,11 @@ export const EMOTIONS = [
           "Record a recent episode and the action you used to feel safer.",
           "Identify whether the action was medically advised or mainly fear-driven.",
           "Note the immediate relief and longer-term effect on confidence.",
-          "Bring recurring safety behaviours to a panic-focused CBT clinician.",
+          "Bring recurring safety behaviors to a panic-focused CBT clinician.",
           "Agree on any change within a treatment plan rather than stopping precautions abruptly."
         ],
         "worksheet": "reflection",
-        "evidence": "Panic-focused CBT includes modification of anxiety-maintaining behaviours. This is a reflection tool, not a self-directed exposure prescription.",
+        "evidence": "Panic-focused CBT includes modification of anxiety-maintaining behaviors. This is a reflection tool, not a self-directed exposure prescription.",
         "sources": [
           "panicAPA",
           "panicComponents"
@@ -3712,7 +3712,7 @@ export const EMOTIONS = [
       },
       {
         "title": "Plan treatment",
-        "detail": "Discuss a manualised panic-focused CBT programme, including interoceptive exposure when appropriate."
+        "detail": "Discuss a manualised panic-focused CBT program, including interoceptive exposure when appropriate."
       }
     ],
     "caution": "Do not deliberately induce dizziness, breathlessness, chest sensations, or rapid heartbeat using this website. New, severe, or unusual physical symptoms require medical assessment. Panic exposure should be planned with a trained clinician."
@@ -3723,7 +3723,7 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "OC",
     "subtitle": "Understand obsessions, compulsions, and the relief cycle.",
-    "description": "Obsessive-compulsive disorder involves obsessions and/or compulsions that can consume time or impair life. Exposure and response prevention (ERP) is a specialised behavioural treatment; generic thought disputation or reassurance can sometimes strengthen the cycle.",
+    "description": "Obsessive-compulsive disorder involves obsessions and/or compulsions that can consume time or impair life. Exposure and response prevention (ERP) is a specialised behavioral treatment; generic thought disputation or reassurance can sometimes strengthen the cycle.",
     "model": "Intrusive thought or doubt → threat or responsibility meaning → distress → compulsion or mental ritual → temporary relief → cycle reinforced",
     "why": "ERP involves planned exposure and prevention of overt or mental rituals. It must be tailored to the person's OCD pattern and safety context; reassurance and repeated checking of whether a thought is true can function as compulsions.",
     "evidence": {
@@ -3732,7 +3732,7 @@ export const EMOTIONS = [
       "note": "NICE recommends CBT including ERP for adults with OCD, with intensity and delivery adapted to impairment and supported by appropriately trained practitioners."
     },
     "focus": [
-      "Recognise obsessions and rituals",
+      "Recognize obsessions and rituals",
       "Include mental neutralising",
       "Avoid reassurance loops",
       "Seek ERP-informed professional support"
@@ -3759,13 +3759,13 @@ export const EMOTIONS = [
       {
         "id": "ocd-erp",
         "title": "Learn about ERP",
-        "description": "Understand the purpose of exposure and response prevention before starting a structured programme.",
+        "description": "Understand the purpose of exposure and response prevention before starting a structured program.",
         "when": "Use as psychoeducation alongside professional guidance.",
         "steps": [
           "Identify the obsession-compulsion cycle with a clinician.",
           "Discuss the feared prediction and the ritual that follows.",
           "Agree on a treatment hierarchy and safety boundaries.",
-          "Practise exposure and response prevention within the agreed treatment plan.",
+          "Practice exposure and response prevention within the agreed treatment plan.",
           "Review learning and adapt the plan with the clinician."
         ],
         "worksheet": "reflection",
@@ -3777,7 +3777,7 @@ export const EMOTIONS = [
       {
         "id": "ocd-reassurance",
         "title": "Notice reassurance-seeking",
-        "description": "Recognise when asking for certainty is functioning as a ritual rather than providing useful information.",
+        "description": "Recognize when asking for certainty is functioning as a ritual rather than providing useful information.",
         "when": "Use to discuss repetitive reassurance with an OCD-informed clinician.",
         "steps": [
           "Record the question you feel compelled to ask.",
@@ -3798,7 +3798,7 @@ export const EMOTIONS = [
         "description": "Notice intrusive thoughts and urges without treating them as instructions, then identify a value-guided action while following an agreed specialist treatment plan.",
         "when": "Use only as an adjunct to appropriate OCD assessment and treatment; this is not an ERP hierarchy or an instruction to resist compulsions alone.",
         "steps": [
-          "Name the intrusive thought or urge without analysing its meaning.",
+          "Name the intrusive thought or urge without analyzing its meaning.",
           "Notice what the urge is pulling you to do, such as checking, reassurance, or mental neutralising.",
           "Identify a value or activity that matters beyond the OCD cycle.",
           "Discuss with your ERP clinician how values-based action fits your treatment plan.",
@@ -3870,7 +3870,7 @@ export const EMOTIONS = [
         "detail": "Track functioning and treatment learning with the clinician rather than repeatedly seeking certainty."
       }
     ],
-    "caution": "This page does not provide a self-directed ERP programme. Severe OCD, mental rituals, self-harm risk, or major functional impairment need professional assessment. Do not use reassurance tools to debate intrusive thoughts repeatedly."
+    "caution": "This page does not provide a self-directed ERP program. Severe OCD, mental rituals, self-harm risk, or major functional impairment need professional assessment. Do not use reassurance tools to debate intrusive thoughts repeatedly."
   },
   {
     "id": "trauma",
@@ -3879,7 +3879,7 @@ export const EMOTIONS = [
     "initials": "TR",
     "subtitle": "Understand trauma responses and choose safe, supported care.",
     "description": "Trauma-related reactions can include intrusive memories, avoidance, hyperarousal, guilt, shame, sleep disruption, and changes in meaning. Evidence-based trauma treatment is not the same as general stress management.",
-    "model": "Reminder or memory → threat response → avoidance or safety behaviour → short-term protection → symptoms and impairment may persist",
+    "model": "Reminder or memory → threat response → avoidance or safety behavior → short-term protection → symptoms and impairment may persist",
     "why": "Trauma-focused CBT protocols include structured memory processing, meaning change, work on avoidance, and restoration of functioning. These procedures should be delivered by trained practitioners with ongoing supervision.",
     "evidence": {
       "label": "Strong for trauma-focused CBT when PTSD criteria or clinically important symptoms are present",
@@ -3887,7 +3887,7 @@ export const EMOTIONS = [
       "note": "NICE recommends validated trauma-focused CBT approaches delivered by trained practitioners, typically over a structured course. This workspace does not offer trauma processing."
     },
     "focus": [
-      "Prioritise current safety",
+      "Prioritize current safety",
       "Understand common trauma reactions",
       "Use stabilising supports",
       "Seek trauma-focused professional care"
@@ -4009,7 +4009,7 @@ export const EMOTIONS = [
     "plan": [
       {
         "title": "Check safety and support",
-        "detail": "Prioritise current safety and identify a trusted person or professional service."
+        "detail": "Prioritize current safety and identify a trusted person or professional service."
       },
       {
         "title": "Understand symptoms",
@@ -4031,7 +4031,7 @@ export const EMOTIONS = [
     "name": "Sleep difficulties",
     "group": "Focused care",
     "initials": "SL",
-    "subtitle": "Use sleep-specific behavioural methods, not sleep tips alone.",
+    "subtitle": "Use sleep-specific behavioral methods, not sleep tips alone.",
     "description": "Chronic insomnia is maintained by interactions among sleep timing, conditioned arousal, time in bed, worry about sleep, and daytime responses. CBT for insomnia (CBT-I) is a structured, multicomponent treatment.",
     "model": "Poor sleep → worry and compensatory habits → more time awake in bed or irregular timing → conditioned arousal → persistent sleep difficulty",
     "why": "CBT-I uses several coordinated components. Sleep hygiene alone is not considered an adequate stand-alone treatment for chronic insomnia in AASM guidance.",
@@ -4044,7 +4044,7 @@ export const EMOTIONS = [
       "Keep a consistent wake-time target",
       "Notice time-awake and compensatory habits",
       "Review sleep-related beliefs",
-      "Use a validated CBT-I programme"
+      "Use a validated CBT-I program"
     ],
     "tools": [
       {
@@ -4111,7 +4111,7 @@ export const EMOTIONS = [
         "steps": [
           "Write the specific sleep-related prediction or rule.",
           "Separate what you know from what you are forecasting.",
-          "Identify how the rule changes your behaviour or increases monitoring of sleep.",
+          "Identify how the rule changes your behavior or increases monitoring of sleep.",
           "Write a balanced response that allows uncertainty and avoids all-or-nothing conclusions.",
           "Choose one practical, low-risk action consistent with your established sleep-care plan.",
           "Discuss persistent insomnia with a qualified clinician; do not start sleep restriction from this worksheet."
@@ -4130,7 +4130,7 @@ export const EMOTIONS = [
         "id": "sleep-stimulus-plan",
         "title": "Review stimulus-control principles",
         "description": "Check whether the bed, wake time, and time spent awake may have become linked with effort, frustration, or alertness.",
-        "when": "Use for education and discussion as part of a structured CBT-I programme.",
+        "when": "Use for education and discussion as part of a structured CBT-I program.",
         "steps": [
           "Notice whether you spend long periods awake, working, or worrying in bed.",
           "Review whether your wake time varies substantially across days.",
@@ -4149,14 +4149,14 @@ export const EMOTIONS = [
       {
         "id": "sleep-arousal-log",
         "title": "Track sleep-related mental arousal",
-        "description": "Record the thoughts, planning, and monitoring behaviours that make bedtime feel like a performance test.",
+        "description": "Record the thoughts, planning, and monitoring behaviors that make bedtime feel like a performance test.",
         "when": "Use when worry about sleep or tomorrow is adding pressure at night.",
         "steps": [
           "Write the thought that appears when you notice you are not sleeping.",
           "Identify whether it is a prediction, a rule, or an attempt to force sleep.",
           "Record what you do next, such as clock-checking or calculating hours remaining.",
           "Create a balanced response that does not demand immediate sleep.",
-          "Bring persistent patterns to a structured CBT-I programme."
+          "Bring persistent patterns to a structured CBT-I program."
         ],
         "worksheet": "sleep",
         "evidence": "Cognitive therapy is a core element of CBT-I. This record is a reflection aid and should be integrated into multicomponent care for chronic insomnia.",
@@ -4177,7 +4177,7 @@ export const EMOTIONS = [
       },
       {
         "title": "Choose structured care",
-        "detail": "Use a validated CBT-I programme or discuss the components with a qualified clinician."
+        "detail": "Use a validated CBT-I program or discuss the components with a qualified clinician."
       },
       {
         "title": "Monitor safety and function",
@@ -4194,11 +4194,11 @@ export const EMOTIONS = [
     "subtitle": "Replace rigid standards with flexible, testable rules.",
     "description": "Unhelpful perfectionism is not simply caring about quality. It involves rigid standards, self-worth tied to performance, fear of mistakes, checking, procrastination, and difficulty stopping.",
     "model": "High standard → threat of error → overchecking, delay, or overwork → short-term reassurance → rule becomes stronger",
-    "why": "CBT for perfectionism tests the rules that make mistakes feel unacceptable and uses behavioural experiments to learn what happens when standards become more flexible.",
+    "why": "CBT for perfectionism tests the rules that make mistakes feel unacceptable and uses behavioral experiments to learn what happens when standards become more flexible.",
     "evidence": {
-      "label": "Moderate; specific CBT programmes have trial and meta-analytic support",
+      "label": "Moderate; specific CBT programs have trial and meta-analytic support",
       "level": "moderate",
-      "note": "A 2022 systematic review and meta-analysis examined randomised trials of CBT for perfectionism. This supports targeted programmes, not the claim that all high standards are pathological."
+      "note": "A 2022 systematic review and meta-analysis examined randomised trials of CBT for perfectionism. This supports targeted programs, not the claim that all high standards are pathological."
     },
     "focus": [
       "Identify rigid rules",
@@ -4238,7 +4238,7 @@ export const EMOTIONS = [
           "Review the actual outcome and what you learned."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments and standards flexibility are core elements of CBT for perfectionism.",
+        "evidence": "Behavioral experiments and standards flexibility are core elements of CBT for perfectionism.",
         "sources": [
           "perfectionism"
         ]
@@ -4256,7 +4256,7 @@ export const EMOTIONS = [
           "Use the result to revise the rule."
         ],
         "worksheet": "activity",
-        "evidence": "Graded task assignment is a general behavioural CBT strategy; perfectionism-specific programmes add targeted experiments.",
+        "evidence": "Graded task assignment is a general behavioral CBT strategy; perfectionism-specific programs add targeted experiments.",
         "sources": [
           "perfectionism",
           "beckManual"
@@ -4273,7 +4273,7 @@ export const EMOTIONS = [
           "Separate a real performance requirement from an absolute self-worth rule.",
           "Dispute the demand for evidence, logic, and usefulness.",
           "Write a flexible preference and define an adequate standard for this task.",
-          "Choose one low-risk experiment to practise the new standard."
+          "Choose one low-risk experiment to practice the new standard."
         ],
         "worksheet": "rebtABCDE",
         "family": "Cognitive methods",
@@ -4298,7 +4298,7 @@ export const EMOTIONS = [
           "Review the real outcome and update the rule based on evidence."
         ],
         "worksheet": "exposure",
-        "evidence": "Behavioural experiments and reduction of checking are components of CBT for perfectionism. The task must be low-risk and selected carefully.",
+        "evidence": "Behavioral experiments and reduction of checking are components of CBT for perfectionism. The task must be low-risk and selected carefully.",
         "sources": [
           "perfectionism",
           "beckManual"
@@ -4317,7 +4317,7 @@ export const EMOTIONS = [
           "Plan how to apply that adjustment without demanding flawless future work."
         ],
         "worksheet": "belief",
-        "evidence": "Cognitive restructuring and behavioural review are established CBT methods. This is an evidence-informed perfectionism exercise, not a validated stand-alone intervention.",
+        "evidence": "Cognitive restructuring and behavioral review are established CBT methods. This is an evidence-informed perfectionism exercise, not a validated stand-alone intervention.",
         "sources": [
           "perfectionism",
           "cognitiveRestructuring"
@@ -4327,7 +4327,7 @@ export const EMOTIONS = [
     "plan": [
       {
         "title": "Spot the rule",
-        "detail": "Identify the standard, fear, and behaviour that keep perfectionism going."
+        "detail": "Identify the standard, fear, and behavior that keep perfectionism going."
       },
       {
         "title": "Define good enough",
@@ -4608,13 +4608,13 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "AD",
     "subtitle": "Externalise tasks, reduce friction, and build workable routines.",
-    "description": "CBT-informed ADHD interventions focus on practical functioning: organising, planning, prioritising, managing time, coping with procrastination, and revising unhelpful beliefs after repeated setbacks. These skills support care; they do not diagnose ADHD or replace medication review and comprehensive treatment.",
+    "description": "CBT-informed ADHD interventions focus on practical functioning: organizing, planning, prioritising, managing time, coping with procrastination, and revising unhelpful beliefs after repeated setbacks. These skills support care; they do not diagnose ADHD or replace medication review and comprehensive treatment.",
     "model": "Demand or intention → executive-function bottleneck → delay or distraction → time pressure and self-criticism → avoidance or last-minute effort",
-    "why": "NICE NG87 states that adults with ADHD who need non-pharmacological treatment should receive a structured supportive psychological intervention focused on ADHD, with regular follow-up; treatment may include elements or a full course of CBT. Its evidence review highlights attention, organisation, planning, cognitive restructuring, and frustration/communication difficulties.",
+    "why": "NICE NG87 states that adults with ADHD who need non-pharmacological treatment should receive a structured supportive psychological intervention focused on ADHD, with regular follow-up; treatment may include elements or a full course of CBT. Its evidence review highlights attention, organization, planning, cognitive restructuring, and frustration/communication difficulties.",
     "evidence": {
       "label": "Guideline-supported structured psychological intervention",
       "level": "moderate",
-      "note": "NICE NG87 supports structured psychological intervention focused on ADHD with regular follow-up; treatment may include CBT. Evidence supports practical organisational and planning skills, but this self-guided page is not a full ADHD treatment programme."
+      "note": "NICE NG87 supports structured psychological intervention focused on ADHD with regular follow-up; treatment may include CBT. Evidence supports practical organisational and planning skills, but this self-guided page is not a full ADHD treatment program."
     },
     "focus": [
       "Use external reminders instead of relying on memory",
@@ -4636,7 +4636,7 @@ export const EMOTIONS = [
           "Avoid building multiple competing lists; simplify the system if you stop using it."
         ],
         "worksheet": "problem",
-        "evidence": "Organisation and planning are specifically identified in NICE's adult ADHD psychological-intervention evidence review. The tool is a skills aid, not an ADHD diagnostic or treatment substitute.",
+        "evidence": "Organization and planning are specifically identified in NICE's adult ADHD psychological-intervention evidence review. The tool is a skills aid, not an ADHD diagnostic or treatment substitute.",
         "sources": [
           "adhdNICE"
         ]
@@ -4690,7 +4690,7 @@ export const EMOTIONS = [
           "Review the captured items at a planned break and decide which truly need action."
         ],
         "worksheet": "reflection",
-        "evidence": "Attention and organisation strategies are consistent with structured adult ADHD interventions. This should be individualised and is not a substitute for a formal assessment or comprehensive treatment.",
+        "evidence": "Attention and organization strategies are consistent with structured adult ADHD interventions. This should be individualised and is not a substitute for a formal assessment or comprehensive treatment.",
         "sources": [
           "adhdNICE"
         ]
@@ -4709,7 +4709,7 @@ export const EMOTIONS = [
           "Review the plan after trying it and adapt the cue or task size rather than treating a lapse as failure."
         ],
         "worksheet": "activity",
-        "family": "Behavioural methods",
+        "family": "Behavioral methods",
         "approach": "CBT-informed executive-skills planning",
         "evidence": "Structured psychological support and CBT elements may be considered in adult ADHD care. This implementation plan is a practical aid, not a diagnostic or comprehensive ADHD treatment.",
         "sources": [
@@ -4740,17 +4740,17 @@ export const EMOTIONS = [
   },
   {
     "id": "body-focused-repetitive-behaviours",
-    "name": "Body-focused repetitive behaviours",
+    "name": "Body-focused repetitive behaviors",
     "group": "Focused care",
     "initials": "BR",
-    "subtitle": "Notice pulling or picking patterns and practise safer competing responses.",
-    "description": "Body-focused repetitive behaviours (BFRBs), such as hair-pulling and skin-picking, can involve automatic or focused urges, sensory cues, and repeated patterns that are difficult to interrupt. Habit reversal training (HRT) is a specialised behavioural approach that includes awareness training, stimulus control, and competing-response practice.",
+    "subtitle": "Notice pulling or picking patterns and practice safer competing responses.",
+    "description": "Body-focused repetitive behaviors (BFRBs), such as hair-pulling and skin-picking, can involve automatic or focused urges, sensory cues, and repeated patterns that are difficult to interrupt. Habit reversal training (HRT) is a specialised behavioral approach that includes awareness training, stimulus control, and competing-response practice.",
     "model": "Context or cue → urge or automatic hand movement → pulling or picking → brief sensory or emotional consequence → habit is reinforced",
-    "why": "A 2026 meta-analysis of 29 trials found strong support for behavioural therapy including habit reversal in trichotillomania, with interventions containing habit reversal generally outperforming those without it. HRT elements are also described in clinical practice guidance for body-focused repetitive behaviours.",
+    "why": "A 2026 meta-analysis of 29 trials found strong support for behavioral therapy including habit reversal in trichotillomania, with interventions containing habit reversal generally outperforming those without it. HRT elements are also described in clinical practice guidance for body-focused repetitive behaviors.",
     "evidence": {
       "label": "Strong support for habit reversal in trichotillomania; condition-specific evidence differs",
       "level": "strong",
-      "note": "A 2026 review/meta-analysis found replicated support for behavioural therapy with habit reversal for trichotillomania. Evidence for excoriation disorder and other BFRBs differs; the tools here are introductory and are not a full HRT protocol."
+      "note": "A 2026 review/meta-analysis found replicated support for behavioral therapy with habit reversal for trichotillomania. Evidence for excoriation disorder and other BFRBs differs; the tools here are introductory and are not a full HRT protocol."
     },
     "focus": [
       "Notice the earliest movement and context",
@@ -4765,11 +4765,11 @@ export const EMOTIONS = [
         "description": "Identify the situations, sensations, thoughts, and hand movements that occur before a pulling or picking episode.",
         "when": "Use as a first step or to prepare for habit-reversal treatment.",
         "steps": [
-          "Record the time and general context without describing or judging the behaviour.",
+          "Record the time and general context without describing or judging the behavior.",
           "Notice what your hands were doing immediately beforehand.",
           "Identify internal cues such as tension, boredom, sensory discomfort, or an urge.",
           "Mark whether the episode felt automatic or more deliberate.",
-          "Look for repeated patterns and discuss them with a clinician if the behaviour causes injury or distress."
+          "Look for repeated patterns and discuss them with a clinician if the behavior causes injury or distress."
         ],
         "worksheet": "reflection",
         "evidence": "Awareness training is a core component of habit reversal training and is identified in clinical guidance for BFRBs.",
@@ -4784,11 +4784,11 @@ export const EMOTIONS = [
         "description": "Adjust a trigger-rich context in a practical, non-punitive way to reduce automatic opportunities for pulling or picking.",
         "when": "Use for a recurring low-risk context, ideally as part of a habit-reversal plan.",
         "steps": [
-          "Choose one context where the behaviour often begins.",
+          "Choose one context where the behavior often begins.",
           "Identify an environmental cue, such as prolonged mirror time or idle hands.",
           "Choose one reversible adjustment that preserves normal daily functioning.",
           "Observe whether awareness or urge frequency changes without adding shame or rigid avoidance.",
-          "Review the adjustment with a BFRB-informed clinician if the behaviour persists or causes injury."
+          "Review the adjustment with a BFRB-informed clinician if the behavior persists or causes injury."
         ],
         "worksheet": "problem",
         "evidence": "Stimulus control is a recognised component of habit reversal training. Avoidance should not spread into ordinary self-care or become another rigid ritual.",
@@ -4800,17 +4800,17 @@ export const EMOTIONS = [
       {
         "id": "bfrb-competing-response",
         "title": "Plan a safe competing response",
-        "description": "Learn how HRT uses a response that is physically incompatible with the target behaviour, selected to be safe and appropriate for the individual.",
+        "description": "Learn how HRT uses a response that is physically incompatible with the target behavior, selected to be safe and appropriate for the individual.",
         "when": "Use for education and discuss the exact response with a BFRB-trained clinician.",
         "steps": [
-          "Identify the movement that usually begins the behaviour.",
+          "Identify the movement that usually begins the behavior.",
           "Ask a clinician to help choose a safe response that is incompatible with that movement.",
-          "Practise the response briefly when an urge or early cue is noticed, if it is comfortable and medically safe.",
+          "Practice the response briefly when an urge or early cue is noticed, if it is comfortable and medically safe.",
           "Record whether the response was feasible and whether it affected the episode.",
           "Do not use painful restraints, skin-damaging barriers, or forceful movements."
         ],
         "worksheet": "reflection",
-        "evidence": "Competing-response practice is a central element of HRT. The exact response should be personalised; this page does not prescribe a universal movement.",
+        "evidence": "Competing-response practice is a central element of HRT. The exact response should be personalized; this page does not prescribe a universal movement.",
         "sources": [
           "habitReversal2026",
           "anxietyGuidelines"
@@ -4829,7 +4829,7 @@ export const EMOTIONS = [
           "If there is bleeding, infection, significant tissue damage, or escalating distress, seek appropriate healthcare."
         ],
         "worksheet": "reflection",
-        "evidence": "Maintenance and relapse planning are standard parts of behavioural treatment. This is a supportive review, not a substitute for HRT or medical care.",
+        "evidence": "Maintenance and relapse planning are standard parts of behavioral treatment. This is a supportive review, not a substitute for HRT or medical care.",
         "sources": [
           "habitReversal2026"
         ]
@@ -4837,12 +4837,12 @@ export const EMOTIONS = [
       {
         "id": "bfrb-trigger-and-context-map",
         "title": "Map the urge, context, and function",
-        "description": "Notice when a repetitive behaviour occurs, the sensory or emotional context around it, and what happens immediately before and after.",
+        "description": "Notice when a repetitive behavior occurs, the sensory or emotional context around it, and what happens immediately before and after.",
         "when": "Use as a brief awareness record alongside appropriate assessment or habit-reversal treatment.",
         "steps": [
           "Record the context and what you were doing when the urge appeared.",
           "Notice sensory cues, emotions, thoughts, and environmental triggers.",
-          "Describe the behaviour neutrally without judging yourself.",
+          "Describe the behavior neutrally without judging yourself.",
           "Record the immediate consequence, including relief, stimulation, or interruption.",
           "Identify one environmental adjustment or competing response already agreed with your clinician.",
           "Review patterns over time without tracking so intensively that monitoring itself becomes distressing."
@@ -4883,13 +4883,13 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "SU",
     "subtitle": "Understand triggers, plan coping responses, and protect recovery.",
-    "description": "CBT for substance-use disorders uses collaborative functional analysis, coping-skills training, and relapse-prevention planning. It can include identifying high-risk situations, managing cravings, refusing offers, building alternative rewards, and responding constructively to a lapse. CBT is often part of a broader personalised treatment and recovery plan.",
-    "model": "Trigger or high-risk situation → expectation or urge → use-related behaviour → short-term consequence → longer-term costs and renewed risk",
-    "why": "A 2026 meta-analysis included 52 randomised trials and 9,442 participants. CBT showed benefits overall, with the most consistent effects for consumption outcomes versus usual or minimal care; it did not outperform other evidence-based treatments. Updated UK alcohol guidance emphasises personalised treatment, clinical supervision, coping skills, and relapse prevention.",
+    "description": "CBT for substance-use disorders uses collaborative functional analysis, coping-skills training, and relapse-prevention planning. It can include identifying high-risk situations, managing cravings, refusing offers, building alternative rewards, and responding constructively to a lapse. CBT is often part of a broader personalized treatment and recovery plan.",
+    "model": "Trigger or high-risk situation → expectation or urge → use-related behavior → short-term consequence → longer-term costs and renewed risk",
+    "why": "A 2026 meta-analysis included 52 randomised trials and 9,442 participants. CBT showed benefits overall, with the most consistent effects for consumption outcomes versus usual or minimal care; it did not outperform other evidence-based treatments. Updated UK alcohol guidance emphasises personalized treatment, clinical supervision, coping skills, and relapse prevention.",
     "evidence": {
       "label": "Evidence supports CBT as one treatment option; not superior to all active treatments",
       "level": "moderate",
-      "note": "A 2026 meta-analysis of 52 RCTs (9,442 participants) found CBT efficacy versus usual/minimal care on consumption outcomes, but not superiority over other evidence-based treatments. Alcohol and drug treatment should be personalised and integrated with medical and recovery support."
+      "note": "A 2026 meta-analysis of 52 RCTs (9,442 participants) found CBT efficacy versus usual/minimal care on consumption outcomes, but not superiority over other evidence-based treatments. Alcohol and drug treatment should be personalized and integrated with medical and recovery support."
     },
     "focus": [
       "Map the situations linked to use",
@@ -4901,7 +4901,7 @@ export const EMOTIONS = [
       {
         "id": "substance-functional-analysis",
         "title": "Map a substance-use episode",
-        "description": "Identify antecedents, thoughts, emotions, behaviour, and consequences without shame or moral judgement.",
+        "description": "Identify antecedents, thoughts, emotions, behavior, and consequences without shame or moral judgement.",
         "when": "Use to prepare for discussion with an addiction-informed clinician or recovery worker.",
         "steps": [
           "Describe the situation and context before use.",
@@ -4940,7 +4940,7 @@ export const EMOTIONS = [
       {
         "id": "substance-refusal",
         "title": "Rehearse a refusal and exit response",
-        "description": "Practise brief, assertive language for social pressure and a realistic way to leave a high-risk situation.",
+        "description": "Practice brief, assertive language for social pressure and a realistic way to leave a high-risk situation.",
         "when": "Use where it is safe to refuse directly; choose a safer exit or seek help if pressured or threatened.",
         "steps": [
           "Name a likely situation where you may be offered a substance.",
@@ -5027,8 +5027,8 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "ED",
     "subtitle": "Understand eating-related cycles within specialist, medically informed care.",
-    "description": "CBT-ED is a set of condition-specific treatment protocols for eating disorders. Depending on the diagnosis, treatment may address regular eating, binge cues, dietary restraint, emotional triggers, body-image concerns, self-esteem, cognitive restructuring, behavioural experiments, and relapse prevention. The correct care pathway depends on medical and psychological assessment.",
-    "model": "Trigger or body/food-related appraisal → distress or restraint → eating-related behaviour → short-term consequence → maintaining beliefs and patterns",
+    "description": "CBT-ED is a set of condition-specific treatment protocols for eating disorders. Depending on the diagnosis, treatment may address regular eating, binge cues, dietary restraint, emotional triggers, body-image concerns, self-esteem, cognitive restructuring, behavioral experiments, and relapse prevention. The correct care pathway depends on medical and psychological assessment.",
+    "model": "Trigger or body/food-related appraisal → distress or restraint → eating-related behavior → short-term consequence → maintaining beliefs and patterns",
     "why": "NICE NG69 describes distinct CBT-ED approaches for anorexia nervosa, bulimia nervosa, and binge-eating disorder. The protocols differ in intensity and components; for binge eating, NICE specifically advises against dieting during treatment because it may trigger binge eating.",
     "evidence": {
       "label": "Strong guideline support for specific CBT-ED pathways; specialist care required",
@@ -5036,7 +5036,7 @@ export const EMOTIONS = [
       "note": "NICE NG69 recommends condition-specific CBT-ED approaches with different components and treatment intensity. The tools on this site are clinician-preparation and reflection aids only; they are not self-guided eating-disorder treatment."
     },
     "focus": [
-      "Prioritise medical and specialist assessment",
+      "Prioritize medical and specialist assessment",
       "Notice triggers and maintaining processes without calorie counting",
       "Work from an agreed treatment plan",
       "Avoid weight-loss goals or restrictive challenges"
@@ -5045,12 +5045,12 @@ export const EMOTIONS = [
       {
         "id": "ed-trigger-map",
         "title": "Map an eating-related trigger cycle",
-        "description": "Record context, emotions, thoughts, and behaviours in a non-calorie-focused way to support clinical formulation.",
+        "description": "Record context, emotions, thoughts, and behaviors in a non-calorie-focused way to support clinical formulation.",
         "when": "Use only as agreed with an eating-disorder-informed clinician; stop if monitoring increases preoccupation or distress.",
         "steps": [
           "Describe the situation and what was happening beforehand without recording calories or body measurements.",
           "Note emotions, stressors, and thoughts that were present.",
-          "Describe the eating-related behaviour in neutral, non-judgemental language.",
+          "Describe the eating-related behavior in neutral, non-judgemental language.",
           "Record the immediate and later effects on mood, distress, or functioning.",
           "Review the pattern with your clinician rather than creating independent rules or restrictions."
         ],
@@ -5067,7 +5067,7 @@ export const EMOTIONS = [
         "when": "Use before or after an appointment with an eating-disorder specialist.",
         "steps": [
           "Write down the treatment goals agreed by your care team.",
-          "Ask what regular eating or other behavioural steps are appropriate for your specific condition.",
+          "Ask what regular eating or other behavioral steps are appropriate for your specific condition.",
           "Identify which symptoms or physical changes should prompt medical contact.",
           "Ask how to handle difficult emotions, social situations, or setbacks within treatment.",
           "Record who to contact if symptoms worsen or you cannot follow the plan safely."
@@ -5136,7 +5136,7 @@ export const EMOTIONS = [
         "detail": "Agree on how to respond to setbacks, worsening symptoms, and medical concerns with your care team."
       }
     ],
-    "caution": "Eating disorders can cause serious medical complications even when a person does not appear underweight. This site does not provide meal plans, calorie targets, weight tracking, dieting, or compensatory-behaviour instructions. Do not delay medical assessment or alter a prescribed treatment plan."
+    "caution": "Eating disorders can cause serious medical complications even when a person does not appear underweight. This site does not provide meal plans, calorie targets, weight tracking, dieting, or compensatory-behavior instructions. Do not delay medical assessment or alter a prescribed treatment plan."
   },
   {
     "id": "prolonged-grief",
@@ -5144,7 +5144,7 @@ export const EMOTIONS = [
     "group": "Focused care",
     "initials": "PG",
     "subtitle": "Make space for loss while rebuilding connection with life.",
-    "description": "Grief is a human response to loss and does not follow a fixed timetable. Prolonged grief disorder involves persistent, impairing grief symptoms that warrant assessment. Grief-focused CBT may combine cognitive restructuring, behavioural activation, exposure to avoided loss-related reminders, and restoration of social and valued functioning.",
+    "description": "Grief is a human response to loss and does not follow a fixed timetable. Prolonged grief disorder involves persistent, impairing grief symptoms that warrant assessment. Grief-focused CBT may combine cognitive restructuring, behavioral activation, exposure to avoided loss-related reminders, and restoration of social and valued functioning.",
     "model": "Loss reminder → intense longing or painful appraisal → avoidance or withdrawal → short-term relief or protection → continuing impairment and isolation",
     "why": "A 2024 systematic review and meta-analysis found grief-focused CBT reduced prolonged-grief symptoms across randomised trials. A 2024 clinical trial of 100 adults found both grief-focused CBT and mindfulness-based therapy reduced symptoms, with greater symptom reduction in the CBT group at six-month follow-up.",
     "evidence": {
@@ -5210,7 +5210,7 @@ export const EMOTIONS = [
           "Reflect on what the activity meant; do not use it as a test of whether you are grieving correctly."
         ],
         "worksheet": "activity",
-        "evidence": "Behavioural activation and restoration of adaptive functioning are included in grief-focused CBT approaches. This activity plan is supportive and is not a complete grief treatment.",
+        "evidence": "Behavioral activation and restoration of adaptive functioning are included in grief-focused CBT approaches. This activity plan is supportive and is not a complete grief treatment.",
         "sources": [
           "griefMeta2024",
           "griefRCT2024"
@@ -5384,7 +5384,7 @@ export const EMOTIONS = [
 export const WORKSHEETS = {
   "anger": {
     "title": "Anger chain record",
-    "intro": "Use this after the situation has settled. Describe behaviour without threats or self-judgement.",
+    "intro": "Use this after the situation has settled. Describe behavior without threats or self-judgement.",
     "fields": [
       [
         "trigger",
@@ -5508,7 +5508,7 @@ export const WORKSHEETS = {
     "fields": [
       [
         "target",
-        "What situation or behaviour will you test?"
+        "What situation or behavior will you test?"
       ],
       [
         "prediction",
@@ -5520,7 +5520,7 @@ export const WORKSHEETS = {
       ],
       [
         "safety",
-        "What safety behaviour might prevent learning? Keep reasonable safety precautions."
+        "What safety behavior might prevent learning? Keep reasonable safety precautions."
       ],
       [
         "outcome",
@@ -5576,7 +5576,7 @@ export const WORKSHEETS = {
       ],
       [
         "test",
-        "What small behaviour could test the old rule?"
+        "What small behavior could test the old rule?"
       ]
     ]
   },
@@ -5602,7 +5602,7 @@ export const WORKSHEETS = {
       ],
       [
         "boundary",
-        "What boundary can you set for your own behaviour?"
+        "What boundary can you set for your own behavior?"
       ]
     ]
   },
@@ -5656,7 +5656,7 @@ export const WORKSHEETS = {
   },
   "angerSkills": {
     "title": "Anger response plan",
-    "intro": "Use this after the immediate intensity has settled. Keep the focus on safety, observable events, and behaviour you can control.",
+    "intro": "Use this after the immediate intensity has settled. Keep the focus on safety, observable events, and behavior you can control.",
     "fields": [
       [
         "event",
@@ -5780,7 +5780,7 @@ export const WORKSHEETS = {
     "fields": [
       [
         "situation",
-        "What social situation do you want to understand or practise?"
+        "What social situation do you want to understand or practice?"
       ],
       [
         "prediction",
@@ -5792,7 +5792,7 @@ export const WORKSHEETS = {
       ],
       [
         "safety",
-        "What safety behaviour do you tend to use?"
+        "What safety behavior do you tend to use?"
       ],
       [
         "experiment",
@@ -5900,7 +5900,7 @@ export const WORKSHEETS = {
   },
   "assumptionMap": {
     "title": "Intermediate belief and rule map",
-    "intro": "Look for conditional assumptions, attitudes, and rules that guide behaviour. Treat them as working hypotheses, not facts or diagnoses.",
+    "intro": "Look for conditional assumptions, attitudes, and rules that guide behavior. Treat them as working hypotheses, not facts or diagnoses.",
     "fields": [
       [
         "rule",
@@ -5960,7 +5960,7 @@ export const WORKSHEETS = {
   },
   "copingLoop": {
     "title": "Belief and coping-maintenance loop",
-    "intro": "Map how a coping strategy may reduce distress in the short term while keeping a belief untested. Include environmental conditions and other people's actual behaviour.",
+    "intro": "Map how a coping strategy may reduce distress in the short term while keeping a belief untested. Include environmental conditions and other people's actual behavior.",
     "fields": [
       [
         "trigger",
@@ -6020,7 +6020,7 @@ export const WORKSHEETS = {
   },
   "rebtABCDE": {
     "title": "REBT ABCDE reflection",
-    "intro": "REBT examines how beliefs about an activating event contribute to emotional and behavioural consequences. The aim is flexible, realistic preference—not forced positivity or tolerating injustice.",
+    "intro": "REBT examines how beliefs about an activating event contribute to emotional and behavioral consequences. The aim is flexible, realistic preference—not forced positivity or tolerating injustice.",
     "fields": [
       [
         "activating",
@@ -6032,7 +6032,7 @@ export const WORKSHEETS = {
       ],
       [
         "consequence",
-        "C — What emotional and behavioural consequences followed?"
+        "C — What emotional and behavioral consequences followed?"
       ],
       [
         "dispute",
@@ -6062,7 +6062,7 @@ export const WORKSHEETS = {
       ],
       [
         "experiment",
-        "What small, ethical behaviour could provide relevant information?"
+        "What small, ethical behavior could provide relevant information?"
       ],
       [
         "safety",
@@ -6080,7 +6080,7 @@ export const WORKSHEETS = {
   },
   "dbtChain": {
     "title": "DBT behaviour-chain analysis",
-    "intro": "A chain analysis studies the sequence leading to a target behaviour and its consequences so that useful skill points can be identified. It is not a blame exercise.",
+    "intro": "A chain analysis studies the sequence leading to a target behavior and its consequences so that useful skill points can be identified. It is not a blame exercise.",
     "fields": [
       [
         "vulnerability",
@@ -6096,7 +6096,7 @@ export const WORKSHEETS = {
       ],
       [
         "target",
-        "What was the target behaviour and what happened immediately after it?"
+        "What was the target behavior and what happened immediately after it?"
       ],
       [
         "consequences",
@@ -6170,7 +6170,7 @@ export const WORKSHEETS = {
   },
   "schemaPatternBreak": {
     "title": "Schema-informed pattern-break plan",
-    "intro": "Schema therapy combines cognitive, experiential, interpersonal, and behavioural methods. This worksheet is for noticing a present-day pattern; imagery rescripting and intensive mode work are best undertaken with a trained schema therapist.",
+    "intro": "Schema therapy combines cognitive, experiential, interpersonal, and behavioral methods. This worksheet is for noticing a present-day pattern; imagery rescripting and intensive mode work are best undertaken with a trained schema therapist.",
     "fields": [
       [
         "pattern",
@@ -6190,7 +6190,7 @@ export const WORKSHEETS = {
       ],
       [
         "newResponse",
-        "What realistic, safe, small pattern-breaking response could you practise?"
+        "What realistic, safe, small pattern-breaking response could you practice?"
       ],
       [
         "review",
@@ -6260,7 +6260,7 @@ export const WORKSHEETS = {
   },
   "hotThought": {
     "title": "Select the emotionally central thought",
-    "intro": "When several thoughts appear, identify the one most closely linked to one chosen emotion or behaviour. The most dramatic thought is not automatically the most central.",
+    "intro": "When several thoughts appear, identify the one most closely linked to one chosen emotion or behavior. The most dramatic thought is not automatically the most central.",
     "fields": [
       [
         "situation",
@@ -6358,7 +6358,7 @@ export const WORKSHEETS = {
       ],
       [
         "lowerAnchor",
-        "What would the lower end of this specific scale look like in observable behaviour?"
+        "What would the lower end of this specific scale look like in observable behavior?"
       ],
       [
         "upperAnchor",

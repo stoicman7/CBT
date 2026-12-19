@@ -7,7 +7,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
     id: "couple-deep-formulation",
     title: "DEEP Map: Understand the Pattern Beneath the Argument",
     category: "IBCT & Acceptance",
-    approach: "Integrative Behavioural Couple Therapy (IBCT) formulation",
+    approach: "Integrative Behavioral Couple Therapy (IBCT) formulation",
     duration: "20–25 minutes",
     description: "Map four layers that can shape a recurring disagreement: differences between partners, emotional sensitivities, external pressures, and the interaction pattern. This helps both partners understand the context before choosing a change.",
     when: "When the same argument keeps returning and the visible topic seems smaller than the emotions it triggers.",
@@ -15,7 +15,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
     steps: [
       "D — Differences: each partner names preferences, temperaments, priorities, or expectations that differ. Do not decide that one person's preference is the correct one.",
       "E — Emotional sensitivities: name the vulnerable feelings or concerns that may be activated, such as feeling dismissed, controlled, alone, criticised, or not important. Share only what feels safe.",
-      "E — External pressures: identify stressors outside the relationship, such as work, money, health, caregiving, distance, or lack of time. Do not treat outside pressures as excuses for harmful behaviour.",
+      "E — External pressures: identify stressors outside the relationship, such as work, money, health, caregiving, distance, or lack of time. Do not treat outside pressures as excuses for harmful behavior.",
       "P — Patterns: describe the repeating sequence: what tends to trigger it, how each person reacts, and how one reaction becomes the next trigger.",
       "Together, write a brief shared formulation: “When ___ happens, the pressure or sensitivity of ___ can lead us into ___; we want to respond by ___.”",
       "Choose one practical change and one acceptance or support response. Revisit the map when new information appears."
@@ -44,11 +44,11 @@ export const COUPLE_ADVANCED_EXERCISES = [
     intro: "Choose one repeated, manageable pattern. Give the pattern a neutral name and examine what it does to both of you. Each person still remains responsible for their own actions.",
     steps: [
       "Describe the sequence in observable terms. Avoid personality labels, diagnoses, or assumptions about hidden motives.",
-      "Give the cycle a short, neutral name such as “the pressure–withdraw loop” or “the criticism–defence spiral”. Avoid names that mock either partner.",
+      "Give the cycle a short, neutral name such as “the pressure–withdraw loop” or “the criticism–defense spiral”. Avoid names that mock either partner.",
       "Partner A describes what the cycle pulls them toward doing and what it costs them. Partner B listens, then reflects the meaning without rebuttal.",
       "Switch roles. Partner B describes their experience while Partner A listens and reflects.",
       "Together, speak about the pattern as an “it”: “When the ___ cycle starts, it tends to make us ___.” Identify the earliest point where either person can pause or respond differently.",
-      "Choose one small interruption each partner is willing to try. This does not excuse insults, threats, intimidation, or other harmful behaviour."
+      "Choose one small interruption each partner is willing to try. This does not excuse insults, threats, intimidation, or other harmful behavior."
     ],
     evidence: "Unified detachment is an IBCT strategy: partners are helped to take a more objective, non-blaming view of a recurring interaction pattern as something affecting the relationship, rather than treating the partner as the problem. It is a clinical concept adapted here for self-guided reflection.",
     sources: ["ibctCommunicationStudy", "coupleInterventionReview", "coupleModels2026"],
@@ -68,7 +68,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
     category: "IBCT & Acceptance",
     approach: "IBCT empathic joining",
     duration: "15–20 minutes",
-    description: "Practise expressing a vulnerable feeling beneath a surface reaction, while the other partner listens with curiosity and compassion. The aim is understanding, not forcing agreement or an apology.",
+    description: "Practice expressing a vulnerable feeling beneath a surface reaction, while the other partner listens with curiosity and compassion. The aim is understanding, not forcing agreement or an apology.",
     when: "When irritation, criticism, or withdrawal may be covering hurt, fear, disappointment, loneliness, or a wish to feel understood.",
     intro: "Choose a low-intensity example. Each person decides what they are comfortable sharing. No one is required to disclose trauma, private history, or anything they do not wish to share.",
     steps: [
@@ -101,14 +101,14 @@ export const COUPLE_ADVANCED_EXERCISES = [
     when: "When the same personal difference keeps producing frustration even after several reasonable attempts to solve it.",
     intro: "Use this only for differences that can be discussed safely. Acceptance never means accepting coercion, disrespect, discrimination, or harm.",
     steps: [
-      "Each partner names one concrete behaviour or preference that repeatedly creates friction. Describe its impact without turning it into a global judgement.",
-      "Each partner explains the context behind their own preference or behaviour: what it means to them, what constraints exist, and what they may not have noticed about its impact.",
-      "Reflect on the wider context. Is the behaviour linked to a valued strength, an external pressure, a different priority, or a practical constraint? Do not invent a positive explanation that contradicts the facts.",
+      "Each partner names one concrete behavior or preference that repeatedly creates friction. Describe its impact without turning it into a global judgement.",
+      "Each partner explains the context behind their own preference or behavior: what it means to them, what constraints exist, and what they may not have noticed about its impact.",
+      "Reflect on the wider context. Is the behavior linked to a valued strength, an external pressure, a different priority, or a practical constraint? Do not invent a positive explanation that contradicts the facts.",
       "Separate three questions: what can reasonably change, what may need accommodation, and what crosses a personal boundary.",
       "Each partner states one change they are willing to make and one difference they can approach with greater flexibility.",
       "Agree how you will review the arrangement. Acceptance of a difference does not remove the right to revisit it if its impact changes."
     ],
-    evidence: "Tolerance building is an IBCT acceptance strategy that places a frustrating behaviour in context and helps partners respond less reactively to differences that may not be fully changeable. The technique is described in clinical IBCT literature; this worksheet is an educational adaptation.",
+    evidence: "Tolerance building is an IBCT acceptance strategy that places a frustrating behavior in context and helps partners respond less reactively to differences that may not be fully changeable. The technique is described in clinical IBCT literature; this worksheet is an educational adaptation.",
     sources: ["ibctCommunicationStudy", "coupleInterventionReview"],
     fields: [
       ["a_difference", "Partner A — the recurring difference and its impact on me"],
@@ -138,7 +138,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Agree on one shared action and one individual action. Specify what each person is and is not taking responsibility for.",
       "Review whether the support was helpful; change it if the need or circumstances shift."
     ],
-    evidence: "Couple relationship education includes dyadic coping and communication about stress. A randomized trial involving 159 couples found small improvements in relationship satisfaction and dyadic coping after a structured coping-enhancement programme, including a shorter self-learning format. This brief worksheet is not that programme and should not be presented as an equivalent intervention.",
+    evidence: "Couple relationship education includes dyadic coping and communication about stress. A randomized trial involving 159 couples found small improvements in relationship satisfaction and dyadic coping after a structured coping-enhancement program, including a shorter self-learning format. This brief worksheet is not that program and should not be presented as an equivalent intervention.",
     sources: ["coupleDyadicCopingRCT", "coupleEducationReview", "coupleInterventionReview"],
     fields: [
       ["a_stressor", "Partner A — the stressor and its impact on me"],
@@ -156,7 +156,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
     id: "couple-cognitive-reappraisal",
     title: "Cognitive Reappraisal: Check the Meaning You Gave an Event",
     category: "Cognitive & REBT",
-    approach: "Cognitive-behavioural couple skill",
+    approach: "Cognitive-behavioral couple skill",
     duration: "20 minutes",
     description: "Separate an observable event from the meaning each partner assigned to it. Examine evidence and alternative explanations without minimising impact or treating assumptions as facts.",
     when: "When mind-reading, overgeneralising, catastrophising, or assuming intent is intensifying a disagreement.",
@@ -169,7 +169,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Create a balanced alternative that respects the impact while acknowledging uncertainty. For example: “I felt dismissed; I do not yet know whether that was the intention, and I can ask directly.”",
       "Turn the updated understanding into a specific request or boundary, not a demand that the other person adopt your interpretation."
     ],
-    evidence: "Cognitive-behavioural couple therapy addresses how partners interpret one another's behaviour as well as the behaviour itself. Cognitive restructuring is an established CBT method; the couple-specific worksheet is an educational adaptation and has not been validated independently.",
+    evidence: "Cognitive-behavioral couple therapy addresses how partners interpret one another's behavior as well as the behavior itself. Cognitive restructuring is an established CBT method; the couple-specific worksheet is an educational adaptation and has not been validated independently.",
     sources: ["cbctCoupleReview", "coupleModels2026", "coupleInterventionReview"],
     fields: [
       ["a_event", "Partner A — the observable event"],
@@ -193,19 +193,19 @@ export const COUPLE_ADVANCED_EXERCISES = [
     intro: "Values are directions, not performance scores. You do not need identical priorities. Choose a shared action that both partners genuinely endorse.",
     steps: [
       "Each partner chooses three values they want the relationship to express, such as respect, honesty, reliability, warmth, independence, play, learning, or mutual support.",
-      "For each value, write one behaviour that would make it visible in ordinary life. Avoid using vague standards as a way to criticise the other person.",
+      "For each value, write one behavior that would make it visible in ordinary life. Avoid using vague standards as a way to criticise the other person.",
       "Compare the lists. Identify shared values, complementary values, and differences that need negotiation.",
-      "Choose one shared value to practise during the coming week. Make the action small, specific, and within both partners' control.",
+      "Choose one shared value to practice during the coming week. Make the action small, specific, and within both partners' control.",
       "Each partner names one obstacle and one support that would make the action more realistic.",
       "Review what you learned without grading the relationship or treating one missed action as proof of failure."
     ],
-    evidence: "Relationship-education reviews identify strengthening positive connection and commitment—including prioritising the relationship and considering a shared future—as recurring programme pillars. This values exercise is a self-guided reflection tool, not a validated outcome measure.",
+    evidence: "Relationship-education reviews identify strengthening positive connection and commitment—including prioritising the relationship and considering a shared future—as recurring program pillars. This values exercise is a self-guided reflection tool, not a validated outcome measure.",
     sources: ["coupleEducationReview", "coupleDyadicCopingRCT"],
     fields: [
       ["a_values", "Partner A — three values I want our relationship to express"],
-      ["a_behaviours", "Partner A — what those values would look like in daily behaviour"],
+      ["a_behaviours", "Partner A — what those values would look like in daily behavior"],
       ["b_values", "Partner B — three values I want our relationship to express"],
-      ["b_behaviours", "Partner B — what those values would look like in daily behaviour"],
+      ["b_behaviours", "Partner B — what those values would look like in daily behavior"],
       ["joint_overlap", "Together — shared values, complementary values, and differences"],
       ["joint_action", "Together — one small action that expresses a shared value"],
       ["joint_obstacles", "Together — likely obstacles and the support that would help"]
@@ -214,10 +214,10 @@ export const COUPLE_ADVANCED_EXERCISES = [
   {
     id: "couple-fair-exchange",
     title: "Fair Exchange: Make a Clear Behavioural Agreement",
-    category: "Behavioural Agreements",
-    approach: "Traditional behavioural couple therapy",
+    category: "Behavioral Agreements",
+    approach: "Traditional behavioral couple therapy",
     duration: "20–30 minutes",
-    description: "Turn a recurring practical complaint into a specific agreement that both people consider workable and fair. Behavioural agreements should be voluntary, observable, revisable, and never a transaction for affection or consent.",
+    description: "Turn a recurring practical complaint into a specific agreement that both people consider workable and fair. Behavioral agreements should be voluntary, observable, revisable, and never a transaction for affection or consent.",
     when: "When a repeated practical issue—time, chores, planning, follow-through, or responsibilities—keeps creating resentment.",
     intro: "Choose one small, concrete issue. A fair agreement is not a scorecard or a way to control a partner. Both people must be able to say no or propose another arrangement.",
     steps: [
@@ -228,7 +228,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Decide what happens when the plan becomes impossible: how will the person communicate, renegotiate, or arrange a backup?",
       "Set a review date. Revise the agreement based on experience rather than using a missed task to attack someone's character."
     ],
-    evidence: "Behavioural couple therapy uses behavioural exchange, negotiation, communication, and problem-solving to help partners develop mutually acceptable agreements. This practical worksheet is an educational adaptation; it is not the same as a clinician-supervised behavioural contract.",
+    evidence: "Behavioral couple therapy uses behavioral exchange, negotiation, communication, and problem-solving to help partners develop mutually acceptable agreements. This practical worksheet is an educational adaptation; it is not the same as a clinician-supervised behavioral contract.",
     sources: ["coupleInterventionReview", "coupleModels2026"],
     fields: [
       ["a_issue", "Partner A — the specific recurring practical issue and its impact"],
@@ -245,26 +245,26 @@ export const COUPLE_ADVANCED_EXERCISES = [
     id: "couple-repair-after-rupture",
     title: "Repair After a Difficult Interaction",
     category: "Communication & Repair",
-    approach: "Behavioural communication and relationship education",
+    approach: "Behavioral communication and relationship education",
     duration: "15–25 minutes",
     description: "Review a difficult interaction, acknowledge impact, take responsibility for your own part, and decide whether a repair or practical change is possible. Repair does not require immediate forgiveness.",
     when: "After an argument, misunderstanding, or moment when one or both partners felt hurt or disconnected.",
     intro: "Use this after both people have had time to settle and both freely agree to talk. Do not use this to pressure someone into accepting an apology or resuming contact before they are ready.",
     steps: [
       "Each partner describes the specific moment that felt difficult and its impact. Avoid turning one episode into a list of every past grievance.",
-      "Partner A identifies one part of their own behaviour they can honestly take responsibility for, without taking responsibility for actions they did not choose.",
+      "Partner A identifies one part of their own behavior they can honestly take responsibility for, without taking responsibility for actions they did not choose.",
       "Partner B reflects what they heard and may name what remains unresolved. Switch roles.",
-      "Each person offers one concrete repair: an acknowledgement, correction, changed behaviour, clarification, or practical step.",
+      "Each person offers one concrete repair: an acknowledgement, correction, changed behavior, clarification, or practical step.",
       "Discuss what would make the interaction less likely to repeat. A request can be negotiated; a safety boundary must be respected.",
       "Agree whether to continue, pause, or revisit the issue later. Forgiveness, reconciliation, and physical affection are not owed."
     ],
-    evidence: "Constructive communication, behavioural change, and problem-solving are common components of couple interventions and relationship education. This structured repair worksheet is a self-guided adaptation and is not a validated protocol for abuse, coercion, or severe relationship distress.",
+    evidence: "Constructive communication, behavioral change, and problem-solving are common components of couple interventions and relationship education. This structured repair worksheet is a self-guided adaptation and is not a validated protocol for abuse, coercion, or severe relationship distress.",
     sources: ["coupleEducationReview", "coupleInterventionReview", "ibctCommunicationStudy"],
     fields: [
       ["a_impact", "Partner A — the moment and its impact on me"],
       ["b_impact", "Partner B — the moment and its impact on me"],
-      ["a_responsibility", "Partner A — one part of my own behaviour I can take responsibility for"],
-      ["b_responsibility", "Partner B — one part of my own behaviour I can take responsibility for"],
+      ["a_responsibility", "Partner A — one part of my own behavior I can take responsibility for"],
+      ["b_responsibility", "Partner B — one part of my own behavior I can take responsibility for"],
       ["a_repair", "Partner A — one concrete repair I can offer"],
       ["b_repair", "Partner B — one concrete repair I can offer"],
       ["joint_prevention", "Together — one change that could reduce the chance of repeating this interaction"],
@@ -288,7 +288,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Agree on one small shared action and one time to revisit anything that remains unresolved.",
       "End by checking whether both felt heard and whether the length and format worked."
     ],
-    evidence: "Relationship-education programmes commonly include skills for managing conflict, strengthening positive connection, and prioritising the relationship. This weekly check-in is a practical routine inspired by those components; this exact format has not been validated as a stand-alone intervention.",
+    evidence: "Relationship-education programs commonly include skills for managing conflict, strengthening positive connection, and prioritising the relationship. This weekly check-in is a practical routine inspired by those components; this exact format has not been validated as a stand-alone intervention.",
     sources: ["coupleEducationReview", "coupleDyadicCopingRCT"],
     fields: [
       ["a_appreciation", "Partner A — one thing I appreciated this week"],
@@ -305,7 +305,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
     id: "couple-joint-decision",
     title: "Joint Decision Tool: Compare Options Without Competing",
     category: "Shared Planning",
-    approach: "Behavioural problem-solving and negotiation",
+    approach: "Behavioral problem-solving and negotiation",
     duration: "20–30 minutes",
     description: "Make a shared decision by clarifying the question, each person's needs and constraints, possible options, and the criteria that matter. The process does not require one partner to surrender a non-negotiable boundary.",
     when: "When a decision affects both partners and discussion becomes a contest over whose preference should win.",
@@ -318,7 +318,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Choose an option only if both partners can consent freely. If no option is acceptable, name the disagreement and identify what information or support is needed next.",
       "If you choose a trial, specify the duration, responsibilities, review date, and how either person can raise a concern."
     ],
-    evidence: "Structured problem definition, option generation, negotiation, and review are standard elements of behavioural couple interventions. This decision tool is a practical adaptation and has not itself been evaluated as a treatment.",
+    evidence: "Structured problem definition, option generation, negotiation, and review are standard elements of behavioral couple interventions. This decision tool is a practical adaptation and has not itself been evaluated as a treatment.",
     sources: ["coupleInterventionReview", "coupleModels2026"],
     fields: [
       ["a_preference", "Partner A — preferred outcome, needs, and constraints"],
@@ -334,10 +334,10 @@ export const COUPLE_ADVANCED_EXERCISES = [
   {
     id: "couple-mental-load-map",
     title: "Shared Workload and Mental-Load Map",
-    category: "Behavioural Agreements",
-    approach: "Behavioural problem-solving and fair negotiation",
+    category: "Behavioral Agreements",
+    approach: "Behavioral problem-solving and fair negotiation",
     duration: "25–30 minutes",
-    description: "Make visible the planning, remembering, organising, and practical tasks that may be easy to overlook. Then negotiate a realistic distribution based on capacity, preferences, and fairness rather than assuming one partner should simply help the other.",
+    description: "Make visible the planning, remembering, organizing, and practical tasks that may be easy to overlook. Then negotiate a realistic distribution based on capacity, preferences, and fairness rather than assuming one partner should simply help the other.",
     when: "When one or both partners feel overloaded, unseen, or unsure who is responsible for recurring tasks.",
     intro: "Adapt the examples to your household or shared life. The goal is a clear and fair division, not a judgement about who is the better partner.",
     steps: [
@@ -348,7 +348,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Agree on owners for a small set of tasks. Define what “owning” a task includes so one person is not still doing all the planning and reminders.",
       "Review after a week or two and adjust based on actual effort and changing capacity."
     ],
-    evidence: "Behavioural couple interventions include negotiation, behavioural agreements, and problem-solving. This household workload worksheet is a practical application of those skills; the exact tool has not been separately evaluated in clinical trials.",
+    evidence: "Behavioral couple interventions include negotiation, behavioral agreements, and problem-solving. This household workload worksheet is a practical application of those skills; the exact tool has not been separately evaluated in clinical trials.",
     sources: ["coupleInterventionReview", "coupleModels2026"],
     fields: [
       ["a_tasks", "Partner A — tasks I currently notice, plan, remember, or complete"],
@@ -374,7 +374,7 @@ export const COUPLE_ADVANCED_EXERCISES = [
       "Identify shared warning signs in the interaction pattern. Avoid interpreting normal need for rest or independence as evidence of rejection.",
       "List protective actions that have helped before: a check-in, clearer requests, practical support, a pause with a return time, or professional help.",
       "Agree on one small action either partner can initiate and how the other person can respond respectfully.",
-      "Name situations that require outside support rather than another self-help exercise, such as persistent distress, fear, coercion, threats, or repeated harmful behaviour.",
+      "Name situations that require outside support rather than another self-help exercise, such as persistent distress, fear, coercion, threats, or repeated harmful behavior.",
       "Choose a review date and update the plan as your circumstances change."
     ],
     evidence: "Relationship-education research includes preventive skills for conflict management, positive connection, and commitment. This planning worksheet is a maintenance aid and has not been validated as a relapse-prevention treatment.",
@@ -396,22 +396,22 @@ export const COUPLE_ADVANCED_EXERCISES = [
     category: "Positive Connection",
     approach: "Relationship education and mutual understanding",
     duration: "15–20 minutes",
-    description: "Explore the everyday behaviours that help each partner feel connected—conversation, shared time, practical care, appreciation, affection, or space—and agree on small actions that both people freely welcome.",
-    when: "When partners care about each other but differ in how they express or recognise closeness.",
+    description: "Explore the everyday behaviors that help each partner feel connected—conversation, shared time, practical care, appreciation, affection, or space—and agree on small actions that both people freely welcome.",
+    when: "When partners care about each other but differ in how they express or recognize closeness.",
     intro: "There is no single correct way to experience connection. Discuss preferences without treating them as obligations. Physical affection is always optional and requires ongoing consent.",
     steps: [
-      "Each partner lists several behaviours that help them feel connected, including both shared activities and moments of individual space.",
-      "For each behaviour, describe what it means and how often or in what context it is welcome. Be specific rather than expecting mind-reading.",
+      "Each partner lists several behaviors that help them feel connected, including both shared activities and moments of individual space.",
+      "For each behavior, describe what it means and how often or in what context it is welcome. Be specific rather than expecting mind-reading.",
       "Compare preferences. Notice similarities and differences without ranking one partner's needs as more legitimate.",
       "Each partner chooses one small action they would enjoy receiving and one action they are genuinely willing to offer.",
       "Agree how to ask, decline, or suggest an alternative respectfully. A no should not trigger pressure, punishment, or withdrawal of basic respect.",
       "Review what felt connecting and adjust the plan."
     ],
-    evidence: "Relationship-education reviews identify positive connection, friendship, and commitment as core programme themes. This preference-mapping tool is a self-guided adaptation; it is not a treatment for sexual or relationship difficulties.",
+    evidence: "Relationship-education reviews identify positive connection, friendship, and commitment as core program themes. This preference-mapping tool is a self-guided adaptation; it is not a treatment for sexual or relationship difficulties.",
     sources: ["coupleEducationReview", "coupleInterventionReview"],
     fields: [
-      ["a_connection", "Partner A — everyday behaviours that help me feel connected"],
-      ["b_connection", "Partner B — everyday behaviours that help me feel connected"],
+      ["a_connection", "Partner A — everyday behaviors that help me feel connected"],
+      ["b_connection", "Partner B — everyday behaviors that help me feel connected"],
       ["a_preference", "Partner A — one action I would welcome and one I am willing to offer"],
       ["b_preference", "Partner B — one action I would welcome and one I am willing to offer"],
       ["joint_overlap", "Together — where do our preferences overlap or differ?"],

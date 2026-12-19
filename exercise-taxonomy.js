@@ -1,7 +1,7 @@
 export const EXERCISE_FAMILY_ORDER = [
   "Assessment & formulation",
   "Cognitive methods",
-  "Behavioural methods",
+  "Behavioral methods",
   "Imagery & memory methods",
   "Attention & metacognitive methods",
   "Emotion regulation & distress tolerance",
@@ -12,19 +12,19 @@ export const EXERCISE_FAMILY_ORDER = [
 export const EXERCISE_FAMILY_NOTES = {
   "Assessment & formulation": "Map triggers, patterns, maintaining loops, and context before choosing an intervention.",
   "Cognitive methods": "Work with automatic thoughts, appraisals, assumptions, rules, and beliefs.",
-  "Behavioural methods": "Change action patterns through practice, activity, approach, experiments, and skills rehearsal.",
+  "Behavioral methods": "Change action patterns through practice, activity, approach, experiments, and skills rehearsal.",
   "Imagery & memory methods": "Work with mental images, memory representations, and experiential methods where appropriate and safely supported.",
   "Attention & metacognitive methods": "Notice where attention goes and change unhelpful worry, rumination, checking, or replay loops.",
   "Emotion regulation & distress tolerance": "Manage arousal, urges, and intense emotion so an effective response becomes possible.",
   "Acceptance & values": "Make room for difficult internal experiences and choose safe actions linked to personal values.",
-  "Interpersonal & communication": "Practise requests, boundaries, repair, and respectful communication."
+  "Interpersonal & communication": "practice requests, boundaries, repair, and respectful communication."
 };
 
 const FAMILY_ALIASES = {
   "Emotion regulation": "Emotion regulation & distress tolerance",
   "Emotion regulation / distress tolerance": "Emotion regulation & distress tolerance",
   "Interpersonal methods": "Interpersonal & communication",
-  "Behavioural & exposure": "Behavioural methods",
+  "behavioral & exposure": "Behavioral methods",
   "Imagery & memory": "Imagery & memory methods"
 };
 
@@ -36,7 +36,7 @@ export function exerciseFamily(tool) {
 
   if (/(imagery|rescripting|visualisation|visualization|chair.work|mental.image)/.test(t)) return "Imagery & memory methods";
   if (/(values?|valued|acceptance|willingness|defusion|unhook|committed.action|toward.move|towards.move)/.test(t)) return "Acceptance & values";
-  if (/(behavioural.experiment|behavioral.experiment|experiment|exposure|avoidance|graded.task|approach|practice|habit|schedule|activation|stimulus.control|pacing|rehears|task.start|pattern.break|learning.review)/.test(t)) return "Behavioural methods";
+  if (/(behavioural.experiment|behavioral.experiment|experiment|exposure|avoidance|graded.task|approach|practice|habit|schedule|activation|stimulus.control|pacing|rehears|task.start|pattern.break|learning.review)/.test(t)) return "Behavioral methods";
   if (/(boundary|request|relationship|refusal|assertive|communication|repair|interpersonal|accommodation|apology|validation|dear.man|give.skill|self.respect)/.test(t)) return "Interpersonal & communication";
   if (/(worry|ruminat|replay|attention|mindful|checking|reassurance|post.event|mode.shift|thought.loop|mental.ritual|detached.mindfulness)/.test(t)) return "Attention & metacognitive methods";
   if (/(arousal|pause|urge|coping|recovery|regulation|distress|reset|calm|vulnerability|emotion|tolerance|grounding|self.sooth|stop.skill|crisis.survival)/.test(t)) return "Emotion regulation & distress tolerance";
