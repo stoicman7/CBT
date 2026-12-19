@@ -13,12 +13,12 @@ export function renderTechniqueLibraryView({ state, searchQuery = "", CORE_TECHN
   const compass = [
     ["Understand a repeating pattern","Assessment & formulation","Map the sequence and what keeps it going."],
     ["Examine an appraisal or rule","Cognitive methods","Clarify the exact thought, meaning or assumption and test it fairly."],
-    ["Test a prediction or change a habit","Behavioural methods","Use an observable, proportionate action to learn or practise a new response."],
+    ["Test a prediction or change a habit","Behavioral methods","Use an observable, proportionate action to learn or practice a new response."],
     ["Work with a mental picture","Imagery & memory methods","Identify what an image means; specialist memory work requires trained care."],
     ["Interrupt worry or rigid attention","Attention & metacognitive methods","Change how attention engages with repetitive thinking."],
     ["Respond to intense emotion or urges","Emotion regulation & distress tolerance","Choose a skill that fits the facts, safety and immediate need."],
     ["Move towards a chosen direction","Acceptance & values","Make room for internal experiences and take a values-consistent step."],
-    ["Handle a difficult interaction","Interpersonal & communication","Practise requests, boundaries, validation and repair where safe."]
+    ["Handle a difficult interaction","Interpersonal & communication","Practice requests, boundaries, validation and repair where safe."]
   ];
   return `<section class="library-hero method-explorer-hero">
     <div class="eyebrow"><span class="eyebrow-dot"></span>METHOD EXPLORER / CLINICAL SKILL MAP</div>

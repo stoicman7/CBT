@@ -129,7 +129,7 @@ for (const profile of NEUROSCIENCE_PROFILES) {
   assert.ok(emotion, "Neuroscience profile must match an existing workspace: " + profile.id);
   assert.equal(profile.name, emotion.name, "Neuroscience display names must match workspace labels: " + profile.id);
   assert.equal(profile.category, emotion.group, "Neuroscience groups must match workspace categories: " + profile.id);
-  assert.ok(profile.summary && profile.researchNote && profile.practice.length >= 2, "Profile needs a summary, research caveat and skills to practise: " + profile.id);
+  assert.ok(profile.summary && profile.researchNote && profile.practice.length >= 2, "Profile needs a summary, research caveat and skills to practice: " + profile.id);
   assert.ok(profile.networks.length >= 2, "Each profile should connect to several interacting systems: " + profile.id);
   for (const networkId of profile.networks) assert.ok(getNeuralNetwork(networkId), "Unknown neural network in " + profile.id + ": " + networkId);
   assert.ok(profile.exercises.length >= 2, "Each profile must link to existing exercises: " + profile.id);
@@ -183,7 +183,7 @@ assert.equal(toolIds.size, 192, "The emotion workspaces should contain 192 uniqu
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety"), "Health anxiety workspace should be present.");
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety").tools.length >= 3, "Health anxiety needs dedicated tools.");
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety").caution.toLowerCase().includes("medical care"), "Health anxiety must preserve medical-care safeguards.");
-for (const prefix of ["anger-trigger","anger-early","anger-rumination","anger-boundary","anger-consequence","anger-repair","stress-demand","stress-problem","stress-time","stress-perfectionism","stress-recovery","stress-worry","anxiety-maintenance","anxiety-reassurance","anxiety-attention","anxiety-coping","anxiety-post","anxiety-behavioural","fear-expectancy","fear-context","fear-safety","fear-approach","fear-imaginal","fear-learning","anger-interpretation-check","anger-need-request","anger-pause-return","anger-vulnerability-plan","stress-control-influence-map","stress-priority-triage","stress-anticipatory-plan","stress-workload-conversation","anxiety-avoidance-cost-map","anxiety-worry-trigger-chain","anxiety-coping-evidence-log","anxiety-valued-approach-step","fear-real-risk-check","fear-coping-prediction-review","fear-values-approach-choice","fear-setback-reengagement","social-anxiety-safety-map","social-anxiety-anticipatory-review","social-anxiety-conversation-experiment","social-anxiety-impression-evidence","social-anxiety-core-rule-test","social-anxiety-video-feedback-prep","embarrassment-event-review","embarrassment-audience-test","embarrassment-replay","embarrassment-proportionate-repair","panic-act-respond-to-the-moment","ocd-values-alongside-erp","trauma-present-time-orientation","sleep-worry-and-belief-review","health-anxiety-metacognitive-loop","adhd-implementation-intention","bfrb-trigger-and-context-map","ed-session-preparation","psychosis-coping-review"]) {
+for (const prefix of ["anger-trigger","anger-early","anger-rumination","anger-boundary","anger-consequence","anger-repair","stress-demand","stress-problem","stress-time","stress-perfectionism","stress-recovery","stress-worry","anxiety-maintenance","anxiety-reassurance","anxiety-attention","anxiety-coping","anxiety-post","anxiety-behavioral","fear-expectancy","fear-context","fear-safety","fear-approach","fear-imaginal","fear-learning","anger-interpretation-check","anger-need-request","anger-pause-return","anger-vulnerability-plan","stress-control-influence-map","stress-priority-triage","stress-anticipatory-plan","stress-workload-conversation","anxiety-avoidance-cost-map","anxiety-worry-trigger-chain","anxiety-coping-evidence-log","anxiety-valued-approach-step","fear-real-risk-check","fear-coping-prediction-review","fear-values-approach-choice","fear-setback-reengagement","social-anxiety-safety-map","social-anxiety-anticipatory-review","social-anxiety-conversation-experiment","social-anxiety-impression-evidence","social-anxiety-core-rule-test","social-anxiety-video-feedback-prep","embarrassment-event-review","embarrassment-audience-test","embarrassment-replay","embarrassment-proportionate-repair","panic-act-respond-to-the-moment","ocd-values-alongside-erp","trauma-present-time-orientation","sleep-worry-and-belief-review","health-anxiety-metacognitive-loop","adhd-implementation-intention","bfrb-trigger-and-context-map","ed-session-preparation","psychosis-coping-review"]) {
   const tool = EMOTIONS.flatMap(item => item.tools).find(item => item.id.startsWith(prefix));
   assert.ok(tool && tool.steps.length >= 5, "New focused-audit tools must contain at least five steps: " + prefix);
 }
@@ -222,13 +222,13 @@ for (const requiredId of ["anger","stress","fear","anxiety"]) {
 
 
 assert.ok(EMOTIONS.length >= 25, "The expanded specialist-workspace set should be present.");
-for (const required of ["chronic-pain","adult-adhd","body-focused-repetitive-behaviours","substance-use","eating-disorder-cbt","prolonged-grief","psychosis-cbt"]) {
+for (const required of ["chronic-pain","adult-adhd","body-focused-repetitive-behaviors","substance-use","eating-disorder-cbt","prolonged-grief","psychosis-cbt"]) {
   assert.ok(EMOTIONS.find(item => item.id === required), "Missing specialist workspace: " + required);
 }
 assert.ok(EMOTIONS.find(item => item.id === "psychosis-cbt").caution.toLowerCase().includes("not self-help treatment"));
 assert.ok(EMOTIONS.find(item => item.id === "eating-disorder-cbt").caution.toLowerCase().includes("calorie"));
 assert.ok(EMOTIONS.find(item => item.id === "substance-use").caution.toLowerCase().includes("withdrawal"));
-assert.ok(EMOTIONS.find(item => item.id === "body-focused-repetitive-behaviours").tools.some(tool => tool.id === "bfrb-competing-response"));
+assert.ok(EMOTIONS.find(item => item.id === "body-focused-repetitive-behaviors").tools.some(tool => tool.id === "bfrb-competing-response"));
 
 assert.ok(CORE_TECHNIQUES.length >= 91, "The searchable technique directory should contain at least 91 methods.");
 const appSource = await readSource("app.js");
@@ -319,13 +319,13 @@ assert.ok(CORE_TECHNIQUES.every(item => item.methodType && item.approach && EXER
 assert.ok(CORE_TECHNIQUES.some(item => item.methodType === "Specialist protocol component"), "Specialist methods must be explicitly classified.");
 assert.ok(CORE_TECHNIQUES.some(item => item.methodType === "Core CBT method"), "Core CBT methods must be explicitly classified.");
 assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(MCT)")), "Metacognitive therapy methods must remain separately classified.");
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(ACT)")), "ACT methods must remain separately labelled.");
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(MBCT)")), "MBCT methods must remain separately labelled.");
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(CFT)")), "CFT methods must remain separately labelled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(ACT)")), "ACT methods must remain separately labeled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(MBCT)")), "MBCT methods must remain separately labeled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(CFT)")), "CFT methods must remain separately labeled.");
 for (const required of ["dbt-wise-mind","dbt-improve","dbt-pros-cons","dbt-mindfulness-what-how","dbt-diary-card","dbt-self-validation","act-drop-anchor","rebt-rational-coping-statements"]) assert.ok(CORE_TECHNIQUES.some(item => item.id === required), "Missing expanded method: " + required);
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(DBT)")), "DBT methods must remain separately labelled.");
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(REBT)")), "REBT methods must remain separately labelled.");
-assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(MCT)")), "MCT methods must remain separately labelled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(DBT)")), "DBT methods must remain separately labeled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(REBT)")), "REBT methods must remain separately labeled.");
+assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(MCT)")), "MCT methods must remain separately labeled.");
 assert.ok(CORE_TECHNIQUES.every(item => ["Core CBT method","Specialist protocol component","Related therapy approach"].includes(item.methodType)), "Technique method status must use a consistent vocabulary.");
 assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(REBT)")), "REBT methods must remain separately classified.");
 assert.ok(CORE_TECHNIQUES.some(item => item.approach.includes("(DBT)")), "DBT methods must remain separately classified.");
@@ -406,7 +406,7 @@ assert.ok(breathingAppSource.indexOf('const breathingNav = event.target.closest(
 const breathingSourceModule = await readSource("breathing.js");
 const breathingEvidenceModule = await readSource("breathing-evidence.js");
 assert.ok(!breathingSourceModule.includes("cuh.nhs.uk") && !breathingEvidenceModule.includes("cuh.nhs.uk"), "The NHS hospital breathing-guidance link must not appear in the breathing workspace.");
-assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or colour filter.");
+assert.ok(!breathingSourceModule.includes("phaseColorFilter") && !breathingSourceModule.includes("ctx.filter"), "The breathing visuals must not apply a global hue or color filter.");
 assert.match(breathingSourceModule, /hslToHex/);
 assert.match(breathingSourceModule, /blendHex\(color, "#FFFFFF"/);
 const publicGuide = await readSource("docs/SCIENTIFIC_REVIEW.md");
@@ -415,7 +415,7 @@ assert.match(breathingEvidenceAudit, /4:6-versus-5:5/);
 assert.match(breathingEvidenceAudit, /p=0\.07/);
 assert.match(breathingEvidenceAudit, /p=0\.99/);
 assert.ok(breathingEvidenceAudit.includes("Meehan and Shaffer (2024)"), "The audit must explain the 2024 controlled ratio study.");
-for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalogue count", "CI workflow"]) {
+for (const internalPhrase of ["Product decision", "Implementation audit", "Remaining work and acceptance criteria", "catalog count", "CI workflow"]) {
   assert.ok(!publicGuide.toLowerCase().includes(internalPhrase.toLowerCase()), "Internal development notes must not appear in the public guide: " + internalPhrase);
 }
 assert.match(publicGuide, /What the evidence labels mean/);
@@ -430,22 +430,22 @@ const breathingEditorStart = breathingMarkup.indexOf('<aside class="breathing-co
 const breathingEditorEnd = breathingMarkup.indexOf("</aside>", breathingEditorStart);
 const breathingEvidenceStart = breathingMarkup.indexOf('<section class="breathing-evidence-section"');
 assert.ok(breathingEditorStart >= 0 && breathingEditorEnd > breathingEditorStart && breathingEvidenceStart > breathingEditorEnd, "Breathing evidence papers must sit below the compact settings panel.");
-assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, colour and rhythm controls.");
+assert.ok(!breathingMarkup.slice(breathingEditorStart, breathingEditorEnd).includes("data-breath-preset"), "The settings panel should contain only visual, color and rhythm controls.");
 assert.match(breathingMarkup, /id="breathing-canvas"/, "The breathing workspace must use a dedicated canvas.");
 assert.match(breathingMarkup, /data-breath-action="start"/, "Users must be able to start a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="pause"/, "Users must be able to pause a breathing session.");
 assert.match(breathingMarkup, /data-breath-action="reset"/, "Users must be able to reset a breathing session.");
 for (const phase of ["inhale", "holdIn", "exhale", "holdOut"]) assert.ok(breathingMarkup.includes('data-breath-setting="' + phase + '"'), "Every breathing phase must have its own duration control: " + phase);
 for (const phase of ["inhale", "exhale"]) {
- assert.ok(breathingMarkup.includes('data-breath-color-open="' + phase + '"'), "Users must be able to open the " + phase + " colour palette.");
- assert.ok(breathingMarkup.includes('data-breath-color-spectrum="' + phase + '"'), "Each palette must expose a visual colour spectrum.");
- assert.ok(breathingMarkup.includes('aria-label="Choose ' + phase + ' colour"'), "Each swatch must open an accessible colour palette.");
+ assert.ok(breathingMarkup.includes('data-breath-color-open="' + phase + '"'), "Users must be able to open the " + phase + " color palette.");
+ assert.ok(breathingMarkup.includes('data-breath-color-spectrum="' + phase + '"'), "Each palette must expose a visual color spectrum.");
+ assert.ok(breathingMarkup.includes('aria-label="Choose ' + phase + ' color"'), "Each swatch must open an accessible color palette.");
  assert.ok(breathingMarkup.includes('data-breath-color-value="' + phase + '"'), "The chosen HEX code must remain visible beside its swatch.");
 }
 assert.ok(!breathingMarkup.includes('type="color"'), "The breathing control must not invoke the native HSV picker.");
-assert.equal((breathingMarkup.match(/data-breath-color-choice="inhale"/g) || []).length, 22, "The existing 22-colour quick palette must remain intact.");
-assert.ok(breathingSourceModule.includes("restoreStoredBreathingColors") && breathingSourceModule.includes("persistBreathingColors"), "Personalised breathing colours must persist across visits.");
-assert.ok(breathingSourceModule.includes('cbt-breathing-colors-v1'), "Breathing colour preferences must use a stable browser storage key.");
+assert.equal((breathingMarkup.match(/data-breath-color-choice="inhale"/g) || []).length, 22, "The existing 22-color quick palette must remain intact.");
+assert.ok(breathingSourceModule.includes("restoreStoredBreathingColors") && breathingSourceModule.includes("persistBreathingColors"), "Personalized breathing colors must persist across visits.");
+assert.ok(breathingSourceModule.includes('cbt-breathing-colors-v1'), "Breathing color preferences must use a stable browser storage key.");
 assert.ok(!breathingMarkup.includes('class="breathing-hex-input"'), "Users must not have to type HEX values manually.");
 for (const preset of BREATHING_PRESETS) assert.ok(breathingMarkup.includes('data-breath-preset="' + preset.id + '"'), "Missing preset button: " + preset.id);
 assert.match(breathingMarkup, /Other breathing methods and what the research says/, "Guide must explain methods not modelled by this timer.");

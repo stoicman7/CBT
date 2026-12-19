@@ -398,7 +398,7 @@ function renderLabLiveMap(lab, draft) {
       ["01","Situation","situation|observedFacts"],
       ["02","Appraisal","automaticThought|personalMeaning"],
       ["03","Emotion & body","emotions|bodyResponse"],
-      ["04","Behaviour","behaviour|copingResponse"],
+      ["04","Behavior","behavior|copingResponse"],
       ["05","Consequences","shortTermEffect|longTermEffect"],
       ["06","Working cycle","tentativeCycle|usefulFocus"]
     ],
@@ -468,7 +468,7 @@ function openLaboratory(id) {
     { from: "cognitive-formulation", to: "thought-restructuring", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotions","emotion"],["emotionIntensity","emotionIntensity"],["thoughtConviction","thoughtConviction"]] },
     { from: "cognitive-formulation", to: "core-beliefs", fields: [["situation","repeatedExamples"],["personalMeaning","candidateBelief"],["copingResponse","copingPattern"]] },
     { from: "thought-restructuring", to: "cognitive-formulation", fields: [["situation","situation"],["automaticThought","automaticThought"],["emotion","emotions"],["nextAction","usefulFocus"]] },
-    { from: "core-beliefs", to: "cognitive-formulation", fields: [["candidateBelief","personalMeaning"],["copingPattern","behaviour"]] }
+    { from: "core-beliefs", to: "cognitive-formulation", fields: [["candidateBelief","personalMeaning"],["copingPattern","behavior"]] }
   ];
   const target = state.labDrafts[id];
   for (const transfer of transfers.filter(item => item.to === id)) {
@@ -593,7 +593,7 @@ async function openTool(id) {
     ? `<aside class="practice-safety-notice" role="note"><strong>Safety and consent come first</strong><p>Only use joint exercises when both people can speak freely, disagree, and stop without fear or retaliation. Do not use these worksheets where there is coercive control, stalking, intimidation, threats, violence, or fear. The application cannot assess relationship safety. Seek confidential, individual professional support when safety is uncertain.</p><p>Each person's notes are stored in this browser and are not encrypted.</p></aside>`
     : e.caution
       ? `<aside class="practice-safety-notice" role="note"><strong>Safety and scope</strong><p>${esc(e.caution)}</p></aside>`
-      : `<aside class="practice-safety-notice" role="note"><strong>Use this as a learning aid</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalised care. Stop if the exercise increases distress.</p></aside>`;
+      : `<aside class="practice-safety-notice" role="note"><strong>Use this as a learning aid</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalized care. Stop if the exercise increases distress.</p></aside>`;
   dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span><span>Saved locally · not encrypted</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
   <div class="practice-intro-grid">
     <section class="practice-purpose-card"><span class="practice-kicker">01 <i>/</i> PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section>

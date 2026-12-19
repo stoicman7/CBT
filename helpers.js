@@ -1,4 +1,4 @@
-export const COUPLE_CATEGORY_LABELS = Object.freeze(["All","Behavioural Agreements","Behavioural experiments","Cognitive & REBT","Communication","Communication & Planning","Communication & Repair","Emotion regulation","IBCT & Acceptance","Maintenance & Prevention","Positive Connection","Problem-solving","Shared Planning","Stress & Support","Understanding patterns","Values & Commitment"]);
+export const COUPLE_CATEGORY_LABELS = Object.freeze(["All","Behavioral Agreements","Behavioral experiments","Cognitive & REBT","Communication","Communication & Planning","Communication & Repair","Emotion regulation","IBCT & Acceptance","Maintenance & Prevention","Positive Connection","Problem-solving","Shared Planning","Stress & Support","Understanding patterns","Values & Commitment"]);
 
 export function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
