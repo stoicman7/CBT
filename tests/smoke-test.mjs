@@ -389,6 +389,8 @@ assert.ok(appSource.includes("if (!saveState()) { state = previous; return; }"),
 const indexSource = await readSource("index.html");
 assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
 assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
+assert.ok(indexSource.includes('id="dialog-back-button"') && indexSource.includes('class="dialog-topbar"'), "Every dialog window should expose a shared Back button.");
+assert.ok(appSource.includes('$("#dialog-back-button").addEventListener("click", () => dialog.close())'), "The shared dialog Back button should close the window and return focus to its opener.");
 assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
 const exerciseDialogSource = appSource.slice(appSource.indexOf("async function openTool(id)"), appSource.indexOf("function openCheckin()"));
 assert.ok(exerciseDialogSource.includes('class="practice-context"'), "Exercise purpose and usage guidance should be available in a collapsed context panel.");
