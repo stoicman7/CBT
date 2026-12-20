@@ -83,7 +83,7 @@ const attachedRoots = new WeakSet();
 function optionMarkup(selected, isHold) {
   const options = isHold ? HOLD_OPTIONS : BREATH_OPTIONS;
   return options.map(function (seconds) {
-    const label = seconds === 0 ? "No hold" : seconds + " seconds";
+    const label = seconds === 0 ? "No hold" : seconds === 1 ? "1 second" : seconds + " seconds";
     return '<option value="' + seconds + '"' + (selected === seconds ? " selected" : "") + '>' + label + '</option>';
   }).join("");
 }
@@ -178,21 +178,26 @@ export function renderBreathingPage() {
         '</div>' +
       '</section>' +
       '<aside class="breathing-control-card" aria-label="Breathing settings">' +
-        '<div class="breathing-control-kicker">SESSION SETTINGS</div>' +
-        '<h2>Personalise your session</h2>' +
-        '<div class="breathing-control-kicker">VISUAL SHAPE</div>' +
-        '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
-        '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">colors</div>' +
-        '<div class="breathing-color-grid">' + breathingColorControl("inhale", "Inhale") + breathingColorControl("exhale", "Exhale") + '</div>' +
-        '<div class="breathing-control-divider"></div>' +
-        '<div class="breathing-control-kicker">RHYTHM</div>' +
-        '<div class="breathing-timing-grid">' +
-          '<label class="breathing-time-field"><span>Inhale</span><select data-breath-setting="inhale" aria-label="Inhale duration">' + optionMarkup(session.inhale, false) + '</select></label>' +
-          '<label class="breathing-time-field"><span>Hold after inhale</span><select data-breath-setting="holdIn" aria-label="Hold after inhale duration">' + optionMarkup(session.holdIn, true) + '</select></label>' +
-          '<label class="breathing-time-field"><span>Exhale</span><select data-breath-setting="exhale" aria-label="Exhale duration">' + optionMarkup(session.exhale, false) + '</select></label>' +
-          '<label class="breathing-time-field"><span>Hold after exhale</span><select data-breath-setting="holdOut" aria-label="Hold after exhale duration">' + optionMarkup(session.holdOut, true) + '</select></label>' +
-        '</div>' +
+        '<details class="breathing-settings-details">' +
+          '<summary><strong>Customize session</strong><span>Optional · shape, colors &amp; rhythm</span><span class="breathing-settings-toggle" aria-hidden="true">＋</span></summary>' +
+          '<div class="breathing-settings-content">' +
+            '<div class="breathing-control-kicker">SESSION SETTINGS</div>' +
+            '<h2>Personalise your session</h2>' +
+            '<div class="breathing-control-kicker">VISUAL SHAPE</div>' +
+            '<div class="breathing-shape-options" role="group" aria-label="Breathing visual">' + BREATHING_SHAPES.map(shapeButton).join("") + '</div>' +
+            '<div class="breathing-control-divider"></div>' +
+            '<div class="breathing-control-kicker">COLORS</div>' +
+            '<div class="breathing-color-grid">' + breathingColorControl("inhale", "Inhale") + breathingColorControl("exhale", "Exhale") + '</div>' +
+            '<div class="breathing-control-divider"></div>' +
+            '<div class="breathing-control-kicker">RHYTHM</div>' +
+            '<div class="breathing-timing-grid">' +
+              '<label class="breathing-time-field"><span>Inhale</span><select data-breath-setting="inhale" aria-label="Inhale duration">' + optionMarkup(session.inhale, false) + '</select></label>' +
+              '<label class="breathing-time-field"><span>Hold after inhale</span><select data-breath-setting="holdIn" aria-label="Hold after inhale duration">' + optionMarkup(session.holdIn, true) + '</select></label>' +
+              '<label class="breathing-time-field"><span>Exhale</span><select data-breath-setting="exhale" aria-label="Exhale duration">' + optionMarkup(session.exhale, false) + '</select></label>' +
+              '<label class="breathing-time-field"><span>Hold after exhale</span><select data-breath-setting="holdOut" aria-label="Hold after exhale duration">' + optionMarkup(session.holdOut, true) + '</select></label>' +
+            '</div>' +
+          '</div>' +
+        '</details>' +
       '</aside>' +
     '</div>' +
     '<section class="breathing-evidence-section" aria-labelledby="breathing-evidence-title">' +
