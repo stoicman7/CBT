@@ -2529,3 +2529,86 @@ a { color: inherit; }
   .sidebar-browse-details { max-height: 42vh; }
   .sidebar-browse-details[open] { max-height: 42vh; }
 }
+
+
+/* Exercise dialogs: keep the first view calm and reveal details on demand. */
+.practice-meta { gap: 6px; margin-top: 9px; }
+.practice-meta span {
+  padding: 0; border-radius: 0; background: transparent;
+  color: #83787a; font-size: 12px; font-weight: 600;
+}
+.practice-meta span + span::before { content: "·"; margin-right: 8px; color: #b5a9aa; }
+.practice-context {
+  margin: 14px 0 16px; overflow: hidden;
+  border: 1px solid #eae3e1; border-radius: 11px; background: #fff;
+}
+.practice-context > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 56px; padding: 11px 14px; cursor: pointer; list-style: none;
+}
+.practice-context > summary::-webkit-details-marker { display: none; }
+.practice-context > summary > span:first-child { display: grid; gap: 3px; }
+.practice-context > summary b { color: #4f4749; font: 700 14px Manrope,sans-serif; }
+.practice-context > summary small { color: #8e8385; font-size: 12px; line-height: 1.45; }
+.practice-context[open] > summary { border-bottom: 1px solid #eee8e6; background: #fdfbfa; }
+.practice-context[open] .evidence-toggle { transform: rotate(45deg); }
+.practice-context-grid {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px;
+  padding: 12px; background: #fdfcfb;
+}
+.practice-context .practice-purpose-card,
+.practice-context .practice-when-card {
+  padding: 14px 15px; border-radius: 9px;
+}
+.practice-context .practice-kicker { margin-bottom: 6px; font-size: 9px; }
+.practice-context .practice-purpose-card h3,
+.practice-context .practice-when-card h3 { margin-bottom: 5px; font-size: 15px; }
+.practice-context .practice-purpose-card p,
+.practice-context .practice-when-card p { font-size: 14px; line-height: 1.6; }
+.practice-steps-section { margin: 0 0 19px; }
+.practice-section-heading { margin-bottom: 10px; }
+.practice-section-heading h3 { font-size: 20px; }
+.practice-section-heading p { font-size: 13px; line-height: 1.55; }
+.practice-step-list {
+  display: grid; grid-template-columns: 1fr; gap: 8px;
+  margin: 0; padding: 0; list-style: none;
+}
+.practice-step-list > li {
+  display: block; min-width: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent;
+}
+.practice-step-item {
+  overflow: hidden; border: 1px solid #eae4e2;
+  border-radius: 10px; background: #fff;
+}
+.practice-step-item > summary {
+  display: grid; grid-template-columns: 31px minmax(0,1fr) 26px;
+  align-items: center; gap: 10px; min-height: 62px;
+  padding: 10px 12px; cursor: pointer; list-style: none;
+}
+.practice-step-item > summary::-webkit-details-marker { display: none; }
+.practice-step-item > summary:focus-visible,
+.practice-context > summary:focus-visible {
+  outline: 2px solid #b76b72; outline-offset: -3px;
+}
+.practice-step-number { width: 29px; height: 29px; border-radius: 8px; font-size: 11px; }
+.practice-step-summary-copy { display: grid; gap: 3px; min-width: 0; }
+.practice-step-summary-copy b { color: #504749; font: 700 12px Manrope,sans-serif; }
+.practice-step-summary-copy small { color: #7c7274; font-size: 12px; line-height: 1.5; }
+.practice-step-item > summary > .evidence-toggle { transition: transform .16s ease; }
+.practice-step-item[open] > summary {
+  border-bottom: 1px solid #eee8e6; background: #fdfbfa;
+}
+.practice-step-item[open] > summary > .evidence-toggle { transform: rotate(45deg); }
+.practice-step-content { padding: 12px 16px 15px 53px; }
+.practice-step-content p {
+  margin: 0; color: #554d4f; font-size: 15px; line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .practice-context-grid { grid-template-columns: 1fr; gap: 8px; padding: 9px; }
+  .practice-context .practice-purpose-card,
+  .practice-context .practice-when-card { padding: 13px; }
+  .practice-step-item > summary { grid-template-columns: 29px minmax(0,1fr) 26px; gap: 8px; padding: 10px; }
+  .practice-step-summary-copy small { font-size: 13px; }
+  .practice-step-content { padding: 11px 13px 14px 48px; }
+}

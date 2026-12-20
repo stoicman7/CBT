@@ -390,6 +390,14 @@ const indexSource = await readSource("index.html");
 assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
 assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
 assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
+const exerciseDialogSource = appSource.slice(appSource.indexOf("async function openTool(id)"), appSource.indexOf("function openCheckin()"));
+assert.ok(exerciseDialogSource.includes('class="practice-context"'), "Exercise purpose and usage guidance should be available in a collapsed context panel.");
+assert.ok(exerciseDialogSource.includes('${esc(tool.description)}') && exerciseDialogSource.includes('${esc(tool.when)}'), "The complete original exercise purpose and usage guidance must remain available.");
+assert.ok(exerciseDialogSource.includes('class="practice-step-item"') && exerciseDialogSource.includes('${esc(step)}'), "Every full instruction step must remain available inside its disclosure panel.");
+assert.ok(exerciseDialogSource.includes('i === 0 ? " open" : ""'), "The first guided step should be open when an exercise starts.");
+assert.ok(exerciseDialogSource.includes('class="practice-evidence"') && exerciseDialogSource.includes('${esc(tool.evidence)}'), "Evidence context and limitations must remain accessible.");
+assert.ok(exerciseDialogSource.includes("practice-reflection") && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
+
 assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
 assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be included in user exports.");
 assert.ok(appSource.includes("predictionTrials:state.predictionTrials") && appSource.includes("distancingSessions:state.distancingSessions"), "New local-first tool records must be included in JSON export.");

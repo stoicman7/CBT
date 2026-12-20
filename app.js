@@ -1,14 +1,14 @@
-import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { calculateCalibration, calculateSymptomNetwork, calculateDistancingDelta, routePBT } from "./modules/psychological-metrics.js?v=cbt-release-20261220-simplified-start-explore-1";
-import { renderPsychologicalTools as renderPsychologicalToolsView, renderPbtRecommendations } from "./views/psychological-tools.js?v=cbt-release-20261220-simplified-start-explore-1";
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261220-simplified-exercise-1";
+import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261220-simplified-exercise-1";
+import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261220-simplified-exercise-1";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261220-simplified-exercise-1";
+import { calculateCalibration, calculateSymptomNetwork, calculateDistancingDelta, routePBT } from "./modules/psychological-metrics.js?v=cbt-release-20261220-simplified-exercise-1";
+import { renderPsychologicalTools as renderPsychologicalToolsView, renderPbtRecommendations } from "./views/psychological-tools.js?v=cbt-release-20261220-simplified-exercise-1";
 
 let EMOTIONS = EMOTION_INDEX;
 let SOURCES = {};
@@ -55,14 +55,14 @@ function loadModule(name, importer, apply) {
   return modulePromises.get(name);
 }
 function ensureCoreData() {
-  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
     EMOTIONS = module.EMOTIONS;
     SOURCES = module.SOURCES;
     WORKSHEETS = module.WORKSHEETS;
   });
 }
 function ensureTaxonomy() {
-  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
     EXERCISE_FAMILY_ORDER = module.EXERCISE_FAMILY_ORDER;
     EXERCISE_FAMILY_NOTES = module.EXERCISE_FAMILY_NOTES;
     exerciseFamily = module.exerciseFamily;
@@ -73,11 +73,11 @@ function ensureFormulation() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       FORMULATION_SECTIONS = module.FORMULATION_SECTIONS;
       FORMULATION_TOOLS = module.FORMULATION_TOOLS;
     }),
-    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       THOUGHT_SPOTTING_GUIDE = module.THOUGHT_SPOTTING_GUIDE;
     })
   ]);
@@ -86,10 +86,10 @@ function ensureLibrary() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       CORE_TECHNIQUES = module.CORE_TECHNIQUES;
     }),
-    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       TECHNIQUE_GUIDES = module.TECHNIQUE_GUIDES;
       getTechniqueGuide = module.getTechniqueGuide;
     })
@@ -98,10 +98,10 @@ function ensureLibrary() {
 function ensureCouples() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("couples", () => import("./couples.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("couples", () => import("./couples.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       CORE_COUPLE_EXERCISES = module.COUPLE_EXERCISES;
     }),
-    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       COUPLE_ADVANCED_EXERCISES = module.COUPLE_ADVANCED_EXERCISES;
     })
   ]).then(() => {
@@ -111,7 +111,7 @@ function ensureCouples() {
 function ensureNeuroscience() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
       NEUROSCIENCE_PROFILES = module.NEUROSCIENCE_PROFILES;
       NEURAL_NETWORKS = module.NEURAL_NETWORKS;
       NEUROSCIENCE_SOURCES = module.NEUROSCIENCE_SOURCES;
@@ -121,7 +121,7 @@ function ensureNeuroscience() {
   ]);
 }
 function ensureBreathing() {
-  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261220-simplified-start-explore-1"), module => {
+  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261220-simplified-exercise-1"), module => {
     renderBreathingPage = module.renderBreathingPage;
     mountBreathingExperience = module.mountBreathingExperience;
     unmountBreathingExperience = module.unmountBreathingExperience;
@@ -1022,24 +1022,29 @@ async function openTool(id) {
     const savedValue = savedDraft?.values?.[key] || "";
     return `<label class="form-field${coupleClass}"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}">${esc(savedValue)}</textarea></label>`;
   }).join("");
+  const stepCards = tool.steps.map((step,i) => {
+    const normalizedStep = String(step).replace(/\s+/g," ").trim();
+    const previewEnd = normalizedStep.lastIndexOf(" ",126);
+    const preview = normalizedStep.length > 126
+      ? normalizedStep.slice(0,previewEnd > 0 ? previewEnd : 126) + "…"
+      : normalizedStep;
+    return `<li><details class="practice-step-item"${i === 0 ? " open" : ""}><summary><span class="practice-step-number">${String(i+1).padStart(2,"0")}</span><span class="practice-step-summary-copy"><b>Step ${i+1}</b><small>${esc(preview)}</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-step-content"><p>${esc(step)}</p></div></details></li>`;
+  }).join("");
   const safetyNotice = isCouples
     ? `<aside class="practice-safety-notice" role="note"><strong>Safety and consent come first</strong><p>Only use joint exercises when both people can speak freely, disagree, and stop without fear or retaliation. Do not use these worksheets where there is coercive control, stalking, intimidation, threats, violence, or fear. The application cannot assess relationship safety. Seek confidential, individual professional support when safety is uncertain.</p><p>Each person's notes are stored in this browser and are not encrypted.</p></aside>`
     : e.caution
       ? `<aside class="practice-safety-notice" role="note"><strong>Safety and scope</strong><p>${esc(e.caution)}</p></aside>`
       : `<aside class="practice-safety-notice" role="note"><strong>Use this as a learning aid</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalized care. Stop if the exercise increases distress.</p></aside>`;
-  dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span><span>Saved locally · not encrypted</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
-  <div class="practice-intro-grid">
-    <section class="practice-purpose-card"><span class="practice-kicker">01 <i>/</i> PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section>
-    <section class="practice-when-card"><span class="practice-kicker">BEFORE YOU START</span><h3>When to use it</h3><p>${esc(tool.when)}</p></section>
-  </div>
+  dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
+  <details class="practice-context"><summary><span><b>About this exercise</b><small>Purpose and when it may be useful</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-context-grid"><section class="practice-purpose-card"><span class="practice-kicker">PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section><section class="practice-when-card"><span class="practice-kicker">WHEN TO USE IT</span><h3>When it may be useful</h3><p>${esc(tool.when)}</p></section></div></details>
   ${safetyNotice}
   <section class="practice-steps-section" aria-labelledby="practice-steps-title">
-    <div class="practice-section-heading"><div><span class="practice-kicker">02 <i>/</i> METHOD</span><h3 id="practice-steps-title">Work through the steps</h3><p>Take them one at a time. You do not need perfect answers.</p></div><span class="practice-step-count">${tool.steps.length} STEPS</span></div>
-    <ol class="practice-step-list">${tool.steps.map((step,i) => `<li><span class="practice-step-number">${String(i+1).padStart(2,"0")}</span><p>${esc(step)}</p></li>`).join("")}</ol>
+    <div class="practice-section-heading"><div><span class="practice-kicker">01 <i>/</i> METHOD</span><h3 id="practice-steps-title">Guided steps</h3><p>Open each step when you are ready. The full instruction is kept inside.</p></div><span class="practice-step-count">${tool.steps.length} STEPS</span></div>
+    <ol class="practice-step-list">${stepCards}</ol>
   </section>
   <details class="practice-evidence"><summary><span><b>Evidence context and limitations</b><small>Why this tool is included and what it does not establish</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-evidence-content"><p>${esc(tool.evidence)}</p><p class="evidence-scope-note">Evidence for a complete treatment or method does not automatically validate this individual worksheet. Follow specialist-care boundaries where they apply.</p><div class="technique-sources">${links(tool.sources)}</div></div></details>
   <form class="worksheet-form practice-reflection" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}" data-draft-key="${esc(draftKey)}" data-draft-title="${esc(tool.title)}">
-    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">03 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Drafts save automatically · not encrypted</span></div>
+    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">02 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Drafts save automatically · not encrypted</span></div>
     <div class="reflection-field-grid${isCouples ? " couple-field-grid" : ""}">${fields}</div>
     <div class="dialog-actions"><button type="button" class="outline-button" data-action="close-dialog">Close</button><button type="submit" class="primary-button">Save reflection <span aria-hidden="true">↗</span></button></div>
   </form>`;
