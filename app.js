@@ -718,6 +718,7 @@ function explorePage() {
         <button type="button" class="explore-doorway-card" data-tab="formulation"><strong>Thoughts, beliefs & schemas</strong><small>Explore structured reflection and the connected psychological laboratories.</small><span aria-hidden="true">↗</span></button>
         <button type="button" class="explore-doorway-card" data-tab="library"><strong>Therapeutic method library</strong><small>Browse approaches and techniques with evidence context and limitations.</small><span aria-hidden="true">↗</span></button>
         <button type="button" class="explore-doorway-card" data-tab="couples"><strong>Couples practice</strong><small>Explore communication and shared problem-solving tools with clear safety boundaries.</small><span aria-hidden="true">↗</span></button>
+        <button type="button" class="explore-doorway-card" data-journal-anchor="pbt-router-card"><strong>Help me choose a process</strong><small>Answer a few prompts to explore a relevant therapeutic approach.</small><span aria-hidden="true">↗</span></button>
       </div>
     </section>
   </section>`;
