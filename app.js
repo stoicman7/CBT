@@ -1457,6 +1457,7 @@ $("#search-results").addEventListener("keydown", event => {
     
   }
 });
+$("#dialog-back-button").addEventListener("click", () => dialog.close());
 $("#daily-checkin-button").addEventListener("click", event => { event.preventDefault(); openCheckin(); });
 $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });
 $("#close-sidebar").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
