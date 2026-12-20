@@ -297,7 +297,7 @@ assert.ok(neuroscienceIndexSource.includes('data-tab="learn"') && neuroscienceAp
 const tabDispatchPosition = neuroscienceAppSource.indexOf('const tab = event.target.closest("[data-tab]")');
 const emotionDispatchPosition = neuroscienceAppSource.indexOf('const emotion = event.target.closest("[data-emotion]")');
 assert.ok(tabDispatchPosition >= 0 && tabDispatchPosition < emotionDispatchPosition, "Explicit section navigation must be handled before emotion navigation.");
-assert.ok(neuroscienceAppSource.includes("targets.forEach") && neuroscienceAppSource.includes('target.removeAttribute("aria-current")'), "Sidebar navigation must clear stale active states before applying the new one.");
+assert.ok(neuroscienceAppSource.includes("primaryLinks.forEach") && neuroscienceAppSource.includes('target.removeAttribute("aria-current")') && neuroscienceAppSource.includes('nav.querySelectorAll("[data-emotion]")'), "Primary navigation and topic links must clear stale active states before applying the new one.");
 assert.ok(!/one brain region is responsible for each emotion/i.test(neuroscienceAppSource), "The interface must not present one-region/one-emotion claims.");
 
 const allowedLevels = new Set(["strong", "moderate", "foundational", "limited"]);
