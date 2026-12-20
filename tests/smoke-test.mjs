@@ -586,7 +586,7 @@ assert.match(publicGuide, /What the evidence labels mean/);
 assert.match(publicGuide, /When to seek professional support/);
 assert.ok(appSource.includes("function openEvidenceSafety()") && appSource.includes('name === "evidence-safety"'), "The Evidence & Safety action must open the in-app guide dialog.");
 assert.ok(indexSource.includes('<template id="evidence-safety-template">'), "The complete evidence and safety guide must be available in the page without a GitHub redirect.");
-assert.ok((indexSource.match(/data-action="evidence-safety"/g) || []).length >= 2, "Both the sidebar and footer must open the in-app guide.");
+assert.ok((indexSource.match(/data-action="evidence-safety"/g) || []).length >= 1 && appSource.includes('data-action="evidence-safety"'), "The in-app guide must remain reachable from the footer and Learn & safety.");
 assert.ok(indexSource.includes("Trusted further reading") && indexSource.includes("When to seek professional support"), "The in-app guide must include its key safety and reference sections.");
 assert.ok(!indexSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md") && !appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The public Evidence & Safety controls must not redirect users to GitHub.");
 assert.ok(!appSource.includes("Read the scientific and safety review") && !appSource.includes("Read the scientific and clinical review"), "Internal-sounding review link labels should no longer appear in the application.");
