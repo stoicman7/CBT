@@ -594,6 +594,7 @@ assert.ok(!appSource.includes("Read the scientific and safety review") && !appSo
 
 const journalViewSource = await readSource("views/journal.js");
 const appSourceForRendering = await readSource("app.js");
+const psychologicalToolsViewSource = await readSource("views/psychological-tools.js");
 const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
 assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
@@ -601,7 +602,7 @@ assert.ok(appSourceForRendering.includes("Workspace render failed") && appSource
 assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
 assert.ok(!formulationViewSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "Evidence & Safety should remain inside the app.");
 assert.ok(indexSourceForControls.includes('data-action="quick-reset"') && indexSourceForControls.includes("Quick reset"), "The top-bar Quick reset action must be present.");
-assert.ok(appSourceForRendering.includes('data-journal-anchor="pbt-router-card"'), "The functional process router must be reachable from Overview.");
+assert.ok(appSourceForRendering.includes('data-journal-anchor="pbt-router-card"'), "The functional process router must be reachable from Explore.");
 assert.ok(formulationViewSource.includes('data-journal-anchor="prediction-ledger-card"'), "The prediction ledger must be linked from Thoughts, beliefs & schemas.");
 assert.ok(stylesheetForVisuals.includes(".topbar-quiet-button") && stylesheetForVisuals.includes("color: #62585a"), "Quick reset should use neutral styling.");
 assert.ok(appSourceForRendering.includes("function renderQuickResetStep()") && appSourceForRendering.includes("defaultCues"), "Quick reset must include safe default steps.");
@@ -610,7 +611,7 @@ assert.ok(stylesheetForVisuals.includes(".model-step") && stylesheetForVisuals.i
 assert.ok(stylesheetForVisuals.includes(".emotion-nav") && stylesheetForVisuals.includes("min-height: 280px"), "Emotion sidebar list needs additional usable height.");
 assert.ok(stylesheetForVisuals.includes(".lab-navigation [data-lab-prev]") && stylesheetForVisuals.includes("white-space: nowrap"), "Previous navigation button must not wrap its arrow.");
 assert.ok(stylesheetForVisuals.includes("@media print") && stylesheetForVisuals.includes("#clinician-brief-print"), "Clinician brief must have a dedicated print layout.");
-assert.ok(appSourceForRendering.includes("function startWorryReview()") && appSourceForRendering.includes('data-action="start-worry-review"'), "Worry parking must expose the scheduled 15-minute review timer.");
+assert.ok(appSourceForRendering.includes("function startWorryReview()") && psychologicalToolsViewSource.includes('data-action="start-worry-review"'), "Worry parking must expose the scheduled 15-minute review timer from its view module.");
 assert.ok(appSourceForRendering.includes("pendingQuickPresetId") && appSourceForRendering.includes("applyBreathingPreset(pendingQuickPresetId)"), "Quick reset must transfer the selected breathing preset.");
 const breathingMarkup = renderBreathingPage();
 
