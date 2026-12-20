@@ -2612,3 +2612,50 @@ a { color: inherit; }
   .practice-step-summary-copy small { font-size: 13px; }
   .practice-step-content { padding: 11px 13px 14px 48px; }
 }
+
+
+/* Shared back navigation for every dialog window. */
+.dialog-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 9px 30px 0;
+  background: #fff;
+}
+.dialog-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 76px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #e9dfde;
+  border-radius: 8px;
+  background: #fff;
+  color: #62585a;
+  font: 700 13px Manrope,sans-serif;
+  cursor: pointer;
+}
+.dialog-back-button span {
+  color: var(--red-dark);
+  font-size: 17px;
+  line-height: 1;
+}
+.dialog-back-button:hover {
+  border-color: #d5b5b6;
+  background: #fcf7f6;
+  color: var(--red-dark);
+}
+.dialog-back-button:focus-visible {
+  outline: 2px solid #b76b72;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .dialog-topbar { min-height: 46px; padding: 7px 17px 0; }
+  .dialog-back-button { min-height: 40px; padding: 7px 11px; }
+  #dialog-content { padding-top: 12px; }
+}
