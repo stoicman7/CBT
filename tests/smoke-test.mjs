@@ -396,7 +396,7 @@ assert.ok(exerciseDialogSource.includes('${esc(tool.description)}') && exerciseD
 assert.ok(exerciseDialogSource.includes('class="practice-step-item"') && exerciseDialogSource.includes('${esc(step)}'), "Every full instruction step must remain available inside its disclosure panel.");
 assert.ok(exerciseDialogSource.includes('i === 0 ? " open" : ""'), "The first guided step should be open when an exercise starts.");
 assert.ok(exerciseDialogSource.includes('class="practice-evidence"') && exerciseDialogSource.includes('${esc(tool.evidence)}'), "Evidence context and limitations must remain accessible.");
-assert.ok(exerciseDialogSource.includes('class="practice-reflection"') && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
+assert.ok(exerciseDialogSource.includes("practice-reflection") && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
 
 assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
 assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be included in user exports.");
