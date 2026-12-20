@@ -86,7 +86,7 @@ export function readState({
     if (!isRecord(saved)) return cloneDefaults();
 
     const validTabs = new Set([
-      "home","journal","library","formulation","couples","neuroscience",
+      "home","explore","learn","journal","library","formulation","couples","neuroscience",
       "breathing","overview","techniques","plan","brain"
     ]);
     const entries = Array.isArray(saved.entries)
