@@ -25,32 +25,27 @@
 
       <div class="sidebar-label">YOUR WORKSPACE</div>
       <button class="sidebar-home" type="button" data-home>
-        <span class="nav-glyph">⌂</span>
-        <span>Overview</span>
+        <span class="nav-glyph">⌂</span><span>Start</span>
       </button>
-      <button class="sidebar-home" type="button" data-tab="library">
-        <span class="nav-glyph">⌘</span>
-        <span>Therapeutic technique library</span>
+      <button class="sidebar-home" type="button" data-tab="explore">
+        <span class="nav-glyph">⌕</span><span>Explore</span>
       </button>
-      <button class="sidebar-home formulation-nav-link" type="button" data-tab="formulation">
-        <span class="nav-glyph">◎</span>
-        <span>Thoughts, beliefs & schemas</span>
+      <button class="sidebar-home" type="button" data-tab="journal">
+        <span class="nav-glyph">▤</span><span>My space</span>
       </button>
-      <button class="sidebar-home neuroscience-nav-link" type="button" data-tab="neuroscience"><span class="nav-glyph">◉</span><span>Neuroscience & emotions</span></button>
-      <button class="sidebar-home couples-nav-link" type="button" data-tab="couples">
-        <span class="nav-glyph">↔</span>
-        <span>Couples practice</span>
-      </button>
-      <button class="sidebar-home breathing-nav-link" type="button" data-breathing-nav>
-        <span class="nav-glyph">◌</span>
-        <span>Breathing</span>
+      <button class="sidebar-home" type="button" data-tab="learn">
+        <span class="nav-glyph">ⓘ</span><span>Learn &amp; safety</span>
       </button>
 
-      <div class="sidebar-label sidebar-label-row">
-        <span>WORK BY EMOTION</span>
-        <span class="side-count" id="emotion-count">26</span>
-      </div>
-      <nav class="emotion-nav" id="emotion-nav"></nav>
+      <div class="sidebar-divider"></div>
+      <button class="sidebar-home breathing-nav-link" type="button" data-breathing-nav>
+        <span class="nav-glyph">◌</span><span>Calm now · Breathing</span>
+      </button>
+
+      <details class="sidebar-browse-details">
+        <summary><span>Browse all topics</span><span class="side-count" id="emotion-count">26</span></summary>
+        <nav class="emotion-nav" id="emotion-nav"></nav>
+      </details>
 
       <div class="sidebar-bottom">
         <div class="privacy-mini"><span class="privacy-dot"></span><span>Notes stored locally · not encrypted</span></div>
@@ -66,7 +61,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="icon-button menu-button" id="open-sidebar" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2.2"></rect><path d="M9 4v16M12.5 8h4M12.5 12h4M12.5 16h4"></path></svg></button>
-          <span class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumb-current">OVERVIEW</b></span>
+          <span class="breadcrumb">CBT <span>/</span> <b id="breadcrumb-current">START</b></span>
         </div>
         <div class="topbar-actions">
           <label class="search-wrap" for="global-search">
@@ -94,7 +89,7 @@
     </div>
   </div>
 
-  <dialog class="tool-dialog" id="tool-dialog" aria-labelledby="dialog-title">
+  <dialog class="tool-dialog" id="tool-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
     <div id="dialog-content"></div>
   </dialog>
 
