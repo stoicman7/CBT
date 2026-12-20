@@ -288,16 +288,20 @@ const neuroscienceAppSource = await readSource("app.js");
 const neuroscienceViewSource = await readSource("views/neuroscience.js");
 const breathingAppSource = neuroscienceAppSource;
 const neuroscienceIndexSource = await readSource("index.html");
+assert.ok(neuroscienceIndexSource.includes('data-home') && neuroscienceIndexSource.includes('data-tab="explore"') && neuroscienceIndexSource.includes('data-tab="journal"') && neuroscienceIndexSource.includes('data-tab="learn"'), "The sidebar must expose the four simplified primary destinations.");
+assert.ok(neuroscienceIndexSource.includes('class="sidebar-browse-details"') && neuroscienceIndexSource.includes('Browse all topics'), "The full topic list must remain available behind a collapsed disclosure.");
+assert.ok(neuroscienceAppSource.includes("function explorePage()") && neuroscienceAppSource.includes("function learnPage()"), "Explore and Learn & safety must have dedicated destination pages.");
+assert.ok(neuroscienceAppSource.includes('class="exercise-family-list exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
 assert.ok(neuroscienceAppSource.includes("function renderEmotionNeuroscience"), "Each emotion workspace must have its own neuroscience view.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-tool"), "Neuroscience profiles must open their linked CBT exercises.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-emotion"), "Neuroscience profiles must navigate to emotion-specific views.");
 assert.ok(neuroscienceAppSource.includes("NEUROSCIENCE_SOURCES"), "Neuroscience claims must expose their references.");
-assert.ok(neuroscienceIndexSource.includes('data-tab="neuroscience"'), "The neuroscience atlas must be reachable from the sidebar.");
+assert.ok(neuroscienceIndexSource.includes('data-tab="learn"') && neuroscienceAppSource.includes('data-tab="neuroscience"'), "The neuroscience atlas must be reachable from Learn & safety.");
 const tabDispatchPosition = neuroscienceAppSource.indexOf('const tab = event.target.closest("[data-tab]")');
 const emotionDispatchPosition = neuroscienceAppSource.indexOf('const emotion = event.target.closest("[data-emotion]")');
 assert.ok(tabDispatchPosition >= 0 && tabDispatchPosition < emotionDispatchPosition, "Explicit section navigation must be handled before emotion navigation.");
-assert.ok(neuroscienceAppSource.includes("targets.forEach") && neuroscienceAppSource.includes('target.removeAttribute("aria-current")'), "Sidebar navigation must clear stale active states before applying the new one.");
+assert.ok(neuroscienceAppSource.includes("primaryLinks.forEach") && neuroscienceAppSource.includes('target.removeAttribute("aria-current")') && neuroscienceAppSource.includes('nav.querySelectorAll("[data-emotion]")'), "Primary navigation and topic links must clear stale active states before applying the new one.");
 assert.ok(!/one brain region is responsible for each emotion/i.test(neuroscienceAppSource), "The interface must not present one-region/one-emotion claims.");
 
 const allowedLevels = new Set(["strong", "moderate", "foundational", "limited"]);
@@ -392,9 +396,9 @@ assert.ok(appSource.includes("predictionTrials:state.predictionTrials") && appSo
 assert.ok(appSource.includes("worksheetThoughtField"), "Over-analysis nudge must monitor standard automatic-thought worksheet drafts.");
 assert.ok(appSource.includes("Local storage is not encrypted"), "The privacy dialog must explain that local storage is not encrypted.");
 assert.ok(!indexSource.includes('role="combobox"') && !indexSource.includes('role="listbox"'), "Search should use standard input and button semantics, not a partial ARIA combobox.");
-assert.ok(appSource.includes('data-home-target="start"') && appSource.includes('data-home-target="focused-care"'), "The home page should provide clear starting routes.");
+assert.ok(appSource.includes('data-start-intent="calm"') && appSource.includes('data-start-intent="overthinking"') && appSource.includes('data-start-intent="feeling"') && appSource.includes('data-start-intent="pattern"') && appSource.includes('data-start-intent="unsure"'), "The Start page should offer plain-language starting routes.");
 assert.ok(indexSource.includes('aria-live="polite"'), "Search results should be announced when they update.");
-assert.ok(indexSource.includes('data-tab="formulation"'), "The thoughts and beliefs hub must be accessible from the sidebar.");
+assert.ok(appSource.includes('data-tab="formulation"'), "The thoughts and beliefs hub must be accessible from Explore.");
 assert.ok(appSource.includes("function renderTechniqueLibrary()"), "The technique directory renderer should exist.");
 assert.ok(appSource.includes("TECHNIQUE_GUIDES"), "The method explorer should load detailed guides.");
 assert.ok(appSource.includes("function renderFormulationHub()"), "The dedicated formulation hub should render.");
@@ -501,7 +505,7 @@ assert.ok(rebtCoupleExercise, "The Couples workspace must include an REBT exerci
 assert.match(rebtCoupleExercise.evidence.toLowerCase(), /limited|smaller|not a validated/i, "REBT evidence limitations must be explicit.");
 const couplesAppSource = await readSource("app.js");
 const couplesIndexSource = await readSource("index.html");
-assert.match(couplesIndexSource, /data-tab="couples"/, "Couples practice must be reachable from the sidebar.");
+assert.match(couplesAppSource, /data-tab="couples"/, "Couples practice must be reachable from Explore.");
 assert.match(couplesAppSource, /state\.tab === "couples"/, "The app must render the Couples workspace.");
 assert.match(couplesAppSource, /COUPLE_EXERCISES\.find/, "Couples worksheets must open and be saved.");
 const sidebarRendererSource = couplesAppSource.slice(couplesAppSource.indexOf("function renderSidebar()"), couplesAppSource.indexOf("function renderSearchResults()"));
@@ -590,6 +594,7 @@ assert.ok(!appSource.includes("Read the scientific and safety review") && !appSo
 
 const journalViewSource = await readSource("views/journal.js");
 const appSourceForRendering = await readSource("app.js");
+const psychologicalToolsViewSource = await readSource("views/psychological-tools.js");
 const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
 assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
@@ -597,7 +602,7 @@ assert.ok(appSourceForRendering.includes("Workspace render failed") && appSource
 assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
 assert.ok(!formulationViewSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "Evidence & Safety should remain inside the app.");
 assert.ok(indexSourceForControls.includes('data-action="quick-reset"') && indexSourceForControls.includes("Quick reset"), "The top-bar Quick reset action must be present.");
-assert.ok(appSourceForRendering.includes('data-journal-anchor="pbt-router-card"'), "The functional process router must be reachable from Overview.");
+assert.ok(appSourceForRendering.includes('data-journal-anchor="pbt-router-card"'), "The functional process router must be reachable from Explore.");
 assert.ok(formulationViewSource.includes('data-journal-anchor="prediction-ledger-card"'), "The prediction ledger must be linked from Thoughts, beliefs & schemas.");
 assert.ok(stylesheetForVisuals.includes(".topbar-quiet-button") && stylesheetForVisuals.includes("color: #62585a"), "Quick reset should use neutral styling.");
 assert.ok(appSourceForRendering.includes("function renderQuickResetStep()") && appSourceForRendering.includes("defaultCues"), "Quick reset must include safe default steps.");
@@ -606,7 +611,7 @@ assert.ok(stylesheetForVisuals.includes(".model-step") && stylesheetForVisuals.i
 assert.ok(stylesheetForVisuals.includes(".emotion-nav") && stylesheetForVisuals.includes("min-height: 280px"), "Emotion sidebar list needs additional usable height.");
 assert.ok(stylesheetForVisuals.includes(".lab-navigation [data-lab-prev]") && stylesheetForVisuals.includes("white-space: nowrap"), "Previous navigation button must not wrap its arrow.");
 assert.ok(stylesheetForVisuals.includes("@media print") && stylesheetForVisuals.includes("#clinician-brief-print"), "Clinician brief must have a dedicated print layout.");
-assert.ok(appSourceForRendering.includes("function startWorryReview()") && appSourceForRendering.includes('data-action="start-worry-review"'), "Worry parking must expose the scheduled 15-minute review timer.");
+assert.ok(appSourceForRendering.includes("function startWorryReview()") && psychologicalToolsViewSource.includes('data-action="start-worry-review"'), "Worry parking must expose the scheduled 15-minute review timer from its view module.");
 assert.ok(appSourceForRendering.includes("pendingQuickPresetId") && appSourceForRendering.includes("applyBreathingPreset(pendingQuickPresetId)"), "Quick reset must transfer the selected breathing preset.");
 const breathingMarkup = renderBreathingPage();
 

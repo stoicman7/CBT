@@ -1,4 +1,4 @@
-import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261219-remove-attention-practice-1";
+import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261220-simplified-start-explore-1";
 
 export const STATE_KEY = "cbt-workspace-v1";
 export const MAX_SAVED_ENTRIES = 500;
@@ -86,7 +86,7 @@ export function readState({
     if (!isRecord(saved)) return cloneDefaults();
 
     const validTabs = new Set([
-      "home","journal","library","formulation","couples","neuroscience",
+      "home","explore","learn","journal","library","formulation","couples","neuroscience",
       "breathing","overview","techniques","plan","brain"
     ]);
     const entries = Array.isArray(saved.entries)
