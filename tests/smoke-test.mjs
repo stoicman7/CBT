@@ -291,7 +291,7 @@ const neuroscienceIndexSource = await readSource("index.html");
 assert.ok(neuroscienceIndexSource.includes('data-home') && neuroscienceIndexSource.includes('data-tab="explore"') && neuroscienceIndexSource.includes('data-tab="journal"') && neuroscienceIndexSource.includes('data-tab="learn"'), "The sidebar must expose the four simplified primary destinations.");
 assert.ok(neuroscienceIndexSource.includes('class="sidebar-browse-details"') && neuroscienceIndexSource.includes('Browse all topics'), "The full topic list must remain available behind a collapsed disclosure.");
 assert.ok(neuroscienceAppSource.includes("function explorePage()") && neuroscienceAppSource.includes("function learnPage()"), "Explore and Learn & safety must have dedicated destination pages.");
-assert.ok(neuroscienceAppSource.includes('class="exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
+assert.ok(neuroscienceAppSource.includes('class="exercise-family-list exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
 assert.ok(neuroscienceAppSource.includes("function renderEmotionNeuroscience"), "Each emotion workspace must have its own neuroscience view.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-tool"), "Neuroscience profiles must open their linked CBT exercises.");
