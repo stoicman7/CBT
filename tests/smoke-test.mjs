@@ -395,8 +395,10 @@ assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must r
 const exerciseDialogSource = appSource.slice(appSource.indexOf("async function openTool(id)"), appSource.indexOf("function openCheckin()"));
 assert.ok(exerciseDialogSource.includes('class="practice-context"'), "Exercise purpose and usage guidance should be available in a collapsed context panel.");
 assert.ok(exerciseDialogSource.includes('${esc(tool.description)}') && exerciseDialogSource.includes('${esc(tool.when)}'), "The complete original exercise purpose and usage guidance must remain available.");
-assert.ok(exerciseDialogSource.includes('class="practice-step-item"') && exerciseDialogSource.includes('${esc(step)}'), "Every full instruction step must remain available inside its disclosure panel.");
-assert.ok(exerciseDialogSource.includes('i === 0 ? " open" : ""'), "The first guided step should be open when an exercise starts.");
+assert.ok(exerciseDialogSource.includes('class="practice-step-static"') && exerciseDialogSource.includes('${esc(normalizedStep)}'), "Short guided instructions should be shown in full without a redundant disclosure control.");
+assert.ok(exerciseDialogSource.includes('class="practice-step-item"') && exerciseDialogSource.includes('${esc(continuation)}'), "Long guided instructions should expand only to their remaining text.");
+assert.ok(exerciseDialogSource.includes('const continuation = normalizedStep.slice(cutAt).trim();') && exerciseDialogSource.includes("continuation.length < 36"), "Expandable content should contain a meaningful continuation without repeating the preview.");
+assert.ok(exerciseDialogSource.includes('i === 0 ? " open" : ""'), "The first genuinely expandable guided step should be open when an exercise starts.");
 assert.ok(exerciseDialogSource.includes('class="practice-evidence"') && exerciseDialogSource.includes('${esc(tool.evidence)}'), "Evidence context and limitations must remain accessible.");
 assert.ok(exerciseDialogSource.includes("practice-reflection") && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
 

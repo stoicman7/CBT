@@ -2581,6 +2581,12 @@ a { color: inherit; }
   overflow: hidden; border: 1px solid #eae4e2;
   border-radius: 10px; background: #fff;
 }
+.practice-step-static {
+  display: grid; grid-template-columns: 31px minmax(0,1fr);
+  align-items: center; gap: 10px; min-height: 62px;
+  padding: 10px 12px; border: 1px solid #eae4e2;
+  border-radius: 10px; background: #fff;
+}
 .practice-step-item > summary {
   display: grid; grid-template-columns: 31px minmax(0,1fr) 26px;
   align-items: center; gap: 10px; min-height: 62px;
@@ -2609,6 +2615,7 @@ a { color: inherit; }
   .practice-context .practice-purpose-card,
   .practice-context .practice-when-card { padding: 13px; }
   .practice-step-item > summary { grid-template-columns: 29px minmax(0,1fr) 26px; gap: 8px; padding: 10px; }
+  .practice-step-static { grid-template-columns: 29px minmax(0,1fr); gap: 8px; padding: 10px; }
   .practice-step-summary-copy small { font-size: 13px; }
   .practice-step-content { padding: 11px 13px 14px 48px; }
 }
