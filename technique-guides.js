@@ -1,4 +1,4 @@
-import { CORE_TECHNIQUES } from "./technique-library.js?v=cbt-release-20261221-sidebar-cleanup-1";
+import { CORE_TECHNIQUES } from "./technique-library.js?v=cbt-release-20261221-exercise-close-1";
 
 export const TECHNIQUE_GUIDES = {
   "formulation-5areas": {

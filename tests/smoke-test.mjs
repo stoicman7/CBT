@@ -391,10 +391,11 @@ assert.ok(appSource.includes("if (!saveState()) { state = previous; return; }"),
 const indexSource = await readSource("index.html");
 assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-in button must expose its stable handler ID.");
 assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
-assert.ok(indexSource.includes('id="dialog-back-button"') && indexSource.includes('class="dialog-topbar"'), "Every dialog window should expose a shared Back button.");
-assert.ok(appSource.includes('$("#dialog-back-button").addEventListener("click", () => dialog.close())'), "The shared dialog Back button should close the window and return focus to its opener.");
+assert.ok(!indexSource.includes('id="dialog-back-button"') && !indexSource.includes('class="dialog-topbar"'), "Dialog windows should not show the redundant top-left Back control.");
+assert.ok(appSource.includes('dialogContent.addEventListener("click"') && appSource.includes('event.target.closest(\'[data-action="close-dialog"]\')') && appSource.includes("if (dialog.open) dialog.close();"), "Close controls should close reliably through a handler attached directly to dialog content.");
 assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
 const exerciseDialogSource = appSource.slice(appSource.indexOf("async function openTool(id)"), appSource.indexOf("function openCheckin()"));
+assert.ok(exerciseDialogSource.includes('data-action="close-dialog"') && exerciseDialogSource.includes('class="dialog-actions"'), "Exercise dialogs must retain a working Close control.");
 assert.ok(exerciseDialogSource.includes('class="practice-context"'), "Exercise purpose and usage guidance should be available in a collapsed context panel.");
 assert.ok(exerciseDialogSource.includes('${esc(tool.description)}') && exerciseDialogSource.includes('${esc(tool.when)}'), "The complete original exercise purpose and usage guidance must remain available.");
 assert.ok(exerciseDialogSource.includes('class="practice-step-static"') && exerciseDialogSource.includes('${esc(normalizedStep)}'), "Short guided instructions should be shown in full without a redundant disclosure control.");
