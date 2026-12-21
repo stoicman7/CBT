@@ -290,6 +290,8 @@ const breathingAppSource = neuroscienceAppSource;
 const neuroscienceIndexSource = await readSource("index.html");
 assert.ok(neuroscienceIndexSource.includes('data-home') && neuroscienceIndexSource.includes('data-tab="explore"') && neuroscienceIndexSource.includes('data-tab="journal"') && neuroscienceIndexSource.includes('data-tab="learn"'), "The sidebar must expose the four simplified primary destinations.");
 assert.ok(neuroscienceIndexSource.includes('class="sidebar-browse-details"') && neuroscienceIndexSource.includes('Browse all topics'), "The full topic list must remain available behind a collapsed disclosure.");
+assert.ok(!neuroscienceIndexSource.includes('id="close-sidebar"'), "The sidebar brand must not show an unused close button.");
+assert.ok(!neuroscienceAppSource.includes('$("#close-sidebar")'), "No JavaScript listener should remain for the removed sidebar close control.");
 assert.ok(neuroscienceAppSource.includes("function explorePage()") && neuroscienceAppSource.includes("function learnPage()"), "Explore and Learn & safety must have dedicated destination pages.");
 assert.ok(neuroscienceAppSource.includes('class="exercise-family-list exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
