@@ -638,3 +638,230 @@
 @media (prefers-reduced-motion: reduce) {
   .appearance-theme-card,.theme-picker-trigger { transition: none; }
 }
+
+
+/* Coverage pass for newer CBT workspaces, disclosures, notices and practice tools. */
+:root[data-theme="dark"] .content-area :is(
+  .plan-preview,.progress-track,.large-progress-track,.focus-check,.technique-row,
+  .technique-evidence,.plan-note,.empty-state,.data-controls,.home-stats > div,
+  .home-disclaimer,.worksheet-evidence,.library-filter,.library-note,.tool-number,
+  .tool-type,.tool-when,.technique-index,.technique-when,.technique-expand,
+  .reflection-local-note,.library-approach,.method-explainer,.method-question-list li,
+  .method-pitfall-block,.method-evidence-block,.thought-sort-table,.belief-bridge-note,
+  .couples-safety-note,.couples-how,.couples-evidence,.couples-filter-chip,
+  .couples-empty,.home-pattern-section,.home-continue-row,.lab-purpose-note,
+  .lab-guide-tip,.lab-stage-count,.lab-range-control,.lab-complete-note,
+  .lab-related-item,.lab-safety-note,.case-file-empty,.lab-live-node,
+  .neuro-science-principle,.neuro-profile-meta,.neuro-exercise-link,
+  .neuro-evidence-note,.neuro-method-note,.home-neuro-teaser,.home-start-card,
+  .evidence-scope-note,.journal-draft,.psych-tool-card,.calibration-dashboard,
+  .calibration-summary > div,.prediction-trial-card,.prediction-actual-note,
+  .personal-correlation-note,.network-progress,.pbt-method-list article,.worry-item,
+  .distancing-ratings,.distancing-delta,.quick-reset-step,.analysis-nudge,
+  .clinician-brief-print,.network-edge-summaries > div,.formulation-tool-shortcut,
+  .start-intention-card,.start-resume-banner,.start-doorway-card,
+  .explore-doorway-card,.explore-disclosure,.explore-boundary-note,.learn-card
+) {
+  background: var(--paper-raised) !important;
+  background-image: none !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 7px 24px rgba(0,0,0,.10) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .progress-track,.large-progress-track,.lab-card-progress,.lab-progress-line,
+  .network-progress,.quick-reset-progress
+) { background: var(--paper-sunken) !important; }
+:root[data-theme="dark"] .content-area :is(
+  .tool-number,.tool-type,.technique-index,.technique-when,.tool-when,
+  .plan-step-number,.practice-step-number,.psych-tool-number,.lab-stage-count,
+  .quick-reset-step-number,.couples-safety-mark,.caution-icon,.disclaimer-mark
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--red-dark) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .home-disclaimer,.evidence-scope-note,.reflection-local-note,.belief-bridge-note,
+  .personal-correlation-note,.prediction-actual-note,.home-neuro-teaser,
+  .lab-purpose-note,.lab-guide-tip,.lab-complete-note,.neuro-evidence-note,
+  .neuro-method-note,.couples-how,.worksheet-evidence
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .caution-panel,.home-disclaimer,.evidence-scope-note,.lab-safety-note,
+  .couples-safety-note,.method-pitfall-block,.practice-safety-notice
+) {
+  background: #29231d !important;
+  border-color: #514332 !important;
+  color: #e5d4b8 !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .caution-panel,.home-disclaimer,.evidence-scope-note,.lab-safety-note,
+  .couples-safety-note,.method-pitfall-block,.practice-safety-notice
+) :is(h2,h3,h4,strong,b,p,small,li,span) { color: #e5d4b8 !important; }
+
+:root[data-theme="dark"] .content-area :is(
+  .plan-preview,.plan-note,.empty-state,.data-controls,.home-stats > div,
+  .home-disclaimer,.worksheet-evidence,.library-note,.method-explainer,
+  .method-question-list li,.thought-sort-table,.belief-bridge-note,
+  .couples-how,.couples-evidence,.couples-empty,.home-pattern-section,
+  .home-continue-row,.lab-purpose-note,.lab-guide-tip,.lab-complete-note,
+  .lab-related-item,.case-file-empty,.neuro-science-principle,
+  .neuro-profile-meta,.neuro-exercise-link,.home-start-card,.start-intention-card,
+  .start-resume-banner,.start-doorway-card,.explore-doorway-card,
+  .explore-disclosure,.explore-boundary-note,.learn-card
+) :is(h1,h2,h3,h4,strong,b,summary,label) { color: var(--ink) !important; }
+:root[data-theme="dark"] .content-area :is(
+  .plan-preview,.plan-note,.empty-state,.data-controls,.home-stats > div,
+  .home-disclaimer,.worksheet-evidence,.library-note,.method-explainer,
+  .method-question-list li,.thought-sort-table,.belief-bridge-note,
+  .couples-how,.couples-evidence,.couples-empty,.home-pattern-section,
+  .home-continue-row,.lab-purpose-note,.lab-guide-tip,.lab-complete-note,
+  .lab-related-item,.case-file-empty,.neuro-science-principle,
+  .neuro-profile-meta,.neuro-exercise-link,.home-start-card,.start-intention-card,
+  .start-resume-banner,.start-doorway-card,.explore-doorway-card,
+  .explore-disclosure,.explore-boundary-note,.learn-card
+) :is(p,li,small,label,span) { color: var(--ink-soft) !important; }
+
+:root[data-theme="dark"] .content-area :is(
+  .library-filter,.library-approach,.couples-filter-chip,.couples-filter-chip:hover,
+  .library-class,.lab-stepper-item,.lab-stepper-item > span,.lab-live-node,
+  .neuro-tags span,.neuro-profile-meta span,.neuro-exercise-link
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .library-class.core,.library-class.specialist,.library-class.related
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .library-filter[aria-pressed="true"],.library-approach[aria-pressed="true"],
+  .couples-filter-chip[aria-pressed="true"],.lab-stepper-item.active
+) {
+  background: var(--red-soft) !important;
+  border-color: var(--red) !important;
+  color: var(--red-dark) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .library-filter,.library-approach,.couples-filter-chip,.library-class,
+  .tool-type,.tool-when,.technique-index,.technique-when,.lab-card-status,
+  .lab-card-meta,.neuro-profile-meta,.neuro-tags span,.entry-head time,
+  .step-meta,.step-state,.progress-label,.focus-card small,.tool-card > p
+) { color: var(--ink-muted) !important; }
+
+:root[data-theme="dark"] .content-area :is(
+  .psych-form-grid input,.psych-form-grid select,.psych-form-grid textarea,
+  .pbt-router-form select,.distancing-form textarea,.brief-notes,
+  .handoff-controls select,.prediction-resolve-form select,
+  .prediction-resolve-form textarea,.lab-range-control input
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .psych-form-grid input,.psych-form-grid select,.psych-form-grid textarea,
+  .pbt-router-form select,.distancing-form textarea,.brief-notes,
+  .handoff-controls select,.prediction-resolve-form select,
+  .prediction-resolve-form textarea
+)::placeholder { color: var(--ink-muted) !important; }
+:root[data-theme="dark"] .content-area :is(
+  .calibration-bar-row > div,.calibration-bar-row i,
+  .calibration-bar-row.actual i,.quick-reset-progress
+) { background: var(--paper-sunken) !important; }
+:root[data-theme="dark"] .content-area :is(
+  .quick-reset-step blockquote,.prediction-actual-note blockquote
+) {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .content-area :is(
+  .technique-row,.practice-step-list li,.method-question-list li,
+  .network-edge-summaries > div,.formulation-tool-shortcut
+) { border-color: var(--line) !important; }
+:root[data-theme="dark"] .content-area .method-evidence-block {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .content-area .home-start-card:hover,
+:root[data-theme="dark"] .content-area .start-intention-card:hover,
+:root[data-theme="dark"] .content-area .start-doorway-card:hover,
+:root[data-theme="dark"] .content-area .explore-doorway-card:hover,
+:root[data-theme="dark"] .content-area .neuro-exercise-link:hover {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line-strong) !important;
+}
+
+/* Small utility controls retain their intended semantic color. */
+:root[data-theme="dark"] .skip-link {
+  background: var(--paper-raised) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+:root[data-theme="dark"] .topbar-quiet-button {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .topbar-quiet-button:hover {
+  background: var(--paper-sunken) !important;
+  color: var(--red-dark) !important;
+}
+:root[data-theme="dark"] .sidebar-divider { background: var(--line) !important; }
+:root[data-theme="dark"] .evidence-strong > span { background: #78b99a !important; }
+:root[data-theme="dark"] .evidence-moderate > span { background: #d2ae70 !important; }
+:root[data-theme="dark"] .evidence-limited > span { background: #d28b8b !important; }
+:root[data-theme="dark"] .evidence-foundational > span { background: #9aa4b1 !important; }
+
+/* The breathing canvas keeps its deliberate dark stage; its option cards still theme. */
+:root[data-theme="dark"] .breathing-shape-option,
+:root[data-theme="dark"] .breathing-color-panel,
+:root[data-theme="dark"] .breathing-color-choice,
+:root[data-theme="dark"] .breathing-preset-button {
+  background: var(--paper-raised) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .breathing-shape-option.is-selected,
+:root[data-theme="dark"] .breathing-preset-button.is-selected {
+  background: var(--red-soft) !important;
+  border-color: var(--red) !important;
+  color: var(--red-dark) !important;
+}
+:root[data-theme="dark"] .breathing-control-divider,
+:root[data-theme="dark"] .breathing-method-card + .breathing-method-card { border-color: var(--line) !important; }
+:root[data-theme="dark"] .breathing-comfort-note,
+:root[data-theme="dark"] .breathing-comfort-mark {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .breathing-stage-actions .breathing-pause-button,
+:root[data-theme="dark"] .breathing-stage-actions .breathing-reset-button {
+  background: rgba(255,255,255,.055) !important;
+  border-color: rgba(255,255,255,.16) !important;
+  color: rgba(255,244,245,.88) !important;
+}
+:root[data-theme="dark"] .breathing-stage-actions .breathing-pause-button:hover:not(:disabled),
+:root[data-theme="dark"] .breathing-stage-actions .breathing-reset-button:hover:not(:disabled) {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.25) !important;
+}
+:root[data-theme="dark"] .clinician-brief-print {
+  background: var(--paper-raised) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .clinician-brief-print :is(h1,h2,h3,h4,strong,b,p,li,small) {
+  color: var(--ink) !important;
+}
