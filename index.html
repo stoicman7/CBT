@@ -9,7 +9,7 @@
   <title>CBT — A workspace for emotional skills</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=cbt-release-20261221-exercise-close-1">
-  <link rel="stylesheet" href="./appearance.css?v=cbt-dark-themes-20261222">
+  <link rel="stylesheet" href="./appearance.css?v=cbt-stracker-palette-fix-20261222">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -48,8 +48,10 @@
       </details>
 
       <div class="sidebar-bottom">
-        <div class="privacy-mini"><span class="privacy-dot"></span><span>Notes stored locally · not encrypted</span></div>
-        <button class="theme-picker-trigger" type="button" data-action="themes" aria-haspopup="dialog"><span class="nav-glyph" aria-hidden="true">◐</span><span>Appearance</span></button>
+        <div class="sidebar-utility-row">
+          <div class="privacy-mini"><span class="privacy-dot"></span><span>Notes stored locally · not encrypted</span></div>
+          <button class="theme-picker-trigger" type="button" data-action="themes" aria-label="Customize appearance" title="Appearance" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.7a7.3 7.3 0 1 0 0 14.6 6.2 6.2 0 0 1 0-14.6Z"/><path d="M10 2.7v14.6" opacity=".45"/></svg></button>
+        </div>
       </div>
     </aside>
 
@@ -155,6 +157,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js?v=cbt-release-20261221-exercise-close-1"></script>
-  <script src="./appearance.js?v=cbt-dark-themes-20261222"></script>
+  <script src="./appearance.js?v=cbt-stracker-palette-fix-20261222"></script>
 </body>
 </html>
