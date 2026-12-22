@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // For each release, change this one value and run: npm run cache:release
-const RELEASE_VERSION = "cbt-release-20261222-theme-fix-1";
+const RELEASE_VERSION = "cbt-release-20261222-dark-palettes-1";
 const targets = ["index.html"];
 
 async function collect(directory) {
