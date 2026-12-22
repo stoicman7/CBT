@@ -1116,7 +1116,91 @@ function exportData() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Your data export has been created.");
 }
+
+const CBT_APPEARANCE_KEY = "cbt_appearance_v2";
+const CBT_APPEARANCE_LEGACY_KEY = "cbt_appearance_theme";
+const CBT_DARK_THEMES = [{"id":"charcoal","name":"Charcoal","desc":"Warm charcoal with a soft brown undertone.","paper":"#171513","raised":"#211e1b","sunken":"#2d2924","ink":"#f3eee7","muted":"#b2a798","line":"#443d35","lineStrong":"#5b5147"},{"id":"black","name":"True Black","desc":"Pure black with restrained grey surfaces.","paper":"#000000","raised":"#080808","sunken":"#121212","ink":"#f5f5f5","muted":"#b7b7b7","line":"#292929","lineStrong":"#414141"},{"id":"onyx","name":"Onyx","desc":"Deep neutral black with crisp silver text.","paper":"#08090b","raised":"#111317","sunken":"#1b1e23","ink":"#f2f3f4","muted":"#aeb4bb","line":"#30343a","lineStrong":"#464c55"},{"id":"obsidian","name":"Obsidian","desc":"Soft black with cool mineral depth.","paper":"#0b0d10","raised":"#14171b","sunken":"#20242a","ink":"#f1f2f4","muted":"#abb2bc","line":"#30363e","lineStrong":"#46505b"},{"id":"midnight","name":"Midnight","desc":"Quiet blue-black with cool slate layers.","paper":"#0a1019","raised":"#121a26","sunken":"#1b2736","ink":"#edf2f8","muted":"#a5b3c4","line":"#293747","lineStrong":"#3d5065"},{"id":"graphite","name":"Graphite","desc":"Balanced mineral grey with clean contrast.","paper":"#111315","raised":"#1b1f23","sunken":"#272d32","ink":"#f0f1f2","muted":"#abb2b9","line":"#343a40","lineStrong":"#4b545e"},{"id":"carbon","name":"Carbon","desc":"Dense industrial charcoal with a teal hint.","paper":"#0b0e0f","raised":"#141819","sunken":"#202729","ink":"#f0f3f3","muted":"#a9b4b6","line":"#2d383a","lineStrong":"#435154"},{"id":"slate","name":"Slate Night","desc":"Cool slate, low saturation and soft edges.","paper":"#0e141a","raised":"#18212a","sunken":"#242f3a","ink":"#edf2f7","muted":"#a7b4c2","line":"#2d3b49","lineStrong":"#435464"},{"id":"espresso","name":"Espresso","desc":"Dark roasted brown with warm ivory text.","paper":"#15100d","raised":"#211915","sunken":"#30231d","ink":"#f3ece6","muted":"#b6a397","line":"#46372e","lineStrong":"#5c493e"},{"id":"burgundy","name":"Burgundy Noir","desc":"Subtle wine undertone, not a red interface.","paper":"#160e11","raised":"#211519","sunken":"#301d23","ink":"#f4ecee","muted":"#bca8ae","line":"#493139","lineStrong":"#62444e"},{"id":"forest","name":"Forest Night","desc":"Muted deep green with botanical undertones.","paper":"#0d1511","raised":"#15211a","sunken":"#213128","ink":"#edf3ef","muted":"#a5b8ab","line":"#2e4236","lineStrong":"#435b4a"},{"id":"ocean","name":"Deep Ocean","desc":"Dark teal-blue with sea-glass depth.","paper":"#09151a","raised":"#102129","sunken":"#18323a","ink":"#edf4f5","muted":"#a1b9bf","line":"#29434a","lineStrong":"#3d5c64"},{"id":"plum","name":"Aubergine","desc":"Subtle dark plum with cool violet depth.","paper":"#15101a","raised":"#211a29","sunken":"#30243a","ink":"#f1edf5","muted":"#b5a8c2","line":"#40334c","lineStrong":"#574667"}];
+const CBT_DARK_THEME_IDS = new Set(CBT_DARK_THEMES.map(theme => theme.id));
+let cbtAppearance = {mode:"light",palette:"charcoal"};
+function applyCbtAppearance(save = true) {
+  const theme = CBT_DARK_THEMES.find(item => item.id === cbtAppearance.palette) || CBT_DARK_THEMES[0];
+  cbtAppearance.palette = theme.id;
+  document.documentElement.dataset.theme = cbtAppearance.mode;
+  document.documentElement.dataset.darkPalette = cbtAppearance.palette;
+  document.documentElement.style.colorScheme = cbtAppearance.mode;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = cbtAppearance.mode === "dark" ? theme.paper : "#950606";
+  if (save) { try { localStorage.setItem(CBT_APPEARANCE_KEY, cbtAppearance.mode + "|" + cbtAppearance.palette); } catch {} }
+}
+function loadCbtAppearance() {
+  let restored = null;
+  try {
+    const [mode,palette] = (localStorage.getItem(CBT_APPEARANCE_KEY)||"").split("|");
+    if ((mode==="light"||mode==="dark") && CBT_DARK_THEME_IDS.has(palette)) restored = {mode,palette};
+    if (!restored) {
+      const legacy = localStorage.getItem(CBT_APPEARANCE_LEGACY_KEY);
+      const map = {"obsidian-noir":"obsidian","midnight-sapphire":"midnight","velvet-plum":"plum","forest-reserve":"forest","espresso-atelier":"espresso","graphite-silver":"graphite","burgundy-cellar":"burgundy","deep-teal":"ocean","indigo-afterhours":"midnight","emerald-cabinet":"forest","arctic-slate":"slate","aubergine-silk":"plum","cobalt-night":"midnight","black-cherry":"burgundy","copper-carbon":"charcoal","olive-nocturne":"forest","rosewood":"burgundy","petrol-blue":"ocean","amethyst":"plum","midnight-jade":"forest","merlot":"burgundy","storm-cloud":"slate","dark-academia":"charcoal","smoked-quartz":"graphite","sable-bronze":"charcoal","pine-library":"forest","cosmic-violet":"plum","steel-blue":"slate","chocolate-truffle":"espresso","onyx-champagne":"onyx"};
+      if (legacy==="light") restored={mode:"light",palette:"charcoal"};
+      else if (map[legacy]) restored={mode:"dark",palette:map[legacy]};
+      else if (CBT_DARK_THEME_IDS.has(legacy)) restored={mode:"dark",palette:legacy};
+      try { localStorage.removeItem(CBT_APPEARANCE_LEGACY_KEY); } catch {}
+    }
+  } catch {}
+  cbtAppearance = restored || {mode:"light",palette:"charcoal"};
+  applyCbtAppearance(true);
+}
+function renderCbtAppearanceGallery() {
+  const cards = CBT_DARK_THEMES.map(theme => {
+    const selected = cbtAppearance.mode==="dark" && cbtAppearance.palette===theme.id;
+    const style = "--palette-page:"+theme.paper+";--palette-raised:"+theme.raised+";--palette-sunken:"+theme.sunken+";--palette-line:"+theme.line+";";
+    return '<button type="button" class="cbt-palette-card'+(selected?' is-selected':'')+'" data-cbt-palette="'+theme.id+'" aria-pressed="'+(selected?'true':'false')+'">'+
+      '<span class="cbt-palette-swatch" style="'+style+'" aria-hidden="true"><i></i><i></i><i></i><b></b></span>'+
+      '<span class="cbt-palette-copy"><strong>'+theme.name+'</strong><small>'+theme.desc+'</small></span>'+
+      '<span class="cbt-palette-check" aria-hidden="true">'+(selected?'✓':'')+'</span></button>';
+  }).join("");
+  const lightSelected=cbtAppearance.mode==="light";
+  return '<div class="cbt-appearance-gallery"><div class="cbt-appearance-header"><div><span>APPEARANCE</span><h2 id="dialog-title">Choose a dark theme</h2><p>13 STracker finishes · original CBT red accent preserved.</p></div><button class="icon-button dialog-close" type="button" data-action="close-dialog" aria-label="Close appearance settings">×</button></div>'+
+    '<div class="cbt-appearance-toolbar"><span>DARK PALETTES</span><button type="button" class="cbt-light-reset'+(lightSelected?' is-selected':'')+'" data-cbt-light aria-pressed="'+(lightSelected?'true':'false')+'">Original light theme'+(lightSelected?'<b>Active</b>':'')+'</button></div>'+
+    '<div class="cbt-palette-grid">'+cards+'</div><p class="cbt-appearance-note">Saved on this device. Your reflections and progress are unchanged.</p></div>';
+}
+function openCbtAppearanceGallery() {
+  dialog.classList.add("cbt-appearance-open");
+  dialogContent.innerHTML=renderCbtAppearanceGallery();
+  showDialogWithFocus();
+}
+function updateCbtAppearanceGallery() {
+  dialogContent.querySelectorAll("[data-cbt-palette]").forEach(button=>{
+    const selected=cbtAppearance.mode==="dark" && cbtAppearance.palette===button.dataset.cbtPalette;
+    button.classList.toggle("is-selected",selected);
+    button.setAttribute("aria-pressed",selected?"true":"false");
+    const check=button.querySelector(".cbt-palette-check");
+    if(check)check.textContent=selected?"✓":"";
+  });
+  const light=dialogContent.querySelector("[data-cbt-light]");
+  if(light){
+    const selected=cbtAppearance.mode==="light";
+    light.classList.toggle("is-selected",selected);
+    light.setAttribute("aria-pressed",selected?"true":"false");
+    light.querySelector("b")?.remove();
+    if(selected)light.insertAdjacentHTML("beforeend","<b>Active</b>");
+  }
+}
+function handleCbtAppearanceChoice(event) {
+  const palette=event.target.closest("[data-cbt-palette]");
+  if(palette && dialog.contains(palette)){
+    cbtAppearance={mode:"dark",palette:palette.dataset.cbtPalette};
+    applyCbtAppearance(true);updateCbtAppearanceGallery();return true;
+  }
+  const light=event.target.closest("[data-cbt-light]");
+  if(light && dialog.contains(light)){
+    cbtAppearance={mode:"light",palette:cbtAppearance.palette};
+    applyCbtAppearance(true);updateCbtAppearanceGallery();return true;
+  }
+  return false;
+}
+
 function action(name) {
+  if (name === "themes") { openCbtAppearanceGallery(); return; }
   if (name === "checkin") openCheckin();
   if (name === "quick-reset") openQuickReset();
   if (name === "retry-workspace") render();
@@ -1136,6 +1220,7 @@ function action(name) {
   }
 }
 document.addEventListener("click", event => {
+  if (handleCbtAppearanceChoice(event)) return;
   const quickNext = event.target.closest("[data-quick-next]");
   if (quickNext) {
     if (quickResetStep < 2) { quickResetStep += 1; renderQuickResetStep(); }
@@ -1475,6 +1560,7 @@ $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add
 $("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", stopQuickResetTimer);
+dialog.addEventListener("close", () => dialog.classList.remove("cbt-appearance-open"));
 document.addEventListener("keydown", event => {
   const tag = document.activeElement?.tagName;
   const isEditing = ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || document.activeElement?.isContentEditable;
@@ -1486,4 +1572,5 @@ document.addEventListener("keydown", event => {
   if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { event.preventDefault(); $("#global-search").focus(); }
   if (event.key === "Escape") { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); }
 });
+loadCbtAppearance();
 render();
