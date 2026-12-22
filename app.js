@@ -1023,44 +1023,64 @@ async function openTool(id) {
   const schema = isCouples ? { intro:tool.intro, fields:tool.fields } : WORKSHEETS[tool.worksheet] || WORKSHEETS.reflection;
   const draftKey = e.id + ":" + tool.id;
   const savedDraft = state.drafts?.[draftKey];
-  const fields = schema.fields.map(([key,label],i) => {
+  const fields = schema.fields.map(([key,label]) => {
     const coupleClass = !isCouples ? "" : key.startsWith("joint_") ? " couple-shared-field" : key.startsWith("a_") ? " couple-partner-a" : key.startsWith("b_") ? " couple-partner-b" : "";
-    const placeholder = isCouples ? "Write your own response first; share only what feels comfortable..." : "A few words or bullet points are enough...";
+    const placeholder = isCouples ? "Write your own response first; share only what feels comfortable..." : "A few words are enough. You can leave this blank...";
     const savedValue = savedDraft?.values?.[key] || "";
-    return `<label class="form-field${coupleClass}"><span class="field-caption"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(label)}</span></span><textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}">${esc(savedValue)}</textarea></label>`;
-  }).join("");
-  const stepCards = tool.steps.map((step,i) => {
-    const normalizedStep = String(step).replace(/\s+/g," ").trim();
-    const previewLimit = 126;
-    const splitAt = normalizedStep.lastIndexOf(" ",previewLimit);
-    const cutAt = normalizedStep.length > previewLimit
-      ? (splitAt > 0 ? splitAt : previewLimit)
-      : normalizedStep.length;
-    const continuation = normalizedStep.slice(cutAt).trim();
-    if (continuation.length < 36) {
-      return `<li><div class="practice-step-static"><span class="practice-step-number">${String(i+1).padStart(2,"0")}</span><span class="practice-step-summary-copy"><b>Step ${i+1}</b><small>${esc(normalizedStep)}</small></span></div></li>`;
-    }
-    const preview = normalizedStep.slice(0,cutAt);
-    return `<li><details class="practice-step-item"${i === 0 ? " open" : ""}><summary><span class="practice-step-number">${String(i+1).padStart(2,"0")}</span><span class="practice-step-summary-copy"><b>Step ${i+1}</b><small>${esc(preview)}…</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-step-content"><p>${esc(continuation)}</p></div></details></li>`;
+    return `<label class="practice-field${coupleClass}">
+      <span class="practice-field-label">${esc(label)}</span>
+      <textarea name="${esc(key)}" rows="3" aria-label="${esc(label)}" placeholder="${esc(placeholder)}">${esc(savedValue)}</textarea>
+    </label>`;
   }).join("");
   const safetyNotice = isCouples
-    ? `<aside class="practice-safety-notice" role="note"><strong>Safety and consent come first</strong><p>Only use joint exercises when both people can speak freely, disagree, and stop without fear or retaliation. Do not use these worksheets where there is coercive control, stalking, intimidation, threats, violence, or fear. The application cannot assess relationship safety. Seek confidential, individual professional support when safety is uncertain.</p><p>Each person's notes are stored in this browser and are not encrypted.</p></aside>`
+    ? `<aside class="practice-safety" role="note"><strong>Safety and consent come first</strong><p>Only use joint exercises when both people can speak freely, disagree, and stop without fear or retaliation. Do not use these worksheets where there is coercive control, stalking, intimidation, threats, violence, or fear. Seek confidential, individual professional support when safety is uncertain.</p><p>Notes are stored in this browser and are not encrypted.</p></aside>`
     : e.caution
-      ? `<aside class="practice-safety-notice" role="note"><strong>Safety and scope</strong><p>${esc(e.caution)}</p></aside>`
-      : `<aside class="practice-safety-notice" role="note"><strong>Use this as a learning aid</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalized care. Stop if the exercise increases distress.</p></aside>`;
-  dialogContent.innerHTML = `<div class="dialog-head practice-dialog-head"><div><div class="eyebrow muted">INTERACTIVE PRACTICE <span class="eyebrow-slash">/</span> ${esc(e.name.toUpperCase())}</div><h2 id="dialog-title">${esc(tool.title)}</h2><p id="dialog-intro">${esc(schema.intro)}</p><div class="practice-meta"><span>${tool.steps.length} guided steps</span><span>${schema.fields.length} reflection prompts</span></div></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close exercise">×</button></div>
-  <details class="practice-context"><summary><span><b>About this exercise</b><small>Purpose and when it may be useful</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-context-grid"><section class="practice-purpose-card"><span class="practice-kicker">PURPOSE</span><h3>What this exercise is for</h3><p>${esc(tool.description)}</p></section><section class="practice-when-card"><span class="practice-kicker">WHEN TO USE IT</span><h3>When it may be useful</h3><p>${esc(tool.when)}</p></section></div></details>
-  ${safetyNotice}
-  <section class="practice-steps-section" aria-labelledby="practice-steps-title">
-    <div class="practice-section-heading"><div><span class="practice-kicker">01 <i>/</i> METHOD</span><h3 id="practice-steps-title">Guided steps</h3><p>Short instructions are shown in full. Expand longer steps to read the continuation.</p></div><span class="practice-step-count">${tool.steps.length} STEPS</span></div>
-    <ol class="practice-step-list">${stepCards}</ol>
-  </section>
-  <details class="practice-evidence"><summary><span><b>Evidence context and limitations</b><small>Why this tool is included and what it does not establish</small></span><span class="evidence-toggle" aria-hidden="true">+</span></summary><div class="practice-evidence-content"><p>${esc(tool.evidence)}</p><p class="evidence-scope-note">Evidence for a complete treatment or method does not automatically validate this individual worksheet. Follow specialist-care boundaries where they apply.</p><div class="technique-sources">${links(tool.sources)}</div></div></details>
-  <form class="worksheet-form practice-reflection" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}" data-draft-key="${esc(draftKey)}" data-draft-title="${esc(tool.title)}">
-    <div class="practice-section-heading reflection-heading"><div><span class="practice-kicker">02 <i>/</i> REFLECTION</span><h3>${isCouples ? "Write separately, then compare" : "Make a note of your response"}</h3><p>${isCouples ? "Partner A and Partner B should complete their own prompts independently. Shared prompts are for discussion together." : "Short notes are fine. Leave any prompt blank if it does not fit."}</p></div><span class="reflection-local-note">Drafts save automatically · not encrypted</span></div>
-    <div class="reflection-field-grid${isCouples ? " couple-field-grid" : ""}">${fields}</div>
-    <div class="dialog-actions"><button type="button" class="outline-button" data-action="close-dialog">Close</button><button type="submit" class="primary-button">Save reflection <span aria-hidden="true">↗</span></button></div>
-  </form>`;
+      ? `<aside class="practice-safety" role="note"><strong>Safety and scope</strong><p>${esc(e.caution)}</p></aside>`
+      : `<aside class="practice-safety" role="note"><strong>A note about self-guided practice</strong><p>This exercise is for reflection and skills practice. It is not a diagnosis or a substitute for personalised care. Stop if it increases distress.</p></aside>`;
+  const instructionItems = tool.steps.map((step,index) => `<li><span aria-hidden="true">${index + 1}</span><p>${esc(step)}</p></li>`).join("");
+  dialogContent.innerHTML = `<div class="practice-screen">
+    <header class="practice-screen-header">
+      <span class="practice-screen-label">GUIDED PRACTICE</span>
+      <button type="button" class="practice-screen-close" data-action="close-dialog" aria-label="Close exercise">×</button>
+    </header>
+    <main class="practice-screen-main">
+      <div class="practice-topic-label">${esc(e.name)}</div>
+      <h1 id="dialog-title" tabindex="-1">${esc(tool.title)}</h1>
+      <p class="practice-intro" id="dialog-intro">${esc(schema.intro)}</p>
+      <details class="practice-about">
+        <summary>About this exercise</summary>
+        <div class="practice-about-copy">
+          <p>${esc(tool.description)}</p>
+          <p><strong>When it may be useful</strong><br>${esc(tool.when)}</p>
+        </div>
+      </details>
+      ${safetyNotice}
+      <section class="practice-instructions" aria-labelledby="practice-instructions-title">
+        <h2 id="practice-instructions-title">How to practise</h2>
+        <ol class="practice-instruction-list">${instructionItems}</ol>
+      </section>
+      <form class="practice-reflection-form" data-form="worksheet" data-emotion="${e.id}" data-tool="${tool.id}" data-draft-key="${esc(draftKey)}" data-draft-title="${esc(tool.title)}">
+        <div class="practice-reflection-heading">
+          <h2>${isCouples ? "Your reflections" : "Your reflection"}</h2>
+          <p>${isCouples ? "Complete individual prompts separately. Shared prompts are for discussion together." : "Write only what feels useful. Short answers are enough; you do not need to answer every prompt."}</p>
+        </div>
+        <div class="practice-fields${isCouples ? " couple-field-grid" : ""}">${fields}</div>
+        <div class="practice-save-row">
+          <span>Draft saves automatically on this device · not encrypted</span>
+          <button type="submit" class="primary-button">Save reflection <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <details class="practice-evidence">
+        <summary>Evidence and limitations</summary>
+        <div class="practice-evidence-copy">
+          <p>${esc(tool.evidence)}</p>
+          <p>Evidence for a complete treatment or method does not automatically validate this individual worksheet. Follow specialist-care boundaries where they apply.</p>
+          <div class="technique-sources">${links(tool.sources)}</div>
+        </div>
+      </details>
+    </main>
+  </div>`;
+  dialog.classList.add("practice-fullscreen");
   showDialogWithFocus();
 }
 function openCheckin() {
@@ -1560,6 +1580,7 @@ $("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add
 $("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", stopQuickResetTimer);
+dialog.addEventListener("close", () => dialog.classList.remove("practice-fullscreen"));
 dialog.addEventListener("close", () => dialog.classList.remove("cbt-appearance-open"));
 document.addEventListener("keydown", event => {
   const tag = document.activeElement?.tagName;
