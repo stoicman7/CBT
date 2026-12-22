@@ -393,17 +393,17 @@ assert.ok(indexSource.includes('id="daily-checkin-button"'), "The header check-i
 assert.ok(appSource.includes("function showDialogWithFocus"), "Exercise dialogs should focus their heading when opened.");
 assert.ok(!indexSource.includes('id="dialog-back-button"') && !indexSource.includes('class="dialog-topbar"'), "Dialog windows should not show the redundant top-left Back control.");
 assert.ok(appSource.includes('dialogContent.addEventListener("click"') && appSource.includes('event.target.closest(\'[data-action="close-dialog"]\')') && appSource.includes("if (dialog.open) dialog.close();"), "Close controls should close reliably through a handler attached directly to dialog content.");
-assert.ok(appSource.includes("practice-safety-notice"), "Exercise dialogs must repeat relevant safety and scope guidance.");
+assert.ok(appSource.includes('class="practice-safety"'), "Exercise screens must retain relevant safety and scope guidance.");
 const exerciseDialogSource = appSource.slice(appSource.indexOf("async function openTool(id)"), appSource.indexOf("function openCheckin()"));
-assert.ok(exerciseDialogSource.includes('data-action="close-dialog"') && exerciseDialogSource.includes('class="dialog-actions"'), "Exercise dialogs must retain a working Close control.");
-assert.ok(exerciseDialogSource.includes('class="practice-context"'), "Exercise purpose and usage guidance should be available in a collapsed context panel.");
+assert.ok(exerciseDialogSource.includes('dialog.classList.add("practice-fullscreen")'), "Exercises must open in the full-screen practice window.");
+assert.ok(exerciseDialogSource.includes('data-action="close-dialog"') && exerciseDialogSource.includes('class="practice-screen-close"'), "The full-screen exercise window must retain a working close control.");
+assert.ok(exerciseDialogSource.includes('class="practice-about"'), "Exercise purpose and usage guidance should be available without crowding the default view.");
 assert.ok(exerciseDialogSource.includes('${esc(tool.description)}') && exerciseDialogSource.includes('${esc(tool.when)}'), "The complete original exercise purpose and usage guidance must remain available.");
-assert.ok(exerciseDialogSource.includes('class="practice-step-static"') && exerciseDialogSource.includes('${esc(normalizedStep)}'), "Short guided instructions should be shown in full without a redundant disclosure control.");
-assert.ok(exerciseDialogSource.includes('class="practice-step-item"') && exerciseDialogSource.includes('${esc(continuation)}'), "Long guided instructions should expand only to their remaining text.");
-assert.ok(exerciseDialogSource.includes('const continuation = normalizedStep.slice(cutAt).trim();') && exerciseDialogSource.includes("continuation.length < 36"), "Expandable content should contain a meaningful continuation without repeating the preview.");
-assert.ok(exerciseDialogSource.includes('i === 0 ? " open" : ""'), "The first genuinely expandable guided step should be open when an exercise starts.");
-assert.ok(exerciseDialogSource.includes('class="practice-evidence"') && exerciseDialogSource.includes('${esc(tool.evidence)}'), "Evidence context and limitations must remain accessible.");
-assert.ok(exerciseDialogSource.includes("practice-reflection") && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
+assert.ok(exerciseDialogSource.includes('class="practice-instruction-list"') && exerciseDialogSource.includes('tool.steps.map((step,index)'), "All guided instructions should be shown in a simple, readable list without extra expansion clicks.");
+assert.ok(!exerciseDialogSource.includes('practice-step-item') && !exerciseDialogSource.includes('practice-step-static'), "The practice view should not use nested expandable instruction cards.");
+assert.ok(exerciseDialogSource.includes('class="practice-evidence"') && exerciseDialogSource.includes('${esc(tool.evidence)}'), "Evidence context and limitations must remain accessible in a collapsed section.");
+assert.ok(exerciseDialogSource.includes('class="practice-reflection-form"') && exerciseDialogSource.includes('data-draft-key'), "The reflection form and its stable draft key must remain intact.");
+assert.ok(appSource.includes('dialog.classList.remove("practice-fullscreen")'), "Closing an exercise must restore the regular dialog style.");
 
 assert.ok(appSource.includes("data-draft-key") && appSource.includes("data-resume-draft"), "Worksheet drafts must be autosaved and resumable from the journal.");
 assert.ok(appSource.includes("drafts:state.drafts"), "Worksheet drafts must be included in user exports.");
