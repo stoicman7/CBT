@@ -831,3 +831,34 @@
 :root[data-theme="dark"] .breathing-color-close:focus-visible {
   outline-color: var(--red-dark) !important;
 }
+
+
+/* Focused practice screen: dark mode */
+:root[data-theme="dark"] .tool-dialog.practice-fullscreen,
+:root[data-theme="dark"] .practice-screen { background: var(--paper) !important; color: var(--ink) !important; }
+:root[data-theme="dark"] .practice-screen-header { background: rgba(17,19,23,.96) !important; border-color: var(--line) !important; }
+:root[data-theme="dark"] .practice-screen-label,
+:root[data-theme="dark"] .practice-save-row > span { color: var(--ink-muted) !important; }
+:root[data-theme="dark"] .practice-screen-close { color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .practice-screen-close:hover { background: var(--paper-sunken) !important; color: var(--ink) !important; }
+:root[data-theme="dark"] .practice-screen-main > h1,
+:root[data-theme="dark"] .practice-instructions > h2,
+:root[data-theme="dark"] .practice-reflection-heading h2,
+:root[data-theme="dark"] .practice-about-copy strong { color: var(--ink) !important; }
+:root[data-theme="dark"] .practice-intro,
+:root[data-theme="dark"] .practice-about > summary,
+:root[data-theme="dark"] .practice-evidence > summary,
+:root[data-theme="dark"] .practice-about-copy,
+:root[data-theme="dark"] .practice-evidence-copy,
+:root[data-theme="dark"] .practice-reflection-heading p,
+:root[data-theme="dark"] .practice-instruction-list p,
+:root[data-theme="dark"] .practice-field-label { color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .practice-about,
+:root[data-theme="dark"] .practice-evidence,
+:root[data-theme="dark"] .practice-reflection-form,
+:root[data-theme="dark"] .practice-save-row { border-color: var(--line) !important; }
+:root[data-theme="dark"] .practice-instruction-list li > span { background: var(--paper-sunken) !important; color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .practice-field textarea { background: var(--paper-sunken) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+:root[data-theme="dark"] .practice-field textarea::placeholder { color: var(--ink-muted) !important; }
+:root[data-theme="dark"] .practice-safety { background: transparent !important; border-color: #987447 !important; color: #ddc69f !important; }
+:root[data-theme="dark"] .practice-safety strong { color: #ead4ad !important; }
