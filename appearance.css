@@ -865,3 +865,70 @@
 :root[data-theme="dark"] .clinician-brief-print :is(h1,h2,h3,h4,strong,b,p,li,small) {
   color: var(--ink) !important;
 }
+
+
+/* Start screen, evidence guide and breathing settings receive the same dark treatment. */
+:root[data-theme="dark"] .content-area .start-hero {
+  background: linear-gradient(118deg,var(--paper-raised) 0%,var(--paper-raised) 66%,var(--paper-sunken) 100%) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .start-hero h1,
+:root[data-theme="dark"] .start-hero h2 { color: var(--ink) !important; }
+:root[data-theme="dark"] .start-hero > p,
+:root[data-theme="dark"] .start-hero .start-micro-note { color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .start-hero h1 span { color: var(--red-dark) !important; }
+
+:root[data-theme="dark"] .evidence-guide {
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .evidence-guide-head {
+  background: var(--paper-raised) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .evidence-guide-content section {
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .evidence-guide-content :is(h2,h3,h4,strong,b) { color: var(--ink) !important; }
+:root[data-theme="dark"] .evidence-guide-content :is(p,li,small) { color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .evidence-guide-links a { color: var(--red-dark) !important; }
+
+:root[data-theme="dark"] .evidence-toggle {
+  background: var(--paper-sunken) !important;
+  color: var(--red-dark) !important;
+}
+:root[data-theme="dark"] .breathing-evidence-section,
+:root[data-theme="dark"] .breathing-methods-details,
+:root[data-theme="dark"] .breathing-color-panel {
+  background: var(--paper-raised) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .breathing-evidence-heading h3,
+:root[data-theme="dark"] .breathing-methods-details summary,
+:root[data-theme="dark"] .breathing-method-title strong { color: var(--ink) !important; }
+:root[data-theme="dark"] .breathing-evidence-heading p,
+:root[data-theme="dark"] .breathing-evidence-footnote,
+:root[data-theme="dark"] .breathing-method-title span,
+:root[data-theme="dark"] .breathing-method-card p { color: var(--ink-soft) !important; }
+:root[data-theme="dark"] .breathing-shape-preview {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .breathing-color-swatch {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .breathing-color-hex { color: var(--ink) !important; }
+:root[data-theme="dark"] .breathing-color-spectrum { border-color: var(--line-strong) !important; }
+:root[data-theme="dark"] .breathing-color-close {
+  background: var(--paper-sunken) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+:root[data-theme="dark"] .breathing-color-swatch:focus-visible,
+:root[data-theme="dark"] .breathing-color-spectrum:focus-visible,
+:root[data-theme="dark"] .breathing-color-choice:focus-visible,
+:root[data-theme="dark"] .breathing-color-close:focus-visible {
+  outline-color: var(--red-dark) !important;
+}
