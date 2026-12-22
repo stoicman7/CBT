@@ -167,6 +167,7 @@ function showDialogWithFocus() {
   if (title) { title.setAttribute("tabindex", "-1"); title.focus(); }
 }
 dialog.addEventListener("close", () => {
+  dialog.classList.remove("theme-gallery-open");
   const trigger = dialogReturnFocus;
   dialogReturnFocus = null;
   if (trigger && trigger.isConnected && typeof trigger.focus === "function") trigger.focus();
@@ -729,7 +730,7 @@ function renderThemeGallery() {
   }).join("");
   const lightActive = activeAppearance === "light";
   return '<div class="theme-gallery-head"><div><div class="eyebrow muted">APPEARANCE / 30 DARK PALETTES</div><h2 id="dialog-title">Choose your atmosphere</h2><p>Thirty carefully balanced dark themes. Changes apply immediately and are saved on this device.</p></div><button type="button" class="icon-button dialog-close" data-action="close-dialog" aria-label="Close theme gallery">×</button></div>'+
-    '<div class="theme-gallery-toolbar"><span>CURATED DARK THEMES</span><button type="button" class="theme-light-reset'+(lightActive?' is-active':'')+'" data-theme-choice="light" aria-pressed="'+(lightActive?'true':'false')+'"><span aria-hidden="true">◯</span> Original light appearance <b>'+(lightActive?'Active':'Reset')+'</b></button></div>'+
+    '<div class="theme-gallery-toolbar"><span>CURATED DARK THEMES</span><button type="button" class="theme-light-reset'+(lightActive?' is-active':'')+'" data-theme-choice="light" aria-pressed="'+(lightActive?'true':'false')+'"><span aria-hidden="true">◯</span> Original light appearance <b class="theme-light-reset-status">'+(lightActive?'Active':'Reset')+'</b></button></div>'+
     '<div class="theme-gallery-grid">'+cards+'</div><p class="theme-gallery-footnote">Appearance is stored separately from your CBT reflections and progress.</p>';
 }
 function openThemeGallery() {
@@ -744,7 +745,7 @@ function updateThemeGallerySelection() {
     button.setAttribute("aria-pressed", active ? "true" : "false");
     const stateLabel = button.querySelector(".theme-choice-state");
     if (stateLabel) stateLabel.textContent = active ? "Applied" : "Preview";
-    const resetLabel = button.querySelector("b");
+    const resetLabel = button.querySelector(".theme-light-reset-status");
     if (button.dataset.themeChoice === "light" && resetLabel) resetLabel.textContent = active ? "Active" : "Reset";
   });
 }
