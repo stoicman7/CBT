@@ -427,7 +427,7 @@ assert.ok(appSource.includes("searchKind === \"library\""), "Global search shoul
 assert.ok(appSource.includes("function renderSearchResults()"), "Global search should render direct workspace and exercise results.");
 assert.ok(appSource.includes("JSON.stringify(THOUGHT_SPOTTING_GUIDE)"), "Global search should index the automatic-thought field guide and knowledge sections.");
 assert.ok(appSource.includes("data-search-tool"), "Search results should identify exact tools.");
-assert.ok(appSource.includes("practice-step-list"), "The worksheet should render visually separated practice steps.");
+assert.ok(appSource.includes("practice-instruction-list"), "The worksheet should render a simple, visually separated instruction list.");
 assert.ok(appSource.includes("if (!saveState())"), "Save actions should not show success after local persistence fails.");
 assert.ok(libraryViewSource.includes("${links(item.sources)}"), "The technique directory should use the shared source-link renderer.");
 assert.ok(!libraryViewSource.includes("${sourceLinks(item.sources)}"), "The technique directory must not call an undefined source-link helper.");
