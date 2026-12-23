@@ -957,10 +957,76 @@
   color: var(--ink);
 }
 
-.sidebar-utility-actions .theme-picker-trigger {
-  width: auto;
-  min-height: 36px;
-  padding-inline: 9px;
+/* Keep the two utility controls side by side at every viewport width. */
+.sidebar-utility-actions {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.sidebar-utility-actions > .language-icon-picker,
+.sidebar-utility-actions > .theme-picker-trigger {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0;
+  margin: 0;
+  place-items: center;
+  justify-self: start;
+}
+
+.sidebar-utility-actions > .theme-picker-trigger {
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-muted, #918789);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sidebar-utility-actions > .theme-picker-trigger svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  opacity: .9;
+  pointer-events: none;
+}
+
+.sidebar-utility-actions > .theme-picker-trigger:hover,
+.sidebar-utility-actions > .theme-picker-trigger:focus-visible,
+.sidebar-utility-actions > .theme-picker-trigger:active {
+  background: var(--paper-sunken, #f4f0ee);
+  color: var(--ink, #30292a);
+}
+
+.sidebar-utility-actions > .theme-picker-trigger:focus-visible {
+  outline: 2px solid var(--red, #950606);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger {
+  color: var(--ink-muted);
+}
+
+:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger:hover,
+:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger:focus-visible,
+:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger:active {
+  background: var(--paper-sunken);
+  color: var(--ink);
 }
 
 html[dir="rtl"] .sidebar-utility-actions {
@@ -969,19 +1035,19 @@ html[dir="rtl"] .sidebar-utility-actions {
 
 @media (max-width: 900px) {
   .sidebar-utility-actions {
+    width: max-content;
+    max-width: 100%;
     min-height: 44px;
+    flex-wrap: nowrap;
     gap: 8px;
   }
 
-  .language-icon-picker {
-    flex-basis: 44px;
+  .sidebar-utility-actions > .language-icon-picker,
+  .sidebar-utility-actions > .theme-picker-trigger {
+    flex: 0 0 44px;
     width: 44px;
-    height: 44px;
     min-width: 44px;
-    min-height: 44px;
-  }
-
-  .sidebar-utility-actions .theme-picker-trigger {
+    height: 44px;
     min-height: 44px;
   }
 
