@@ -673,7 +673,6 @@ function homePage() {
   const showContinue = hasExerciseDraft || hasUnfinishedLab;
 
   return `<section class="start-hero">
-    <div class="eyebrow"><span class="eyebrow-dot"></span>A QUIET SPACE FOR REFLECTION</div>
     <h1>A quiet place to sort through <span>what you're feeling.</span></h1>
     <p>Choose one small, practical step. You do not need a psychology background or the perfect words to begin.</p>
     <div class="start-hero-actions">
