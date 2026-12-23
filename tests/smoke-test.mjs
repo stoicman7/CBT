@@ -612,7 +612,8 @@ assert.match(localizationIndexSource, /id="language-select"/, "The language pick
 assert.ok(localizationIndexSource.includes('class="language-icon-picker"') && localizationIndexSource.includes('class="sidebar-utility-actions"'), "The language control must be a discrete icon grouped beside Appearance.");
 assert.ok(localizationIndexSource.includes('<span class="sr-only">Choose language</span>'), "The icon-only language control must retain an accessible name.");
 assert.ok(!localizationIndexSource.includes("language-picker-label") && !localizationIndexSource.includes("sidebar-language-row"), "The language control must not display a redundant text label or occupy a separate sidebar row.");
-assert.ok(localizationStylesSource.includes(".language-icon-picker") && localizationStylesSource.includes(".sidebar-utility-actions"), "The icon-only language control must have dedicated compact styling.");
+const localizationAppearanceSource = await readSource("appearance.css");
+assert.ok(localizationAppearanceSource.includes(".language-icon-picker") && localizationAppearanceSource.includes(".sidebar-utility-actions"), "The icon-only language control must have dedicated compact styling.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
 assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
