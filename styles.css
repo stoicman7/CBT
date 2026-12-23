@@ -2790,8 +2790,6 @@ a { color: inherit; }
   background: #e9e1e0;
   pointer-events: none;
 }
-.lab-flow-node:first-child .lab-flow-track { left: 50%; }
-.lab-flow-node:last-child .lab-flow-track { right: 50%; }
 .lab-flow-node.visited .lab-flow-track { background: #950606; }
 .lab-flow-marker {
   position: relative;
@@ -2915,8 +2913,17 @@ a { color: inherit; }
   color: var(--ink) !important;
 }
 :root[data-theme="dark"] .lab-flow-track { background: var(--line); }
-:root[data-theme="dark"] .lab-flow-node.visited .lab-flow-track { background: var(--red); }
-:root[data-theme="dark"] .lab-flow-marker { background: var(--paper-sunken); border-color: var(--line-strong); color: var(--ink-soft); }
+:root[data-theme="dark"] .lab-flow-node.visited .lab-flow-track {
+  position: absolute;
+  z-index: 0;
+  top: 15px;
+  left: 50%;
+  right: auto;
+  width: 100%;
+  height: 2px;
+  background: #e9e1e0;
+  pointer-events: none;
+}:root[data-theme="dark"] .lab-flow-marker { background: var(--paper-sunken); border-color: var(--line-strong); color: var(--ink-soft); }
 :root[data-theme="dark"] .lab-flow-node.visited .lab-flow-marker { background: var(--red); border-color: var(--red); color: #fff; }
 :root[data-theme="dark"] .lab-flow-node.active .lab-flow-marker { background: var(--paper-raised); border-color: var(--red); color: var(--red); }
 :root[data-theme="dark"] .lab-flow-copy strong,
