@@ -1,5 +1,6 @@
 import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261222-dark-palettes-1";
 import { initLocalization } from "./i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1";
+import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261222-dark-palettes-1";
 import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261222-dark-palettes-1";
 import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261222-dark-palettes-1";
 import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261222-dark-palettes-1";
@@ -237,6 +238,7 @@ function renderSidebar() {
   else if (state.tab === "journal") current = $('#sidebar [data-tab="journal"]');
   else if (state.tab === "learn" || state.tab === "neuroscience") current = $('#sidebar [data-tab="learn"]');
   else if (state.tab === "breathing") current = $('#sidebar [data-breathing-nav]');
+  else if (state.tab === "podcast") current = $('#sidebar [data-tab="podcast"]');
   else if (state.tab === "explore" || ["library","formulation","couples","overview","techniques","plan","brain"].includes(state.tab)) {
     current = $('#sidebar [data-tab="explore"]');
   }
@@ -316,6 +318,7 @@ function renderHeader() {
     couples: "COUPLES PRACTICE",
     neuroscience: "NEUROSCIENCE",
     breathing: "BREATHING",
+    podcast: "PODCAST",
     brain: activeEmotion().name.toUpperCase() + " · BRAIN & SKILLS",
     overview: activeEmotion().name.toUpperCase(),
     techniques: activeEmotion().name.toUpperCase() + " · METHODS",
@@ -988,6 +991,7 @@ function render({ resetScroll = false } = {}) {
   renderSearchResults();
   const pendingModules = pageModuleLoad();
   if (state.tab !== "breathing") unmountBreathingExperience();
+  if (state.tab !== "podcast") unmountPodcastPlayer();
   if (pendingModules) {
     page.innerHTML = '<section class="workspace-loading" role="status" aria-live="polite"><span class="loading-dot"></span>Loading this workspace…</section>';
     pendingModules.then(() => {
@@ -1010,17 +1014,20 @@ function render({ resetScroll = false } = {}) {
     else if (state.tab === "couples") markup = renderCouplesPage();
     else if (state.tab === "neuroscience") markup = renderNeuroscienceHub();
     else if (state.tab === "breathing") markup = renderBreathingPage();
+    else if (state.tab === "podcast") markup = renderPodcastPage();
     else {
       const emotion = activeEmotion();
       markup = hero(emotion) + tabs() + (state.tab === "techniques" ? techniques(emotion) : state.tab === "plan" ? planPage(emotion) : state.tab === "brain" ? renderEmotionNeuroscience(emotion) : overview(emotion));
     }
     page.innerHTML = markup;
+    if (state.tab === "podcast") mountPodcastPlayer(page);
     if (state.tab === "breathing") {
       mountBreathingExperience(page);
       if (pendingQuickPresetId) { applyBreathingPreset(pendingQuickPresetId); pendingQuickPresetId = null; }
     }
   } catch (error) {
     if (state.tab === "breathing") unmountBreathingExperience();
+    if (state.tab === "podcast") unmountPodcastPlayer();
     page.innerHTML = '<section class="workspace-loading" role="alert"><strong>This workspace could not be rendered.</strong><p>A view encountered an error. Your saved work has not been deleted. Retry the workspace or return to the overview.</p><button type="button" class="outline-button" data-action="retry-workspace">Try again</button></section>';
     toast("The workspace could not be rendered. Your saved data is unchanged.");
     console.error("Workspace render failed:", error);
