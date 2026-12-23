@@ -3175,6 +3175,12 @@ const rows = [
   ["Use brief notes to communicate changes, distress, and what helps with functioning.","Utilisez de brèves notes pour communiquer les changements, la détresse et ce qui aide au fonctionnement quotidien.","استخدم ملاحظات موجزة لإبلاغ الفريق بالتغيرات والضيق وما يساعد على الأداء اليومي."],
   ["Discuss coping options and concerns with a clinician rather than independently challenging experiences.","Discutez des stratégies d’adaptation et de vos préoccupations avec un clinicien plutôt que de remettre vous-même en question vos expériences.","ناقش خيارات التكيف ومخاوفك مع مختص بدل محاولة مجادلة تجاربك بمفردك."],
   ["Agree on support contacts and what to do if symptoms, distress, or risk increase.","Convenez des personnes à contacter et de la conduite à tenir si les symptômes, la détresse ou le risque augmentent.","اتفق على جهات الدعم التي يمكن التواصل معها وما ينبغي فعله إذا زادت الأعراض أو الضيق أو المخاطر."]
+,
+  ["Blocked goal → expectation or rule → frustration → impulsive reaction or giving up → problem remains","Objectif bloqué → attente ou règle → frustration → réaction impulsive ou abandon → problème persistant","هدف معرقل ← توقع أو قاعدة ← إحباط ← رد فعل اندفاعي أو استسلام ← استمرار المشكلة"],
+  ["moderate","modéré","متوسط"],
+  ["strong","élevé","قوي"],
+  ["foundational","fondamental","أساسي"],
+  ["limited","limité","محدود"]
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
