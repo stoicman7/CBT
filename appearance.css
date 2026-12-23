@@ -1061,3 +1061,170 @@ html[dir="rtl"] .sidebar-utility-actions {
     transition: none;
   }
 }
+
+
+/* RTL interaction layout: keep control positions stable and reverse text only. */
+html[dir="rtl"] .app-shell,
+html[dir="rtl"] .main-frame {
+  direction: ltr;
+}
+
+html[dir="rtl"] .sidebar {
+  direction: rtl;
+  inset: 0 0 0 auto;
+  border-right: 0;
+  border-left: 1px solid var(--line, #e8e2e1);
+}
+
+html[dir="rtl"] .main-frame {
+  margin-left: 0;
+  margin-right: 258px;
+}
+
+html[dir="rtl"] .brand {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 2px 8px 25px;
+}
+
+html[dir="rtl"] .topbar {
+  direction: rtl;
+}
+
+html[dir="rtl"] .topbar-left {
+  direction: rtl;
+}
+
+html[dir="rtl"] .topbar-actions {
+  direction: ltr;
+}
+
+html[dir="rtl"] .breadcrumb {
+  direction: ltr;
+}
+
+html[dir="rtl"] .section-tabs {
+  direction: ltr;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[dir="rtl"] .section-tab {
+  direction: rtl;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+html[dir="rtl"] .sidebar-home,
+html[dir="rtl"] .emotion-link {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="rtl"] .sidebar-home > span:not(.nav-glyph),
+html[dir="rtl"] .emotion-link .emotion-name {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .sidebar-home > span:not(.nav-glyph) {
+  flex: 1 1 auto;
+}
+
+html[dir="rtl"] .emotion-link .nav-arrow {
+  transform: rotate(180deg);
+}
+
+html[dir="rtl"] .search-wrap {
+  direction: ltr;
+}
+
+html[dir="rtl"] .search-wrap input {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] #page-content {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Keep common tab, navigation and action rows in a stable visual order. */
+html[dir="rtl"] #page-content :is(
+  .section-tabs,
+  .dialog-actions,
+  .practice-save-row,
+  .start-hero-actions,
+  .breathing-stage-actions,
+  .brief-print-actions,
+  .lab-navigation,
+  .technique-side,
+  .section-heading,
+  .home-section-heading,
+  .tab-intro,
+  .psych-tools-intro,
+  .psych-tool-heading,
+  .tool-actions,
+  .toolbar-actions
+) {
+  direction: ltr;
+}
+
+html[dir="rtl"] #page-content :is(
+  .section-tab,
+  .dialog-actions button,
+  .practice-save-row button,
+  .start-hero-actions button,
+  .breathing-stage-actions button,
+  .brief-print-actions button,
+  .lab-navigation button,
+  .technique-side button,
+  .section-heading button,
+  .home-section-heading button,
+  .tab-intro button,
+  .psych-tool-heading button,
+  .tool-actions button,
+  .toolbar-actions button
+) {
+  direction: rtl;
+}
+
+html[dir="rtl"] #page-content :is(
+  .section-heading > div,
+  .home-section-heading > div,
+  .tab-intro > div,
+  .psych-tools-intro > div,
+  .psych-tool-heading > div
+) {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .site-footer {
+  direction: rtl;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .main-frame {
+    margin-right: 0;
+  }
+
+  html[dir="rtl"] .sidebar {
+    transform: translateX(102%);
+    box-shadow: -12px 0 35px rgba(0,0,0,.08);
+  }
+
+  html[dir="rtl"] .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 650px) {
+  html[dir="rtl"] .section-tabs {
+    gap: 18px;
+    scrollbar-width: thin;
+  }
+}
