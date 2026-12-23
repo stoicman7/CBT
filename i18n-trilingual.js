@@ -2790,6 +2790,13 @@ export function translateText(value, language = "en") {
   }
   return translated ? leading + translated + trailing : value;
 }
+
+export function hasTranslation(value, language = "fr") {
+  const selected = normalizeLanguage(language);
+  if (selected === "en" || typeof value !== "string") return true;
+  return Object.prototype.hasOwnProperty.call(dictionaries[selected], value.trim());
+}
+
 function isExcludedTextNode(node) {
   const parent = node.parentElement;
   if (!parent) return false;
