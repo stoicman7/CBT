@@ -5,6 +5,7 @@ import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_E
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
 import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n-trilingual.js";
+import { renderPodcastPage } from "../podcast.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -727,4 +728,22 @@ assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 
 assert.ok(!appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The in-app guide must not contain a GitHub navigation link.");
+
+const podcastMarkup = renderPodcastPage();
+const podcastModuleSource = await readSource("podcast.js");
+const podcastAppSource = await readSource("app.js");
+const podcastIndexSource = await readSource("index.html");
+const podcastStylesSource = await readSource("styles.css");
+assert.ok(podcastIndexSource.includes('data-tab="podcast"') && podcastAppSource.includes('if (state.tab === "podcast") markup = renderPodcastPage()'), "Podcast must be reachable from the sidebar and render as its own workspace.");
+assert.ok(podcastAppSource.includes("mountPodcastPlayer(page)") && podcastAppSource.includes("unmountPodcastPlayer()"), "Podcast audio must mount on entry and be cleaned up on navigation.");
+assert.ok(podcastModuleSource.includes("CBT_Part_1.mp3") && podcastModuleSource.includes("CBT_Part_2.mp3"), "The podcast must stream both audio files from the external audio repository.");
+assert.equal((podcastMarkup.match(/class="podcast-audio-source"/g) || []).length, 2, "The podcast player must use both audio sources internally.");
+assert.equal((podcastMarkup.match(/type="range"/g) || []).length, 1, "The podcast must expose one continuous timeline, not separate part timelines.");
+assert.ok(!podcastMarkup.includes("controls"), "The two internal audio sources must not expose separate native audio players.");
+assert.ok(podcastModuleSource.includes('listen(element, "ended"') && podcastModuleSource.includes("beginPlayback(1)"), "The second audio must start automatically when the first audio ends.");
+assert.ok(podcastModuleSource.includes("function seekTo") && podcastModuleSource.includes("totalDuration"), "Seeking must use a combined duration across both audio files.");
+assert.ok(podcastStylesSource.includes(".podcast-hero") && podcastStylesSource.includes("@media (prefers-reduced-motion: reduce)"), "The podcast screen must have a dedicated design and respect reduced-motion preferences.");
+assert.equal(translateText("Understanding CBT", "fr"), "Comprendre la TCC", "The podcast title must be translated into French.");
+assert.equal(translateText("Understanding CBT", "ar"), "فهم العلاج المعرفي السلوكي", "The podcast title must be translated into Arabic.");
+
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");
