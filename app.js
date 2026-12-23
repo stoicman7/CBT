@@ -344,7 +344,7 @@ function overview(e) {
   const done = e.plan.filter((_,i) => state.completed[`${e.id}:${i}`]).length;
   return `<div class="workspace-layout"><div class="workspace-primary">
     <section class="section-heading"><div><div class="eyebrow muted">START WITH UNDERSTANDING</div><h2>What is happening?</h2></div><span class="section-index">01 / THE MODEL</span></section>
-    <article class="model-card"><p class="model-copy">${esc(e.description)}</p><div class="model-flow">${e.model.split(" → ").map((p,i) => `<span class="model-step"><b>${String(i+1).padStart(2,"0")}</b>${esc(p.charAt(0).toUpperCase() + p.slice(1))}</span>`).join("")}</div><div class="model-insight"><span class="insight-mark">i</span><p>${esc(e.why)}</p></div></article>
+    <article class="model-card"><p class="model-copy">${esc(e.description)}</p><ol class="model-flow" style="--model-step-count:${e.model.split(" → ").length}" aria-label="${esc(e.name)} response sequence">${e.model.split(" → ").map((p,i) => `<li class="model-step"><span class="model-step-marker" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="model-step-label">${esc(p.charAt(0).toUpperCase() + p.slice(1))}</span></li>`).join("")}</ol><div class="model-insight"><span class="insight-mark">i</span><p>${esc(e.why)}</p></div></article>
     <section class="section-heading tool-heading"><div><div class="eyebrow muted">PRACTICAL METHODS</div><h2>Explore tools by type</h2></div><button class="subtle-action" type="button" data-tab="techniques">View all techniques →</button></section>
     <div class="exercise-family-list exercise-family-accordion">
       ${groupExercises(e.tools).map(([family,tools]) => `<details class="exercise-family-disclosure">
