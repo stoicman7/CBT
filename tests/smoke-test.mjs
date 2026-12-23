@@ -4,7 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
-import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n-trilingual.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText, hasTranslation } from "../i18n-trilingual-2026r2.js";
 import { renderPodcastPage } from "../podcast.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
@@ -53,6 +53,15 @@ assert.equal(translateText("Your notes are stored in local browser storage, whic
 assert.equal(translateText("This is a wellbeing aid, not treatment. Breathe gently; stop and return to your normal breathing if you feel dizzy, tingly, short of breath, or distressed.", "fr"), "Il s’agit d’un outil de bien-être, pas d’un traitement. Respirez doucement. Arrêtez et reprenez une respiration normale en cas de vertige, de fourmillements, d’essoufflement ou de détresse.");
 assert.equal(translateText("Start", "fr"), "Accueil");
 assert.equal(translateText("Start", "ar"), "ابدأ");
+assert.equal(translateText("  Start  ", "ar"), "  ابدأ  ", "Localization must preserve surrounding whitespace.");
+assert.equal(hasTranslation("Start", "ar"), true, "Arabic interface translations must be available.");
+for (const emotion of EMOTIONS) {
+  for (const tool of emotion.tools || []) {
+    for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
+      if (value) assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic exercise translation in " + emotion.id + ": " + value);
+    }
+  }
+}
 assert.equal(translateText("Start", "en"), "Start");
 assert.equal(translateText("Untranslated clinical passage", "fr"), "Untranslated clinical passage", "Unknown specialist text should remain intact rather than be guessed.");
 const emotionIndexById = new Map(EMOTION_INDEX.map(item => [item.id, item]));
@@ -598,7 +607,7 @@ for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, 
 const localizationIndexSource = await readSource("index.html");
 assert.ok(!localizationIndexSource.includes('class="brand-mark"'), "The sidebar must not render the red C brand mark.");
 const localizationAppSource = await readSource("app.js");
-const localizationSource = await readSource("i18n-trilingual.js");
+const localizationSource = await readSource("i18n-trilingual-2026r2.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
 assert.ok(localizationIndexSource.includes('aria-label="Customize appearance"') && !localizationIndexSource.includes('<span>Appearance</span>'), "Appearance control must be icon-only and accessible.");
@@ -606,9 +615,13 @@ assert.ok(!localizationIndexSource.includes('title="Appearance"') && !localizati
 assert.ok(localizationIndexSource.includes('class="sidebar-utility-actions"') && localizationIndexSource.includes('class="language-icon-picker"'), "Language and appearance controls must share the utility action row.");
 const localizationAppearanceSource = await readSource("appearance.css");
 assert.ok(localizationAppearanceSource.includes("flex-wrap: nowrap") && localizationAppearanceSource.includes("flex: 0 0 44px"), "Sidebar utility icons must remain in one row with separate 44px tap targets.");
+assert.ok(localizationAppearanceSource.includes('html[dir="rtl"] .app-shell') && localizationAppearanceSource.includes("direction:ltr;"), "Arabic must not reverse the structural app shell.");
+assert.ok(localizationAppearanceSource.includes('html[dir="rtl"] .section-tabs'), "Arabic must preserve tab order and scrolling.");
+assert.ok(localizationIndexSource.includes('class="sidebar-bottom"') && !localizationIndexSource.includes("footer-language-control") && !localizationIndexSource.includes("footer-appearance-control"), "Language and appearance controls must live in the sidebar.");
+assert.equal((localizationIndexSource.match(/id="language-select"/g) || []).length, 1, "There must be exactly one language selector.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261223-arabic-stability-1"), "The complete translation module must use the current release cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");

@@ -1046,3 +1046,78 @@
   .footer-language-control { font-size: 11px; }
   .footer-language-control select { max-width: 78px; }
 }
+
+
+/* Arabic layout: preserve interaction geometry; reverse text, not controls. */
+.sidebar-bottom { margin-top:auto; flex:0 0 auto; padding-top:12px; border-top:1px solid var(--line,#e8e2e1); }
+.sidebar-utility-actions { direction:ltr; flex-wrap:nowrap; justify-content:flex-start; }
+html[dir="rtl"] body { font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif; }
+html[dir="rtl"] .app-shell,
+html[dir="rtl"] .main-frame { direction:ltr; }
+html[dir="rtl"] .sidebar { direction:rtl; inset:0 0 0 auto; border-right:0; border-left:1px solid var(--line,#e8e2e1); }
+html[dir="rtl"] .main-frame { margin-left:0; margin-right:258px; }
+html[dir="rtl"] .brand { justify-content:flex-start; }
+html[dir="rtl"] .topbar { direction:rtl; }
+html[dir="rtl"] .topbar-left { direction:rtl; }
+html[dir="rtl"] .topbar-actions { direction:ltr; }
+html[dir="rtl"] .breadcrumb { direction:ltr; }
+html[dir="rtl"] .section-tabs {
+  direction:ltr; justify-content:flex-start; overflow-x:auto;
+  overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+}
+html[dir="rtl"] .section-tab { direction:rtl; text-align:center; flex:0 0 auto; }
+html[dir="rtl"] .sidebar-home,
+html[dir="rtl"] .emotion-link { direction:ltr; text-align:left; }
+html[dir="rtl"] .sidebar-home > span:not(.nav-glyph),
+html[dir="rtl"] .emotion-link .emotion-name { direction:rtl; text-align:right; }
+html[dir="rtl"] .sidebar-home > span:not(.nav-glyph) { flex:1 1 auto; }
+html[dir="rtl"] .emotion-link .nav-arrow { transform:rotate(180deg); }
+html[dir="rtl"] .sidebar-utility-actions { direction:ltr; }
+html[dir="rtl"] .search-wrap { direction:ltr; }
+html[dir="rtl"] .search-wrap input { direction:rtl; text-align:right; }
+html[dir="rtl"] #page-content,
+html[dir="rtl"] #dialog-content { direction:rtl; text-align:right; }
+html[dir="rtl"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+html[dir="rtl"] textarea,
+html[dir="rtl"] select { direction:rtl; text-align:right; }
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="time"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="range"] { direction:ltr; text-align:left; }
+html[dir="rtl"] #page-content :is(
+  .section-tabs,.dialog-actions,.practice-save-row,.practice-screen-header,
+  .start-hero-actions,.breathing-stage-actions,.brief-print-actions,.lab-navigation,
+  .technique-side,.section-heading,.home-section-heading,.tab-intro,.psych-tools-intro,
+  .psych-tool-heading,.tool-actions,.toolbar-actions,.range-line,.range-ends
+),
+html[dir="rtl"] #dialog-content :is(
+  .dialog-actions,.practice-save-row,.practice-screen-header,.range-line,.range-ends
+) { direction:ltr; }
+html[dir="rtl"] #page-content :is(
+  .section-tab,.dialog-actions button,.practice-save-row button,.start-hero-actions button,
+  .breathing-stage-actions button,.brief-print-actions button,.lab-navigation button,
+  .technique-side button,.section-heading button,.home-section-heading button,
+  .tab-intro button,.psych-tool-heading button,.tool-actions button,.toolbar-actions button
+),
+html[dir="rtl"] #dialog-content :is(.dialog-actions button,.practice-save-row button) { direction:rtl; }
+html[dir="rtl"] #page-content :is(
+  .section-heading > div,.home-section-heading > div,.tab-intro > div,
+  .psych-tools-intro > div,.psych-tool-heading > div
+),
+html[dir="rtl"] #dialog-content { text-align:right; }
+html[dir="rtl"] .site-footer { direction:rtl; text-align:right; }
+html[dir="rtl"] .site-footer nav { direction:ltr; }
+html[dir="rtl"] .site-footer nav > * { direction:rtl; }
+html[dir="rtl"] .search-results { right:auto; left:125px; }
+@media (max-width:900px) {
+  html[dir="rtl"] .main-frame { margin-right:0; }
+  html[dir="rtl"] .sidebar { transform:translateX(102%); box-shadow:-12px 0 35px rgba(0,0,0,.08); }
+  html[dir="rtl"] .sidebar.sidebar-open { transform:translateX(0); }
+}
+@media (max-width:650px) {
+  html[dir="rtl"] .section-tabs { gap:18px; scrollbar-width:thin; }
+  html[dir="rtl"] .search-results { right:0; left:0; width:min(360px,calc(100vw - 26px)); }
+}
