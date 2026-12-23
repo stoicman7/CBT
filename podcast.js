@@ -187,8 +187,8 @@ export function mountPodcastPlayer(root = document) {
     seekSlider.max = ready ? String(total) : "1";
     if (!state.isScrubbing) seekSlider.value = ready ? String(current) : "0";
     seekSlider.disabled = !ready;
-    playButton.disabled = !ready;
-    speedButton.disabled = !ready;
+    playButton.disabled = false;
+    speedButton.disabled = false;
     card.querySelectorAll("[data-podcast-skip]").forEach(button => { button.disabled = !ready; });
 
     const percentage = ready ? Math.max(0, Math.min(100, (current / total) * 100)) : 0;
@@ -204,12 +204,17 @@ export function mountPodcastPlayer(root = document) {
   }
 
   function beginPlayback(index = state.activeIndex) {
-    if (!isReady() || state.destroyed) return;
+    if (state.destroyed) return;
     state.activeIndex = index;
     state.isCompleted = false;
     audio.forEach((element, elementIndex) => {
-      if (elementIndex !== index) element.pause();
-      element.preload = "auto";
+      if (elementIndex !== index) {
+        element.pause();
+        element.preload = "auto";
+        if (element.readyState < 1) element.load();
+      } else {
+        element.preload = "auto";
+      }
       element.playbackRate = state.playbackRate;
     });
     try {
@@ -334,7 +339,6 @@ export function mountPodcastPlayer(root = document) {
   });
 
   listen(playButton, "click", () => {
-    if (!isReady()) return;
     if (state.isPlaying) pausePlayback();
     else {
       if (state.isCompleted) {
