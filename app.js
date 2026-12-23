@@ -138,7 +138,7 @@ function pageModuleLoad() {
   if (state.tab === "neuroscience" && (!moduleCache.has("coreData") || !moduleCache.has("neuroscience"))) return ensureNeuroscience();
   if (state.tab === "breathing" && !moduleCache.has("breathing")) return ensureBreathing();
   if (["overview","techniques","plan"].includes(state.tab) && (!moduleCache.has("coreData") || !moduleCache.has("taxonomy"))) return Promise.all([ensureCoreData(),ensureTaxonomy()]);
-  if (state.tab === "brain" && (!moduleCache.has("coreData") || !moduleCache.has("neuroscience"))) return ensureNeuroscience();
+  if (state.tab === "brain" && (!moduleCache.has("coreData") || !moduleCache.has("neuroscience") || !NEUROSCIENCE_PROFILES.length || !NEURAL_NETWORKS.length)) return ensureNeuroscience();
   return null;
 }
 const KEY = STATE_KEY;
@@ -322,8 +322,31 @@ function renderHeader() {
   };
   $("#breadcrumb-current").textContent = labels[state.tab] || "START";
 }
+
+async function openEmotionBrain() {
+  state.tab = "brain";
+  saveState();
+  page.innerHTML = '<section class="workspace-loading" role="status"><span class="loading-dot"></span>Loading brain and skills…</section>';
+  try {
+    await ensureNeuroscience();
+    const emotion = activeEmotion();
+    if (!getNeuroscienceProfile(emotion.id)) throw new Error("No neuroscience profile is available for " + emotion.id + ".");
+    if (state.tab !== "brain") return;
+    render({ resetScroll: true });
+  } catch (error) {
+    if (state.tab !== "brain") return;
+    page.innerHTML = '<section class="workspace-loading" role="alert"><strong>Brain & skills could not be opened.</strong><p>The research profile did not load. Your notes and emotion workspace are unchanged.</p><button type="button" class="outline-button" data-action="retry-brain">Try again</button></section>';
+    toast("Brain & skills could not be loaded. Please try again.");
+    console.error("Brain & skills loading failed:", error);
+  }
+}
 function tabs() {
-  return `<nav class="section-tabs" aria-label="Workspace sections">${[["overview","Overview"],["techniques","Techniques"],["plan","My plan"],["brain","Brain & skills"],["journal","My notes"]].map(([id,label]) => `<button type="button" aria-pressed="${state.tab === id}" class="section-tab ${state.tab === id ? "selected" : ""}" data-tab="${id}">${label}</button>`).join("")}</nav>`;
+  return `<nav class="section-tabs" aria-label="Workspace sections">
+    <button type="button" aria-pressed="${state.tab === "overview"}" class="section-tab ${state.tab === "overview" ? "selected" : ""}" data-tab="overview">Overview</button>
+    <button type="button" aria-pressed="${state.tab === "techniques"}" class="section-tab ${state.tab === "techniques" ? "selected" : ""}" data-tab="techniques">Techniques</button>
+    <button type="button" aria-pressed="${state.tab === "plan"}" class="section-tab ${state.tab === "plan" ? "selected" : ""}" data-tab="plan">My plan</button>
+    <button type="button" aria-pressed="${state.tab === "brain"}" class="section-tab ${state.tab === "brain" ? "selected" : ""}" data-tab="brain" data-open-brain>Brain & skills</button>
+  </nav>`;
 }
 function renderCouplesPage() {
   return renderCouplesPageView({ state, exercises: COUPLE_EXERCISES, esc, links, normalizeCoupleCategory });
@@ -360,13 +383,13 @@ function overview(e) {
     <article class="caution-panel"><span class="caution-icon">!</span><div><strong>Important boundaries</strong><p>${esc(e.caution)}</p></div></article>
   </aside></div>`;
 }
+
 function techniques(e) {
   const groups = groupExercises(e.tools);
-  return '<section class="tab-intro"><div><div class="eyebrow muted">METHOD LIBRARY</div><h2>Techniques for ' + esc(e.name.toLowerCase()) + '</h2><p>Browse exercises grouped by their primary intervention type. Open the steps or launch a structured worksheet when ready.</p></div><span class="tab-count">' + String(e.tools.length).padStart(2,"0") + ' METHODS</span></section>' +
+  return '<section class="tab-intro"><div><div class="eyebrow muted">METHOD LIBRARY</div><h2>Techniques for ' + esc(e.name.toLowerCase()) + '</h2><p>Choose a method that fits what is happening. Each row shows a short introduction and when it may help.</p></div><span class="tab-count">' + String(e.tools.length).padStart(2,"0") + ' METHODS</span></section>' +
     '<div class="exercise-family-list">' + groups.map(([family,tools]) => '<section class="exercise-family"><header class="exercise-family-heading"><div><span class="eyebrow muted">EXERCISE TYPE</span><h3>' + esc(family) + '</h3><p>' + esc(EXERCISE_FAMILY_NOTES[family]) + '</p></div><span class="family-count">' + tools.length + ' METHODS</span></header><div class="technique-list">' +
-    tools.map((t,i) => '<article class="technique-row"><div class="technique-index">' + String(i+1).padStart(2,"0") + '</div><div class="technique-main"><div class="technique-overline">' + esc(family) + '</div><h3>' + esc(t.title) + '</h3><p>' + esc(t.description) + '</p><div class="technique-when"><strong>When it may help</strong><span>' + esc(t.when) + '</span></div><details class="technique-expand"><summary>View suggested steps <span>' + t.steps.length + ' steps</span></summary><ol class="technique-step-list">' + t.steps.map(x=>'<li>'+esc(x)+'</li>').join("") + '</ol></details><details class="technique-evidence"><summary>Evidence context and sources</summary><p>' + esc(t.evidence) + '</p><div class="technique-sources">' + links(t.sources) + '</div></details></div><div class="technique-side"><span class="worksheet-tag">PRACTICE TOOL</span><button class="primary-button compact" type="button" data-tool="' + esc(t.id) + '">Open exercise <span aria-hidden="true">↗</span></button></div></article>').join("") + '</div></section>').join("") + '</div>';
+    tools.map((t,i) => '<article class="technique-row technique-row-compact"><span class="technique-index" aria-hidden="true">' + String(i+1).padStart(2,"0") + '</span><div class="technique-main"><h3>' + esc(t.title) + '</h3><p class="technique-intro">' + esc(t.description) + '</p><p class="technique-when-compact"><strong>When it may help</strong><span>' + esc(t.when) + '</span></p></div><div class="technique-side"><button type="button" class="primary-button compact" data-tool="' + esc(t.id) + '">Open exercise <span aria-hidden="true">↗</span></button></div></article>').join("") + '</div></section>').join("") + '</div>';
 }
-
 function renderTechniqueLibrary() {
   return renderTechniqueLibraryView({ state, searchQuery: $("#global-search")?.value || "", CORE_TECHNIQUES, links, esc, getTechniqueGuide });
 }
@@ -1215,6 +1238,7 @@ function action(name) {
   if (name === "checkin") openCheckin();
   if (name === "quick-reset") openQuickReset();
   if (name === "retry-workspace") render();
+  if (name === "retry-brain") { openEmotionBrain(); return; }
   if (name === "session-brief") prepareSessionBrief();
   if (name === "start-worry-review") startWorryReview();
   if (name === "close-brief") $("#clinician-brief-print")?.remove();
@@ -1353,6 +1377,8 @@ document.addEventListener("click", event => {
     }
     return;
   }
+  const brainTab = event.target.closest("[data-open-brain]");
+  if (brainTab) { openEmotionBrain(); return; }
   const tab = event.target.closest("[data-tab]");
   if (tab) {
     state.tab = tab.dataset.tab;
@@ -1372,8 +1398,7 @@ document.addEventListener("click", event => {
   const neuroEmotion = event.target.closest("[data-neuro-emotion]");
   if (neuroEmotion) {
     state.active = neuroEmotion.dataset.neuroEmotion;
-    state.tab = "brain";
-    saveState(); render({ resetScroll: true });
+    openEmotionBrain();
     return;
   }
   const labOpen = event.target.closest("[data-lab-open]");
