@@ -625,6 +625,20 @@ const localizationSource = await readSource("i18n-trilingual.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
 assert.ok(localizationIndexSource.includes('class="language-icon-picker"') && localizationIndexSource.includes('class="sidebar-utility-actions"'), "The language control must be a discrete icon grouped beside Appearance.");
+const sharedLocalizedCopy = [
+  "Your notes & check-ins", "PRIVATE PRACTICE SPACE", "Exercise notes", "No exercise notes yet",
+  "Neuroscience of emotion", "Brain networks that work together", "What the neuroscience does—and does not—say",
+  "Thoughts, beliefs & schemas", "Where automatic thoughts show up", "A seven-stage thought-spotting protocol",
+  "RELATIONSHIP SKILLS", "TWO-PERSON PRACTICE", "Check safety and consent before working together",
+  "METHOD EXPLORER / CLINICAL SKILL MAP", "How to use a method guide", "Filter by intervention family",
+  "A moment to check in", "How are you doing today?", "DATA & PRIVACY",
+  "Find your steady pace.", "Breathing patterns", "Other breathing methods and what the research says",
+  "Prepare a session brief", "Print / save as PDF", "A SHORT, PREPARED SEQUENCE"
+];
+for (const value of sharedLocalizedCopy) {
+  assert.equal(hasTranslation(value, "fr"), true, "Missing shared French UI translation: " + value);
+  assert.equal(hasTranslation(value, "ar"), true, "Missing shared Arabic UI translation: " + value);
+}
 assert.ok(localizationIndexSource.includes('<span class="sr-only">Choose language</span>'), "The icon-only language control must retain an accessible name.");
 assert.ok(!localizationIndexSource.includes("language-picker-label") && !localizationIndexSource.includes("sidebar-language-row"), "The language control must not display a redundant text label or occupy a separate sidebar row.");
 const localizationAppearanceSource = await readSource("appearance.css");
