@@ -3227,3 +3227,17 @@ html[dir="rtl"] .language-picker select {
     font-size: 11px;
   }
 }
+
+.sidebar-language-row {
+  margin-bottom: 10px;
+}
+.sidebar-language-row .language-picker {
+  width: 100%;
+  justify-content: space-between;
+}
+.sidebar-language-row .language-picker-label {
+  display: inline;
+}
+.sidebar-language-row .language-picker select {
+  max-width: 125px;
+}
