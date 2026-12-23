@@ -618,6 +618,8 @@ const appSourceForRendering = await readSource("app.js");
 const psychologicalToolsViewSource = await readSource("views/psychological-tools.js");
 const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
+const pagesWorkflowSource = await readSource(".github/workflows/pages.yml");
+assert.ok(pagesWorkflowSource.includes("cp index.html styles.css appearance.css"), "GitHub Pages must deploy every stylesheet referenced by the app.");
 assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
 assert.ok(appSourceForRendering.includes("Workspace render failed") && appSourceForRendering.includes('data-action="retry-workspace"'), "Render errors must replace stale content and show a retry action.");
 assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
