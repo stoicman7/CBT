@@ -2727,3 +2727,201 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .practice-screen-close,.practice-field textarea { transition: none; }
 }
+
+
+/* Flowing practice pathway: one connected route replaces duplicated step cards and side maps. */
+.lab-flow-path-panel {
+  position: static !important;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 18px 0 20px;
+  padding: 17px 19px 14px;
+  border: 1px solid #eae3e1;
+  border-radius: 13px;
+  background: #fff;
+}
+.lab-flow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+.lab-flow-heading h2 {
+  margin: 4px 0 0;
+  font: 800 16px/1.25 Manrope,sans-serif;
+  letter-spacing: -.3px;
+}
+.lab-flow-count {
+  color: #8e8183;
+  font: 700 11px Manrope,sans-serif;
+  white-space: nowrap;
+}
+.lab-live-map-nodes.lab-flow-trackway {
+  display: grid;
+  grid-template-columns: repeat(var(--lab-flow-count, 6), minmax(0,1fr));
+  align-items: start;
+  gap: 0;
+}
+.lab-flow-node {
+  position: relative;
+  display: grid;
+  grid-template-rows: 34px auto;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #72686a;
+  text-align: center;
+  cursor: pointer;
+}
+.lab-flow-track {
+  position: absolute;
+  z-index: 0;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e9e1e0;
+  pointer-events: none;
+}
+.lab-flow-node:first-child .lab-flow-track { left: 50%; }
+.lab-flow-node:last-child .lab-flow-track { right: 50%; }
+.lab-flow-node.visited .lab-flow-track { background: #950606; }
+.lab-flow-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e5dedd;
+  border-radius: 50%;
+  background: #f7f3f2;
+  color: #8c8081;
+  font: 800 10px Manrope,sans-serif;
+  transition: background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.lab-flow-node.visited .lab-flow-marker {
+  border-color: #950606;
+  background: #950606;
+  color: #fff;
+}
+.lab-flow-node.active .lab-flow-marker {
+  border: 2px solid #950606;
+  background: #fff;
+  color: #950606;
+  box-shadow: 0 0 0 4px rgba(149,6,6,.08);
+  transform: scale(1.08);
+}
+.lab-flow-copy { display: block; width: 100%; min-width: 0; }
+.lab-flow-copy strong {
+  display: block;
+  min-height: 31px;
+  color: #716668;
+  font: 700 11px/1.35 Manrope,sans-serif;
+  overflow-wrap: anywhere;
+}
+.lab-flow-node.active .lab-flow-copy strong { color: #950606; }
+.lab-flow-copy small {
+  display: -webkit-box;
+  max-width: 100%;
+  max-height: 3.1em;
+  overflow: hidden;
+  margin-top: 4px;
+  color: #958a8b;
+  font: 400 10px/1.5 "DM Sans",sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.lab-flow-node:not(:disabled):hover .lab-flow-marker { border-color: #950606; }
+.lab-flow-node:disabled { cursor: default; opacity: .55; }
+.lab-flow-node:focus-visible { outline: 2px solid #950606; outline-offset: 4px; border-radius: 8px; }
+.lab-flow-foot {
+  margin: 13px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #f1ebea;
+  color: #988d8e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.lab-workspace-grid { display: block !important; }
+.lab-stage-panel-flow { width: 100%; max-width: 920px; margin: 0 auto; }
+.lab-stage-panel-flow .lab-stage-header { align-items: flex-start; }
+.lab-stage-panel-flow .lab-stage-kicker { color: #950606; }
+.lab-stage-panel-flow .lab-stage-header h2 { margin-top: 6px; font-size: 22px; }
+.lab-stage-intro {
+  max-width: 780px;
+  margin: 16px 0 7px;
+  color: #756b6d;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.lab-stage-guidance {
+  margin: 0 0 18px;
+  color: #9a9091;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.lab-stage-panel-flow .lab-fields { display: grid; gap: 15px; }
+@media (max-width: 900px) {
+  .lab-flow-path-panel { grid-column: auto; }
+}
+@media (max-width: 650px) {
+  .lab-flow-path-panel { padding: 15px 13px; }
+  .lab-flow-heading { margin-bottom: 12px; }
+  .lab-live-map-nodes.lab-flow-trackway { display: flex; flex-direction: column; gap: 0; }
+  .lab-flow-node {
+    display: grid;
+    grid-template-columns: 32px minmax(0,1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    justify-items: start;
+    gap: 0 10px;
+    padding: 0 0 15px;
+    text-align: left;
+  }
+  .lab-flow-node:last-child { padding-bottom: 0; }
+  .lab-flow-track {
+    top: 15px;
+    bottom: -1px;
+    left: 15px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .lab-flow-node:first-child .lab-flow-track { left: 15px; }
+  .lab-flow-node:last-child .lab-flow-track { display: none; }
+  .lab-flow-marker { grid-column: 1; grid-row: 1; }
+  .lab-flow-copy { grid-column: 2; grid-row: 1; padding-top: 1px; }
+  .lab-flow-copy strong { min-height: 0; font-size: 12px; text-align: left; }
+  .lab-flow-copy small { margin-top: 4px; font-size: 11px; text-align: left; }
+  .lab-stage-panel-flow .lab-stage-header h2 { font-size: 20px; }
+  .lab-stage-intro { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-flow-marker { transition: none; }
+}
+:root[data-theme="dark"] .lab-flow-path-panel {
+  background: var(--paper-raised) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .lab-flow-track { background: var(--line); }
+:root[data-theme="dark"] .lab-flow-node.visited .lab-flow-track { background: var(--red); }
+:root[data-theme="dark"] .lab-flow-marker { background: var(--paper-sunken); border-color: var(--line-strong); color: var(--ink-soft); }
+:root[data-theme="dark"] .lab-flow-node.visited .lab-flow-marker { background: var(--red); border-color: var(--red); color: #fff; }
+:root[data-theme="dark"] .lab-flow-node.active .lab-flow-marker { background: var(--paper-raised); border-color: var(--red); color: var(--red); }
+:root[data-theme="dark"] .lab-flow-copy strong,
+:root[data-theme="dark"] .lab-flow-copy small,
+:root[data-theme="dark"] .lab-flow-count,
+:root[data-theme="dark"] .lab-flow-foot,
+:root[data-theme="dark"] .lab-stage-intro,
+:root[data-theme="dark"] .lab-stage-guidance { color: var(--ink-soft) !important; }
