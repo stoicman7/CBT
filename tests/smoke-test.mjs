@@ -626,7 +626,7 @@ assert.ok(localizationSource.includes("MutationObserver") && localizationSource.
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] .sidebar.sidebar-open') && localizationStylesSource.includes("translateX(102%)"), "Arabic navigation drawer must open from the right.");
-assert.ok(localizationStylesSource.includes('html[dir="rtl"] #sidebar.sidebar-open') && localizationStylesSource.includes("translate3d(110%, 0, 0)") && localizationStylesSource.includes("right: 0 !important") && localizationStylesSource.includes('html[dir="rtl"] .search-results'), "Arabic drawers and floating result panels must anchor and open from the right.");
+assert.ok(localizationAppearanceSource.includes('html[dir="rtl"] #sidebar.sidebar-open') && localizationAppearanceSource.includes("translate3d(110%, 0, 0)") && localizationAppearanceSource.includes("right: 0 !important") && localizationAppearanceSource.includes('html[dir="rtl"] .search-results'), "Arabic drawers and floating result panels must anchor and open from the right.");
 assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-rtl-drawer-20261223-1"), "The RTL drawer correction must use a fresh stylesheet cache key.");
 const breathingIndexSource = await readSource("index.html");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
