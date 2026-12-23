@@ -72,7 +72,7 @@ export function renderPodcastPage() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5M4.8 12a7.4 7.4 0 1 1 .2 3"></path><path d="M12 9v6M10.8 10.2 12 9"></path></svg>
           <span>15</span>
         </button>
-        <button class="podcast-play-button" id="podcast-play" type="button" aria-label="Play podcast" disabled>
+        <button class="podcast-play-button" id="podcast-play" type="button" aria-label="Play podcast">
           <svg class="podcast-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
         </button>
         <button class="podcast-skip-button" type="button" data-podcast-skip="15" aria-label="Skip forward 15 seconds" title="Skip forward 15 seconds" disabled>
