@@ -49,8 +49,10 @@ export function renderPodcastPage() {
 
       <div class="podcast-timeline-wrap">
         <label class="sr-only" for="podcast-seek">Episode position</label>
-        <div class="podcast-waveform" id="podcast-waveform" aria-hidden="true">${waveformMarkup()}</div>
-        <input id="podcast-seek" class="podcast-seek" type="range" min="0" max="1" value="0" step="0.1" disabled>
+        <div class="podcast-waveform-control">
+          <div class="podcast-waveform" id="podcast-waveform" aria-hidden="true">${waveformMarkup()}</div>
+          <input id="podcast-seek" class="podcast-seek" type="range" min="0" max="1" value="0" step="0.1" disabled>
+        </div>
         <div class="podcast-time-labels">
           <span id="podcast-current-time">0:00</span>
           <span id="podcast-total-time">--:--</span>
