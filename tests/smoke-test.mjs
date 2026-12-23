@@ -56,10 +56,14 @@ assert.equal(translateText("Start", "en"), "Start");
 assert.equal(hasTranslation("Start", "fr"), true);
 assert.equal(hasTranslation("A sentence not yet translated", "fr"), false);
 for (const emotion of EMOTIONS) {
-  const visibleProfileCopy = [emotion.name, emotion.subtitle, emotion.description, emotion.evidence?.label].filter(Boolean);
-  for (const value of visibleProfileCopy) {
-    assert.equal(hasTranslation(value, "fr"), true, "Missing French emotion workspace content for " + emotion.id + ": " + value);
-    assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic emotion workspace content for " + emotion.id + ": " + value);
+  const profileCopy = [
+    emotion.name, emotion.subtitle, emotion.description, emotion.model, emotion.why,
+    ...Object.values(emotion.evidence || {}),
+    ...(emotion.plan || []).flatMap((item) => Object.values(item))
+  ].filter((value) => typeof value === "string" && value.trim());
+  for (const value of profileCopy) {
+    assert.equal(hasTranslation(value, "fr"), true, "Missing French emotion profile translation for " + emotion.id + ": " + value);
+    assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic emotion profile translation for " + emotion.id + ": " + value);
   }
 }
 for (const emotion of EMOTION_INDEX) {
