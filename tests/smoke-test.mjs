@@ -620,6 +620,14 @@ const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
 const pagesWorkflowSource = await readSource(".github/workflows/pages.yml");
 assert.ok(pagesWorkflowSource.includes("cp index.html styles.css appearance.css"), "GitHub Pages must deploy every stylesheet referenced by the app.");
+
+const techniquesRenderer = appSourceForRendering.slice(appSourceForRendering.indexOf("function techniques(e) {"), appSourceForRendering.indexOf("function renderTechniqueLibrary() {"));
+assert.ok(techniquesRenderer.includes("technique-row-compact") && techniquesRenderer.includes("technique-intro") && techniquesRenderer.includes("technique-when-compact"), "Technique rows should show only their title, introduction and use case.");
+assert.ok(!techniquesRenderer.includes("technique-expand") && !techniquesRenderer.includes("technique-evidence") && !techniquesRenderer.includes("worksheet-tag"), "The technique catalogue should not expand into long step or evidence cards.");
+const emotionTabsRenderer = appSourceForRendering.slice(appSourceForRendering.indexOf("function tabs() {"), appSourceForRendering.indexOf("function renderCouplesPage() {"));
+assert.ok(!emotionTabsRenderer.includes("journal") && !emotionTabsRenderer.includes("My notes"), "Emotion workspaces should not duplicate the global My Space destination.");
+assert.ok(emotionTabsRenderer.includes("data-open-brain") && appSourceForRendering.includes("async function openEmotionBrain()"), "Brain & skills must load its profile data through a dedicated route.");
+assert.ok(appSourceForRendering.includes('name === "retry-brain"') && appSourceForRendering.includes('const brainTab = event.target.closest("[data-open-brain]")'), "Brain & skills must provide an explicit retry path.");
 assert.ok(appSourceForRendering.includes("renderFormulationHubView({") && appSourceForRendering.includes("renderLaboratoryWorkspace, toolCard"), "Formulation renderer dependencies must be passed into the view.");
 assert.ok(appSourceForRendering.includes("Workspace render failed") && appSourceForRendering.includes('data-action="retry-workspace"'), "Render errors must replace stale content and show a retry action.");
 assert.ok(journalViewSource.includes("renderPsychologicalTools()"), "The local-first tools must appear inside My journal.");
