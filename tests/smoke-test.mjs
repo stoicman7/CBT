@@ -615,6 +615,14 @@ assert.ok(!localizationIndexSource.includes("language-picker-label") && !localiz
 const localizationAppearanceSource = await readSource("appearance.css");
 assert.ok(localizationAppearanceSource.includes(".language-icon-picker") && localizationAppearanceSource.includes(".sidebar-utility-actions"), "The icon-only language control must have dedicated compact styling.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
+for (const emotion of EMOTIONS) {
+  for (const tool of emotion.tools) {
+    for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French translation in " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic translation in " + emotion.id + ": " + value);
+    }
+  }
+}
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
 assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
