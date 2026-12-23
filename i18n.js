@@ -434,7 +434,46 @@ const rows = [
   ["Question global self-judgements and rebuild perspective.","Remettez en question les jugements globaux sur vous-même et retrouvez du recul.","راجع الأحكام الشاملة على ذاتك واستعد منظورًا متوازنًا."],
   ["Separate observable facts from threat stories and controlling urges.","Distinguez les faits observables des scénarios menaçants et des envies de contrôle.","ميّز بين الوقائع الملحوظة وتفسيرات التهديد ودوافع السيطرة."],
   ["Shift from repetitive analysis to concrete learning and action.","Passez de l’analyse répétitive à l’apprentissage et à l’action concrète.","انتقل من التحليل المتكرر إلى التعلم والعمل الملموس."],
-  ["Test global beliefs about your worth with real-life evidence.","Confrontez les croyances globales sur votre valeur aux faits de la vie réelle.","اختبر المعتقدات العامة حول قيمتك بأدلة من الواقع."]
+  ["Test global beliefs about your worth with real-life evidence.","Confrontez les croyances globales sur votre valeur aux faits de la vie réelle.","اختبر المعتقدات العامة حول قيمتك بأدلة من الواقع."],
+  ["CBT home","Accueil de l’espace TCC","الرئيسية"],
+  ["Customize appearance","Personnaliser l’apparence","تخصيص المظهر"],
+  ["EXPLORE","EXPLORER","استكشاف"],
+  ["MY SPACE","MON ESPACE","مساحتي"],
+  ["THOUGHTS & BELIEFS","PENSÉES ET CROYANCES","الأفكار والمعتقدات"],
+  ["COUPLES PRACTICE","PRATIQUE EN COUPLE","تدريب الأزواج"],
+  ["NEUROSCIENCE","NEUROSCIENCES","علم الأعصاب"],
+  ["BREATHING","RESPIRATION","التنفس"],
+  ["ANGER","COLÈRE","الغضب"],
+  ["STRESS","STRESS","التوتر"],
+  ["ANXIETY","ANXIÉTÉ","القلق"],
+  ["FEAR","PEUR","الخوف"],
+  ["LOW MOOD","HUMEUR DÉPRESSIVE","المزاج المنخفض"],
+  ["FRUSTRATION","FRUSTRATION","الإحباط"],
+  ["GUILT","CULPABILITÉ","الشعور بالذنب"],
+  ["SHAME","HONTE","الخجل"],
+  ["EMBARRASSMENT","GÊNE","الإحراج"],
+  ["JEALOUSY","JALOUSIE","الغيرة"],
+  ["RUMINATION","RUMINATION","الاجترار الفكري"],
+  ["SELF-ESTEEM","ESTIME DE SOI","تقدير الذات"],
+  ["SOCIAL ANXIETY","ANXIÉTÉ SOCIALE","القلق الاجتماعي"],
+  ["OCD PATTERNS","SCHÉMAS LIÉS AUX TOC","أنماط الوسواس القهري"],
+  ["TRAUMA REACTIONS","RÉACTIONS TRAUMATIQUES","استجابات الصدمة"],
+  ["SLEEP DIFFICULTIES","TROUBLES DU SOMMEIL","صعوبات النوم"],
+  ["PERFECTIONISM","PERFECTIONNISME","الكمالية"],
+  ["HEALTH ANXIETY","ANXIÉTÉ LIÉE À LA SANTÉ","قلق الصحة"],
+  ["CHRONIC PAIN","DOULEUR CHRONIQUE","الألم المزمن"],
+  ["ADULT ADHD SKILLS","COMPÉTENCES LIÉES AU TDAH CHEZ L’ADULTE","مهارات اضطراب فرط الحركة وتشتت الانتباه لدى البالغين"],
+  ["SUBSTANCE-USE RECOVERY SKILLS","COMPÉTENCES DE RÉTABLISSEMENT LIÉES À L’USAGE DE SUBSTANCES","مهارات التعافي من تعاطي المواد"],
+  ["PROLONGED GRIEF SUPPORT","ACCOMPAGNEMENT DU DEUIL PROLONGÉ","دعم الحزن المطوّل"],
+  ["CBT FOR PSYCHOSIS SUPPORT","TCC D’ACCOMPAGNEMENT DE LA PSYCHOSE","العلاج المعرفي السلوكي المساند للذهان"],
+  ["Replace rigid standards with flexible, testable rules.","Remplacez les exigences rigides par des règles souples et vérifiables.","استبدل المعايير الجامدة بقواعد مرنة قابلة للاختبار."],
+  ["Reduce self-focused attention and test feared social predictions.","Réduisez l’attention centrée sur soi et vérifiez les prédictions sociales redoutées.","خفف الانتباه المفرط للذات واختبر التوقعات الاجتماعية المخيفة."],
+  ["Understand the panic cycle without misreading physical symptoms.","Comprenez le cycle de panique sans mal interpréter les symptômes physiques.","افهم دورة الهلع دون إساءة تفسير الأعراض الجسدية."],
+  ["Understand obsessions, compulsions, and the relief cycle.","Comprenez les obsessions, les compulsions et le cycle du soulagement.","افهم الوساوس والأفعال القهرية ودورة الارتياح."],
+  ["Understand trauma responses and choose safe, supported care.","Comprenez les réactions traumatiques et choisissez un accompagnement sûr et adapté.","افهم استجابات الصدمة واختر رعاية آمنة ومدعومة."],
+  ["Use sleep-specific behavioral methods, not sleep tips alone.","Utilisez des méthodes comportementales spécifiques au sommeil, pas seulement des conseils généraux.","استخدم أساليب سلوكية مخصصة للنوم، لا مجرد نصائح عامة."],
+  ["Respond to health concerns without becoming trapped in checking and reassurance.","Répondez aux préoccupations de santé sans vous enfermer dans les vérifications et la recherche de réassurance.","تعامل مع المخاوف الصحية دون الوقوع في دوامة الفحص وطلب الطمأنة."],
+  ["Support meaningful activity while respecting pain and medical care.","Favorisez les activités porteuses de sens tout en respectant la douleur et les soins médicaux.","ادعم الأنشطة ذات المعنى مع احترام الألم والرعاية الطبية."]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
@@ -461,13 +500,31 @@ export function getPreferredLanguage(storage = globalThis.localStorage) {
 export function translateText(value, language = "en") {
   const selected = normalizeLanguage(language);
   if (selected === "en" || typeof value !== "string") return value;
-  const leading = value.match(/^\s*/)?.[0] || "";
-  const trailing = value.match(/\s*$/)?.[0] || "";
+  const leading = value.match(/^\\s*/)?.[0] || "";
+  const trailing = value.match(/\\s*$/)?.[0] || "";
   const key = value.trim();
-  const translated = dictionaries[selected][key];
+  const suffixes = [
+    [" · BRAIN & SKILLS", " · CERVEAU ET COMPÉTENCES", " · الدماغ والمهارات"],
+    [" · METHODS", " · MÉTHODES", " · الأساليب"],
+    [" · MY PLAN", " · MON PLAN", " · خطتي"]
+  ];
+  for (const [sourceSuffix, frenchSuffix, arabicSuffix] of suffixes) {
+    if (key.endsWith(sourceSuffix)) {
+      const base = key.slice(0, -sourceSuffix.length);
+      const localizedBase = translateText(base, selected);
+      if (localizedBase !== base) {
+        const suffix = selected === "fr" ? frenchSuffix : arabicSuffix;
+        return leading + localizedBase + suffix + trailing;
+      }
+    }
+  }
+  let translated = dictionaries[selected][key];
+  if (!translated && key && key === key.toLocaleUpperCase("en")) {
+    const source = rows.find(([english]) => english.toLocaleUpperCase("en") === key);
+    if (source) translated = source[selected === "fr" ? 1 : 2].toLocaleUpperCase(selected === "fr" ? "fr" : "ar");
+  }
   return translated ? leading + translated + trailing : value;
 }
-
 function isExcludedTextNode(node) {
   const parent = node.parentElement;
   if (!parent) return false;
