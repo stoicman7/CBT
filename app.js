@@ -1617,35 +1617,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { event.preventDefault(); $("#global-search").focus(); }
   if (event.key === "Escape") { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); }
 });
-function arrangeCbtUtilityControls() {
-  const breakpoint = window.matchMedia("(max-width: 650px)");
-  const sidebarActions = document.querySelector(".sidebar-utility-actions");
-  const languagePicker = document.querySelector(".language-icon-picker");
-  const appearancePicker = document.querySelector(".theme-picker-trigger");
-  const mobileLanguageSlot = document.querySelector(".mobile-language-slot");
-  const mobileAppearanceSlot = document.querySelector(".mobile-appearance-slot");
-
-  if (!sidebarActions || !languagePicker || !appearancePicker || !mobileLanguageSlot || !mobileAppearanceSlot) return;
-
-  const placeControls = isMobile => {
-    if (isMobile) {
-      mobileLanguageSlot.append(languagePicker);
-      mobileAppearanceSlot.append(appearancePicker);
-    } else {
-      sidebarActions.append(languagePicker, appearancePicker);
-    }
-  };
-
-  placeControls(breakpoint.matches);
-  const handleBreakpointChange = event => placeControls(event.matches);
-  if (typeof breakpoint.addEventListener === "function") {
-    breakpoint.addEventListener("change", handleBreakpointChange);
-  } else {
-    breakpoint.addListener(handleBreakpointChange);
-  }
-}
-
-arrangeCbtUtilityControls();
 initLocalization();
 loadCbtAppearance();
 render();
