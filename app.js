@@ -1,5 +1,5 @@
 import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261222-dark-palettes-1";
-import { initLocalization } from "./i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1";
+import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261222-dark-palettes-1";
 import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261222-dark-palettes-1";
 import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261222-dark-palettes-1";
 import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261222-dark-palettes-1";

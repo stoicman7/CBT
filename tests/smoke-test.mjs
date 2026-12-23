@@ -4,7 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
-import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n-trilingual.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText, hasTranslation } from "../i18n-trilingual-2026r2.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -53,6 +53,42 @@ assert.equal(translateText("This is a wellbeing aid, not treatment. Breathe gent
 assert.equal(translateText("Start", "fr"), "Accueil");
 assert.equal(translateText("Start", "ar"), "ابدأ");
 assert.equal(translateText("Start", "en"), "Start");
+assert.equal(hasTranslation("Start", "fr"), true);
+assert.equal(hasTranslation("A sentence not yet translated", "fr"), false);
+for (const emotion of EMOTIONS) {
+  const profileCopy = [
+    emotion.name, emotion.subtitle, emotion.description, emotion.model, emotion.why,
+    ...Object.values(emotion.evidence || {}),
+    ...(emotion.plan || []).flatMap((item) => Object.values(item))
+  ].filter((value) => typeof value === "string" && value.trim());
+  for (const value of profileCopy) {
+    assert.equal(hasTranslation(value, "fr"), true, "Missing French emotion profile translation for " + emotion.id + ": " + value);
+    assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic emotion profile translation for " + emotion.id + ": " + value);
+  }
+}
+for (const emotion of EMOTION_INDEX) {
+  for (const value of [emotion.name, emotion.group, emotion.subtitle, emotion.description]) {
+    if (value) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French emotion-index translation for " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic emotion-index translation for " + emotion.id + ": " + value);
+    }
+  }
+}
+for (const emotion of EMOTION_INDEX) {
+  for (const value of [emotion.name, emotion.group, emotion.subtitle, emotion.description]) {
+    if (!value) continue;
+    assert.equal(hasTranslation(value, "fr"), true, "Missing French navigation or introduction translation for " + emotion.id + ": " + value);
+    assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic navigation or introduction translation for " + emotion.id + ": " + value);
+  }
+}
+for (const emotion of EMOTIONS) {
+  for (const tool of emotion.tools) {
+    for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French translation in " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic translation in " + emotion.id + ": " + value);
+    }
+  }
+}
 assert.equal(translateText("Untranslated clinical passage", "fr"), "Untranslated clinical passage", "Unknown specialist text should remain intact rather than be guessed.");
 const emotionIndexById = new Map(EMOTION_INDEX.map(item => [item.id, item]));
 assert.equal(EMOTION_INDEX.length, EMOTIONS.length, "The lightweight navigation index must cover all workspaces.");
@@ -596,12 +632,39 @@ for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, 
 
 const localizationIndexSource = await readSource("index.html");
 const localizationAppSource = await readSource("app.js");
-const localizationSource = await readSource("i18n-trilingual.js");
+const localizationSource = await readSource("i18n-trilingual-2026r2.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
+assert.ok(localizationIndexSource.includes('class="language-icon-picker"') && localizationIndexSource.includes('class="sidebar-utility-actions"'), "The language control must be a discrete icon grouped beside Appearance.");
+const sharedLocalizedCopy = [
+  "Your notes & check-ins", "PRIVATE PRACTICE SPACE", "Exercise notes", "No exercise notes yet",
+  "Neuroscience of emotion", "Brain networks that work together", "What the neuroscience does—and does not—say",
+  "Thoughts, beliefs & schemas", "Where automatic thoughts show up", "A seven-stage thought-spotting protocol",
+  "RELATIONSHIP SKILLS", "TWO-PERSON PRACTICE", "Check safety and consent before working together",
+  "METHOD EXPLORER / CLINICAL SKILL MAP", "How to use a method guide", "Filter by intervention family",
+  "A moment to check in", "How are you doing today?", "DATA & PRIVACY",
+  "Find your steady pace.", "Breathing patterns", "Other breathing methods and what the research says",
+  "Prepare a session brief", "Print / save as PDF", "A SHORT, PREPARED SEQUENCE"
+];
+for (const value of sharedLocalizedCopy) {
+  assert.equal(hasTranslation(value, "fr"), true, "Missing shared French UI translation: " + value);
+  assert.equal(hasTranslation(value, "ar"), true, "Missing shared Arabic UI translation: " + value);
+}
+assert.ok(localizationIndexSource.includes('<span class="sr-only">Choose language</span>'), "The icon-only language control must retain an accessible name.");
+assert.ok(!localizationIndexSource.includes("language-picker-label") && !localizationIndexSource.includes("sidebar-language-row"), "The language control must not display a redundant text label or occupy a separate sidebar row.");
+const localizationAppearanceSource = await readSource("appearance.css");
+assert.ok(localizationAppearanceSource.includes(".language-icon-picker") && localizationAppearanceSource.includes(".sidebar-utility-actions"), "The icon-only language control must have dedicated compact styling.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
+for (const emotion of EMOTIONS) {
+  for (const tool of emotion.tools) {
+    for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French translation in " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic translation in " + emotion.id + ": " + value);
+    }
+  }
+}
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
