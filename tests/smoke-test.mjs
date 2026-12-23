@@ -4,7 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
-import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText, hasTranslation } from "../i18n-trilingual.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText, hasTranslation } from "../i18n-trilingual-2026r2.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -621,7 +621,7 @@ for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, 
 
 const localizationIndexSource = await readSource("index.html");
 const localizationAppSource = await readSource("app.js");
-const localizationSource = await readSource("i18n-trilingual.js");
+const localizationSource = await readSource("i18n-trilingual-2026r2.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
 assert.ok(localizationIndexSource.includes('class="language-icon-picker"') && localizationIndexSource.includes('class="sidebar-utility-actions"'), "The language control must be a discrete icon grouped beside Appearance.");
