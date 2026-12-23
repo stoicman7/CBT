@@ -2932,3 +2932,105 @@ a { color: inherit; }
 :root[data-theme="dark"] .lab-flow-foot,
 :root[data-theme="dark"] .lab-stage-intro,
 :root[data-theme="dark"] .lab-stage-guidance { color: var(--ink-soft) !important; }
+
+
+/* Emotion model: convert the numbered process into a continuous route, not boxed columns. */
+.model-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--model-step-count, 6), minmax(0, 1fr));
+  align-items: start;
+  gap: 0;
+  margin: 20px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.model-step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  background: transparent;
+  color: #655b5d;
+  text-align: center;
+}
+.model-step::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 16px;
+  left: calc(50% + 17px);
+  right: calc(-50% + 17px);
+  height: 2px;
+  border-radius: 2px;
+  background: #e5dada;
+}
+.model-step:last-child::after { display: none; }
+.model-step-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid #ddcece;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--red);
+  font: 800 10px Manrope,sans-serif;
+  box-shadow: 0 0 0 4px #fff;
+}
+.model-step-label {
+  display: block;
+  max-width: 145px;
+  min-height: 2.8em;
+  color: #62595b;
+  font: 600 11px/1.4 "DM Sans",sans-serif;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .model-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 17px 0 0;
+  }
+  .model-step {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 0 12px;
+    padding: 0 0 15px;
+    text-align: left;
+  }
+  .model-step::after {
+    top: 34px;
+    right: auto;
+    bottom: -2px;
+    left: 16px;
+    width: 2px;
+    height: auto;
+  }
+  .model-step-marker { grid-column: 1; grid-row: 1; }
+  .model-step-label {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    min-height: 0;
+    font-size: 13px;
+    text-align: left;
+  }
+  .model-step:last-child { padding-bottom: 0; }
+}
+:root[data-theme="dark"] .model-step::after { background: var(--line-strong); }
+:root[data-theme="dark"] .model-step-marker {
+  border-color: var(--line-strong);
+  background: var(--paper-raised);
+  color: var(--red);
+  box-shadow: 0 0 0 4px var(--paper-raised);
+}
+:root[data-theme="dark"] .model-step-label { color: var(--ink-soft); }
