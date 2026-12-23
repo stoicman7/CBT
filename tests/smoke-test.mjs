@@ -4,6 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -36,6 +37,16 @@ assert.equal(normalizeCoupleCategory("Cognitive and REBT"), "Cognitive & REBT");
 assert.equal(normalizeCoupleCategory("Cognitive & REBT"), "Cognitive & REBT");
 assert.equal(normalizeCoupleCategory("Positive connection"), "Positive Connection");
 assert.equal(normalizeCoupleCategory("Positive Connection"), "Positive Connection");
+assert.equal(LANGUAGE_STORAGE_KEY, "cbt-interface-language");
+assert.deepEqual(["en", "fr", "ar"].map(normalizeLanguage), ["en", "fr", "ar"]);
+assert.equal(normalizeLanguage("de"), "en", "Unsupported interface languages should safely fall back to English.");
+assert.equal(getPreferredLanguage({ getItem: () => "fr" }), "fr");
+assert.equal(getPreferredLanguage({ getItem: () => "ar" }), "ar");
+assert.equal(getPreferredLanguage({ getItem: () => "unknown" }), "en");
+assert.equal(translateText("Start", "fr"), "Accueil");
+assert.equal(translateText("Start", "ar"), "ابدأ");
+assert.equal(translateText("Start", "en"), "Start");
+assert.equal(translateText("Untranslated clinical passage", "fr"), "Untranslated clinical passage", "Unknown specialist text should remain intact rather than be guessed.");
 const emotionIndexById = new Map(EMOTION_INDEX.map(item => [item.id, item]));
 assert.equal(EMOTION_INDEX.length, EMOTIONS.length, "The lightweight navigation index must cover all workspaces.");
 for (const emotion of EMOTIONS) {
@@ -576,6 +587,16 @@ for (const method of BREATHING_METHODS) {
 }
 for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, /^https:\/\//, "Research links must use HTTPS.");
 
+const localizationIndexSource = await readSource("index.html");
+const localizationAppSource = await readSource("app.js");
+const localizationSource = await readSource("i18n.js");
+const localizationStylesSource = await readSource("styles.css");
+assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
+for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
+assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
+assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
+assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
+assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
 const breathingIndexSource = await readSource("index.html");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
