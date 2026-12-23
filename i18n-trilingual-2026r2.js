@@ -2955,6 +2955,8 @@ const rows = [
   ["Patterns","Schémas récurrents","الأنماط المتكررة"]
 ,
   ["Start","Accueil","ابدأ"]
+,
+  ["Find your steady pace.","Trouvez votre rythme régulier.","اعثر على إيقاعك الهادئ."]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
