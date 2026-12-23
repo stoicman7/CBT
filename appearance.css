@@ -1026,30 +1026,35 @@ html[dir="rtl"] .search-results { right:auto; left:125px; }
 }
 
 
-/* RTL overlay geometry: slide drawers with the physical right edge, not transforms. */
-html[dir="rtl"] #sidebar {
-  left: auto !important;
+/* One source of truth for the Arabic drawer: app.js sets data-side from the selected language.
+   The drawer stays physically anchored at the right; clipping reveals it without horizontal movement. */
+#sidebar[data-side="right"] {
+  position: fixed !important;
+  top: 0 !important;
   right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
   inset-inline-start: auto !important;
   inset-inline-end: 0 !important;
+  transform: none !important;
   border-right: 0 !important;
   border-left: 1px solid var(--line, #e8e2e1) !important;
+  box-shadow: -12px 0 35px rgba(0,0,0,.08);
 }
 @media (max-width: 900px) {
-  html[dir="rtl"] #sidebar {
-    left: auto !important;
-    right: -280px !important;
-    transform: none !important;
+  #sidebar[data-side="right"] {
+    clip-path: inset(0 0 0 100%);
     visibility: hidden;
-    transition: right .26s ease, visibility 0s linear .26s !important;
-    box-shadow: -12px 0 35px rgba(0,0,0,.08);
-  }
-  html[dir="rtl"] #sidebar.sidebar-open {
-    left: auto !important;
-    right: 0 !important;
+    pointer-events: none;
     transform: none !important;
+    transition: clip-path .26s ease, visibility 0s linear .26s;
+  }
+  #sidebar[data-side="right"].sidebar-open {
+    clip-path: inset(0);
     visibility: visible;
-    transition: right .26s ease, visibility 0s !important;
+    pointer-events: auto;
+    transform: none !important;
+    transition: clip-path .26s ease, visibility 0s;
   }
   html[dir="rtl"] .main-frame { margin-right: 0 !important; }
 }
