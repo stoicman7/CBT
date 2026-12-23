@@ -55,6 +55,14 @@ assert.equal(translateText("Start", "ar"), "ابدأ");
 assert.equal(translateText("Start", "en"), "Start");
 assert.equal(hasTranslation("Start", "fr"), true);
 assert.equal(hasTranslation("A sentence not yet translated", "fr"), false);
+for (const emotion of EMOTION_INDEX) {
+  for (const value of [emotion.name, emotion.group, emotion.subtitle, emotion.description]) {
+    if (value) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French emotion-index translation for " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic emotion-index translation for " + emotion.id + ": " + value);
+    }
+  }
+}
 for (const emotion of EMOTIONS) {
   for (const tool of emotion.tools) {
     for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
