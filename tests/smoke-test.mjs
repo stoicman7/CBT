@@ -252,8 +252,6 @@ const idleFormulationMarkup = renderFormulationHubView({
 assert.ok(idleFormulationMarkup.includes("Thoughts, beliefs & schemas"));
 
 
-assert.ok(appSourceForRendering.includes('class="model-flow"') && appSourceForRendering.includes('class="model-step-marker"'), "Emotion model stages must render as numbered pathway nodes.");
-assert.ok(appSourceForRendering.includes("model-step-count"), "The emotion model pathway must adapt to its number of stages.");
 const labsAppSource = await readSource("app.js");
 assert.ok(labsAppSource.includes("function renderLaboratoryWorkspace"), "Dedicated guided laboratory workspace must render.");
 assert.ok(labsAppSource.includes("function renderLabLiveMap") && labsAppSource.includes("function updateLabLiveMap"), "Laboratories must show live, editable working maps.");
@@ -615,6 +613,8 @@ assert.ok(!appSource.includes("Read the scientific and safety review") && !appSo
 
 const journalViewSource = await readSource("views/journal.js");
 const appSourceForRendering = await readSource("app.js");
+assert.ok(appSourceForRendering.includes('class="model-flow"') && appSourceForRendering.includes('class="model-step-marker"'), "Emotion model stages must render as numbered pathway nodes.");
+assert.ok(appSourceForRendering.includes("model-step-count"), "The emotion model pathway must adapt to its number of stages.");
 const psychologicalToolsViewSource = await readSource("views/psychological-tools.js");
 const stylesheetForVisuals = await readSource("styles.css");
 const indexSourceForControls = await readSource("index.html");
