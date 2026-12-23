@@ -784,4 +784,17 @@ assert.match(breathingMarkup, /return to your normal breathing/i, "The breathing
 for (const shape of BREATHING_SHAPES) assert.ok(breathingMarkup.includes('data-breath-shape="' + shape.id + '"'), "Missing breathing visual control: " + shape.id);
 
 assert.ok(!appSource.includes("github.com/stoicman7/CBT/blob/main/docs/SCIENTIFIC_REVIEW.md"), "The in-app guide must not contain a GitHub navigation link.");
+
+const rtlLayoutMarkup = await readSource("index.html");
+const rtlLayoutStyles = await readSource("appearance.css");
+const rtlNavigationApp = await readSource("app.js");
+assert.ok(!rtlLayoutMarkup.includes('class="brand-mark"'), "The sidebar must not render the C brand mark.");
+assert.ok(rtlLayoutMarkup.includes('class="brand-copy"'), "The sidebar brand text should remain after removing the mark.");
+assert.match(rtlLayoutStyles, /html\[dir="rtl"\] \.app-shell,[\s\S]*?html\[dir="rtl"\] \.main-frame\s*\{\s*direction:\s*ltr;/, "RTL must not reverse the outer application layout.");
+assert.match(rtlLayoutStyles, /html\[dir="rtl"\] \.section-tabs\s*\{[^}]*direction:\s*ltr;/, "RTL must preserve a stable section-tab order and scroll direction.");
+assert.match(rtlLayoutStyles, /html\[dir="rtl"\] \.section-tab\s*\{[^}]*direction:\s*rtl;/, "Section-tab labels must remain right-to-left in Arabic.");
+assert.match(rtlLayoutStyles, /html\[dir="rtl"\] \.sidebar-home,[\s\S]*?html\[dir="rtl"\] \.emotion-link\s*\{\s*direction:\s*ltr;/, "Sidebar button hit areas must keep a stable layout direction.");
+assert.match(rtlLayoutStyles, /html\[dir="rtl"\] #page-content\s*\{\s*direction:\s*rtl;/, "Main Arabic content must remain right-to-left.");
+assert.ok(rtlNavigationApp.includes('const tab = event.target.closest("[data-tab]");') && rtlNavigationApp.includes('saveState(); render({ resetScroll: true });'), "Navigation tabs must retain their delegated click handling and state update.");
+
 console.log("CBT smoke tests passed: " + EMOTIONS.length + " workspaces, " + toolIds.size + " interactive tools, " + CORE_TECHNIQUES.length + " technique directory entries, " + Object.keys(SOURCES).length + " references and " + COUPLE_EXERCISES.length + " couples exercises.");
