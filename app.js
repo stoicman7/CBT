@@ -810,46 +810,35 @@ function renderLabField(lab, field, values) {
   return `<label class="lab-field" for="${id}">${label}<textarea id="${id}" rows="${field.rows || 3}" ${data} aria-label="${esc(field.label)}" placeholder="${esc(field.placeholder || "A few words are enough…")}">${esc(value)}</textarea></label>`;
 }
 
+
 function labMapText(values, keys) {
-  return keys.map(key => String(values[key] || "").trim()).filter(Boolean).join(" · ") || "Will appear as you write…";
+  return keys.map(key => String(values[key] || "").trim()).filter(Boolean).join(" · ") || "Not started";
 }
 function renderLabLiveMap(lab, draft) {
-  const maps = {
-    "cognitive-formulation": [
-      ["01","Situation","situation|observedFacts"],
-      ["02","Appraisal","automaticThought|personalMeaning"],
-      ["03","Emotion & body","emotions|bodyResponse"],
-      ["04","Behavior","behavior|copingResponse"],
-      ["05","Consequences","shortTermEffect|longTermEffect"],
-      ["06","Working cycle","tentativeCycle|usefulFocus"]
-    ],
-    "thought-restructuring": [
-      ["01","Situation","situation"],
-      ["02","Original thought","automaticThought"],
-      ["03","Evidence & context","supportingEvidence|complicatingEvidence|realWorldContext"],
-      ["04","Balanced response","balancedAlternative"],
-      ["05","Next action & review","nextAction|updatedConviction|updatedEmotion"]
-    ],
-    "core-beliefs": [
-      ["01","Repeated situations","repeatedExamples"],
-      ["02","Tentative belief","candidateBelief"],
-      ["03","Rules & assumptions","intermediateRule|fearedConsequence"],
-      ["04","Coping & needs","copingPattern|needsAndContext"],
-      ["05","Exceptions & flexible view","exceptionsAndContext|flexibleBelief"]
-    ],
-    "belief-mismatch": [
-      ["01","Protective rule","implicitRule"], ["02","Starting certainty","certaintyBefore"],
-      ["03","Lived experiences","counterMemory1|counterMemory2|counterMemory3"],
-      ["04","Side-by-side mismatch","rulePrediction|memoryEvidence|mismatchReflection"],
-      ["05","Updated certainty","certaintyAfter"], ["06","Flexible working view","flexibleRule|nextStep|whatToTakeForward"]
-    ]
-  };
-  const nodes = maps[lab.id] || [];
-  return `<aside class="lab-live-map-panel" aria-label="Live working map">
-    <div class="lab-live-map-heading"><span class="eyebrow muted">LIVE WORKING MAP</span><h3>${lab.id === "cognitive-formulation" ? "How the episode connects" : lab.id === "thought-restructuring" ? "Thought review" : lab.id === "belief-mismatch" ? "Rule and lived evidence" : "Belief pattern"}</h3><p>Updates as you write. Treat each item as a working note, not a conclusion.</p></div>
-    <div class="lab-live-map-nodes">${nodes.map(([number,label,keys],index) => `<article class="lab-live-node"><span>${number} / ${esc(label)}</span><p data-lab-map-value="${keys}">${esc(labMapText(draft.values,keys.split("|")))}</p></article>`).join("")}</div>
-    <div class="lab-live-map-foot">Provisional · editable · not diagnostic</div>
-  </aside>`;
+  const stepIndex = Math.max(0, Math.min(lab.steps.length - 1, draft.step || 0));
+  const nodes = lab.steps.map((step,index) => {
+    const keys = step.fields.map(field => field.id);
+    const hasContent = keys.some(key => String(draft.values[key] || "").trim());
+    const status = index < stepIndex ? "visited" : index === stepIndex ? "active" : "";
+    const marker = index < stepIndex ? "✓" : String(index + 1).padStart(2,"0");
+    const summary = labMapText(draft.values,keys);
+    return `<button type="button" class="lab-flow-node ${status} ${hasContent ? "has-content" : ""}" data-lab-step="${index}" ${index > stepIndex ? "disabled" : ""} aria-current="${index === stepIndex ? "step" : "false"}" aria-label="Step ${index + 1}: ${esc(step.title)}">
+      <span class="lab-flow-track" aria-hidden="true"></span>
+      <span class="lab-flow-marker" aria-hidden="true">${marker}</span>
+      <span class="lab-flow-copy">
+        <strong>${esc(step.title)}</strong>
+        <small data-lab-map-value="${esc(keys.join("|"))}">${esc(summary)}</small>
+      </span>
+    </button>`;
+  }).join("");
+  return `<nav class="lab-live-map-panel lab-flow-path-panel" aria-label="Exercise pathway">
+    <div class="lab-flow-heading">
+      <div><span class="eyebrow muted">YOUR PRACTICE PATH</span><h2>Follow the sequence</h2></div>
+      <span class="lab-flow-count">${stepIndex + 1} of ${lab.steps.length}</span>
+    </div>
+    <div class="lab-live-map-nodes lab-flow-trackway">${nodes}</div>
+    <p class="lab-flow-foot">Choose an earlier point to revisit it. Your notes update as you write.</p>
+  </nav>`;
 }
 function updateLabLiveMap() {
   const lab = getLaboratory(state.activeLab);
@@ -866,22 +855,24 @@ function renderLaboratoryWorkspace() {
   const draft = getLabDraft(lab.id);
   const stepIndex = Math.max(0, Math.min(lab.steps.length - 1, draft.step || 0));
   const step = lab.steps[stepIndex];
-  const progress = Math.round(((stepIndex + 1) / lab.steps.length) * 100);
-  const stepper = lab.steps.map((item,index) => `<button type="button" class="lab-stepper-item ${index === stepIndex ? "active" : index < stepIndex ? "visited" : ""}" data-lab-step="${index}" ${index > stepIndex ? "disabled" : ""} aria-current="${index === stepIndex ? "step" : "false"}"><span>${index < stepIndex ? "✓" : String(index + 1).padStart(2,"0")}</span><small>${esc(item.title)}</small></button>`).join("");
   const related = lab.related.map(item => `<article class="lab-related-item"><div><strong>${esc(item.label)}</strong><p>${esc(item.reason)}</p></div><button type="button" class="outline-button" data-lab-open="${item.id}">Open ↗</button></article>`).join("");
+  const progress = Math.round(((stepIndex + 1) / lab.steps.length) * 100);
   return `<section class="lab-workspace">
     <div class="lab-workspace-top"><button type="button" class="lab-back-link" data-lab-back>← All laboratories</button><div class="lab-save-state" aria-live="polite"><span class="privacy-dot"></span><span class="lab-save-status">Saved locally in this browser</span></div><button type="button" class="lab-reset-link" data-lab-reset>Reset this draft</button></div>
     <header class="lab-workspace-hero"><div class="eyebrow"><span class="eyebrow-dot"></span>LABORATORY ${lab.number} / GUIDED REFLECTION</div><h1>${esc(lab.title)}<span class="title-period">.</span></h1><p>${esc(lab.description)}</p><div class="lab-purpose-note"><strong>Purpose</strong><span>${esc(lab.purpose)}</span></div></header>
-    <nav class="lab-stepper" aria-label="Laboratory stages">${stepper}</nav>
-    <div class="lab-progress-line"><span style="width:${progress}%"></span></div>
+    ${renderLabLiveMap(lab,draft)}
     <div class="lab-workspace-grid">
-      <aside class="lab-guide-panel"><span class="lab-stage-kicker">STAGE ${String(stepIndex + 1).padStart(2,"0")} / ${String(lab.steps.length).padStart(2,"0")}</span><h2>${esc(step.title)}</h2><p>${esc(step.intro)}</p><div class="lab-guide-tip"><strong>Keep in mind</strong><span>Use your own words. Leave a prompt blank when it does not fit. You can return to earlier stages and revise your notes.</span></div><div class="lab-guide-tip"><strong>Progress</strong><span>${progress}% of this guided sequence viewed. This is navigation progress, not a measure of psychological change.</span></div></aside>
-      <section class="lab-stage-panel" aria-labelledby="lab-stage-title"><div class="lab-stage-header"><div><span class="eyebrow muted">YOUR REFLECTION</span><h2 id="lab-stage-title">${esc(step.title)}</h2></div><span class="lab-stage-count">${stepIndex + 1} / ${lab.steps.length}</span></div>
+      <section class="lab-stage-panel lab-stage-panel-flow" aria-labelledby="lab-stage-title">
+        <div class="lab-stage-header">
+          <div><span class="lab-stage-kicker">STEP ${String(stepIndex + 1).padStart(2,"0")} / ${String(lab.steps.length).padStart(2,"0")}</span><h2 id="lab-stage-title">${esc(step.title)}</h2></div>
+          <span class="lab-stage-count">${stepIndex + 1} / ${lab.steps.length}</span>
+        </div>
+        <p class="lab-stage-intro">${esc(step.intro)}</p>
+        <p class="lab-stage-guidance">Use your own words. Leave any prompt blank when it does not fit. Your notes save automatically on this device.</p>
         <div class="lab-fields">${step.fields.map(field => renderLabField(lab,field,draft.values)).join("")}</div>
-        <div class="lab-navigation"><button type="button" class="outline-button" data-lab-prev ${stepIndex === 0 ? "disabled" : ""}>← Previous</button><div><span class="lab-save-status-inline">Changes save automatically on this device</span>${stepIndex < lab.steps.length - 1 ? `<button type="button" class="primary-button" data-lab-next>Save & continue →</button>` : `<button type="button" class="primary-button" data-lab-complete>Save to case file ✓</button>`}</div></div>
+        <div class="lab-navigation"><button type="button" class="outline-button" data-lab-prev ${stepIndex === 0 ? "disabled" : ""}>← Previous</button><div><span class="lab-save-status-inline">${progress}% viewed · not a measure of change</span>${stepIndex < lab.steps.length - 1 ? `<button type="button" class="primary-button" data-lab-next>Continue →</button>` : `<button type="button" class="primary-button" data-lab-complete>Save to case file ✓</button>`}</div></div>
         ${draft.completed ? '<div class="lab-complete-note" role="status"><strong>Saved to your case file.</strong><span>This records your reflection; it does not measure recovery or establish a diagnosis.</span></div>' : ""}
       </section>
-      ${renderLabLiveMap(lab,draft)}
     </div>
     <section class="lab-related"><div class="section-heading"><div><div class="eyebrow muted">CONNECTED WORKFLOWS</div><h2>Where to go next</h2><p>Move between the laboratories without starting from scratch. Relevant saved details are carried forward as editable notes.</p></div></div><div class="lab-related-grid">${related}</div></section>
     <aside class="lab-safety-note"><strong>Scope and safety</strong><p>${esc(lab.safety)}</p><span>Your notes are stored in local browser storage, which is not encrypted. Use a device and browser profile that others cannot access.</span></aside>
