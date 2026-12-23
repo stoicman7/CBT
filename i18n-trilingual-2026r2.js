@@ -2953,6 +2953,8 @@ const rows = [
 
 ,
   ["Patterns","Schémas récurrents","الأنماط المتكررة"]
+,
+  ["Start","Accueil","ابدأ"]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
