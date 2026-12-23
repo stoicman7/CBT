@@ -881,176 +881,79 @@
   color: var(--ink-soft) !important;
 }
 
-/* Language selector: discreet globe icon placed beside Appearance. */
-.sidebar-utility-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.language-icon-picker {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  border: 0;
-  border-radius: 7px;
-  color: #918789;
-  background: transparent;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
-}
-.language-icon-picker svg {
-  width: 16px;
-  height: 16px;
-  opacity: .9;
-  pointer-events: none;
-}
-.language-icon-picker select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  appearance: none;
-}
-.language-icon-picker:hover,
-.language-icon-picker:focus-within {
-  background: #f4f0ee;
-  color: #62575a;
-}
-:root[data-theme="dark"] .language-icon-picker { color: var(--ink-muted); }
-:root[data-theme="dark"] .language-icon-picker:hover,
-:root[data-theme="dark"] .language-icon-picker:focus-within {
-  background: var(--paper-sunken);
-  color: var(--ink);
-}
-.sidebar-utility-actions .theme-picker-trigger {
-  width: auto;
-  min-height: 30px;
-  padding-inline: 9px;
-}
-
-/* Icon-only sidebar utilities: fixed, separate tap targets on desktop and mobile. */
-.sidebar-utility-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.sidebar-utility-actions {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  width: max-content;
-  max-width: 100%;
-  min-width: 0;
-  direction: ltr;
-}
-
-.sidebar-utility-actions > .language-icon-picker,
-.sidebar-utility-actions > .theme-picker-trigger {
+/* Footer language and appearance controls — icon-only, beside Privacy. */
+.footer-language-control,
+.footer-appearance-control {
   box-sizing: border-box;
+  position: relative;
   display: inline-grid;
   place-items: center;
-  position: relative;
-  flex: 0 0 44px;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  min-height: 44px;
+  flex: 0 0 38px;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 10px;
-  text-align: center;
+  border-radius: 9px;
+  background: transparent;
+  color: #8e8586;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background .15s ease, color .15s ease;
 }
-
-.sidebar-utility-actions > .language-icon-picker svg,
-.sidebar-utility-actions > .theme-picker-trigger svg {
+.footer-language-control svg,
+.footer-appearance-control svg {
   display: block;
   width: 18px;
   height: 18px;
-  margin: 0;
   pointer-events: none;
 }
-
-.sidebar-utility-actions > .theme-picker-trigger {
-  font-size: 0;
-  gap: 0;
-}
-
-.sidebar-utility-actions > .theme-picker-trigger > span {
-  display: none !important;
-}
-
-.sidebar-utility-actions > .language-icon-picker select {
+.footer-language-control select {
+  position: absolute;
   z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
-  opacity: .01;
-  pointer-events: auto;
-  touch-action: manipulation;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.sidebar-utility-actions > .language-icon-picker:focus-within,
-.sidebar-utility-actions > .theme-picker-trigger:focus-visible {
-  outline: 2px solid var(--red, #950606);
-  outline-offset: 2px;
-}
-
-:root[data-theme="dark"] .sidebar-utility-actions > .language-icon-picker,
-:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger {
-  color: var(--ink-muted);
-}
-
-
-/* Language and appearance live with the other text links in the page footer. */
-.footer-language-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #8e8586;
-  font-size: 11px;
-  white-space: nowrap;
-}
-.footer-language-control select {
-  max-width: 82px;
   padding: 0;
   border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  opacity: .01;
   cursor: pointer;
+  touch-action: manipulation;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.footer-language-control:hover,
+.footer-language-control:focus-within,
+.footer-appearance-control:hover {
+  background: #f4f0ee;
+  color: #62575a;
 }
 .footer-language-control select:focus-visible,
 .footer-appearance-control:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+:root[data-theme="dark"] .footer-language-control,
+:root[data-theme="dark"] .footer-appearance-control { color: var(--ink-muted); }
+:root[data-theme="dark"] .footer-language-control:hover,
+:root[data-theme="dark"] .footer-language-control:focus-within,
+:root[data-theme="dark"] .footer-appearance-control:hover {
+  background: var(--paper-sunken);
+  color: var(--ink);
 }
 .site-footer nav { flex-wrap: wrap; }
 @media (max-width: 650px) {
   .site-footer { align-items: flex-start; flex-direction: column; }
-  .site-footer nav { justify-content: flex-start; gap: 12px 16px; }
-  .footer-language-control { font-size: 11px; }
-  .footer-language-control select { max-width: 78px; }
+  .site-footer nav { justify-content: flex-start; gap: 8px 12px; }
+  .footer-language-control,
+  .footer-appearance-control { flex-basis: 38px; }
 }
 
-
 /* Arabic layout: preserve interaction geometry; reverse text, not controls. */
-.sidebar-bottom { margin-top:auto; flex:0 0 auto; padding-top:12px; border-top:1px solid var(--line,#e8e2e1); }
-.sidebar-utility-actions { direction:ltr; flex-wrap:nowrap; justify-content:flex-start; }
+/* Arabic layout: preserve interaction geometry; reverse text, not controls. */
 html[dir="rtl"] body { font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif; }
 html[dir="rtl"] .app-shell,
 html[dir="rtl"] .main-frame { direction:ltr; }
@@ -1123,10 +1026,10 @@ html[dir="rtl"] .search-results { right:auto; left:125px; }
 }
 
 
-/* RTL overlay geometry: drawers and floating panels must follow the right edge. */
+/* RTL overlay geometry: slide drawers with the physical right edge, not transforms. */
 html[dir="rtl"] #sidebar {
-  right: 0 !important;
   left: auto !important;
+  right: 0 !important;
   inset-inline-start: auto !important;
   inset-inline-end: 0 !important;
   border-right: 0 !important;
@@ -1134,14 +1037,21 @@ html[dir="rtl"] #sidebar {
 }
 @media (max-width: 900px) {
   html[dir="rtl"] #sidebar {
-    transform: translate3d(110%, 0, 0) !important;
-    transition: transform .25s ease !important;
+    left: auto !important;
+    right: -280px !important;
+    transform: none !important;
+    visibility: hidden;
+    transition: right .26s ease, visibility 0s linear .26s !important;
+    box-shadow: -12px 0 35px rgba(0,0,0,.08);
   }
   html[dir="rtl"] #sidebar.sidebar-open {
-    right: 0 !important;
     left: auto !important;
-    transform: translate3d(0, 0, 0) !important;
+    right: 0 !important;
+    transform: none !important;
+    visibility: visible;
+    transition: right .26s ease, visibility 0s !important;
   }
+  html[dir="rtl"] .main-frame { margin-right: 0 !important; }
 }
 html[dir="rtl"] .search-results {
   right: 125px !important;
@@ -1153,7 +1063,20 @@ html[dir="rtl"] .search-results {
     left: 0 !important;
   }
 }
-html[dir="rtl"] .tool-dialog {
+/* Native worksheet, check-in and appearance dialogs stay on the viewport centre. */
+html[dir="rtl"] .tool-dialog:not(.practice-fullscreen)[open] {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  direction: rtl;
+}
+html[dir="rtl"] .tool-dialog.practice-fullscreen[open] {
+  inset: 0 !important;
+  transform: none !important;
   direction: rtl;
 }
 html[dir="rtl"] #dialog-content {
