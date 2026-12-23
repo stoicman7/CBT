@@ -836,7 +836,7 @@ function renderLabLiveMap(lab, draft) {
       <div><span class="eyebrow muted">YOUR PRACTICE PATH</span><h2>Follow the sequence</h2></div>
       <span class="lab-flow-count">${stepIndex + 1} of ${lab.steps.length}</span>
     </div>
-    <div class="lab-live-map-nodes lab-flow-trackway">${nodes}</div>
+    <div class="lab-live-map-nodes lab-flow-trackway" style="--lab-flow-count:${lab.steps.length}">${nodes}</div>
     <p class="lab-flow-foot">Choose an earlier point to revisit it. Your notes update as you write.</p>
   </nav>`;
 }
