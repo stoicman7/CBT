@@ -251,6 +251,9 @@ const idleFormulationMarkup = renderFormulationHubView({
 });
 assert.ok(idleFormulationMarkup.includes("Thoughts, beliefs & schemas"));
 
+
+assert.ok(appSourceForRendering.includes('class="model-flow"') && appSourceForRendering.includes('class="model-step-marker"'), "Emotion model stages must render as numbered pathway nodes.");
+assert.ok(appSourceForRendering.includes("model-step-count"), "The emotion model pathway must adapt to its number of stages.");
 const labsAppSource = await readSource("app.js");
 assert.ok(labsAppSource.includes("function renderLaboratoryWorkspace"), "Dedicated guided laboratory workspace must render.");
 assert.ok(labsAppSource.includes("function renderLabLiveMap") && labsAppSource.includes("function updateLabLiveMap"), "Laboratories must show live, editable working maps.");
