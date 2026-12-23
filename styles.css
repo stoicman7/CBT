@@ -3034,3 +3034,105 @@ a { color: inherit; }
   box-shadow: 0 0 0 4px var(--paper-raised);
 }
 :root[data-theme="dark"] .model-step-label { color: var(--ink-soft); }
+
+
+/* Compact technique catalogue: scan the title, introduction and use case without card clutter. */
+.technique-list { gap: 0; }
+.technique-row.technique-row-compact {
+  display: grid;
+  grid-template-columns: 27px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 7px 13px;
+  padding: 13px 5px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.technique-row-compact .technique-index {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: #f7f0ef;
+  color: #9a555b;
+  font: 700 10px Manrope,sans-serif;
+}
+.technique-row-compact .technique-main { min-width: 0; }
+.technique-row-compact .technique-main h3 {
+  margin: 0 0 3px;
+  color: var(--ink);
+  font: 700 15px/1.35 Manrope,sans-serif;
+  letter-spacing: -.15px;
+}
+.technique-row-compact .technique-intro {
+  margin: 0;
+  color: #756b6d;
+  font: 400 13px/1.45 "DM Sans",sans-serif;
+}
+.technique-row-compact .technique-when-compact {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin: 5px 0 0;
+  color: #817678;
+  font: 400 12px/1.45 "DM Sans",sans-serif;
+}
+.technique-row-compact .technique-when-compact strong {
+  color: #65595c;
+  font: 700 10px/1.4 Manrope,sans-serif;
+  white-space: nowrap;
+}
+.technique-row-compact .technique-side {
+  position: static;
+  align-self: center;
+  align-items: flex-end;
+  gap: 0;
+  margin: 0;
+}
+.technique-row-compact .technique-side .primary-button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 11px;
+  box-shadow: none;
+}
+.technique-row-compact .technique-side .primary-button span { font-size: 14px; }
+:root[data-theme="dark"] .technique-row.technique-row-compact {
+  border-color: var(--line);
+  background: transparent;
+}
+:root[data-theme="dark"] .technique-row-compact .technique-index {
+  background: var(--paper-sunken);
+  color: var(--ink-soft);
+}
+:root[data-theme="dark"] .technique-row-compact .technique-main h3 { color: var(--ink); }
+:root[data-theme="dark"] .technique-row-compact .technique-intro,
+:root[data-theme="dark"] .technique-row-compact .technique-when-compact { color: var(--ink-soft); }
+:root[data-theme="dark"] .technique-row-compact .technique-when-compact strong { color: var(--ink); }
+@media (max-width: 900px) {
+  .technique-row.technique-row-compact {
+    grid-template-columns: 25px minmax(0,1fr) auto;
+    padding: 12px 3px;
+    gap: 7px 10px;
+  }
+  .technique-row-compact .technique-side { grid-column: auto; }
+}
+@media (max-width: 650px) {
+  .technique-row.technique-row-compact {
+    grid-template-columns: 23px minmax(0,1fr);
+    padding: 13px 2px;
+    gap: 5px 9px;
+  }
+  .technique-row-compact .technique-main h3 { font-size: 14.5px; }
+  .technique-row-compact .technique-intro { font-size: 12.5px; }
+  .technique-row-compact .technique-when-compact { font-size: 12px; }
+  .technique-row-compact .technique-side {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+}
