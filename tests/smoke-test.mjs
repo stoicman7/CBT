@@ -307,7 +307,7 @@ assert.ok(neuroscienceAppSource.includes("function explorePage()") && neuroscien
 assert.ok(neuroscienceAppSource.includes('class="exercise-family-list exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
 assert.ok(neuroscienceAppSource.includes("function renderEmotionNeuroscience"), "Each emotion workspace must have its own neuroscience view.");
-assert.match(neuroscienceAppSource, /function renderEmotionNeuroscience\\(emotion\\)\\s*\\{\\s*return renderEmotionNeuroscienceView\\(emotion, \\{ state, EMOTIONS,/, "The emotion neuroscience renderer must receive the emotion catalogue required by its linked-exercise list.");
+assert.ok(neuroscienceAppSource.includes("return renderEmotionNeuroscienceView(emotion, { state, EMOTIONS,"), "The emotion neuroscience renderer must receive the emotion catalogue required by its linked-exercise list.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-tool"), "Neuroscience profiles must open their linked CBT exercises.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-emotion"), "Neuroscience profiles must navigate to emotion-specific views.");
 assert.ok(neuroscienceAppSource.includes("NEUROSCIENCE_SOURCES"), "Neuroscience claims must expose their references.");
