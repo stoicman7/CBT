@@ -4,6 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
+import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
 async function readSource(path) {
@@ -288,6 +289,12 @@ for (const network of NEURAL_NETWORKS) {
 }
 for (const sourceId of NEUROSCIENCE_SOURCES) assert.ok(SOURCES[sourceId], "Unknown neuroscience source: " + sourceId);
 assert.ok(getNeuroscienceProfile("anger") && getNeuroscienceProfile("psychosis-cbt"), "Neuroscience lookup should cover ordinary emotions and specialist workspaces.");
+const neuroscienceViewContext = { EMOTIONS, getNeuroscienceProfile, getNeuralNetwork, NEUROSCIENCE_SOURCES, esc, links: () => "" };
+for (const profile of NEUROSCIENCE_PROFILES) {
+  const emotion = EMOTIONS.find(item => item.id === profile.id);
+  const markup = renderEmotionNeuroscienceView(emotion, neuroscienceViewContext);
+  assert.ok(markup.includes('data-neuro-tool="'), "Emotion Brain & skills view must render its linked exercise buttons: " + profile.id);
+}
 const neuroscienceAppSource = await readSource("app.js");
 const neuroscienceViewSource = await readSource("views/neuroscience.js");
 const breathingAppSource = neuroscienceAppSource;
@@ -300,6 +307,7 @@ assert.ok(neuroscienceAppSource.includes("function explorePage()") && neuroscien
 assert.ok(neuroscienceAppSource.includes('class="exercise-family-list exercise-family-accordion"'), "Workspace exercises must be grouped behind expandable intervention families.");
 assert.ok(neuroscienceAppSource.includes("function renderNeuroscienceHub"), "The central neuroscience atlas must render.");
 assert.ok(neuroscienceAppSource.includes("function renderEmotionNeuroscience"), "Each emotion workspace must have its own neuroscience view.");
+assert.match(neuroscienceAppSource, /function renderEmotionNeuroscience\\(emotion\\)\\s*\\{\\s*return renderEmotionNeuroscienceView\\(emotion, \\{ state, EMOTIONS,/, "The emotion neuroscience renderer must receive the emotion catalogue required by its linked-exercise list.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-tool"), "Neuroscience profiles must open their linked CBT exercises.");
 assert.ok(neuroscienceViewSource.includes("data-neuro-emotion"), "Neuroscience profiles must navigate to emotion-specific views.");
 assert.ok(neuroscienceAppSource.includes("NEUROSCIENCE_SOURCES"), "Neuroscience claims must expose their references.");
