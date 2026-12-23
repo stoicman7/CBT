@@ -862,3 +862,21 @@
 :root[data-theme="dark"] .practice-field textarea::placeholder { color: var(--ink-muted) !important; }
 :root[data-theme="dark"] .practice-safety { background: transparent !important; border-color: #987447 !important; color: #ddc69f !important; }
 :root[data-theme="dark"] .practice-safety strong { color: #ead4ad !important; }
+
+
+/* Keep model nodes circular in dark themes; the strip is a pathway, not a set of cards. */
+:root[data-theme="dark"] .content-area .model-flow .model-step {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] .content-area .model-flow .model-step-marker {
+  background: var(--paper-raised) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 0 0 4px var(--paper-raised) !important;
+}
+:root[data-theme="dark"] .content-area .model-flow .model-step-label {
+  background: transparent !important;
+  color: var(--ink-soft) !important;
+}
