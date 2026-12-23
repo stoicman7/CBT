@@ -932,3 +932,84 @@
   min-height: 30px;
   padding-inline: 9px;
 }
+
+/* Icon-only sidebar utilities: fixed, separate tap targets on desktop and mobile. */
+.sidebar-utility-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sidebar-utility-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  direction: ltr;
+}
+
+.sidebar-utility-actions > .language-icon-picker,
+.sidebar-utility-actions > .theme-picker-trigger {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.sidebar-utility-actions > .language-icon-picker svg,
+.sidebar-utility-actions > .theme-picker-trigger svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.sidebar-utility-actions > .theme-picker-trigger {
+  font-size: 0;
+  gap: 0;
+}
+
+.sidebar-utility-actions > .theme-picker-trigger > span {
+  display: none !important;
+}
+
+.sidebar-utility-actions > .language-icon-picker select {
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: .01;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sidebar-utility-actions > .language-icon-picker:focus-within,
+.sidebar-utility-actions > .theme-picker-trigger:focus-visible {
+  outline: 2px solid var(--red, #950606);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .sidebar-utility-actions > .language-icon-picker,
+:root[data-theme="dark"] .sidebar-utility-actions > .theme-picker-trigger {
+  color: var(--ink-muted);
+}
