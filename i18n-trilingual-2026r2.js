@@ -2963,9 +2963,11 @@ const rows = [
   ["العربية","العربية","العربية"]
 ];
 
+const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
+
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
   language,
-  Object.fromEntries(rows.map(([source, french, arabic]) => [source, language === "fr" ? french : arabic]))
+  Object.fromEntries(validRows.map(([source, french, arabic]) => [source, language === "fr" ? french : arabic]))
 ]));
 
 const textOriginals = new WeakMap();
@@ -3008,7 +3010,7 @@ export function translateText(value, language = "en") {
   }
   let translated = dictionaries[selected][key];
   if (!translated && key && key === key.toLocaleUpperCase("en")) {
-    const source = rows.find(([english]) => english.toLocaleUpperCase("en") === key);
+    const source = validRows.find(([english]) => english.toLocaleUpperCase("en") === key);
     if (source) translated = source[selected === "fr" ? 1 : 2].toLocaleUpperCase(selected === "fr" ? "fr" : "ar");
   }
   return translated ? leading + translated + trailing : value;
