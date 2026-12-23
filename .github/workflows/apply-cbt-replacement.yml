@@ -1,0 +1,36 @@
+name: Apply CBT replacement
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".cbt-transfer/**"
+      - ".github/workflows/apply-cbt-replacement.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify and extract replacement
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .cbt-transfer/part* | base64 --decode > /tmp/cbt-replacement.tar.bz2
+          echo "347d13d13d9285c98333ab870ca682ec88122e133529424a18f6debb3eb487a5  /tmp/cbt-replacement.tar.bz2" | sha256sum --check
+          tar -xjf /tmp/cbt-replacement.tar.bz2 -C "$GITHUB_WORKSPACE"
+          npm test --silent
+          rm -rf .cbt-transfer
+          rm -f .github/workflows/apply-cbt-replacement.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace CBT files from validated archive"
+          git push origin HEAD:main
