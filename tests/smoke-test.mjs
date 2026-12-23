@@ -653,7 +653,7 @@ for (const emotion of EMOTIONS) {
   }
 }
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
