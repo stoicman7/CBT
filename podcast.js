@@ -3,6 +3,26 @@ const AUDIO_SOURCES = Object.freeze([
   "https://raw.githubusercontent.com/stoicman7/Audio-/main/CBT_Part_2.mp3"
 ]);
 
+const WAVEFORM_HEIGHTS = [
+  24, 38, 52, 34, 66, 44, 78, 52, 34, 60, 86, 48,
+  30, 70, 46, 92, 58, 36, 74, 50, 96, 62, 40, 80,
+  54, 34, 68, 90, 48, 28, 60, 84, 52, 32, 72, 94,
+  56, 36, 76, 48, 88, 60, 40, 70, 50, 82, 44, 64,
+  34, 74, 54, 90, 42, 68, 32, 56
+];
+
+function waveformMarkup() {
+  return WAVEFORM_HEIGHTS.map(height =>
+    '<span style="--bar-height:' + height + '%"></span>'
+  ).join("");
+}
+
+function playbackIconMarkup(isPlaying) {
+  return isPlaying
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5h3v13H8zM15 5.5h3v13h-3z" fill="currentColor"></path></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" fill="currentColor"></path></svg>';
+}
+
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const total = Math.floor(seconds);
@@ -25,11 +45,11 @@ export function renderPodcastPage() {
     <section class="podcast-player-card" aria-labelledby="podcast-episode-title">
       <div class="podcast-player-heading">
         <h2 id="podcast-episode-title">Understanding Cognitive Behavioral Therapy</h2>
-        <p>Parts one and two play in sequence.</p>
       </div>
 
       <div class="podcast-timeline-wrap">
         <label class="sr-only" for="podcast-seek">Episode position</label>
+        <div class="podcast-waveform" id="podcast-waveform" aria-hidden="true">${waveformMarkup()}</div>
         <input id="podcast-seek" class="podcast-seek" type="range" min="0" max="1" value="0" step="0.1" disabled>
         <div class="podcast-time-labels">
           <span id="podcast-current-time">0:00</span>
@@ -38,9 +58,13 @@ export function renderPodcastPage() {
       </div>
 
       <div class="podcast-player-controls" aria-label="Playback controls">
-        <button class="podcast-skip-button" type="button" data-podcast-skip="-15" aria-label="Back 15 seconds" title="Back 15 seconds" disabled>Back 15s</button>
-        <button class="podcast-play-button" id="podcast-play" type="button" aria-label="Play podcast" aria-pressed="false">Play</button>
-        <button class="podcast-skip-button" type="button" data-podcast-skip="15" aria-label="Forward 15 seconds" title="Forward 15 seconds" disabled>Forward 15s</button>
+        <button class="podcast-skip-button" type="button" data-podcast-skip="-15" aria-label="Back 15 seconds" title="Back 15 seconds" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5a8 8 0 1 1 2.2 7.2M4 5.5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor">15</text></svg>
+        </button>
+        <button class="podcast-play-button" id="podcast-play" type="button" aria-label="Play podcast" aria-pressed="false">${playbackIconMarkup(false)}</button>
+        <button class="podcast-skip-button" type="button" data-podcast-skip="15" aria-label="Forward 15 seconds" title="Forward 15 seconds" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10.5a8 8 0 1 0-2.2 7.2M20 5.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor">15</text></svg>
+        </button>
         <button class="podcast-speed-button" id="podcast-speed" type="button" aria-label="Playback speed: 1 times" title="Change playback speed">1×</button>
       </div>
 
@@ -79,6 +103,7 @@ export function mountPodcastPlayer(root = document) {
   const status = card.querySelector("#podcast-status");
   const retryButton = card.querySelector("#podcast-retry");
   const skipButtons = [...card.querySelectorAll("[data-podcast-skip]")];
+  const waveformBars = [...card.querySelectorAll("#podcast-waveform span")];
   const listeners = [];
   const state = {
     durations: [NaN, NaN],
@@ -127,7 +152,11 @@ export function mountPodcastPlayer(root = document) {
 
     const percentage = ready ? Math.max(0, Math.min(100, (current / total) * 100)) : 0;
     seekSlider.style.setProperty("--podcast-progress", percentage + "%");
-    playButton.textContent = state.isPlaying ? "Pause" : "Play";
+    const playedBars = Math.round((percentage / 100) * waveformBars.length);
+    waveformBars.forEach((bar, index) => {
+      bar.classList.toggle("is-played", index < playedBars);
+    });
+    playButton.innerHTML = playbackIconMarkup(state.isPlaying);
     playButton.setAttribute("aria-label", state.isPlaying ? "Pause podcast" : "Play podcast");
     playButton.setAttribute("aria-pressed", String(state.isPlaying));
     speedButton.textContent = state.playbackRate + "×";
