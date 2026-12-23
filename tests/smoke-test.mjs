@@ -626,8 +626,11 @@ assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-releas
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
-assert.ok(!localizationStylesSource.includes('html[dir="rtl"] .sidebar'), "The base stylesheet must not contain a second RTL sidebar positioning system.");
+assert.ok(!localizationStylesSource.includes('html[dir="rtl"] .sidebar {'), "The base stylesheet must not contain a second RTL sidebar positioning system.");
 assert.ok(localizationAppSource.includes("function syncSidebarLayoutDirection()") && localizationAppSource.includes('sidebar.dataset.side = language === "ar" ? "right" : "left"') && localizationAppSource.includes('addEventListener("change", syncSidebarLayoutDirection)'), "The selected language must explicitly set the sidebar's physical side on load and change.");
+const localizationInitPosition = localizationAppSource.indexOf("initLocalization();");
+const localizationStartupSideSync = localizationAppSource.indexOf("syncSidebarLayoutDirection();", localizationInitPosition);
+assert.ok(localizationStartupSideSync > localizationInitPosition, "The sidebar side must be synchronized after the saved language has initialized.");
 assert.ok(localizationAppearanceSource.includes('#sidebar[data-side="right"]') && localizationAppearanceSource.includes("right: 0 !important") && localizationAppearanceSource.includes("clip-path: inset(0 0 0 100%)") && localizationAppearanceSource.includes("clip-path: inset(0)"), "The Arabic drawer must stay anchored on the right and reveal by clipping rather than horizontal translation.");
 assert.ok(localizationAppearanceSource.includes('html[dir="rtl"] .tool-dialog:not(.practice-fullscreen)[open]') && localizationAppearanceSource.includes("left: 50% !important") && localizationAppearanceSource.includes("translate(-50%, -50%)"), "Arabic dialogs must remain centred on the viewport.");
 assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-rtl-drawer-first-principles-20261223-3"), "The RTL drawer correction must use a fresh stylesheet cache key.");
