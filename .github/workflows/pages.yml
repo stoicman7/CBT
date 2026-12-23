@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
 
+# Stage and deploy one isolated Pages artifact for each main-branch update.
 concurrency:
   group: pages
   cancel-in-progress: true
