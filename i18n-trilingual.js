@@ -2052,7 +2052,7 @@ const rows = [
   ["Record how the other person responds and what relief follows.","Notez la réponse de l’autre personne et le soulagement qui suit.","سجّل استجابة الشخص الآخر والارتياح الذي يليها."],
   ["Identify whether the response changes daily life or reinforces the OCD cycle.","Déterminez si cette réponse modifie la vie quotidienne ou renforce le cycle des TOC.","حدّد ما إذا كانت الاستجابة تغيّر الحياة اليومية أو تعزز حلقة الوسواس القهري."],
   ["Discuss the pattern with the affected person and an ERP-trained clinician.","Discutez de ce schéma avec la personne concernée et un clinicien formé à l’EPR.","ناقش النمط مع الشخص المعني ومختص مدرّب على التعرض ومنع الاستجابة."],
-  ["Agree on any change collaboratively; do not abruptly withdraw support or police another person.","Convenez ensemble de tout changement ; ne retirez pas le soutien brusquement et ne surveillez pas الشخص الآخر أو تتحكم فيه.","اتفقوا على أي تغيير بشكل تعاوني؛ ولا تسحب الدعم فجأة أو تراقب الشخص الآخر أو تتحكم فيه."],
+  ["Agree on any change collaboratively; do not abruptly withdraw support or police another person.","Concertez-vous pour tout changement ; ne retirez pas brusquement votre soutien et ne cherchez pas à contrôler l’autre personne.","اتفقوا على أي تغيير بشكل تعاوني؛ ولا تسحبوا الدعم فجأة ولا تراقبوا الشخص الآخر أو تحاولوا التحكم فيه."],
   ["Ask whether the clinician is trained in a validated trauma-focused protocol.","Demandez si le clinicien est formé à un protocole de traitement du traumatisme validé.","اسأل ما إذا كان المختص مدربًا على بروتوكول معتمد يركز على الصدمة."],
   ["Discuss current safety, dissociation, and other symptoms.","Discutez de la sécurité actuelle, de la dissociation et des autres symptômes.","ناقش السلامة الحالية والانفصال عن الواقع والأعراض الأخرى."],
   ["Ask how arousal, flashbacks, and avoidance will be addressed.","Demandez comment l’activation, les reviviscences et l’évitement seront pris en charge.","اسأل كيف ستتم معالجة الاستثارة والاسترجاعات الاقتحامية والتجنب."],
@@ -2329,6 +2329,18 @@ const rows = [
   ["List the coping responses you used and what happened afterwards.","Énumérez les stratégies d’adaptation utilisées et ce qui s’est passé ensuite.","اكتب استجابات التكيف التي استخدمتها وما حدث بعدها."],
   ["Write questions about alternative coping strategies or support to discuss with your clinician.","Notez les questions sur d’autres stratégies d’adaptation ou formes de soutien à discuter avec votre clinicien.","اكتب أسئلة حول استراتيجيات تكيف بديلة أو دعم لمناقشته مع مختصك."],
   ["Seek urgent help if you may harm yourself or someone else, cannot keep yourself safe, or experience a medical emergency.","Demandez une aide urgente si vous risquez de vous faire du mal ou de faire du mal à autrui, si vous ne pouvez pas assurer votre sécurité ou en cas d’urgence médicale.","اطلب مساعدة عاجلة إذا كنت قد تؤذي نفسك أو غيرك أو لا تستطيع الحفاظ على سلامتك أو إذا حدثت حالة طبية طارئة."]
+,
+  ["Separate ordinary precautions from extra behaviors driven by fear.","Distinguez les précautions ordinaires des comportements supplémentaires dictés par la peur.","ميّز بين احتياطات السلامة المعتادة والسلوكيات الإضافية التي يحركها الخوف."],
+  ["Choose a low-risk situation.","Choisissez une situation à faible risque.","اختر موقفًا منخفض المخاطر."],
+  ["Identify what helps you feel physically safer today.","Repérez ce qui vous aide à vous sentir physiquement plus en sécurité aujourd’hui.","حدّد ما يساعدك على الشعور بأمان جسدي أكبر اليوم."],
+  ["List one trusted person or service you could contact.","Notez une personne ou un service de confiance que vous pourriez contacter.","اكتب اسم شخص أو جهة موثوقة يمكنك التواصل معها."],
+  ["Choose a grounding activity that is comfortable and not overwhelming.","Choisissez une activité d’ancrage confortable et non accablante.","اختر نشاطًا للتثبيت في الحاضر يكون مريحًا وغير مرهق."],
+  ["Identify reminders or situations you can reasonably avoid for immediate safety.","Repérez les rappels ou les situations que vous pouvez raisonnablement éviter pour assurer votre sécurité immédiate.","حدّد التذكيرات أو المواقف التي يمكنك تجنبها بشكل معقول لحماية سلامتك الفورية."],
+  ["Arrange professional support if symptoms persist or impair daily life.","Organisez un accompagnement professionnel si les symptômes persistent ou perturbent la vie quotidienne.","رتّب للحصول على دعم متخصص إذا استمرت الأعراض أو أثرت في الحياة اليومية."],
+  ["Write a balanced response that allows uncertainty and avoids all-or-nothing conclusions.","Formulez une réponse équilibrée qui laisse une place à l’incertitude et évite les conclusions du tout ou rien.","اكتب استجابة متوازنة تسمح ببقاء عدم اليقين وتتجنب استنتاجات الكل أو لا شيء."],
+  ["Notice the urge to continue checking after the standard is met.","Remarquez l’envie de continuer à vérifier une fois le critère atteint.","لاحظ الرغبة في مواصلة الفحص بعد استيفاء المعيار."],
+  ["Review the real outcome and update the rule based on evidence.","Examinez le résultat réel et actualisez la règle à partir des faits.","راجع النتيجة الفعلية وحدّث القاعدة استنادًا إلى الأدلة."],
+  ["Identify any response that increased distress, isolation, or risk.","Repérez toute réponse qui a augmenté la détresse, l’isolement ou le risque.","حدّد أي استجابة زادت الضيق أو العزلة أو المخاطر."]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
