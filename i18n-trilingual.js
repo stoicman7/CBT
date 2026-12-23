@@ -2949,6 +2949,8 @@ const rows = [
   ["This is a research summary, not a diagnosis or an explanation of an individual's brain activity.","Il s’agit d’un résumé de recherche, pas d’un diagnostic ni d’une explication de l’activité cérébrale d’une personne.","هذا ملخص بحثي وليس تشخيصًا أو تفسيرًا لنشاط دماغ شخص بعينه."],
   ["Relationship skills","Compétences relationnelles","مهارات العلاقات"],
   ["Work on the pattern, together.","Travaillez ensemble sur le schéma.","اعملوا معًا على النمط."]
+,
+
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
