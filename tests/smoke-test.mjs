@@ -756,7 +756,7 @@ assert.ok(!/id="podcast-play"[^>]*disabled/.test(podcastMarkup), "Playback must 
 assert.ok(!/<audio[^>]*\scontrols(?:\s|>)/.test(podcastMarkup), "The two internal audio sources must not expose separate native audio players.");
 assert.ok(podcastModuleSource.includes('listen(element, "ended"') && podcastModuleSource.includes("beginPlayback(1)"), "The second audio must start automatically when the first audio ends.");
 assert.ok(podcastModuleSource.includes("function seekTo") && podcastModuleSource.includes("totalDuration"), "Seeking must use a combined duration across both audio files.");
-assert.ok(podcastStylesSource.includes(".podcast-hero") && podcastStylesSource.includes("@media (prefers-reduced-motion: reduce)"), "The podcast screen must have a dedicated design and respect reduced-motion preferences.");
+assert.ok(podcastStylesSource.includes(".podcast-header") && podcastStylesSource.includes("@media (prefers-reduced-motion: reduce)"), "The podcast screen must have a dedicated design and respect reduced-motion preferences.");
 assert.equal(translateText("Understanding CBT", "fr"), "Comprendre la TCC", "The podcast title must be translated into French.");
 assert.equal(translateText("Understanding CBT", "ar"), "فهم العلاج المعرفي السلوكي", "The podcast title must be translated into Arabic.");
 
