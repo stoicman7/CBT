@@ -2957,6 +2957,10 @@ const rows = [
   ["Start","Accueil","ابدأ"]
 ,
   ["Find your steady pace.","Trouvez votre rythme régulier.","اعثر على إيقاعك الهادئ."]
+,
+  ["English","English","English"],
+  ["Français","Français","Français"],
+  ["العربية","العربية","العربية"]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
