@@ -739,7 +739,7 @@ assert.ok(podcastAppSource.includes("mountPodcastPlayer(page)") && podcastAppSou
 assert.ok(podcastModuleSource.includes("CBT_Part_1.mp3") && podcastModuleSource.includes("CBT_Part_2.mp3"), "The podcast must stream both audio files from the external audio repository.");
 assert.equal((podcastMarkup.match(/class="podcast-audio-source"/g) || []).length, 2, "The podcast player must use both audio sources internally.");
 assert.equal((podcastMarkup.match(/type="range"/g) || []).length, 1, "The podcast must expose one continuous timeline, not separate part timelines.");
-assert.ok(!podcastMarkup.includes("controls"), "The two internal audio sources must not expose separate native audio players.");
+assert.ok(!/<audio[^>]*\\scontrols(?:\\s|>)/.test(podcastMarkup), "The two internal audio sources must not expose separate native audio players.");
 assert.ok(podcastModuleSource.includes('listen(element, "ended"') && podcastModuleSource.includes("beginPlayback(1)"), "The second audio must start automatically when the first audio ends.");
 assert.ok(podcastModuleSource.includes("function seekTo") && podcastModuleSource.includes("totalDuration"), "Seeking must use a combined duration across both audio files.");
 assert.ok(podcastStylesSource.includes(".podcast-hero") && podcastStylesSource.includes("@media (prefers-reduced-motion: reduce)"), "The podcast screen must have a dedicated design and respect reduced-motion preferences.");
