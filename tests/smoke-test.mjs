@@ -43,6 +43,11 @@ assert.equal(normalizeLanguage("de"), "en", "Unsupported interface languages sho
 assert.equal(getPreferredLanguage({ getItem: () => "fr" }), "fr");
 assert.equal(getPreferredLanguage({ getItem: () => "ar" }), "ar");
 assert.equal(getPreferredLanguage({ getItem: () => "unknown" }), "en");
+assert.equal(getPreferredLanguage({ getItem: () => { throw new Error("storage blocked"); } }), "en", "Blocked storage should not prevent the app from opening.");
+assert.equal(translateText("ANGER · BRAIN & SKILLS", "fr"), "COLÈRE · CERVEAU ET COMPÉTENCES");
+assert.equal(translateText("ANGER · BRAIN & SKILLS", "ar"), "الغضب · الدماغ والمهارات");
+assert.equal(translateText("PATTERNS", "ar"), "الأنماط المتكررة");
+assert.equal(translateText("MY SPACE", "fr"), "MON ESPACE");
 assert.equal(translateText("Start", "fr"), "Accueil");
 assert.equal(translateText("Start", "ar"), "ابدأ");
 assert.equal(translateText("Start", "en"), "Start");
