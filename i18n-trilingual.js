@@ -2939,6 +2939,16 @@ const rows = [
   ["Your saved work will appear here.","Vos travaux enregistrés apparaîtront ici.","سيظهر عملك المحفوظ هنا."],
   ["Export data","Exporter les données","تصدير البيانات"],
   ["Clear local data","Effacer les données locales","مسح البيانات المحلية"]
+,
+  ["The neuroscience of emotion","Les neurosciences des émotions","علم أعصاب المشاعر"],
+  ["NEUROSCIENCE ATLAS","ATLAS DES NEUROSCIENCES","أطلس علم الأعصاب"],
+  ["SKILLS TO PRACTICE","COMPÉTENCES À PRATIQUER","مهارات للتدرب عليها"],
+  ["A shared network atlas","Un atlas commun des réseaux","أطلس مشترك للشبكات"],
+  ["A profile is not an individual brain map, diagnosis, or prediction.","Un profil n’est ni une carte cérébrale individuelle, ni un diagnostic, ni une prédiction.","الملف ليس خريطة فردية للدماغ أو تشخيصًا أو توقعًا."],
+  ["Explore the evidence and limitations","Explorer les données probantes et les limites","استكشف الأدلة والحدود"],
+  ["This is a research summary, not a diagnosis or an explanation of an individual's brain activity.","Il s’agit d’un résumé de recherche, pas d’un diagnostic ni d’une explication de l’activité cérébrale d’une personne.","هذا ملخص بحثي وليس تشخيصًا أو تفسيرًا لنشاط دماغ شخص بعينه."],
+  ["Relationship skills","Compétences relationnelles","مهارات العلاقات"],
+  ["Work on the pattern, together.","Travaillez ensemble sur le schéma.","اعملوا معًا على النمط."]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
