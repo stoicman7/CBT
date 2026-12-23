@@ -21,6 +21,7 @@ const rows = [
   ["Quick reset","Pause rapide","استراحة سريعة"],
   ["Daily check-in","Point quotidien","تقييم يومي"],
   ["A moment to check in","Un moment pour faire le point","لحظة للاطمئنان على حالك"],
+  ["A SHORT, PREPARED SEQUENCE","UNE COURTE SÉQUENCE PRÉPARÉE","تسلسل قصير مُعد مسبقًا"],
   ["Skills practice, not a diagnosis or a substitute for care.","Un entraînement aux compétences, pas un diagnostic ni un substitut aux soins.","تدريب على المهارات، وليس تشخيصًا أو بديلًا عن الرعاية المتخصصة."],
   ["Evidence & safety","Données probantes et sécurité","الأدلة والسلامة"],
   ["Clinical guidance","Conseils cliniques","إرشادات سريرية"],
