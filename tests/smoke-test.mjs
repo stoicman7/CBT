@@ -595,6 +595,7 @@ for (const method of BREATHING_METHODS) {
 for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, /^https:\/\//, "Research links must use HTTPS.");
 
 const localizationIndexSource = await readSource("index.html");
+assert.ok(!localizationIndexSource.includes('class="brand-mark"'), "The sidebar must not render the red C brand mark.");
 const localizationAppSource = await readSource("app.js");
 const localizationSource = await readSource("i18n-trilingual.js");
 const localizationStylesSource = await readSource("styles.css");
