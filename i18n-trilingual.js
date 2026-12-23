@@ -2951,6 +2951,8 @@ const rows = [
   ["Work on the pattern, together.","Travaillez ensemble sur le schéma.","اعملوا معًا على النمط."]
 ,
 
+,
+  ["Patterns","Schémas récurrents","الأنماط المتكررة"]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
