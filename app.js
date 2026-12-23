@@ -971,7 +971,7 @@ function renderNeuroscienceHub() {
   return renderNeuroscienceHubView({ state, EMOTIONS, NEUROSCIENCE_PROFILES, NEURAL_NETWORKS, NEUROSCIENCE_SOURCES, getNeuralNetwork, esc, links });
 }
 function renderEmotionNeuroscience(emotion) {
-  return renderEmotionNeuroscienceView(emotion, { state, NEUROSCIENCE_PROFILES, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork, esc, links });
+  return renderEmotionNeuroscienceView(emotion, { state, EMOTIONS, NEUROSCIENCE_PROFILES, NEUROSCIENCE_SOURCES, getNeuroscienceProfile, getNeuralNetwork, esc, links });
 }
 function resetScrollPosition() {
   window.scrollTo(0, 0);
