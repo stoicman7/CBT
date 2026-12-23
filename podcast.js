@@ -280,7 +280,7 @@ export function mountPodcastPlayer(root = document) {
     listen(element, "loadedmetadata", () => {
       if (Number.isFinite(element.duration) && element.duration > 0) {
         state.durations[index] = element.duration;
-        state.failedIndex = -1;
+        if (state.failedIndex === index) state.failedIndex = -1;
         if (isReady()) setStatus("Ready when you are", "ready");
       }
       refresh();
