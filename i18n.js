@@ -260,7 +260,7 @@ const rows = [
   ["Emotions","Émotions","المشاعر"],
   ["Understand what you feel and explore practical ways to respond.","Comprendre ce que vous ressentez et découvrir des façons concrètes d’y répondre.","افهم ما تشعر به واستكشف طرقًا عملية للاستجابة."],
   ["RECURRING EXPERIENCES","EXPÉRIENCES RÉCURRENTES","تجارب متكررة"],
-  ["Patterns","Schémas","الأنماط"],
+  ["Patterns","Schémas récurrents","الأنماط المتكررة"],
   ["Work with ways of thinking, relating or responding that seem to repeat.","Travailler sur les façons de penser, d’entrer en relation ou de réagir qui semblent se répéter.","اعمل على طرق التفكير أو التواصل أو الاستجابة التي تتكرر."],
   ["Explore specialist care topics","Explorer les thèmes nécessitant un accompagnement spécialisé","استكشف مواضيع الرعاية المتخصصة"],
   ["GO FURTHER","POUR ALLER PLUS LOIN","تابع الاستكشاف"],
