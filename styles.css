@@ -3136,3 +3136,94 @@ a { color: inherit; }
     margin-top: 2px;
   }
 }
+
+
+/* Language selection and right-to-left support */
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--line, #e8e2e1);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--ink, #30292a);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.language-picker-label {
+  color: var(--muted, #766b6d);
+  font-weight: 600;
+}
+.language-picker select {
+  max-width: 112px;
+  min-height: 32px;
+  padding: 0 3px;
+  border: 0;
+  outline-offset: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.language-picker select:focus-visible {
+  outline: 2px solid var(--accent, #950606);
+  border-radius: 5px;
+}
+html[dir="rtl"] body {
+  font-family: Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+}
+html[dir="rtl"] .app-shell,
+html[dir="rtl"] .main-frame,
+html[dir="rtl"] .topbar,
+html[dir="rtl"] .topbar-actions,
+html[dir="rtl"] .topbar-left,
+html[dir="rtl"] .breadcrumb,
+html[dir="rtl"] .language-picker,
+html[dir="rtl"] .section-tabs,
+html[dir="rtl"] .emotion-link,
+html[dir="rtl"] .sidebar-home {
+  direction: rtl;
+}
+html[dir="rtl"] .emotion-link,
+html[dir="rtl"] .sidebar-home,
+html[dir="rtl"] .search-wrap,
+html[dir="rtl"] .language-picker,
+html[dir="rtl"] .site-footer,
+html[dir="rtl"] #page-content {
+  text-align: right;
+}
+html[dir="rtl"] .search-wrap input,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+html[dir="rtl"] .emotion-link .nav-arrow {
+  transform: rotate(180deg);
+}
+html[dir="rtl"] .model-flow,
+html[dir="rtl"] .lab-navigation,
+html[dir="rtl"] .neuro-profile-list {
+  direction: rtl;
+}
+html[dir="rtl"] .language-picker select {
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .language-picker {
+    min-height: 34px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .language-picker-label {
+    display: none;
+  }
+  .language-picker select {
+    max-width: 98px;
+    min-height: 30px;
+    font-size: 11px;
+  }
+}
