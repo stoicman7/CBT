@@ -3182,7 +3182,8 @@ const rows = [
   ["moderate","modéré","متوسط"],
   ["strong","élevé","قوي"],
   ["foundational","fondamental","أساسي"],
-  ["limited","limité","محدود"]
+  ["limited","limité","محدود"],
+  ["Understanding CBT","Comprendre la TCC","فهم العلاج المعرفي السلوكي"]
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));

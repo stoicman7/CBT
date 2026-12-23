@@ -1,4 +1,4 @@
-import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261223-arabic-stability-1";
+import { normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261223-arabic-stability-2";
 
 export const STATE_KEY = "cbt-workspace-v1";
 export const MAX_SAVED_ENTRIES = 500;

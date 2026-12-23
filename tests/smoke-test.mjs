@@ -621,7 +621,7 @@ assert.ok(localizationIndexSource.includes('class="sidebar-bottom"') && !localiz
 assert.equal((localizationIndexSource.match(/id="language-select"/g) || []).length, 1, "There must be exactly one language selector.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261223-arabic-stability-1"), "The complete translation module must use the current release cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261223-arabic-stability-2"), "The complete translation module must use the current release cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
