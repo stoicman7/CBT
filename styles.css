@@ -3241,3 +3241,29 @@ html[dir="rtl"] .language-picker select {
 .sidebar-language-row .language-picker select {
   max-width: 125px;
 }
+
+html[dir="rtl"] .sidebar {
+  inset: 0 0 0 auto;
+  border-right: 0;
+  border-left: 1px solid var(--line, #e8e2e1);
+}
+html[dir="rtl"] .main-frame {
+  margin-left: 0;
+  margin-right: 258px;
+}
+html[dir="rtl"] .search-results {
+  right: auto;
+  left: 125px;
+}
+@media (max-width: 900px) {
+  html[dir="rtl"] .sidebar {
+    transform: translateX(102%);
+    box-shadow: -12px 0 35px rgba(0,0,0,.08);
+  }
+  html[dir="rtl"] .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  html[dir="rtl"] .main-frame {
+    margin-right: 0;
+  }
+}
