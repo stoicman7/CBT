@@ -2837,6 +2837,23 @@ const rows = [
   ["A gentle slow rhythm can be used before bed, but this timer does not diagnose or treat insomnia.","Un rythme lent et doux peut être utilisé avant le coucher, mais ce minuteur ne diagnostique ni ne traite l’insomnie.","يمكن استخدام إيقاع بطيء ولطيف قبل النوم، لكن هذا المؤقت لا يشخص الأرق ولا يعالجه."],
   ["Keep it comfortable; a longer exhale is not mandatory.","Restez à l’aise ; une expiration plus longue n’est pas obligatoire.","حافظ على راحتك؛ فالزفير الأطول ليس إلزاميًا."],
   ["This is a wellbeing aid, not treatment.","Il s’agit d’un outil de bien-être, pas d’un traitement.","هذه وسيلة لدعم العافية وليست علاجًا."]
+,
+  ["FIELD SEQUENCE","SÉQUENCE DE TRAVAIL","تسلسل العمل"],
+  ["COGNITIVE FORMS","FORMES COGNITIVES","الأشكال المعرفية"],
+  ["DISTINCTIONS","DISTINCTIONS","التمييزات"],
+  ["ELICITATION","EXPLORATION","الاستكشاف"],
+  ["QUESTION SET","SÉRIE DE QUESTIONS","مجموعة أسئلة"],
+  ["TROUBLESHOOTING","DIFFICULTÉS ET SOLUTIONS","حل المشكلات"],
+  ["APPLICATION","MISE EN PRATIQUE","تطبيق"],
+  ["EXAMPLE","EXEMPLE","مثال"],
+  ["RECORD QUALITY","QUALITÉ DU RELEVÉ","جودة السجل"],
+  ["FORMULATION","FORMULATION","التصور"],
+  ["CONCEPTS","CONCEPTS","مفاهيم"],
+  ["tools","outils","أدوات"],
+  ["Four connected laboratories","Quatre laboratoires connectés","أربعة مختبرات مترابطة"],
+  ["← All laboratories","← Tous les laboratoires","← جميع المختبرات"],
+  ["Four connected labs","Quatre laboratoires connectés","أربعة مختبرات مترابطة"],
+  ["The browser may store draft details while you type. These drafts remain on this device and are not encrypted.","Le navigateur peut enregistrer les détails d’un brouillon pendant la saisie. Ces brouillons restent sur cet appareil et ne sont pas chiffrés.","قد يخزن المتصفح تفاصيل المسودة أثناء الكتابة. وتبقى هذه المسودات على هذا الجهاز وهي غير مشفّرة."]
 ];
 
 const dictionaries = Object.fromEntries(["fr", "ar"].map((language, column) => [
