@@ -4,7 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
-import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n-trilingual.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -596,12 +596,12 @@ for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, 
 
 const localizationIndexSource = await readSource("index.html");
 const localizationAppSource = await readSource("app.js");
-const localizationSource = await readSource("i18n.js");
+const localizationSource = await readSource("i18n-trilingual.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("&revision=trilingual-interface-3"), "The updated localization module must use a fresh cache revision.");
+assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized and Arabic must switch the document to RTL.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[dir="rtl"] body'), "Arabic must have dedicated RTL typography and layout rules.");
