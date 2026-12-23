@@ -4,7 +4,7 @@ import { esc, normalizeCoupleCategory } from "../helpers.js";
 import { STATE_KEY, cloneDefaults, readState, saveState, resetState, MAX_SAVED_ENTRIES, MAX_SAVED_CHECKINS, MAX_PREDICTION_TRIALS, MAX_WORRY_ITEMS, MAX_DISTANCING_SESSIONS } from "../state.js";
 import { EMOTION_INDEX } from "../emotion-index.js";
 import { renderJournalPage } from "../views/journal.js";
-import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText } from "../i18n-trilingual.js";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage, getPreferredLanguage, translateText, hasTranslation } from "../i18n-trilingual.js";
 import { renderEmotionNeuroscienceView } from "../views/neuroscience.js";
 
 const sourceCache = new Map();
@@ -53,6 +53,16 @@ assert.equal(translateText("This is a wellbeing aid, not treatment. Breathe gent
 assert.equal(translateText("Start", "fr"), "Accueil");
 assert.equal(translateText("Start", "ar"), "ابدأ");
 assert.equal(translateText("Start", "en"), "Start");
+assert.equal(hasTranslation("Start", "fr"), true);
+assert.equal(hasTranslation("A sentence not yet translated", "fr"), false);
+for (const emotion of EMOTIONS) {
+  for (const tool of emotion.tools) {
+    for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
+      assert.equal(hasTranslation(value, "fr"), true, "Missing French translation in " + emotion.id + ": " + value);
+      assert.equal(hasTranslation(value, "ar"), true, "Missing Arabic translation in " + emotion.id + ": " + value);
+    }
+  }
+}
 assert.equal(translateText("Untranslated clinical passage", "fr"), "Untranslated clinical passage", "Unknown specialist text should remain intact rather than be guessed.");
 const emotionIndexById = new Map(EMOTION_INDEX.map(item => [item.id, item]));
 assert.equal(EMOTION_INDEX.length, EMOTIONS.length, "The lightweight navigation index must cover all workspaces.");
@@ -599,6 +609,10 @@ const localizationAppSource = await readSource("app.js");
 const localizationSource = await readSource("i18n-trilingual.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
+assert.ok(localizationIndexSource.includes('class="language-icon-picker"') && localizationIndexSource.includes('class="sidebar-utility-actions"'), "The language control must be a discrete icon grouped beside Appearance.");
+assert.ok(localizationIndexSource.includes('<span class="sr-only">Choose language</span>'), "The icon-only language control must retain an accessible name.");
+assert.ok(!localizationIndexSource.includes("language-picker-label") && !localizationIndexSource.includes("sidebar-language-row"), "The language control must not display a redundant text label or occupy a separate sidebar row.");
+assert.ok(localizationStylesSource.includes(".language-icon-picker") && localizationStylesSource.includes(".sidebar-utility-actions"), "The icon-only language control must have dedicated compact styling.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
 assert.ok(localizationAppSource.includes("i18n-trilingual.js?v=cbt-release-20261222-dark-palettes-1"), "The localized module must use a versioned filename and the shared cache token.");
