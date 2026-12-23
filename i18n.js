@@ -489,9 +489,10 @@ export function normalizeLanguage(language) {
   return SUPPORTED_LANGUAGES.includes(language) ? language : "en";
 }
 
-export function getPreferredLanguage(storage = globalThis.localStorage) {
+export function getPreferredLanguage(storage) {
   try {
-    return normalizeLanguage(storage?.getItem(LANGUAGE_STORAGE_KEY) || "en");
+    const selectedStorage = storage ?? globalThis.localStorage;
+    return normalizeLanguage(selectedStorage?.getItem(LANGUAGE_STORAGE_KEY) || "en");
   } catch {
     return "en";
   }
