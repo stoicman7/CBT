@@ -1599,7 +1599,7 @@ $("#search-results").addEventListener("keydown", event => {
   }
 });
 $("#daily-checkin-button").addEventListener("click", event => { event.preventDefault(); openCheckin(); });
-$("#open-sidebar").addEventListener("click", () => { $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });
+$("#open-sidebar").addEventListener("click", () => { syncSidebarLayoutDirection(); $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });
 $("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", stopQuickResetTimer);
@@ -1616,6 +1616,14 @@ document.addEventListener("keydown", event => {
   if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { event.preventDefault(); $("#global-search").focus(); }
   if (event.key === "Escape") { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); }
 });
+function syncSidebarLayoutDirection() {
+  const sidebar = $("#sidebar");
+  const language = $("#language-select")?.value || document.documentElement.lang;
+  if (sidebar) sidebar.dataset.side = language === "ar" ? "right" : "left";
+}
+
 initLocalization();
+syncSidebarLayoutDirection();
+$("#language-select")?.addEventListener("change", syncSidebarLayoutDirection);
 loadCbtAppearance();
 render();
