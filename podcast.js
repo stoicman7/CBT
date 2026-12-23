@@ -48,10 +48,9 @@ export function renderPodcastPage() {
       </div>
 
       <div class="podcast-timeline-wrap">
-        <label class="sr-only" for="podcast-seek">Episode position</label>
         <div class="podcast-waveform-control">
           <div class="podcast-waveform" id="podcast-waveform" aria-hidden="true">${waveformMarkup()}</div>
-          <input id="podcast-seek" class="podcast-seek" type="range" min="0" max="1" value="0" step="0.1" disabled>
+          <input id="podcast-seek" class="podcast-seek" type="range" aria-label="Seek through episode" min="0" max="1" value="0" step="0.1" disabled>
         </div>
         <div class="podcast-time-labels">
           <span id="podcast-current-time">0:00</span>
@@ -70,10 +69,7 @@ export function renderPodcastPage() {
         <button class="podcast-speed-button" id="podcast-speed" type="button" aria-label="Playback speed: 1 times" title="Change playback speed">1×</button>
       </div>
 
-      <div class="podcast-player-bottom">
-        <p id="podcast-status" class="podcast-status" role="status" aria-live="polite">Preparing audio…</p>
-        <button id="podcast-retry" class="podcast-retry-button" type="button" hidden>Try again</button>
-      </div>
+      <button id="podcast-retry" class="podcast-retry-button" type="button" hidden>Try again</button>
 
       <audio class="podcast-audio-source" preload="metadata" playsinline aria-hidden="true" tabindex="-1"></audio>
       <audio class="podcast-audio-source" preload="metadata" playsinline aria-hidden="true" tabindex="-1"></audio>
@@ -102,7 +98,6 @@ export function mountPodcastPlayer(root = document) {
   const currentTimeLabel = card.querySelector("#podcast-current-time");
   const totalTimeLabel = card.querySelector("#podcast-total-time");
   const speedButton = card.querySelector("#podcast-speed");
-  const status = card.querySelector("#podcast-status");
   const retryButton = card.querySelector("#podcast-retry");
   const skipButtons = [...card.querySelectorAll("[data-podcast-skip]")];
   const waveformBars = [...card.querySelectorAll("#podcast-waveform span")];
@@ -117,7 +112,8 @@ export function mountPodcastPlayer(root = document) {
     resumeAfterScrub: false,
     playbackRate: 1,
     failedIndex: -1,
-    destroyed: false
+    destroyed: false,
+    statusKind: ""
   };
 
   const listen = (target, eventName, handler) => {
@@ -132,9 +128,8 @@ export function mountPodcastPlayer(root = document) {
     const current = audio[state.activeIndex].currentTime || 0;
     return state.activeIndex === 0 ? current : state.durations[0] + current;
   };
-  const setStatus = (message, kind = "") => {
-    status.textContent = message;
-    status.dataset.status = kind;
+  const setStatus = (_message, kind = "") => {
+    state.statusKind = kind;
   };
 
   function refresh() {
@@ -274,7 +269,7 @@ export function mountPodcastPlayer(root = document) {
     listen(element, "pause", () => {
       if (state.activeIndex !== index || element.ended || state.destroyed) return;
       state.isPlaying = false;
-      if (status.dataset.status !== "error") setStatus("Paused", "paused");
+      if (state.statusKind !== "error") setStatus("", "paused");
       refresh();
     });
     listen(element, "ended", () => {
