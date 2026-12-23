@@ -3010,7 +3010,7 @@ a { color: inherit; }
   .model-step::after {
     top: 34px;
     right: auto;
-    bottom: -2px;
+    bottom: -17px;
     left: 16px;
     width: 2px;
     height: auto;
