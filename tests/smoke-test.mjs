@@ -35,7 +35,7 @@ const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES
 function assertEveryTranslatedString(value, path = "content") {
   if (typeof value === "string") {
     const trimmed = value.trim();
-    if (trimmed && !/^[a-z][a-z0-9_-]*$/i.test(trimmed)) {
+    if (trimmed && !/^\d+(?:[./-]\d+)*$/.test(trimmed) && !/^[a-z][a-z0-9_-]*$/i.test(trimmed)) {
       for (const language of ["fr", "ar"]) {
         assert.equal(hasTranslation(value, language), true, "Missing " + language + " translation in " + path + ": " + value.slice(0, 90));
       }
