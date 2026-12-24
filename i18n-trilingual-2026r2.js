@@ -7197,6 +7197,22 @@ const rows = [
 ["What shared if–then assumption, attitude or rule may connect them?","Quelle supposition conditionnelle, attitude ou règle du type « si… alors… » pourrait les relier ?","ما الافتراض الشرطي أو الموقف أو القاعدة من نوع «إذا… فإن…» التي قد تربط بينها؟"],
 ["What do you expect would happen if you did not follow the rule?","Que pensez-vous qu’il arriverait si vous ne suiviez pas cette règle ?","ماذا تتوقعون أن يحدث إذا لم تتبعوا هذه القاعدة؟"],
 ["What examples complicate the rule, and what more flexible alternative fits?","Quels exemples nuancent cette règle et quelle alternative plus souple conviendrait ?","ما الأمثلة التي تجعل هذه القاعدة أقل إطلاقًا، وما البديل الأكثر مرونة الذي يناسبها؟"],
+["Test a global belief on a continuum","Tester une croyance globale sur un continuum","اختبار معتقد شامل باستخدام مقياس متدرج"],
+["Use a continuum for a specific belief or quality, not as a score of human worth. The purpose is to replace a rigid all-or-nothing category with observable anchors and a more nuanced description.","Utilisez un continuum pour une croyance ou une qualité précise, pas comme une note de la valeur humaine. Le but est de remplacer une catégorie rigide et binaire par des repères observables et une description plus nuancée.","استخدموا مقياسًا متدرجًا لمعتقد أو صفة محددة، لا لتقييم قيمة الإنسان. الهدف هو استبدال التصنيف الجامد والثنائي بمؤشرات قابلة للملاحظة ووصف أكثر دقة وتوازنًا."],
+["What global or dichotomous belief are you examining?","Quel croyance global ou dichotomique examinez-vous ?","ما المعتقد الشامل أو الثنائي الذي تفحصونه؟"],
+["What would the lower end of this specific scale look like in observable behavior?","À quoi ressemblerait l’extrémité basse de cette échelle dans des comportements observables ?","كيف سيبدو الطرف الأدنى من هذا المقياس في سلوكيات يمكن ملاحظتها؟"],
+["What would the upper end look like?","À quoi ressemblerait l’extrémité haute ?","كيف سيبدو الطرف الأعلى؟"],
+["What concrete examples belong at intermediate points?","Quels exemples concrets se situeraient entre les deux extrémités ?","ما الأمثلة الملموسة التي تقع بين الطرفين؟"],
+["What evidence from different situations helps place the current example?","Quels éléments issus de différentes situations aident à situer l’exemple actuel ?","ما الأدلة المستمدة من مواقف مختلفة التي تساعد على تحديد موضع المثال الحالي؟"],
+["What more nuanced conclusion fits the evidence without rating a whole person's worth?","Quelle conclusion plus nuancée correspond aux éléments disponibles sans évaluer la valeur de toute une personne ?","ما الاستنتاج الأكثر توازنًا الذي يتوافق مع الأدلة دون تقييم قيمة الشخص بأكمله؟"],
+["Build a guided-discovery question sequence","Construire une séquence de questions de découverte guidée","بناء تسلسل أسئلة للاستكشاف الموجّه"],
+["Use a curious, non-interrogating sequence to examine one appraisal. You do not need to answer every question or reach a positive conclusion.","Utilisez une séquence curieuse et non interrogatoire pour examiner une seule interprétation. Vous n’avez pas besoin de répondre à toutes les questions ni d’aboutir à une conclusion positive.","استخدموا تسلسلًا من الأسئلة الفضولية غير الاستجوابية لفحص تفسير واحد. ولا يلزم الإجابة عن جميع الأسئلة أو الوصول إلى نتيجة إيجابية."],
+["What exact thought or prediction are you examining?","Quelle pensée ou prédiction précise examinez-vous ?","ما الفكرة أو التوقع المحدد الذي تفحصونه؟"],
+["What concrete facts support it?","Quels faits concrets l’étayent ?","ما الوقائع الملموسة التي تدعمه؟"],
+["What facts, exceptions or missing information complicate it?","Quels faits, exceptions ou informations manquantes le nuancent ?","ما الوقائع أو الاستثناءات أو المعلومات الناقصة التي تحد من إطلاقه؟"],
+["What other explanations fit the same facts?","Quelles autres explications correspondent aux mêmes faits ?","ما التفسيرات الأخرى التي تتوافق مع الوقائع نفسها؟"],
+["What would a fair-minded person notice? What advice would you give someone you care about?","Que remarquerait une personne impartiale ? Quel conseil donneriez-vous à quelqu’un qui vous est cher ?","ما الذي قد يلاحظه شخص منصف؟ وما النصيحة التي ستقدمونها لشخص عزيز عليكم؟"],
+["What is the most balanced conclusion, including what is still uncertain?","Quelle est la conclusion la plus équilibrée, y compris ce qui reste incertain ?","ما الاستنتاج الأكثر توازنًا، بما في ذلك ما لا يزال غير مؤكد؟"],
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
