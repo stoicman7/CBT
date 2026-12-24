@@ -936,3 +936,244 @@
   .site-footer nav { justify-content: flex-start; gap: 8px 12px; }
 }
 /* Arabic is translated in place; the interface keeps its fixed LTR layout. */
+
+
+/* Refined light palettes — layered, low-saturation surfaces with restrained accents. */
+:root[data-theme="light"][data-light-palette="porcelain"] {
+  color-scheme: light;
+  --paper:#f4f0e8; --paper-raised:#fffdf8; --paper-sunken:#e9e2d6;
+  --ink:#302b25; --ink-soft:#51493f; --ink-muted:#756d62; --ink-faint:#968b7c;
+  --line:#d9d0c2; --line-strong:#c4b7a4; --white:#fffdf8; --sidebar:#faf7f0;
+  --muted:#756d62; --red:#876943; --red-dark:#6e5132; --red-soft:#eee5d7;
+  --green:#597563; --amber:#967444; --shadow:0 18px 50px rgba(69,52,30,.08); --shadow-color:69,52,30;
+}
+:root[data-theme="light"][data-light-palette="sage-atelier"] {
+  color-scheme: light;
+  --paper:#eef2ec; --paper-raised:#fafcf8; --paper-sunken:#dfe8de;
+  --ink:#29362d; --ink-soft:#46564a; --ink-muted:#68776b; --ink-faint:#879589;
+  --line:#cbd8ca; --line-strong:#b4c7b5; --white:#fafcf8; --sidebar:#f6f9f3;
+  --muted:#68776b; --red:#55745f; --red-dark:#405b49; --red-soft:#e1ebe1;
+  --green:#55745f; --amber:#92764c; --shadow:0 18px 50px rgba(43,65,48,.08); --shadow-color:43,65,48;
+}
+:root[data-theme="light"][data-light-palette="blue-hour"] {
+  color-scheme: light;
+  --paper:#edf1f5; --paper-raised:#fafcff; --paper-sunken:#dfe6ee;
+  --ink:#293342; --ink-soft:#465468; --ink-muted:#667487; --ink-faint:#8492a3;
+  --line:#cbd5e0; --line-strong:#b5c3d2; --white:#fafcff; --sidebar:#f6f9fc;
+  --muted:#667487; --red:#526b87; --red-dark:#3f5670; --red-soft:#e1e9f1;
+  --green:#53786e; --amber:#95794f; --shadow:0 18px 50px rgba(38,55,77,.08); --shadow-color:38,55,77;
+}
+:root[data-theme="light"][data-light-palette="rosewood-silk"] {
+  color-scheme: light;
+  --paper:#f4eeec; --paper-raised:#fffaf8; --paper-sunken:#eadedb;
+  --ink:#392c2b; --ink-soft:#574544; --ink-muted:#796968; --ink-faint:#998582;
+  --line:#dccbc7; --line-strong:#cbb6b2; --white:#fffaf8; --sidebar:#fbf6f4;
+  --muted:#796968; --red:#895e62; --red-dark:#70484d; --red-soft:#efe1df;
+  --green:#5e796b; --amber:#9b7950; --shadow:0 18px 50px rgba(74,43,43,.08); --shadow-color:74,43,43;
+}
+:root[data-theme="light"][data-light-palette="plum-pearl"] {
+  color-scheme: light;
+  --paper:#f1eef3; --paper-raised:#fcfaff; --paper-sunken:#e4dfe9;
+  --ink:#332d39; --ink-soft:#514858; --ink-muted:#756b7d; --ink-faint:#92899b;
+  --line:#d4cbdc; --line-strong:#bfb2ca; --white:#fcfaff; --sidebar:#f8f5fa;
+  --muted:#756b7d; --red:#705a7d; --red-dark:#594665; --red-soft:#e9e2ee;
+  --green:#5c786f; --amber:#94794c; --shadow:0 18px 50px rgba(56,42,66,.08); --shadow-color:56,42,66;
+}
+:root[data-theme="light"][data-light-palette="sandstone"] {
+  color-scheme: light;
+  --paper:#f3eee7; --paper-raised:#fcf9f3; --paper-sunken:#e8ded2;
+  --ink:#352e27; --ink-soft:#554a3f; --ink-muted:#776a5d; --ink-faint:#978879;
+  --line:#d8cbbd; --line-strong:#c2b09d; --white:#fcf9f3; --sidebar:#faf6ef;
+  --muted:#776a5d; --red:#986c50; --red-dark:#79533d; --red-soft:#efe3d7;
+  --green:#627464; --amber:#9a754b; --shadow:0 18px 50px rgba(67,48,31,.08); --shadow-color:67,48,31;
+}
+
+/* Main shell, navigation and utility surfaces follow the selected light finish. */
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) body,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .app-shell,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .main-frame,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area {
+  background:var(--paper) !important; color:var(--ink) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .topbar {
+  background:var(--sidebar) !important; border-color:var(--line) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .topbar {
+  box-shadow:0 5px 18px rgba(var(--shadow-color),.06);
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .site-footer {
+  background:var(--paper) !important; border-color:var(--line) !important; color:var(--ink-muted) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .brand-copy strong,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .breadcrumb b,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .site-footer strong,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(h1,h2,h3,h4,h5,strong,b,summary,.section-index,.tab-count,.practice-kicker) {
+  color:var(--ink) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .brand-copy span,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .breadcrumb,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-label,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .side-count,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .privacy-mini,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-version,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(p,li,small,label,.muted,.eyebrow,.hero-meta,.hero-caption,.field-caption,.panel-kicker,.progress-label,.step-meta,.step-state) {
+  color:var(--ink-soft);
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-home,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .emotion-link,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-link {
+  color:var(--ink-soft) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-home:hover,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .emotion-link:hover,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-link:hover {
+  background:var(--paper-sunken) !important; color:var(--red) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-home.active,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-home[aria-current="page"],
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .emotion-link.active {
+  background:var(--red-soft) !important; color:var(--red-dark) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .emotion-initial {
+  background:var(--paper-sunken) !important; color:var(--ink-muted) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .nav-glyph,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .nav-group-title,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-browse-details > summary {
+  color:var(--ink-muted) !important;
+}
+
+/* Hero panels and cards use three distinct levels: canvas, raised card and inset panel. */
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(
+  .emotion-hero,.home-hero,.library-hero,.formulation-hero,.thought-guide-hero,
+  .couples-hero,.lab-workspace-hero,.neuro-hero,.podcast-player-card
+) {
+  background:linear-gradient(125deg,var(--paper-raised),var(--paper-sunken)) !important;
+  border-color:var(--line) !important; color:var(--ink) !important;
+  box-shadow:0 14px 34px rgba(var(--shadow-color),.07) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(
+  .model-card,.tool-card,.side-panel,.plan-step,.journal-summary > div,
+  .journal-entry,.checkin-entry,.emotion-card,.focus-card,.library-card,
+  .practice-purpose-card,.practice-when-card,.practice-step-item,.practice-step-static,
+  .practice-context,.practice-context-grid,.practice-evidence,.form-field,
+  .formulation-notice,.formulation-boundary,.belief-level-card,.formulation-knowledge-card,
+  .formulation-book-card,.method-compass-card,.thought-cue-card,.thought-type-card,
+  .thought-troubleshooting-card,.thought-question-group,.thought-example-card,
+  .belief-bridge-card,.couple-exercise-card,.couple-card-method,.couples-filter-bar,
+  .lab-hub-card,.lab-guide-panel,.lab-stage-panel,.case-file-panel,.lab-live-map-panel,
+  .lab-stepper-item,.neuro-atlas-item,.neuro-profile-accordion,.neuro-network-card,
+  .neuro-practice-card,.neuro-exercises-card,.breathing-control-card,.breathing-color-panel,
+  .breathing-preset-card,.exercise-family-disclosure,.library-notice,.caution-panel,
+  .plan-preview,.data-controls,.home-stats > div,.home-start-card,.start-intention-card,
+  .start-resume-banner,.start-doorway-card,.explore-doorway-card,.explore-disclosure,
+  .learn-card,.psych-tool-card,.calibration-dashboard,.calibration-summary > div,
+  .prediction-trial-card,.worry-item,.quick-reset-step,.clinician-brief-print
+) {
+  background:var(--paper-raised) !important; background-image:none !important;
+  border-color:var(--line) !important; color:var(--ink) !important;
+  box-shadow:0 7px 24px rgba(var(--shadow-color),.055) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(
+  .model-step,.panel-divider,.evidence-pill,.practice-step-count,.practice-meta span,
+  .couple-card-category,.thought-type-card blockquote,.neuro-practice-note,
+  .lab-card-progress,.lab-progress-line,.lab-stepper-item > span,.plan-step-number,
+  .emotion-card-initial,.focus-card-code,.capture-step-number,.belief-level-card > span,
+  .progress-track,.large-progress-track,.tool-number,.tool-type,.tool-when,
+  .technique-index,.technique-when,.technique-expand,.library-filter,.library-note,
+  .library-approach,.couples-filter-chip,.lab-stage-count,.neuro-profile-meta,
+  .neuro-tags span,.quick-reset-step-number,.network-progress,.distancing-ratings
+) {
+  background:var(--paper-sunken) !important; border-color:var(--line) !important;
+  color:var(--ink-soft) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(
+  .practice-context > summary,.practice-step-item > summary,.practice-evidence summary,
+  .formulation-knowledge-card[open] > summary,.thought-question-group[open] > summary,
+  .thought-example-card[open] > summary,.couple-exercise-card[open] > summary,
+  .neuro-atlas-item[open] > summary
+) {
+  background:var(--paper-sunken) !important; border-color:var(--line) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(
+  .home-disclaimer,.evidence-scope-note,.reflection-local-note,.belief-bridge-note,
+  .personal-correlation-note,.prediction-actual-note,.lab-purpose-note,.lab-guide-tip,
+  .lab-complete-note,.neuro-evidence-note,.neuro-method-note,.couples-how,.worksheet-evidence
+) {
+  background:var(--paper-sunken) !important; border-color:var(--line) !important; color:var(--ink-soft) !important;
+}
+
+/* Forms, modal layers, tabs, and utility controls inherit the same finish. */
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .search-wrap,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .search-wrap:focus-within,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .outline-button,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .icon-button {
+  background:var(--paper-raised) !important; border-color:var(--line) !important; color:var(--ink-soft) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .search-wrap input,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area textarea,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area select,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .form-field textarea,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .lab-field textarea,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .lab-field select {
+  background:var(--paper-sunken) !important; border-color:var(--line) !important; color:var(--ink) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .section-tabs,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .sidebar-bottom,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .site-footer,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .dialog-head,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .dialog-actions {
+  border-color:var(--line) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .section-tab {
+  color:var(--ink-muted) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .section-tab.selected,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .section-tab:hover,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .content-area :is(.title-period,.entry-category,.checkin-score,.couple-card-number) {
+  color:var(--red-dark) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .library-filter[aria-pressed="true"],
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .library-approach[aria-pressed="true"],
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .couples-filter-chip[aria-pressed="true"],
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .lab-stepper-item.active {
+  background:var(--red-soft) !important; border-color:var(--red) !important; color:var(--red-dark) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .primary-button,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .topbar-checkin {
+  background:var(--red) !important; border-color:var(--red) !important; color:#fff !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .primary-button:hover,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .topbar-checkin:hover {
+  background:var(--red-dark) !important; border-color:var(--red-dark) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .tool-dialog,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .tool-dialog.cbt-appearance-open,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) #dialog-content,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .dialog-actions {
+  background:var(--paper-raised) !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .tool-dialog::backdrop {
+  background:rgba(35,30,26,.38) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .cbt-palette-card {
+  background:var(--paper-raised); border-color:var(--line); color:var(--ink);
+}
+
+/* Small palette accents stay quiet; the surfaces carry most of the colour. */
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .hero-monogram,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .emotion-link.active .emotion-initial {
+  background:var(--red) !important; color:#fff !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .privacy-dot { background:var(--green) !important; }
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .footer-language-control,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .footer-language-control select,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .footer-appearance-control {
+  color:var(--ink-muted) !important;
+}
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .footer-language-control:hover,
+:root[data-theme="light"][data-light-palette]:not([data-light-palette="original"]) .footer-appearance-control:hover {
+  color:var(--red) !important;
+}
