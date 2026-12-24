@@ -6174,6 +6174,7 @@ export function initLocalization() {
     applyLanguage(document, language);
     if (document.body) document.body.dataset.language = language;
     if (languageSelect && languageSelect.value !== language) languageSelect.value = language;
+    document.dispatchEvent(new CustomEvent("cbt:languagechange", { detail: { language } }));
     return language;
   };
   if (languageSelect) {
