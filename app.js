@@ -1,16 +1,16 @@
-import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { calculateCalibration, calculateSymptomNetwork, calculateDistancingDelta, routePBT } from "./modules/psychological-metrics.js?v=cbt-release-20261224-french-arabic-copy-2";
-import { renderPsychologicalTools as renderPsychologicalToolsView, renderPbtRecommendations } from "./views/psychological-tools.js?v=cbt-release-20261224-french-arabic-copy-2";
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { PSYCHOLOGICAL_LABS, LABORATORY_IDS, getLaboratory } from "./psychological-labs.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderJournalPage } from "./views/journal.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderCouplesPageView } from "./views/couples.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderTechniqueLibraryView } from "./views/technique-library.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderFormulationHubView } from "./views/formulation.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderNeuroscienceHubView, renderEmotionNeuroscienceView } from "./views/neuroscience.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { calculateCalibration, calculateSymptomNetwork, calculateDistancingDelta, routePBT } from "./modules/psychological-metrics.js?v=cbt-release-20261224-french-arabic-copy-3";
+import { renderPsychologicalTools as renderPsychologicalToolsView, renderPbtRecommendations } from "./views/psychological-tools.js?v=cbt-release-20261224-french-arabic-copy-3";
 
 let EMOTIONS = EMOTION_INDEX;
 let SOURCES = {};
@@ -57,14 +57,14 @@ function loadModule(name, importer, apply) {
   return modulePromises.get(name);
 }
 function ensureCoreData() {
-  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
     EMOTIONS = module.EMOTIONS;
     SOURCES = module.SOURCES;
     WORKSHEETS = module.WORKSHEETS;
   });
 }
 function ensureTaxonomy() {
-  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+  return loadModule("taxonomy", () => import("./exercise-taxonomy.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
     EXERCISE_FAMILY_ORDER = module.EXERCISE_FAMILY_ORDER;
     EXERCISE_FAMILY_NOTES = module.EXERCISE_FAMILY_NOTES;
     exerciseFamily = module.exerciseFamily;
@@ -75,11 +75,11 @@ function ensureFormulation() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("formulation", () => import("./formulation.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       FORMULATION_SECTIONS = module.FORMULATION_SECTIONS;
       FORMULATION_TOOLS = module.FORMULATION_TOOLS;
     }),
-    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("thoughtGuide", () => import("./automatic-thought-guide.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       THOUGHT_SPOTTING_GUIDE = module.THOUGHT_SPOTTING_GUIDE;
     })
   ]);
@@ -88,10 +88,10 @@ function ensureLibrary() {
   return Promise.all([
     ensureCoreData(),
     ensureTaxonomy(),
-    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("techniqueLibrary", () => import("./technique-library.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       CORE_TECHNIQUES = module.CORE_TECHNIQUES;
     }),
-    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("techniqueGuides", () => import("./technique-guides.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       TECHNIQUE_GUIDES = module.TECHNIQUE_GUIDES;
       getTechniqueGuide = module.getTechniqueGuide;
     })
@@ -100,10 +100,10 @@ function ensureLibrary() {
 function ensureCouples() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("couples", () => import("./couples.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("couples", () => import("./couples.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       CORE_COUPLE_EXERCISES = module.COUPLE_EXERCISES;
     }),
-    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("couplesAdvanced", () => import("./couples-advanced.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       COUPLE_ADVANCED_EXERCISES = module.COUPLE_ADVANCED_EXERCISES;
     })
   ]).then(() => {
@@ -113,7 +113,7 @@ function ensureCouples() {
 function ensureNeuroscience() {
   return Promise.all([
     ensureCoreData(),
-    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+    loadModule("neuroscience", () => import("./neuroscience.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
       NEUROSCIENCE_PROFILES = module.NEUROSCIENCE_PROFILES;
       NEURAL_NETWORKS = module.NEURAL_NETWORKS;
       NEUROSCIENCE_SOURCES = module.NEUROSCIENCE_SOURCES;
@@ -123,7 +123,7 @@ function ensureNeuroscience() {
   ]);
 }
 function ensureBreathing() {
-  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261224-french-arabic-copy-2"), module => {
+  return loadModule("breathing", () => import("./breathing.js?v=cbt-release-20261224-french-arabic-copy-3"), module => {
     renderBreathingPage = module.renderBreathingPage;
     mountBreathingExperience = module.mountBreathingExperience;
     unmountBreathingExperience = module.unmountBreathingExperience;
