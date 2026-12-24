@@ -517,7 +517,7 @@
 }
 .cbt-palette-swatch i:nth-child(2) { background:var(--palette-sunken); }
 .cbt-palette-swatch i:nth-child(3) { background:var(--palette-raised); }
-.cbt-palette-swatch b { grid-column:1/-1; display:block; height:5px; border-radius:3px; background:#950606; }
+.cbt-palette-swatch b { grid-column:1/-1; display:block; height:5px; border-radius:3px; background:var(--palette-accent,#950606); }
 .cbt-palette-copy { display:grid; gap:3px; min-width:0; }
 .cbt-palette-copy strong { color:var(--ink); font:750 11px/1.25 Manrope,sans-serif; }
 .cbt-palette-copy small { color:var(--ink-muted); font:400 9px/1.35 "DM Sans",sans-serif; }
