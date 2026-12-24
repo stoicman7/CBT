@@ -3172,45 +3172,8 @@ a { color: inherit; }
   outline: 2px solid var(--accent, #950606);
   border-radius: 5px;
 }
-html[dir="rtl"] body {
+html[lang="ar"] body {
   font-family: Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
-}
-html[dir="rtl"] .app-shell,
-html[dir="rtl"] .main-frame,
-html[dir="rtl"] .topbar,
-html[dir="rtl"] .topbar-actions,
-html[dir="rtl"] .topbar-left,
-html[dir="rtl"] .breadcrumb,
-html[dir="rtl"] .language-picker,
-html[dir="rtl"] .section-tabs,
-html[dir="rtl"] .emotion-link,
-html[dir="rtl"] .sidebar-home {
-  direction: rtl;
-}
-html[dir="rtl"] .emotion-link,
-html[dir="rtl"] .sidebar-home,
-html[dir="rtl"] .search-wrap,
-html[dir="rtl"] .language-picker,
-html[dir="rtl"] .site-footer,
-html[dir="rtl"] #page-content {
-  text-align: right;
-}
-html[dir="rtl"] .search-wrap input,
-html[dir="rtl"] input,
-html[dir="rtl"] textarea,
-html[dir="rtl"] select {
-  text-align: right;
-}
-html[dir="rtl"] .emotion-link .nav-arrow {
-  transform: rotate(180deg);
-}
-html[dir="rtl"] .model-flow,
-html[dir="rtl"] .lab-navigation,
-html[dir="rtl"] .neuro-profile-list {
-  direction: rtl;
-}
-html[dir="rtl"] .language-picker select {
-  text-align: right;
 }
 @media (max-width: 760px) {
   .language-picker {
@@ -3241,17 +3204,6 @@ html[dir="rtl"] .language-picker select {
 .sidebar-language-row .language-picker select {
   max-width: 125px;
 }
-
-html[dir="rtl"] .main-frame {
-  margin-left: 0;
-  margin-right: 258px;
-}
-@media (max-width: 900px) {
-  html[dir="rtl"] .main-frame {
-    margin-right: 0;
-  }
-}
-
 
 /* Minimal podcast page and player */
 .podcast-page {

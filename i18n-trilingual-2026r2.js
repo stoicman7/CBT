@@ -3291,7 +3291,7 @@ export function applyLanguage(root = document, language = getPreferredLanguage()
   const documentNode = root.nodeType === 9 ? root : root.ownerDocument || document;
   if (root.nodeType === 9) {
     documentNode.documentElement.lang = selected;
-    documentNode.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
+    documentNode.documentElement.dir = "ltr";
   }
   if (root.nodeType === 3) {
     localizeTextNode(root, selected);
