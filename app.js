@@ -1116,8 +1116,7 @@ function openEvidenceSafety() {
     toast("The evidence and safety guide could not be opened.");
     return;
   }
-  $("#sidebar")?.classList.remove("sidebar-open");
-  $("#sidebar-scrim")?.classList.remove("visible");
+  setSidebarOpen(false);
   dialogContent.replaceChildren(template.content.cloneNode(true));
   showDialogWithFocus();
 }
@@ -1306,8 +1305,7 @@ document.addEventListener("click", event => {
     state.tab = "breathing";
     saveState();
     render({ resetScroll: true });
-    $("#sidebar").classList.remove("sidebar-open");
-    $("#sidebar-scrim").classList.remove("visible");
+    setSidebarOpen(false);
     return;
   }
   const searchResult = event.target.closest("[data-search-emotion]");
@@ -1391,8 +1389,7 @@ document.addEventListener("click", event => {
     state.tab = tab.dataset.tab;
     if (state.tab === "formulation") state.activeLab = null;
     saveState(); render({ resetScroll: true });
-    $("#sidebar").classList.remove("sidebar-open");
-    $("#sidebar-scrim").classList.remove("visible");
+    setSidebarOpen(false);
     return;
   }
   const neuroTool = event.target.closest("[data-neuro-tool]");
@@ -1447,7 +1444,7 @@ document.addEventListener("click", event => {
   const emotion = event.target.closest("[data-emotion]");
   if (emotion) {
     state.active = emotion.dataset.emotion; state.tab = "overview"; saveState(); render({ resetScroll: true });
-    $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); return;
+    setSidebarOpen(false); return;
   }
   const libraryCategory = event.target.closest("[data-library-category]");
   if (libraryCategory) {
@@ -1504,8 +1501,7 @@ document.addEventListener("click", event => {
   }
   if (event.target.closest("[data-home]")) {
     state.tab = "home"; saveState(); render({ resetScroll: true });
-    $("#sidebar").classList.remove("sidebar-open");
-    $("#sidebar-scrim").classList.remove("visible");
+    setSidebarOpen(false);
   }
 });
 document.addEventListener("input", event => {
@@ -1599,8 +1595,8 @@ $("#search-results").addEventListener("keydown", event => {
   }
 });
 $("#daily-checkin-button").addEventListener("click", event => { event.preventDefault(); openCheckin(); });
-$("#open-sidebar").addEventListener("click", () => { syncSidebarLayoutDirection(); $("#sidebar").classList.add("sidebar-open"); $("#sidebar-scrim").classList.add("visible"); });
-$("#sidebar-scrim").addEventListener("click", () => { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); });
+$("#open-sidebar").addEventListener("click", () => { setSidebarOpen(!$("#sidebar")?.classList.contains("sidebar-open")); });
+$("#sidebar-scrim").addEventListener("click", () => setSidebarOpen(false));
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", stopQuickResetTimer);
 dialog.addEventListener("close", () => dialog.classList.remove("practice-fullscreen"));
@@ -1614,8 +1610,17 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { event.preventDefault(); $("#global-search").focus(); }
-  if (event.key === "Escape") { $("#sidebar").classList.remove("sidebar-open"); $("#sidebar-scrim").classList.remove("visible"); }
+  if (event.key === "Escape") setSidebarOpen(false);
 });
+function setSidebarOpen(isOpen) {
+  const sidebar = $("#sidebar");
+  const scrim = $("#sidebar-scrim");
+  const toggle = $("#open-sidebar");
+  if (isOpen) syncSidebarLayoutDirection();
+  sidebar?.classList.toggle("sidebar-open", isOpen);
+  scrim?.classList.toggle("visible", isOpen);
+  toggle?.setAttribute("aria-expanded", String(isOpen));
+}
 function syncSidebarLayoutDirection() {
   const sidebar = $("#sidebar");
   const language = $("#language-select")?.value || document.documentElement.lang;
