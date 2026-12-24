@@ -32,6 +32,28 @@ import { BREATHING_SHAPES, BREATHING_DEFAULT_RHYTHM, BREATHING_DEFAULT_COLORS, r
 import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "../breathing-evidence.js";
 const COUPLE_EXERCISES = [...CORE_COUPLE_EXERCISES, ...COUPLE_ADVANCED_EXERCISES];
 
+function assertEveryTranslatedString(value, path = "content") {
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed && !/^[a-z][a-z0-9_-]*$/i.test(trimmed)) {
+      for (const language of ["fr", "ar"]) {
+        assert.equal(hasTranslation(value, language), true, "Missing " + language + " translation in " + path + ": " + value.slice(0, 90));
+      }
+    }
+  } else if (Array.isArray(value)) {
+    value.forEach((item, index) => assertEveryTranslatedString(item, path + "[" + index + "]"));
+  } else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      if (key === "id" || key === "sources") continue;
+      assertEveryTranslatedString(item, path + "." + key);
+    }
+  }
+}
+assertEveryTranslatedString(THOUGHT_SPOTTING_GUIDE, "thought spotting guide");
+assertEveryTranslatedString(FORMULATION_SECTIONS, "formulation sections");
+assertEveryTranslatedString(FORMULATION_TOOLS, "formulation tools");
+
+
 const dangerousHtml = "<script>alert(\"x\") & 'y'</script>";
 assert.equal(esc(dangerousHtml), "&lt;script&gt;alert(&quot;x&quot;) &amp; &#39;y&#39;&lt;/script&gt;", "HTML escaping must encode markup-significant characters.");
 assert.equal(normalizeCoupleCategory("Cognitive and REBT"), "Cognitive & REBT");
