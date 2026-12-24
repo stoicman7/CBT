@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // For each release, change this one value and run: npm run cache:release
-const RELEASE_VERSION = "cbt-release-20261224-french-arabic-copy-6";
+const RELEASE_VERSION = "cbt-release-20261224-classy-themes-1";
 const targets = ["index.html"];
 
 async function collect(directory) {
@@ -30,7 +30,7 @@ for (const path of targets) {
   );
   if (path === "index.html") {
     updated = updated.replace(
-      /((?:href|src)=["']\.\/(?:styles\.css|app\.js))(?:\?v=[^"']*)?(["'])/g,
+      /((?:href|src)=["']\.\/(?:styles\.css|appearance\.css|app\.js))(?:\?v=[^"']*)?(["'])/g,
       "$1?v=" + RELEASE_VERSION + "$2"
     );
   }
