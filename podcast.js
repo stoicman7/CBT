@@ -1,6 +1,11 @@
-const AUDIO_SOURCES = Object.freeze([
+const ENGLISH_AUDIO_SOURCES = Object.freeze([
   "https://raw.githubusercontent.com/stoicman7/Audio-/main/CBT_Part_1.mp3",
   "https://raw.githubusercontent.com/stoicman7/Audio-/main/CBT_Part_2.mp3"
+]);
+
+const ARABIC_AUDIO_SOURCES = Object.freeze([
+  "https://raw.githubusercontent.com/stoicman7/Audio-/main/CBT_Arabic_Part_1.mp3",
+  "https://raw.githubusercontent.com/stoicman7/Audio-/main/CBT_Arabic_Part_2.mp3"
 ]);
 
 const WAVEFORM_HEIGHTS = [
@@ -91,7 +96,9 @@ export function mountPodcastPlayer(root = document) {
   if (!card) return;
 
   const audio = [...card.querySelectorAll(".podcast-audio-source")];
-  if (audio.length !== AUDIO_SOURCES.length) return;
+  const language = root.ownerDocument?.body?.dataset.language || document.body?.dataset.language || "en";
+  const audioSources = language === "ar" ? ARABIC_AUDIO_SOURCES : ENGLISH_AUDIO_SOURCES;
+  if (audio.length !== audioSources.length) return;
 
   const playButton = card.querySelector("#podcast-play");
   const seekSlider = card.querySelector("#podcast-seek");
@@ -240,7 +247,7 @@ export function mountPodcastPlayer(root = document) {
 
   audio.forEach((element, index) => {
     element.preload = "metadata";
-    element.src = AUDIO_SOURCES[index];
+    element.src = audioSources[index];
     listen(element, "loadedmetadata", () => {
       if (Number.isFinite(element.duration) && element.duration > 0) {
         state.durations[index] = element.duration;
