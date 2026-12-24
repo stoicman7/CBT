@@ -6043,7 +6043,7 @@ const rows = [
   ["How will you know the change is happening?","Comment saurez-vous que le changement se produit ?","كيف ستعرفان أن التغيير يحدث؟"],
   ["When will you review the agreement?","Quand réexaminerez-vous l’accord ?","متى ستراجعان الاتفاق؟"],
   ["A shared plan requires freely given agreement and cannot replace safety planning or specialist care.","Un plan commun exige un accord librement donné et ne remplace ni la planification de la sécurité ni les soins spécialisés.","تتطلب الخطة المشتركة موافقة حرة، ولا تحل محل التخطيط للسلامة أو الرعاية المتخصصة."],
-  ["Criticism","Critique","Criticism"],
+  ["Criticism","Critique","النقد"],
   ["Contempt","Mépris","ازدراء"],
   ["Defensiveness","Attitude défensive","الدفاعية"],
   ["Stonewalling","Retrait et fermeture au dialogue","الانسحاب والانغلاق"],
