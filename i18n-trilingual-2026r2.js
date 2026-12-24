@@ -6221,7 +6221,7 @@ const rows = [
   ["Glacier","Glacier","جليدي"],
   ["Nightshift","Travail de nuit","الوردية الليلية"],
   ["Abyssal","Abyssal","سحيق"],
-  ["Warm charcoal with a soft brown undertone.","Anthracite chaleureux aux nuances brunes douces.","فحمي دافئ بظلال بنية ناعمة."]
+  ["Warm charcoal with a soft brown undertone.","Anthracite chaleureux aux nuances brunes douces.","فحمي دافئ بظلال بنية ناعمة."],
   ["Podcast","Podcast","بودكاست"],
   ["A MOMENT TO RESET","UN INSTANT POUR SE RECENTRER","لحظة لاستعادة الهدوء"],
   ["no hold","sans pause","دون حبس النفس"],
