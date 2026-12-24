@@ -6290,6 +6290,28 @@ export function translateText(value, language = "en") {
       }
     }
   }
+  const rhythmDuration = key.match(/^(\\d+)s (in|out|hold)$/i);
+  if (rhythmDuration) {
+    const [, amount, phase] = rhythmDuration;
+    const labels = selected === "fr"
+      ? { in: "inspiration", out: "expiration", hold: "de pause" }
+      : { in: "شهيق", out: "زفير", hold: "حبس النفس" };
+    const unit = selected === "fr" ? "s" : "ث";
+    return leading + amount + " " + unit + " " + labels[phase.toLowerCase()] + trailing;
+  }
+  const secondsDuration = key.match(/^(\\d+) seconds$/i);
+  if (secondsDuration) {
+    const amount = secondsDuration[1];
+    return leading + (selected === "fr" ? amount + " secondes" : amount + " ثوانٍ") + trailing;
+  }
+  const minutePause = key.match(/^(\\d+) minute pause$/i);
+  if (minutePause) {
+    const amount = minutePause[1];
+    if (selected === "fr") return leading + "pause de " + amount + (amount === "1" ? " minute" : " minutes") + trailing;
+    const number = Number(amount);
+    const unit = number === 2 ? "دقيقتين" : number >= 3 && number <= 10 ? "دقائق" : "دقيقة";
+    return leading + "استراحة لمدة " + amount + " " + unit + trailing;
+  }
   let translated = dictionaries[selected][key];
   if (!translated && key && key === key.toLocaleUpperCase("en")) {
     const source = validRows.find(([english]) => english.toLocaleUpperCase("en") === key);
