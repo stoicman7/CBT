@@ -6203,6 +6203,25 @@ const rows = [
   ["Feeling resentful","Éprouver du ressentiment","الشعور بالاستياء"],
   ["Feeling curious","Se sentir curieux","الشعور بالفضول"],
   ["Feeling grateful","Se sentir reconnaissant","الشعور بالامتنان"]
+  ["Charcoal","Anthracite","فحمي"],
+  ["Onyx","Onyx","أونيكس"],
+  ["Obsidian","Obsidienne","سبج"],
+  ["Midnight","Minuit","منتصف الليل"],
+  ["Graphite","Graphite","غرافيت"],
+  ["Carbon","Carbone","كربون"],
+  ["Espresso","Expresso","إسبريسو"],
+  ["Aubergine","Aubergine","باذنجاني"],
+  ["Raven","Corbeau","الغراب"],
+  ["Titanium","Titane","التيتانيوم"],
+  ["Phantom","Fantôme","الشبح"],
+  ["Stormfront","Front orageux","جبهة العاصفة"],
+  ["Cinder","Braise","جمرة"],
+  ["Vanta","Vanta","فانتا"],
+  ["Blacktop","Asphalte","الأسفلت"],
+  ["Glacier","Glacier","جليدي"],
+  ["Nightshift","Travail de nuit","الوردية الليلية"],
+  ["Abyssal","Abyssal","سحيق"],
+  ["Warm charcoal with a soft brown undertone.","Anthracite chaleureux aux nuances brunes douces.","فحمي دافئ بظلال بنية ناعمة."]
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
