@@ -89,6 +89,27 @@ for (const name of darkAppearanceNames) {
 }
 assert.equal(hasTranslation("Warm charcoal with a soft brown undertone.", "fr"), true, "Missing French charcoal palette description.");
 assert.equal(hasTranslation("Warm charcoal with a soft brown undertone.", "ar"), true, "Missing Arabic charcoal palette description.");
+assert.equal(translateText("4s in", "fr"), "4 s inspiration", "Dynamic inhale labels must be translated into French.");
+assert.equal(translateText("4s in", "ar"), "4 ث شهيق", "Dynamic inhale labels must be translated into Arabic.");
+assert.equal(translateText("3s out", "fr"), "3 s expiration", "Dynamic exhale labels must be translated into French.");
+assert.equal(translateText("3s hold", "ar"), "3 ث حبس النفس", "Dynamic hold labels must be translated into Arabic.");
+assert.equal(translateText("5 seconds", "fr"), "5 secondes", "Dynamic second options must be translated into French.");
+assert.equal(translateText("5 seconds", "ar"), "5 ثوانٍ", "Dynamic second options must be translated into Arabic.");
+assert.equal(translateText("5 minute pause", "fr"), "pause de 5 minutes", "Dynamic pause labels must be translated into French.");
+assert.equal(translateText("5 minute pause", "ar"), "استراحة لمدة 5 دقائق", "Dynamic pause labels must be translated into Arabic.");
+for (const phrase of [
+  "Podcast", "A MOMENT TO RESET", "4–7–8 pattern",
+  "A practical system for noticing the cognition behind an emotional shift, separating it from feelings and facts, exploring its meaning, and deciding when a deeper belief formulation is actually useful.",
+  "RECOGNITION", "Move from one concrete event to an accurate record. Do not rush to challenge a thought before you have identified it.",
+  "03 / Recognize THE FORM", "11 / Practice AND APPLY",
+  "Structured tools for two partners: understand the cycle, communicate clearly, negotiate practical changes, manage outside stress, and build positive connection. Each person gets space to think first, then you compare perspectives.",
+  "Fear, anger, shame, sadness and other feelings emerge from interacting systems for threat, body-state processing, memory, social meaning, reward and cognitive control. The amygdala is not simply a “fear center”, and activity in a brain region does not by itself reveal what a person is feeling.",
+  "So the exercises below do not claim to strengthen the amygdala, insula, or prefrontal cortex directly. They train relevant skills—such as attention shifting, reappraisal, context learning, behavioral activation, and response flexibility—that involve distributed networks.",
+  "Use neuroscience as an explanatory map, not as an individual assessment. Neuroimaging studies describe average patterns across groups and tasks; they cannot tell you which region is “causing” your emotion. Choose exercises because they train a useful, evidence-informed skill—not because they are advertised as brain training."
+]) {
+  assert.equal(hasTranslation(phrase, "fr"), true, "Missing French page translation: " + phrase.slice(0, 70));
+  assert.equal(hasTranslation(phrase, "ar"), true, "Missing Arabic page translation: " + phrase.slice(0, 70));
+}
 const appearanceAppSource = await readSource("app.js");
 for (const translatedName of [
   "Porcelaine & laiton", "Atelier sauge", "Heure bleue",
