@@ -1,5 +1,5 @@
 import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-french-arabic-copy-6";
-import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-6&i18n=page-audit-2";
+import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-6&i18n=page-audit-3";
 import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261224-french-arabic-copy-6";
 import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261224-french-arabic-copy-6";
 import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261224-french-arabic-copy-6";
