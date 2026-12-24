@@ -6202,7 +6202,7 @@ const rows = [
   ["Feeling guilty","Se sentir coupable","الشعور بالذنب"],
   ["Feeling resentful","Éprouver du ressentiment","الشعور بالاستياء"],
   ["Feeling curious","Se sentir curieux","الشعور بالفضول"],
-  ["Feeling grateful","Se sentir reconnaissant","الشعور بالامتنان"]
+  ["Feeling grateful","Se sentir reconnaissant","الشعور بالامتنان"],
   ["Charcoal","Anthracite","فحمي"],
   ["Onyx","Onyx","أونيكس"],
   ["Obsidian","Obsidienne","سبج"],
