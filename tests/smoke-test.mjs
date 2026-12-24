@@ -78,6 +78,26 @@ assert.equal(translateText("Start", "fr"), "Accueil");
 assert.equal(translateText("Start", "ar"), "ابدأ");
 assert.equal(translateText("  Start  ", "ar"), "  ابدأ  ", "Localization must preserve surrounding whitespace.");
 assert.equal(hasTranslation("Start", "ar"), true, "Arabic interface translations must be available.");
+const darkAppearanceNames = [
+  "Charcoal", "Onyx", "Obsidian", "Midnight", "Graphite", "Carbon",
+  "Espresso", "Aubergine", "Raven", "Titanium", "Phantom", "Stormfront",
+  "Cinder", "Vanta", "Blacktop", "Glacier", "Nightshift", "Abyssal"
+];
+for (const name of darkAppearanceNames) {
+  assert.equal(hasTranslation(name, "fr"), true, "Missing French dark palette name: " + name);
+  assert.equal(hasTranslation(name, "ar"), true, "Missing Arabic dark palette name: " + name);
+}
+assert.equal(hasTranslation("Warm charcoal with a soft brown undertone.", "fr"), true, "Missing French charcoal palette description.");
+assert.equal(hasTranslation("Warm charcoal with a soft brown undertone.", "ar"), true, "Missing Arabic charcoal palette description.");
+const appearanceAppSource = await readSource("app.js");
+for (const translatedName of [
+  "Porcelaine & laiton", "Atelier sauge", "Heure bleue",
+  "Soie palissandre", "Prune & perle", "Atelier grès",
+  "الخزف والنحاس", "مرسم الميرمية", "زرقة المساء",
+  "حرير خشب الورد", "البرقوق واللؤلؤ", "مرسم الحجر الرملي"
+]) {
+  assert.ok(appearanceAppSource.includes(translatedName), "Missing localized light palette label: " + translatedName);
+}
 for (const emotion of EMOTIONS) {
   for (const tool of emotion.tools || []) {
     for (const value of [tool.title, tool.description, tool.when, ...(tool.steps || [])]) {
