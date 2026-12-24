@@ -670,7 +670,7 @@ assert.ok(localizationIndexSource.includes('<nav aria-label="Footer">') && local
 assert.equal((localizationIndexSource.match(/id="language-select"/g) || []).length, 1, "There must be exactly one language selector.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-6"), "The complete translation module must use the current release cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261224-classy-themes-1"), "The complete translation module must use the current release cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = "ltr"') && !localizationSource.includes('selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized without changing the document direction.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[lang="ar"] body') && !localizationStylesSource.includes('html[dir="rtl"]'), "Arabic may use its own readable font but must not activate RTL layout CSS.");
@@ -681,7 +681,7 @@ const localizationStartupSideSync = localizationAppSource.indexOf("syncSidebarPl
 assert.ok(localizationStartupSideSync > localizationInitPosition, "The sidebar side must be synchronized after the saved language has initialized.");
 assert.ok(!localizationAppearanceSource.includes('data-side="right"'), "No language-specific CSS may move the sidebar to the right.");
 assert.ok(!localizationAppearanceSource.includes('html[dir="rtl"] .tool-dialog'), "Dialogs must use the same positioning rules in all languages.");
-assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-release-20261224-french-arabic-copy-6"), "The footer and translation changes must use a fresh cache key.");
+assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-release-20261224-classy-themes-1"), "The footer and translation changes must use a fresh cache key.");
 const breathingIndexSource = await readSource("index.html");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");
