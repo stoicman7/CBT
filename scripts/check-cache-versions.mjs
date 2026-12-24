@@ -29,7 +29,7 @@ const importPattern = /(?:from\s+|import\s*\(\s*)["'](\.{1,2}\/[^"']+\.js)(?:\?v
 for (const path of runtimeFiles) {
   const source = await readFile(path, "utf8");
   for (const match of source.matchAll(importPattern)) {
-    if (match[2] !== expectedVersion) failures.push(path + ": " + match[1] + " must use ?v=" + expectedVersion);
+    if ((match[2] || "").split("&")[0] !== expectedVersion) failures.push(path + ": " + match[1] + " must use ?v=" + expectedVersion);
   }
   if (path === "index.html") {
     for (const asset of ["styles.css", "app.js"]) {
