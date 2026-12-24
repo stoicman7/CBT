@@ -32,7 +32,7 @@ for (const path of runtimeFiles) {
     if ((match[2] || "").split("&")[0] !== expectedVersion) failures.push(path + ": " + match[1] + " must use ?v=" + expectedVersion);
   }
   if (path === "index.html") {
-    for (const asset of ["styles.css", "app.js"]) {
+    for (const asset of ["styles.css", "appearance.css", "app.js"]) {
       const match = source.match(new RegExp(`(?:href|src)=["']\\./${asset}\\?v=([^&"']+)(?:&[^"']*)?["']`));
       if (match?.[1] !== expectedVersion) failures.push("index.html: " + asset + " must use ?v=" + expectedVersion);
     }
