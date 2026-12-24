@@ -1,4 +1,4 @@
-import { CORE_TECHNIQUES } from "./technique-library.js?v=cbt-release-20261224-french-arabic-copy-4";
+import { CORE_TECHNIQUES } from "./technique-library.js?v=cbt-release-20261224-french-arabic-copy-5";
 
 export const TECHNIQUE_GUIDES = {
   "formulation-5areas": {

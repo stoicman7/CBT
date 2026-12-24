@@ -2,7 +2,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // For each release, change this one value and run: npm run cache:release
-const RELEASE_VERSION = "cbt-release-20261224-french-arabic-copy-4";
+const RELEASE_VERSION = "cbt-release-20261224-french-arabic-copy-5";
 const targets = ["index.html"];
 
 async function collect(directory) {

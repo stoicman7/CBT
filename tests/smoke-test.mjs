@@ -52,6 +52,7 @@ function assertEveryTranslatedString(value, path = "content") {
 assertEveryTranslatedString(THOUGHT_SPOTTING_GUIDE, "thought spotting guide");
 assertEveryTranslatedString(FORMULATION_SECTIONS, "formulation sections");
 assertEveryTranslatedString(FORMULATION_TOOLS, "formulation tools");
+assertEveryTranslatedString(PSYCHOLOGICAL_LABS, "psychological labs");
 
 
 const dangerousHtml = "<script>alert(\"x\") & 'y'</script>";
