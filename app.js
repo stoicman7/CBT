@@ -1161,47 +1161,81 @@ const CBT_APPEARANCE_KEY = "cbt_appearance_v2";
 const CBT_APPEARANCE_LEGACY_KEY = "cbt_appearance_theme";
 const CBT_DARK_THEMES = [{"id":"charcoal","name":"Charcoal","desc":"Warm charcoal with a soft brown undertone.","paper":"#171513","raised":"#211e1b","sunken":"#2d2924","ink":"#f3eee7","muted":"#b2a798","line":"#443d35","lineStrong":"#5b5147"},{"id":"black","name":"True Black","desc":"Pure black with restrained grey surfaces.","paper":"#000000","raised":"#080808","sunken":"#121212","ink":"#f5f5f5","muted":"#b7b7b7","line":"#292929","lineStrong":"#414141"},{"id":"onyx","name":"Onyx","desc":"Deep neutral black with crisp silver text.","paper":"#08090b","raised":"#111317","sunken":"#1b1e23","ink":"#f2f3f4","muted":"#aeb4bb","line":"#30343a","lineStrong":"#464c55"},{"id":"obsidian","name":"Obsidian","desc":"Soft black with cool mineral depth.","paper":"#0b0d10","raised":"#14171b","sunken":"#20242a","ink":"#f1f2f4","muted":"#abb2bc","line":"#30363e","lineStrong":"#46505b"},{"id":"midnight","name":"Midnight","desc":"Quiet blue-black with cool slate layers.","paper":"#0a1019","raised":"#121a26","sunken":"#1b2736","ink":"#edf2f8","muted":"#a5b3c4","line":"#293747","lineStrong":"#3d5065"},{"id":"graphite","name":"Graphite","desc":"Balanced mineral grey with clean contrast.","paper":"#111315","raised":"#1b1f23","sunken":"#272d32","ink":"#f0f1f2","muted":"#abb2b9","line":"#343a40","lineStrong":"#4b545e"},{"id":"carbon","name":"Carbon","desc":"Dense industrial charcoal with a teal hint.","paper":"#0b0e0f","raised":"#141819","sunken":"#202729","ink":"#f0f3f3","muted":"#a9b4b6","line":"#2d383a","lineStrong":"#435154"},{"id":"slate","name":"Slate Night","desc":"Cool slate, low saturation and soft edges.","paper":"#0e141a","raised":"#18212a","sunken":"#242f3a","ink":"#edf2f7","muted":"#a7b4c2","line":"#2d3b49","lineStrong":"#435464"},{"id":"espresso","name":"Espresso","desc":"Dark roasted brown with warm ivory text.","paper":"#15100d","raised":"#211915","sunken":"#30231d","ink":"#f3ece6","muted":"#b6a397","line":"#46372e","lineStrong":"#5c493e"},{"id":"burgundy","name":"Burgundy Noir","desc":"Subtle wine undertone, not a red interface.","paper":"#160e11","raised":"#211519","sunken":"#301d23","ink":"#f4ecee","muted":"#bca8ae","line":"#493139","lineStrong":"#62444e"},{"id":"forest","name":"Forest Night","desc":"Muted deep green with botanical undertones.","paper":"#0d1511","raised":"#15211a","sunken":"#213128","ink":"#edf3ef","muted":"#a5b8ab","line":"#2e4236","lineStrong":"#435b4a"},{"id":"ocean","name":"Deep Ocean","desc":"Dark teal-blue with sea-glass depth.","paper":"#09151a","raised":"#102129","sunken":"#18323a","ink":"#edf4f5","muted":"#a1b9bf","line":"#29434a","lineStrong":"#3d5c64"},{"id":"plum","name":"Aubergine","desc":"Subtle dark plum with cool violet depth.","paper":"#15101a","raised":"#211a29","sunken":"#30243a","ink":"#f1edf5","muted":"#b5a8c2","line":"#40334c","lineStrong":"#574667"},{"id":"raven","name":"Raven","desc":"Near-black graphite with cold steel depth.","paper":"#07090c","raised":"#10141a","sunken":"#1a2029","ink":"#f2f5f8","muted":"#a6b1bf","line":"#2c3541","lineStrong":"#42505f"},{"id":"titanium","name":"Titanium","desc":"Industrial gunmetal with crisp silver contrast.","paper":"#101316","raised":"#1a2025","sunken":"#252d35","ink":"#f0f3f5","muted":"#a8b2bc","line":"#343e48","lineStrong":"#4c5966"},{"id":"phantom","name":"Phantom","desc":"Stealth black with restrained violet undertones.","paper":"#0b0911","raised":"#15111d","sunken":"#211a2c","ink":"#f2eef8","muted":"#b2a7c3","line":"#393044","lineStrong":"#51435f"},{"id":"bloodmoon","name":"Blood Moon","desc":"Deep oxblood shadows with muted wine surfaces.","paper":"#10090d","raised":"#1b1118","sunken":"#2a1922","ink":"#f5edf0","muted":"#bca5ae","line":"#49303b","lineStrong":"#654653"},{"id":"stealth","name":"Stealth Ops","desc":"Tactical black with quiet field-green layers.","paper":"#0a100d","raised":"#131b16","sunken":"#1e2a23","ink":"#edf4ef","muted":"#a5baad","line":"#2e4337","lineStrong":"#445c4c"},{"id":"arctic","name":"Arctic Ops","desc":"Cold navy steel with clear, icy contrast.","paper":"#0a1118","raised":"#121f2b","sunken":"#1f3040","ink":"#edf5fc","muted":"#a7bdcf","line":"#2b4053","lineStrong":"#405a70"},{"id":"stormfront","name":"Stormfront","desc":"Storm-grey layers with a hard blue edge.","paper":"#10151c","raised":"#1b2530","sunken":"#2a3745","ink":"#f0f4f8","muted":"#aab8c7","line":"#364757","lineStrong":"#4e6377"},{"id":"cinder","name":"Cinder","desc":"Charred black with warm ash and ember tones.","paper":"#130e0b","raised":"#201814","sunken":"#2f241d","ink":"#f5ede7","muted":"#bba99c","line":"#46372d","lineStrong":"#614c3e"},{"id":"deep-space","name":"Deep Space","desc":"Almost-black indigo with cosmic blue depth.","paper":"#060811","raised":"#0e1220","sunken":"#191f33","ink":"#f1f1fa","muted":"#a9acc8","line":"#303650","lineStrong":"#485073"},{"id":"vanta","name":"Vanta","desc":"Ultra-deep black with minimal, precise surfaces.","paper":"#030405","raised":"#090b0e","sunken":"#14171b","ink":"#f4f5f6","muted":"#a9afb5","line":"#23292f","lineStrong":"#39434c"},{"id":"sapphire","name":"Sapphire Protocol","desc":"Blackened sapphire with rich midnight-blue layers.","paper":"#07101b","raised":"#0e1b2b","sunken":"#172b42","ink":"#edf4fd","muted":"#a4bbd5","line":"#293f59","lineStrong":"#3e5d7d"},{"id":"blacktop","name":"Blacktop","desc":"Asphalt black with subtle tactical-grey surfaces.","paper":"#0d100f","raised":"#171c19","sunken":"#252c27","ink":"#f0f3f0","muted":"#a8b6ac","line":"#333d36","lineStrong":"#4b5a4f"},{"id":"obsidian-bronze","name":"Obsidian Bronze","desc":"Black stone with restrained antique-bronze warmth.","paper":"#100e0a","raised":"#1b1811","sunken":"#2a2418","ink":"#f4f0e6","muted":"#b7aa8c","line":"#433a2a","lineStrong":"#5e5138"},{"id":"glacier","name":"Glacier","desc":"Deep polar teal with cold, glassy contrast.","paper":"#0a1417","raised":"#122125","sunken":"#1e343a","ink":"#edf5f5","muted":"#a2bfc1","line":"#2b4448","lineStrong":"#416168"},{"id":"nightshift","name":"Nightshift","desc":"Noir charcoal with a subtle midnight-violet cast.","paper":"#0d0c12","raised":"#191722","sunken":"#262332","ink":"#f1eef7","muted":"#b0a9c1","line":"#3a3548","lineStrong":"#534b66"},{"id":"abyssal","name":"Abyssal","desc":"Deep-sea black with dark teal undertones.","paper":"#050e13","raised":"#0c1b22","sunken":"#152c35","ink":"#edf5f7","muted":"#a4bdc3","line":"#29434a","lineStrong":"#3d606a"}];
 const CBT_DARK_THEME_IDS = new Set(CBT_DARK_THEMES.map(theme => theme.id));
-let cbtAppearance = {mode:"light",palette:"charcoal"};
+const CBT_LIGHT_THEMES = [
+  {id:"porcelain",name:{en:"Porcelain & Brass",fr:"Porcelaine & laiton",ar:"الخزف والنحاس"},desc:{en:"Warm ivory, soft stone and understated antique-brass accents.",fr:"Ivoire chaleureux, pierre douce et accents de laiton patiné.",ar:"عاج دافئ ودرجات حجرية ولمسات نحاسية هادئة."},paper:"#f4f0e8",raised:"#fffdf8",sunken:"#e9e2d6",ink:"#302b25",muted:"#756d62",line:"#d9d0c2",lineStrong:"#c4b7a4",accent:"#876943",accentDark:"#6e5132",accentSoft:"#eee5d7"},
+  {id:"sage-atelier",name:{en:"Sage Atelier",fr:"Atelier sauge",ar:"مرسم الميرمية"},desc:{en:"Quiet botanical greens layered over a soft natural white.",fr:"Des verts botaniques feutrés sur un blanc naturel et doux.",ar:"درجات خضراء نباتية هادئة فوق أبيض طبيعي ناعم."},paper:"#eef2ec",raised:"#fafcf8",sunken:"#dfe8de",ink:"#29362d",muted:"#68776b",line:"#cbd8ca",lineStrong:"#b4c7b5",accent:"#55745f",accentDark:"#405b49",accentSoft:"#e1ebe1"},
+  {id:"blue-hour",name:{en:"Blue Hour",fr:"Heure bleue",ar:"زرقة المساء"},desc:{en:"Architectural blue-grey, porcelain surfaces and quiet depth.",fr:"Un bleu-gris architectural, des surfaces porcelaine et une profondeur discrète.",ar:"أزرق رمادي أنيق، وأسطح خزفية وعمق لوني هادئ."},paper:"#edf1f5",raised:"#fafcff",sunken:"#dfe6ee",ink:"#293342",muted:"#667487",line:"#cbd5e0",lineStrong:"#b5c3d2",accent:"#526b87",accentDark:"#3f5670",accentSoft:"#e1e9f1"},
+  {id:"rosewood-silk",name:{en:"Rosewood Silk",fr:"Soie palissandre",ar:"حرير خشب الورد"},desc:{en:"Muted rosewood and warm porcelain, never sugary or bright.",fr:"Bois de rose discret et porcelaine chaude, sans rose criard.",ar:"وردي خشبي هادئ وخزف دافئ، بلا ألوان صارخة."},paper:"#f4eeec",raised:"#fffaf8",sunken:"#eadedb",ink:"#392c2b",muted:"#796968",line:"#dccbc7",lineStrong:"#cbb6b2",accent:"#895e62",accentDark:"#70484d",accentSoft:"#efe1df"},
+  {id:"plum-pearl",name:{en:"Plum & Pearl",fr:"Prune & perle",ar:"البرقوق واللؤلؤ"},desc:{en:"Aubergine-grey, pearl white and a restrained violet accent.",fr:"Gris aubergine, blanc perle et accent violet mesuré.",ar:"رمادي برقوقي وأبيض لؤلؤي ولمسة بنفسجية متزنة."},paper:"#f1eef3",raised:"#fcfaff",sunken:"#e4dfe9",ink:"#332d39",muted:"#756b7d",line:"#d4cbdc",lineStrong:"#bfb2ca",accent:"#705a7d",accentDark:"#594665",accentSoft:"#e9e2ee"},
+  {id:"sandstone",name:{en:"Sandstone Atelier",fr:"Atelier grès",ar:"مرسم الحجر الرملي"},desc:{en:"Natural limestone, soft taupe and a quiet terracotta detail.",fr:"Calcaire naturel, taupe doux et détail terre cuite discret.",ar:"حجر جيري طبيعي وتدرجات رمادية دافئة ولمسة طينية هادئة."},paper:"#f3eee7",raised:"#fcf9f3",sunken:"#e8ded2",ink:"#352e27",muted:"#776a5d",line:"#d8cbbd",lineStrong:"#c2b09d",accent:"#986c50",accentDark:"#79533d",accentSoft:"#efe3d7"}
+];
+const CBT_LIGHT_THEME_IDS = new Set(CBT_LIGHT_THEMES.map(theme => theme.id));
+let cbtAppearance = {mode:"light",palette:"original"};
 function applyCbtAppearance(save = true) {
-  const theme = CBT_DARK_THEMES.find(item => item.id === cbtAppearance.palette) || CBT_DARK_THEMES[0];
-  cbtAppearance.palette = theme.id;
+  const darkTheme = CBT_DARK_THEMES.find(item => item.id === cbtAppearance.palette) || CBT_DARK_THEMES[0];
+  const lightTheme = CBT_LIGHT_THEMES.find(item => item.id === cbtAppearance.palette);
+  if (cbtAppearance.mode === "dark") {
+    cbtAppearance.palette = darkTheme.id;
+    document.documentElement.dataset.darkPalette = darkTheme.id;
+    delete document.documentElement.dataset.lightPalette;
+  } else {
+    cbtAppearance.palette = lightTheme ? lightTheme.id : "original";
+    delete document.documentElement.dataset.darkPalette;
+    document.documentElement.dataset.lightPalette = cbtAppearance.palette;
+  }
   document.documentElement.dataset.theme = cbtAppearance.mode;
-  document.documentElement.dataset.darkPalette = cbtAppearance.palette;
   document.documentElement.style.colorScheme = cbtAppearance.mode;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = cbtAppearance.mode === "dark" ? theme.paper : "#950606";
+  if (meta) meta.content = cbtAppearance.mode === "dark" ? darkTheme.paper : (lightTheme?.paper || "#950606");
   if (save) { try { localStorage.setItem(CBT_APPEARANCE_KEY, cbtAppearance.mode + "|" + cbtAppearance.palette); } catch {} }
 }
 function loadCbtAppearance() {
   let restored = null;
   try {
     const [mode,palette] = (localStorage.getItem(CBT_APPEARANCE_KEY)||"").split("|");
-    if ((mode==="light"||mode==="dark") && CBT_DARK_THEME_IDS.has(palette)) restored = {mode,palette};
+    if (mode === "dark" && CBT_DARK_THEME_IDS.has(palette)) restored = {mode:"dark",palette};
+    else if (mode === "light" && CBT_LIGHT_THEME_IDS.has(palette)) restored = {mode:"light",palette};
+    else if (mode === "light" && CBT_DARK_THEME_IDS.has(palette)) restored = {mode:"light",palette:"original"};
     if (!restored) {
       const legacy = localStorage.getItem(CBT_APPEARANCE_LEGACY_KEY);
       const map = {"obsidian-noir":"obsidian","midnight-sapphire":"midnight","velvet-plum":"plum","forest-reserve":"forest","espresso-atelier":"espresso","graphite-silver":"graphite","burgundy-cellar":"burgundy","deep-teal":"ocean","indigo-afterhours":"midnight","emerald-cabinet":"forest","arctic-slate":"slate","aubergine-silk":"plum","cobalt-night":"midnight","black-cherry":"burgundy","copper-carbon":"charcoal","olive-nocturne":"forest","rosewood":"burgundy","petrol-blue":"ocean","amethyst":"plum","midnight-jade":"forest","merlot":"burgundy","storm-cloud":"slate","dark-academia":"charcoal","smoked-quartz":"graphite","sable-bronze":"charcoal","pine-library":"forest","cosmic-violet":"plum","steel-blue":"slate","chocolate-truffle":"espresso","onyx-champagne":"onyx"};
-      if (legacy==="light") restored={mode:"light",palette:"charcoal"};
+      if (legacy === "light") restored={mode:"light",palette:"original"};
       else if (map[legacy]) restored={mode:"dark",palette:map[legacy]};
       else if (CBT_DARK_THEME_IDS.has(legacy)) restored={mode:"dark",palette:legacy};
       try { localStorage.removeItem(CBT_APPEARANCE_LEGACY_KEY); } catch {}
     }
   } catch {}
-  cbtAppearance = restored || {mode:"light",palette:"charcoal"};
+  cbtAppearance = restored || {mode:"light",palette:"original"};
   applyCbtAppearance(true);
 }
 function renderCbtAppearanceGallery() {
-  const cards = CBT_DARK_THEMES.map(theme => {
-    const selected = cbtAppearance.mode==="dark" && cbtAppearance.palette===theme.id;
-    const style = "--palette-page:"+theme.paper+";--palette-raised:"+theme.raised+";--palette-sunken:"+theme.sunken+";--palette-line:"+theme.line+";";
-    return '<button type="button" class="cbt-palette-card'+(selected?' is-selected':'')+'" data-cbt-palette="'+theme.id+'" aria-pressed="'+(selected?'true':'false')+'">'+
+  const language = document.body?.dataset.language || document.documentElement.lang || "en";
+  const copy = {
+    en:{eyebrow:"APPEARANCE",title:"Choose your finish",description:"Considered colour, calm surfaces and subtle accents.",light:"LIGHT FINISHES",dark:"DARK FINISHES",original:"Original light theme",active:"Active",note:"Saved on this device. Your reflections and progress are unchanged."},
+    fr:{eyebrow:"APPARENCE",title:"Choisissez votre ambiance",description:"Des couleurs raffinées, des surfaces apaisantes et des accents subtils.",light:"PALETTES CLAIRES",dark:"PALETTES SOMBRES",original:"Thème clair d’origine",active:"Actif",note:"Enregistré sur cet appareil. Vos réflexions et votre progression restent inchangées."},
+    ar:{eyebrow:"المظهر",title:"اختر طابع الألوان",description:"ألوان راقية وطبقات هادئة ولمسات لونية متزنة.",light:"ألوان فاتحة",dark:"ألوان داكنة",original:"المظهر الفاتح الأصلي",active:"مفعّل",note:"يُحفظ على هذا الجهاز. لا تتغير ملاحظاتك أو تقدّمك."}
+  }[language] || {
+    eyebrow:"APPEARANCE",title:"Choose your finish",description:"Considered colour, calm surfaces and subtle accents.",light:"LIGHT FINISHES",dark:"DARK FINISHES",original:"Original light theme",active:"Active",note:"Saved on this device. Your reflections and progress are unchanged."
+  };
+  const renderCard = (theme, mode) => {
+    const selected = cbtAppearance.mode === mode && cbtAppearance.palette === theme.id;
+    const attribute = mode === "dark" ? 'data-cbt-palette="' + theme.id + '"' : 'data-cbt-light-palette="' + theme.id + '"';
+    const name = typeof theme.name === "string" ? theme.name : (theme.name[language] || theme.name.en);
+    const desc = typeof theme.desc === "string" ? theme.desc : (theme.desc[language] || theme.desc.en);
+    const style = "--palette-page:"+theme.paper+";--palette-raised:"+theme.raised+";--palette-sunken:"+theme.sunken+";--palette-line:"+theme.line+";--palette-accent:"+(theme.accent || "#950606")+";";
+    return '<button type="button" class="cbt-palette-card'+(selected?' is-selected':'')+'" '+attribute+' aria-pressed="'+(selected?'true':'false')+'">'+
       '<span class="cbt-palette-swatch" style="'+style+'" aria-hidden="true"><i></i><i></i><i></i><b></b></span>'+
-      '<span class="cbt-palette-copy"><strong>'+theme.name+'</strong><small>'+theme.desc+'</small></span>'+
+      '<span class="cbt-palette-copy"><strong>'+name+'</strong><small>'+desc+'</small></span>'+
       '<span class="cbt-palette-check" aria-hidden="true">'+(selected?'✓':'')+'</span></button>';
-  }).join("");
-  const lightSelected=cbtAppearance.mode==="light";
-  return '<div class="cbt-appearance-gallery"><div class="cbt-appearance-header"><div><span>APPEARANCE</span><h2 id="dialog-title">Choose a dark theme</h2><p>A deeper collection of dark finishes · original CBT red accent preserved.</p></div><button class="icon-button dialog-close" type="button" data-action="close-dialog" aria-label="Close appearance settings">×</button></div>'+
-    '<div class="cbt-appearance-toolbar"><span>DARK PALETTES</span><button type="button" class="cbt-light-reset'+(lightSelected?' is-selected':'')+'" data-cbt-light aria-pressed="'+(lightSelected?'true':'false')+'">Original light theme'+(lightSelected?'<b>Active</b>':'')+'</button></div>'+
-    '<div class="cbt-palette-grid">'+cards+'</div><p class="cbt-appearance-note">Saved on this device. Your reflections and progress are unchanged.</p></div>';
+  };
+  const lightCards = CBT_LIGHT_THEMES.map(theme => renderCard(theme,"light")).join("");
+  const darkCards = CBT_DARK_THEMES.map(theme => renderCard(theme,"dark")).join("");
+  const originalSelected = cbtAppearance.mode === "light" && cbtAppearance.palette === "original";
+  return '<div class="cbt-appearance-gallery"><div class="cbt-appearance-header"><div><span>'+copy.eyebrow+'</span><h2 id="dialog-title">'+copy.title+'</h2><p>'+copy.description+'</p></div><button class="icon-button dialog-close" type="button" data-action="close-dialog" aria-label="Close appearance settings">×</button></div>'+
+    '<div class="cbt-appearance-toolbar"><span>'+copy.light+'</span><button type="button" class="cbt-light-reset'+(originalSelected?' is-selected':'')+'" data-cbt-light aria-pressed="'+(originalSelected?'true':'false')+'">'+copy.original+(originalSelected?'<b>'+copy.active+'</b>':'')+'</button></div>'+
+    '<div class="cbt-palette-grid cbt-light-palette-grid">'+lightCards+'</div>'+
+    '<div class="cbt-appearance-toolbar cbt-dark-palette-heading"><span>'+copy.dark+'</span></div><div class="cbt-palette-grid">'+darkCards+'</div>'+
+    '<p class="cbt-appearance-note">'+copy.note+'</p></div>';
 }
 function openCbtAppearanceGallery() {
   dialog.classList.add("cbt-appearance-open");
@@ -1209,8 +1243,11 @@ function openCbtAppearanceGallery() {
   showDialogWithFocus();
 }
 function updateCbtAppearanceGallery() {
-  dialogContent.querySelectorAll("[data-cbt-palette]").forEach(button=>{
-    const selected=cbtAppearance.mode==="dark" && cbtAppearance.palette===button.dataset.cbtPalette;
+  dialogContent.querySelectorAll("[data-cbt-palette], [data-cbt-light-palette]").forEach(button=>{
+    const isDark = button.hasAttribute("data-cbt-palette");
+    const selected = isDark
+      ? cbtAppearance.mode === "dark" && cbtAppearance.palette === button.dataset.cbtPalette
+      : cbtAppearance.mode === "light" && cbtAppearance.palette === button.dataset.cbtLightPalette;
     button.classList.toggle("is-selected",selected);
     button.setAttribute("aria-pressed",selected?"true":"false");
     const check=button.querySelector(".cbt-palette-check");
@@ -1218,7 +1255,7 @@ function updateCbtAppearanceGallery() {
   });
   const light=dialogContent.querySelector("[data-cbt-light]");
   if(light){
-    const selected=cbtAppearance.mode==="light";
+    const selected=cbtAppearance.mode==="light" && cbtAppearance.palette==="original";
     light.classList.toggle("is-selected",selected);
     light.setAttribute("aria-pressed",selected?"true":"false");
     light.querySelector("b")?.remove();
@@ -1226,14 +1263,19 @@ function updateCbtAppearanceGallery() {
   }
 }
 function handleCbtAppearanceChoice(event) {
-  const palette=event.target.closest("[data-cbt-palette]");
-  if(palette && dialog.contains(palette)){
-    cbtAppearance={mode:"dark",palette:palette.dataset.cbtPalette};
+  const darkPalette=event.target.closest("[data-cbt-palette]");
+  if(darkPalette && dialog.contains(darkPalette)){
+    cbtAppearance={mode:"dark",palette:darkPalette.dataset.cbtPalette};
     applyCbtAppearance(true);updateCbtAppearanceGallery();return true;
   }
-  const light=event.target.closest("[data-cbt-light]");
-  if(light && dialog.contains(light)){
-    cbtAppearance={mode:"light",palette:cbtAppearance.palette};
+  const lightPalette=event.target.closest("[data-cbt-light-palette]");
+  if(lightPalette && dialog.contains(lightPalette)){
+    cbtAppearance={mode:"light",palette:lightPalette.dataset.cbtLightPalette};
+    applyCbtAppearance(true);updateCbtAppearanceGallery();return true;
+  }
+  const originalLight=event.target.closest("[data-cbt-light]");
+  if(originalLight && dialog.contains(originalLight)){
+    cbtAppearance={mode:"light",palette:"original"};
     applyCbtAppearance(true);updateCbtAppearanceGallery();return true;
   }
   return false;
