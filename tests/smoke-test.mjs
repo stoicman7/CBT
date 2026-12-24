@@ -53,6 +53,16 @@ assertEveryTranslatedString(THOUGHT_SPOTTING_GUIDE, "thought spotting guide");
 assertEveryTranslatedString(FORMULATION_SECTIONS, "formulation sections");
 assertEveryTranslatedString(FORMULATION_TOOLS, "formulation tools");
 assertEveryTranslatedString(PSYCHOLOGICAL_LABS, "psychological labs");
+assertEveryTranslatedString(EMOTIONS, "emotion content");
+assertEveryTranslatedString(WORKSHEETS, "worksheets");
+assertEveryTranslatedString(CORE_TECHNIQUES, "core techniques");
+assertEveryTranslatedString(TECHNIQUE_GUIDES, "technique guides");
+assertEveryTranslatedString(NEUROSCIENCE_PROFILES, "neuroscience profiles");
+assertEveryTranslatedString(NEURAL_NETWORKS, "neural networks");
+assertEveryTranslatedString(COUPLE_EXERCISES, "couples exercises");
+assertEveryTranslatedString(BREATHING_PRESETS, "breathing presets");
+assertEveryTranslatedString(BREATHING_METHODS, "breathing methods");
+
 
 
 const dangerousHtml = "<script>alert(\"x\") & 'y'</script>";
