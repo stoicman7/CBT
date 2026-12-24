@@ -604,25 +604,50 @@ for (const method of BREATHING_METHODS) {
 }
 for (const source of Object.values(BREATHING_SOURCES)) assert.match(source.url, /^https:\/\//, "Research links must use HTTPS.");
 
+
+const newlyLocalizedCopy = [
+  "CBT exercises may help you notice links between situations, thoughts, emotions and actions. Behavioural exercises can help you test a prediction or take a manageable step. ACT, DBT and REBT methods offer other ways to work with thoughts, urges and values. These approaches are related, but they are not interchangeable.",
+  "Do not use self-guided exercises as a substitute for specialist care involving trauma memories, obsessive-compulsive disorder and exposure with response prevention, severe eating difficulties, psychosis, substance dependence, or significant risk of self-harm or harm to another person.",
+  "Exposure exercises should never involve real danger. Do not deliberately create panic symptoms, dizziness, breathlessness or other physical sensations as a self-help challenge. In relationships, no exercise should be used to pressure someone to stay, forgive, disclose, or tolerate intimidation or abuse.",
+  "The breathing timer is a pacing aid, not a medical treatment. Breathe gently rather than taking the biggest breath possible. Holds are optional; shorten or remove them whenever needed. Stop the exercise and return to natural breathing if you feel dizzy, tingly, short of breath or distressed.",
+  "Research supports some short-term benefits of slow-paced breathing, particularly for physiological measures. It does not establish one perfect rhythm for everyone, nor does it show that a breathing pattern treats a medical or mental-health condition.",
+  "Your reflections are stored in the browser you are using. They are not a clinical record and may be accessible to someone else who can use the same browser profile or device. Avoid entering information you would not want another device user to see.",
+  "This page is a plain-language overview, not a complete review of psychotherapy research or a personalised recommendation. Research and clinical guidance can change; treatment choices should take account of individual needs, preferences, culture, health and circumstances.",
+  "A brief pause may be useful. Your current wording is saved; you can return to it later.",
+  "Write your own response first; share only what feels comfortable...",
+  "A few words are enough. You can leave this blank...",
+  "Complete individual prompts separately. Shared prompts are for discussion together.",
+  "Write only what feels useful. Short answers are enough; you do not need to answer every prompt.",
+  "The workspace could not be loaded. Please try again.",
+  "The technique list could not be loaded. Try again when the connection is available."
+];
+for (const language of ["fr", "ar"]) {
+  for (const value of newlyLocalizedCopy) assert.equal(hasTranslation(value, language), true, "Missing " + language + " translation: " + value.slice(0, 80));
+}
+assert.equal(translateText("Language", "fr"), "Langue");
+assert.equal(translateText("Language", "ar"), "اللغة");
+assert.equal(translateText("Appearance", "fr"), "Apparence");
+assert.equal(translateText("Appearance", "ar"), "المظهر");
+
 const localizationIndexSource = await readSource("index.html");
 assert.ok(!localizationIndexSource.includes('class="brand-mark"'), "The sidebar must not render the red C brand mark.");
 const localizationAppSource = await readSource("app.js");
 const localizationSource = await readSource("i18n-trilingual-2026r2.js");
 const localizationStylesSource = await readSource("styles.css");
 assert.match(localizationIndexSource, /id="language-select"/, "The language picker must be available in the interface.");
-assert.ok(localizationIndexSource.includes('aria-label="Customize appearance"') && !localizationIndexSource.includes('<span>Appearance</span>'), "Appearance control must be icon-only and accessible.");
+assert.ok(localizationIndexSource.includes('aria-label="Customize appearance"') && localizationIndexSource.includes('>Appearance</button>'), "Appearance control must use a visible text label.");
 assert.ok(!localizationIndexSource.includes('title="Appearance"') && !localizationIndexSource.includes('title="Choose language"'), "The two utility controls must not expose visible text tooltips.");
-assert.ok(localizationIndexSource.includes('class="footer-language-control"') && localizationIndexSource.includes('class="footer-appearance-control"'), "Language and appearance controls must be icon-only footer actions.");
+assert.ok(localizationIndexSource.includes('class="footer-language-control"') && localizationIndexSource.includes('<span>Language</span>') && localizationIndexSource.includes('class="footer-appearance-control"'), "Language and appearance controls must be visible text footer actions.");
 assert.ok(!localizationIndexSource.includes('sidebar-utility-actions') && !localizationIndexSource.includes('language-icon-picker') && !localizationIndexSource.includes('sidebar-bottom'), "Language and appearance controls must not be placed in the sidebar.");
 const localizationAppearanceSource = await readSource("appearance.css");
-assert.ok(localizationAppearanceSource.includes("flex: 0 0 38px") && localizationAppearanceSource.includes(".footer-language-control svg") && localizationAppearanceSource.includes(".footer-appearance-control svg"), "Footer utility controls must have compact, separate icon tap targets.");
+assert.ok(localizationAppearanceSource.includes("font-size: 11px") && localizationAppearanceSource.includes(".footer-language-control select") && !localizationAppearanceSource.includes(".footer-language-control svg"), "Footer utility labels must use the same 11px text size as the other footer links.");
 assert.ok(!localizationAppearanceSource.includes('html[dir="rtl"]') && !localizationAppearanceSource.includes('data-side="right"'), "Arabic must not activate RTL layout or right-side sidebar overrides.");
 assert.ok(localizationIndexSource.includes('<html lang="en" dir="ltr">'), "The document must start in a fixed LTR layout.");
 assert.ok(localizationIndexSource.includes('<nav aria-label="Footer">') && localizationIndexSource.indexOf('class="footer-language-control"') > localizationIndexSource.indexOf('data-action="privacy"'), "Language and appearance controls must be beside the Privacy footer action.");
 assert.equal((localizationIndexSource.match(/id="language-select"/g) || []).length, 1, "There must be exactly one language selector.");
 for (const language of ["en", "fr", "ar"]) assert.ok(localizationIndexSource.includes('value="' + language + '"'), "Missing language option: " + language);
 assert.ok(localizationAppSource.includes("initLocalization()"), "The localization layer must be initialized by the app.");
-assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261224-arabic-translation-only-1"), "The complete translation module must use the current release cache token.");
+assert.ok(localizationAppSource.includes("i18n-trilingual-2026r2.js?v=cbt-release-20261224-french-arabic-copy-2"), "The complete translation module must use the current release cache token.");
 assert.ok(localizationSource.includes("MutationObserver") && localizationSource.includes('documentElement.dir = "ltr"') && !localizationSource.includes('selected === "ar" ? "rtl" : "ltr"'), "Newly rendered content must be localized without changing the document direction.");
 assert.ok(localizationSource.includes("cbt-interface-language"), "The preferred interface language must persist in local storage.");
 assert.ok(localizationStylesSource.includes('html[lang="ar"] body') && !localizationStylesSource.includes('html[dir="rtl"]'), "Arabic may use its own readable font but must not activate RTL layout CSS.");
@@ -633,7 +658,7 @@ const localizationStartupSideSync = localizationAppSource.indexOf("syncSidebarPl
 assert.ok(localizationStartupSideSync > localizationInitPosition, "The sidebar side must be synchronized after the saved language has initialized.");
 assert.ok(!localizationAppearanceSource.includes('data-side="right"'), "No language-specific CSS may move the sidebar to the right.");
 assert.ok(!localizationAppearanceSource.includes('html[dir="rtl"] .tool-dialog'), "Dialogs must use the same positioning rules in all languages.");
-assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-release-20261224-arabic-translation-only-1"), "The Arabic layout stylesheet changes must use a fresh cache key.");
+assert.ok(localizationIndexSource.includes("appearance.css?v=cbt-release-20261224-french-arabic-copy-2"), "The footer and translation changes must use a fresh cache key.");
 const breathingIndexSource = await readSource("index.html");
 assert.match(breathingIndexSource, /data-breathing-nav/, "Breathing sidebar navigation must use its dedicated route attribute.");
 assert.ok(!breathingIndexSource.includes('breathing-nav-link" type="button" data-tab="breathing"'), "Breathing navigation must not be routed through the generic workspace tab handler.");

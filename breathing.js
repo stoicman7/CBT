@@ -1,4 +1,4 @@
-import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261224-arabic-translation-only-1";
+import { BREATHING_PRESETS, BREATHING_METHODS, BREATHING_SOURCES } from "./breathing-evidence.js?v=cbt-release-20261224-french-arabic-copy-2";
 
 export const BREATHING_SHAPES = Object.freeze([
   { id: "circle", label: "Breathing circle", description: "A soft inner circle expands and contracts inside a steady outer circle." },

@@ -881,75 +881,58 @@
   color: var(--ink-soft) !important;
 }
 
-/* Footer language and appearance controls — icon-only, beside Privacy. */
+/* Footer language and appearance controls use the same understated text style as the other footer links. */
 .footer-language-control,
 .footer-appearance-control {
   box-sizing: border-box;
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 38px;
-  width: 38px;
-  min-width: 38px;
-  height: 38px;
-  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 0;
   background: transparent;
   color: #8e8586;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
   vertical-align: middle;
-  transition: background .15s ease, color .15s ease;
-}
-.footer-language-control svg,
-.footer-appearance-control svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
+  transition: color .15s ease;
 }
 .footer-language-control select {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  min-height: 22px;
+  max-width: 100px;
   margin: 0;
-  padding: 0;
+  padding: 0 1px;
   border: 0;
-  opacity: .01;
+  outline-offset: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
   cursor: pointer;
-  touch-action: manipulation;
-  appearance: none;
-  -webkit-appearance: none;
 }
 .footer-language-control:hover,
-.footer-language-control:focus-within,
-.footer-appearance-control:hover {
-  background: #f4f0ee;
-  color: #62575a;
-}
+.footer-appearance-control:hover { color: var(--red); }
 .footer-language-control select:focus-visible,
 .footer-appearance-control:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 :root[data-theme="dark"] .footer-language-control,
+:root[data-theme="dark"] .footer-language-control select,
 :root[data-theme="dark"] .footer-appearance-control { color: var(--ink-muted); }
 :root[data-theme="dark"] .footer-language-control:hover,
-:root[data-theme="dark"] .footer-language-control:focus-within,
-:root[data-theme="dark"] .footer-appearance-control:hover {
-  background: var(--paper-sunken);
-  color: var(--ink);
-}
+:root[data-theme="dark"] .footer-appearance-control:hover,
+:root[data-theme="dark"] .footer-language-control:focus-within { color: var(--ink); }
 .site-footer nav { flex-wrap: wrap; }
 @media (max-width: 650px) {
   .site-footer { align-items: flex-start; flex-direction: column; }
   .site-footer nav { justify-content: flex-start; gap: 8px 12px; }
-  .footer-language-control,
-  .footer-appearance-control { flex-basis: 38px; }
 }
-
 /* Arabic is translated in place; the interface keeps its fixed LTR layout. */
