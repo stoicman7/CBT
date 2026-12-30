@@ -65,16 +65,19 @@ The separate **Depression** workspace is educational and non-diagnostic. It is d
 - **Behavioural activation evidence (Cuijpers et al., 2026):** a comprehensive review included 105 trials and 13,933 adults. Behavioural activation improved depression outcomes versus control conditions on average, but results were heterogeneous. Self-guided delivery showed smaller average effects than professionally supported formats; behavioural activation was not uniformly superior to other active therapies. These results support the treatment approach, not a claim that this website's short worksheets treat depression.
 - **Cochrane review (Uphoff et al., 2020):** supports behavioural activation as a treatment option for adult depression while noting limitations in certainty for some comparisons and outcomes.
 
-### Included skills
+### Included exercises
+
+The workspace contains nine separately identified, individually saved exercises. Six adapt existing skills from the Low mood workspace to the depression context; three add depression-specific problem-solving, social-connection planning, and preparation for a professional conversation.
 
 1. Activity and mood monitoring to notice patterns, not diagnose or grade recovery.
 2. A small, capacity-sensitive behavioural activation plan.
 3. Graded task assignment to reduce the size of an avoided task.
 4. CBT thought review that avoids forced positivity and does not minimise real harm.
-5. Structured problem-solving for a specific, changeable practical difficulty.
-6. A low-pressure connection plan that prioritises safe, respectful people and services.
-7. An early-warning and support plan consistent with relapse-prevention guidance.
-8. Preparation for a conversation with a doctor or qualified mental-health professional.
+5. Values-based action to help identify what matters and choose one manageable step.
+6. Structured problem-solving for a specific, changeable practical difficulty.
+7. A low-pressure connection plan that prioritises safe, respectful people and services.
+8. An early-warning and support plan consistent with relapse-prevention guidance.
+9. Preparation for a conversation with a doctor or qualified mental-health professional.
 
 ### Safety and clinical boundaries
 
