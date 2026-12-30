@@ -4,7 +4,7 @@ An English-language, evidence-informed CBT skills workspace for adults. It is or
 
 ## What is included
 
-- **26 workspaces:** anger, stress, anxiety, fear, low mood, frustration, guilt, shame, embarrassment, jealousy, rumination, low self-esteem, social anxiety, panic, OCD patterns, trauma reactions, sleep difficulties, perfectionism, health anxiety, chronic pain, adult ADHD skills, body-focused repetitive behaviours, substance-use recovery, eating-disorder CBT, prolonged grief, and CBT for psychosis support.
+- **27 workspaces:** anger, stress, anxiety, fear, low mood, depression, frustration, guilt, shame, embarrassment, jealousy, rumination, low self-esteem, social anxiety, panic, OCD patterns, trauma reactions, sleep difficulties, perfectionism, health anxiety, chronic pain, adult ADHD skills, body-focused repetitive behaviours, substance-use recovery, eating-disorder CBT, prolonged grief, and CBT for psychosis support.
 - **192 emotion-specific exercises plus 20 formulation tools (212 total):** each has a purpose, usage guidance, structured steps, evidence context, and linked sources. Specialist pages now include model-informed material where appropriate, with explicit clinician-led boundaries for higher-risk conditions.
 - **91-method therapeutic technique directory:** searchable by intervention family, with the therapeutic approach labelled separately. It covers core CBT, specialist protocols, REBT, ACT, DBT, schema therapy, metacognitive therapy, MBCT, and compassion-focused methods.
 - **Eight exercise families:** assessment and formulation, cognitive, behavioural, imagery and memory, attention and metacognitive, emotion regulation and distress tolerance, acceptance and values, and interpersonal communication.
