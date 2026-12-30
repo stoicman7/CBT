@@ -5448,8 +5448,17 @@ const depressionToolTitles = {
   "mood-activity-monitor": "Track activity, mood, and mastery",
   "mood-relapse-plan": "Plan for early warning signs and setbacks"
 };
+const depressionToolIds = {
+  "activity-schedule": "depression-activity-schedule",
+  "graded-task": "depression-graded-task",
+  "mood-thought": "depression-thought-review",
+  "sadness-act-values": "depression-values-action",
+  "mood-activity-monitor": "depression-activity-monitor",
+  "mood-relapse-plan": "depression-relapse-plan"
+};
 depressionWorkspace.tools = lowMoodWorkspace.tools.map(tool => ({
   ...tool,
+  id: depressionToolIds[tool.id] || "depression-" + tool.id,
   title: depressionToolTitles[tool.id] || tool.title,
   sources: [...new Set([...(tool.sources || []), "depressionNICE"])]
 })).concat([
