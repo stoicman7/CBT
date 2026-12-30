@@ -370,7 +370,9 @@ assert.ok(labsAppSource.includes("function renderCaseFilePanel"), "The journal m
 
 assert.equal(NEURAL_NETWORKS.length, 10, "The neuroscience atlas should define ten shared functional systems.");
 assert.equal(new Set(NEURAL_NETWORKS.map(item => item.id)).size, NEURAL_NETWORKS.length, "Neural network IDs must be unique.");
-assert.equal(NEUROSCIENCE_PROFILES.length, EMOTIONS.length, "Every existing emotion or condition workspace must have a neuroscience profile.");
+const atlasWorkspaces = EMOTIONS.filter(item => item.id !== "depression");
+assert.equal(NEUROSCIENCE_PROFILES.length, atlasWorkspaces.length, "Every workspace with a Brain & skills tab must have a neuroscience profile.");
+assert.equal(getNeuroscienceProfile("depression"), null, "Depression intentionally has no Brain & skills tab until a dedicated evidence profile is available.");
 assert.equal(new Set(NEUROSCIENCE_PROFILES.map(item => item.id)).size, NEUROSCIENCE_PROFILES.length, "Neuroscience profile IDs must be unique.");
 for (const profile of NEUROSCIENCE_PROFILES) {
   const emotion = EMOTIONS.find(item => item.id === profile.id);
@@ -440,7 +442,7 @@ for (const emotion of EMOTIONS) {
   }
 }
 
-assert.equal(toolIds.size, 192, "The emotion workspaces should contain 192 unique interactive tools.");
+assert.equal(toolIds.size, 201, "The emotion workspaces should contain 201 unique interactive tools.");
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety"), "Health anxiety workspace should be present.");
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety").tools.length >= 3, "Health anxiety needs dedicated tools.");
 assert.ok(EMOTIONS.find(item => item.id === "health-anxiety").caution.toLowerCase().includes("medical care"), "Health anxiety must preserve medical-care safeguards.");
