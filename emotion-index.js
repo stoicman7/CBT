@@ -133,6 +133,17 @@ export const EMOTION_INDEX = Object.freeze([
     }
   },
   {
+    "id": "depression",
+    "name": "Depression",
+    "group": "Focused care",
+    "initials": "DE",
+    "subtitle": "Understand the pattern, take manageable steps, and find the right support.",
+    "description": "An adult-focused, non-diagnostic workspace with behavioural activation, CBT, problem-solving, connection, and care-planning tools.",
+    "evidence": {
+      "label": "Strong guideline support for structured care; self-guided worksheets are not treatment"
+    }
+  },
+  {
     "id": "social-anxiety",
     "name": "Social anxiety",
     "group": "Focused care",
