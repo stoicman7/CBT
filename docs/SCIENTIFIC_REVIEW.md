@@ -52,3 +52,40 @@ These clinical guidelines explain how evidence-based care is recommended for spe
 - [Cambridge University Hospitals: breathing exercises and hyperventilation](https://www.cuh.nhs.uk/patient-information/breathing-exercises-in-the-treatment-of-hyperventilation/).
 
 This page is a plain-language overview, not a complete review of psychotherapy research or a personalised recommendation. Research and clinical guidance can change; treatment choices should take account of individual needs, preferences, culture, health and circumstances.
+
+
+## Depression workspace (adults)
+
+The separate **Depression** workspace is educational and non-diagnostic. It is distinct from the existing **Low mood** topic: low mood can be a transient emotion, while depressive disorders require clinical assessment of the wider symptom pattern, duration, distress, functional impact, history, physical health, and safety. The workspace deliberately does not implement a self-scoring diagnostic screen or infer severity from one mood rating.
+
+### Evidence basis
+
+- **NICE NG222 (reviewed 30 January 2026):** recommends treatment options according to presentation, severity, needs, preferences, and clinical context. Structured CBT and behavioural activation are among the psychological treatment options; the guideline also addresses relapse indicators and plans for responding to returning symptoms.
+- **WHO mhGAP (2023):** recommends structured psychological interventions for moderate-to-severe depression, including behavioural activation, CBT, interpersonal psychotherapy, and problem-solving approaches. Social support and practical coping are relevant components of community and psychosocial care.
+- **Behavioural activation evidence (Cuijpers et al., 2026):** a comprehensive review included 105 trials and 13,933 adults. Behavioural activation improved depression outcomes versus control conditions on average, but results were heterogeneous. Self-guided delivery showed smaller average effects than professionally supported formats; behavioural activation was not uniformly superior to other active therapies. These results support the treatment approach, not a claim that this website's short worksheets treat depression.
+- **Cochrane review (Uphoff et al., 2020):** supports behavioural activation as a treatment option for adult depression while noting limitations in certainty for some comparisons and outcomes.
+
+### Included skills
+
+1. Activity and mood monitoring to notice patterns, not diagnose or grade recovery.
+2. A small, capacity-sensitive behavioural activation plan.
+3. Graded task assignment to reduce the size of an avoided task.
+4. CBT thought review that avoids forced positivity and does not minimise real harm.
+5. Structured problem-solving for a specific, changeable practical difficulty.
+6. A low-pressure connection plan that prioritises safe, respectful people and services.
+7. An early-warning and support plan consistent with relapse-prevention guidance.
+8. Preparation for a conversation with a doctor or qualified mental-health professional.
+
+### Safety and clinical boundaries
+
+This material is written for adults. It is not a substitute for clinical assessment, evidence-based treatment, medication review, or follow-up. People with persistent symptoms, worsening hopelessness, or meaningful disruption to daily life should be encouraged to seek assessment. The website does not offer a depression score, determine severity, or prescribe treatment. Young people should be directed to a trusted adult and age-appropriate professional support.
+
+Any thoughts of suicide or self-harm should be taken seriously and explored by a qualified professional. If a person may act on these thoughts, cannot keep themselves safe, or is in immediate danger, the website directs them to local emergency services or the nearest emergency department and to involve a trusted person. No worksheet is presented as a crisis intervention.
+
+### Sources
+
+- NICE NG222, *Depression in adults: treatment and management*: https://www.nice.org.uk/guidance/ng222/chapter/recommendations
+- WHO, *Depressive disorder (depression)*: https://www.who.int/news-room/fact-sheets/detail/depression
+- WHO, *mhGAP guideline*, 3rd edition (2023): https://www.who.int/publications/i/item/9789240084278
+- Cuijpers et al. (2026), *Behavioral activation for depression: A comprehensive systematic review and meta-analysis*, Clinical Psychology Review 128, 102783: https://doi.org/10.1016/j.cpr.2026.102783
+- Uphoff et al. (2020), *Behavioural activation therapy for depression in adults*, Cochrane Database of Systematic Reviews, CD013305: https://www.cochrane.org/evidence/CD013305_behavioural-activation-therapy-depression-adults
