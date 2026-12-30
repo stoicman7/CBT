@@ -7279,6 +7279,9 @@ const rows = [
   ["WHO: depressive disorder (depression)","OMS : trouble dépressif (dépression)","منظمة الصحة العالمية: الاضطراب الاكتئابي (الاكتئاب)"],
   ["WHO mhGAP guideline (2023): psychological treatment for depression","Guide mhGAP de l’OMS (2023) : traitement psychologique de la dépression","دليل mhGAP لمنظمة الصحة العالمية (2023): العلاج النفسي للاكتئاب"],
   ["Cochrane: behavioural activation for adult depression","Cochrane : activation comportementale pour la dépression chez l’adulte","Cochrane: التنشيط السلوكي للاكتئاب لدى البالغين"],
+  ["ADULT SUPPORT WORKSPACE","ESPACE DE SOUTIEN POUR ADULTES","مساحة دعم مخصصة للبالغين"],
+  ["EDUCATIONAL TOOLS","OUTILS ÉDUCATIFS","أدوات تعليمية"],
+  ["2026 systematic review and meta-analysis of behavioral activation","Revue systématique et méta-analyse 2026 de l’activation comportementale","مراجعة منهجية وتحليل تلوي للتنشيط السلوكي لعام 2026"],
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
