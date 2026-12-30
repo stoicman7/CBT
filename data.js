@@ -69,6 +69,21 @@ export const SOURCES = {
     "citation": "Reddy et al. (2020). Clinical Practice Guidelines for Cognitive-Behavioral Therapies in Anxiety Disorders and OCRDs.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7001348/"
   },
+  "depressionWHO": {
+    "label": "WHO: depressive disorder (depression)",
+    "citation": "World Health Organization. Depressive disorder (depression). Fact sheet.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+  },
+  "mhGAPDepression": {
+    "label": "WHO mhGAP guideline (2023): psychological treatment for depression",
+    "citation": "World Health Organization. Mental Health Gap Action Programme (mhGAP) guideline, 3rd edition (2023).",
+    "url": "https://www.who.int/publications/i/item/9789240084278"
+  },
+  "cochraneBA": {
+    "label": "Cochrane: behavioural activation for adult depression",
+    "citation": "Uphoff et al. (2020). Behavioural activation therapy for depression in adults. Cochrane Database of Systematic Reviews, CD013305.",
+    "url": "https://www.cochrane.org/evidence/CD013305_behavioural-activation-therapy-depression-adults"
+  },
   "depressionNICE": {
     "label": "NICE: depression in adults (reviewed 2026)",
     "citation": "NICE guideline NG222. Depression in adults: treatment and management. Published 2022; last reviewed 30 January 2026.",
@@ -5378,8 +5393,118 @@ export const EMOTIONS = [
       }
     ],
     "caution": "This is not self-help treatment for psychosis. Do not stop medication, confront or test experiences, or change care based on this website. Seek prompt professional help for worsening symptoms, inability to care for yourself, severe distress, or risk of harm; use local emergency services for immediate danger."
-  }
+  },
+{
+  "id": "depression",
+  "name": "Depression",
+  "group": "Focused care",
+  "initials": "DE",
+  "subtitle": "Understand the pattern, take manageable steps, and find the right support.",
+  "description": "Depression is more than a brief period of sadness. It can involve persistent low mood or loss of interest, changes in sleep or appetite, fatigue, difficulty concentrating, guilt or hopelessness, and reduced daily functioning. Experiences vary; this workspace cannot diagnose depression.",
+  "model": "Symptoms or stressors → reduced energy or interest → withdrawal and disrupted routines → fewer rewarding or supportive experiences → symptoms and daily difficulties may persist",
+  "why": "This is one possible maintenance loop, not a cause or diagnosis. Behavioural activation works with manageable actions and routines; CBT and problem-solving address relevant thoughts and practical barriers. The aim is to create opportunities for support and learning, not to force happiness.",
+  "evidence": {
+    "label": "Strong guideline support for structured care; self-guided worksheets are not a treatment programme",
+    "level": "strong",
+    "note": "NICE NG222 and WHO mhGAP recommend structured psychological options such as CBT, behavioural activation and problem-solving, selected according to severity, needs and preference. A 2026 meta-analysis of 105 trials involving 13,933 adults found behavioural activation beneficial versus control conditions, but effects varied; self-guided delivery showed smaller average effects. These brief tools are educational supports, not equivalent to treatment delivered by a trained practitioner."
+  },
+  "focus": [
+    "Start with one small, realistic action",
+    "Notice withdrawal without blaming yourself",
+    "Make practical problems more manageable",
+    "Reconnect with safe, supportive people",
+    "Plan for worsening symptoms and appropriate care"
+  ],
+  "tools": [],
+  "plan": [
+    {
+      "title": "Start with safety and support",
+      "detail": "Notice whether symptoms are affecting daily life or safety. Arrange professional help when symptoms persist, worsen, or interfere with functioning."
+    },
+    {
+      "title": "Observe without judging",
+      "detail": "Use a short activity and mood log to understand changes in energy, routines, withdrawal, and connection."
+    },
+    {
+      "title": "Choose one small action",
+      "detail": "Schedule a realistic activity or break one important task into a first step."
+    },
+    {
+      "title": "Review and adapt",
+      "detail": "Keep what is useful, adjust what is too difficult, and make an early-warning and support plan."
+    }
+  ],
+  "caution": "This adult-focused workspace is educational and cannot diagnose depression or provide treatment. Persistent symptoms, worsening hopelessness, or interference with daily life deserve assessment by a qualified health professional. If you may act on thoughts of suicide or self-harm, cannot keep yourself safe, or someone is in immediate danger, contact local emergency services or go to the nearest emergency department now. Tell a trusted person and ask them to stay with you while help is arranged. Do not rely on this website for crisis support. These tools are written for adults; anyone under 18 should involve a trusted adult and an age-appropriate professional."
+}
 ];
+
+const depressionWorkspace = EMOTIONS.find(item => item.id === "depression");
+const lowMoodWorkspace = EMOTIONS.find(item => item.id === "sadness");
+const depressionToolTitles = {
+  "activity-schedule": "Behavioural activation: schedule one meaningful action",
+  "graded-task": "Graded tasks: make starting easier",
+  "mood-thought": "CBT: examine a low-mood thought",
+  "sadness-act-values": "ACT: take a step toward what matters",
+  "mood-activity-monitor": "Track activity, mood, and mastery",
+  "mood-relapse-plan": "Plan for early warning signs and setbacks"
+};
+depressionWorkspace.tools = lowMoodWorkspace.tools.map(tool => ({
+  ...tool,
+  title: depressionToolTitles[tool.id] || tool.title,
+  sources: [...new Set([...(tool.sources || []), "depressionNICE"])]
+})).concat([
+  {
+    "id": "depression-problem-solving",
+    "title": "Solve one practical problem",
+    "description": "Use a structured problem-solving sequence when a changeable practical difficulty is adding to distress.",
+    "when": "Use when there is a concrete issue to act on, such as a task, appointment, financial conversation, or request for help.",
+    "family": "Assessment & formulation",
+    "steps": [
+      "Define one specific problem in plain language, separating it from wider worries.",
+      "Describe a realistic outcome that would make the situation a little better.",
+      "List several possible actions before deciding which is best.",
+      "Compare options for effort, safety, cost, and likely usefulness.",
+      "Choose one feasible first step and a time to review what happened."
+    ],
+    "worksheet": "problem",
+    "evidence": "Structured problem-solving is included in WHO-recommended psychological interventions for depression. This worksheet is a practical aid, not a substitute for social, financial, medical, or legal support where needed.",
+    "sources": ["depressionNICE", "mhGAPDepression"]
+  },
+  {
+    "id": "depression-social-connection",
+    "title": "Plan one manageable connection",
+    "description": "Make a low-pressure plan to reconnect with a safe person, community, or supportive service without forcing social contact.",
+    "when": "Use when withdrawal or loneliness has reduced contact with people who are generally safe and supportive.",
+    "family": "Interpersonal & communication",
+    "steps": [
+      "Think of one person, group, or service that is likely to feel safe and respectful.",
+      "Choose a form of contact that fits your energy: a short message, brief call, shared activity, or appointment.",
+      "Decide what you would like from the contact: company, practical help, listening, or simply staying in touch.",
+      "Make a small, specific request if you need help; you do not have to explain everything.",
+      "Review whether the contact felt safe and useful. Choose a different source of support if it did not."
+    ],
+    "worksheet": "relationship",
+    "evidence": "Social support and connection are included in WHO psychological and psychosocial approaches. This planning tool is an adjunct and should never pressure someone to contact an unsafe person.",
+    "sources": ["depressionWHO", "mhGAPDepression"]
+  },
+  {
+    "id": "depression-professional-support",
+    "title": "Prepare for a conversation with a professional",
+    "description": "Organise the changes you have noticed and the questions you want to discuss with a doctor or qualified mental-health professional.",
+    "when": "Use when symptoms are persistent, affect daily life, are getting worse, or you are unsure what kind of help to ask for.",
+    "family": "Interpersonal & communication",
+    "steps": [
+      "Describe what has changed in mood, interest, energy, sleep, appetite, concentration, or daily functioning.",
+      "Note when the changes began, how they have varied, and whether you have experienced similar periods before.",
+      "Explain the effects on work, study, relationships, self-care, and responsibilities.",
+      "List current medicines, health conditions, substances, previous support, and questions you want to raise.",
+      "Tell the professional about any thoughts of death, self-harm, or suicide honestly; if you may act on them or cannot stay safe, seek urgent local help now rather than waiting for an appointment."
+    ],
+    "worksheet": "reflection",
+    "evidence": "Clinical assessment considers symptom pattern, duration, impact, history, physical health, and safety. This worksheet supports communication; it does not screen for or diagnose depression.",
+    "sources": ["depressionNICE", "depressionWHO"]
+  }
+]);
 
 export const WORKSHEETS = {
   "anger": {
