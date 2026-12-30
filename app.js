@@ -1,5 +1,5 @@
-import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-classy-themes-1";
-import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-classy-themes-1&i18n=translation-pass-7";
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-classy-themes-1&depression=20261231";
+import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-classy-themes-1&i18n=translation-pass-7&depression=20261231";
 import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261224-classy-themes-1";
 import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261224-classy-themes-1";
 import { esc, normalizeCoupleCategory } from "./helpers.js?v=cbt-release-20261224-classy-themes-1";
@@ -57,7 +57,7 @@ function loadModule(name, importer, apply) {
   return modulePromises.get(name);
 }
 function ensureCoreData() {
-  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-classy-themes-1"), module => {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-classy-themes-1&depression=20261231"), module => {
     EMOTIONS = module.EMOTIONS;
     SOURCES = module.SOURCES;
     WORKSHEETS = module.WORKSHEETS;
@@ -349,7 +349,7 @@ function tabs() {
     <button type="button" aria-pressed="${state.tab === "overview"}" class="section-tab ${state.tab === "overview" ? "selected" : ""}" data-tab="overview">Overview</button>
     <button type="button" aria-pressed="${state.tab === "techniques"}" class="section-tab ${state.tab === "techniques" ? "selected" : ""}" data-tab="techniques">Techniques</button>
     <button type="button" aria-pressed="${state.tab === "plan"}" class="section-tab ${state.tab === "plan" ? "selected" : ""}" data-tab="plan">My plan</button>
-    <button type="button" aria-pressed="${state.tab === "brain"}" class="section-tab ${state.tab === "brain" ? "selected" : ""}" data-tab="brain" data-open-brain>Brain & skills</button>
+    ${state.active === "depression" ? "" : `<button type="button" aria-pressed="${state.tab === "brain"}" class="section-tab ${state.tab === "brain" ? "selected" : ""}" data-tab="brain" data-open-brain>Brain & skills</button>`}
   </nav>`;
 }
 function renderCouplesPage() {
@@ -367,9 +367,26 @@ function toolCard(tool, index, family = exerciseFamily(tool)) {
 function hero(e) {
   return `<section class="emotion-hero"><div class="hero-content"><div class="eyebrow"><span class="eyebrow-dot"></span>${esc(e.group)} <span class="eyebrow-slash">/</span> PERSONAL WORKSPACE</div><h1>${esc(e.name)}<span class="title-period">.</span></h1><p class="hero-subtitle">${esc(e.subtitle)}</p><div class="hero-status-row"><span class="evidence-pill evidence-${e.evidence.level}"><span></span>${esc(e.evidence.label)}</span><span class="hero-meta">${e.tools.length} practical tools <i>·</i> 4-step practice plan</span></div></div><div class="hero-mark" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-monogram">${e.initials}</div><div class="hero-caption">NOTICE <span>·</span> UNDERSTAND <span>·</span> RESPOND</div></div></section>`;
 }
+
+function depressionSupportPanel() {
+  return `<section class="depression-support-panel" aria-labelledby="depression-support-title">
+    <div class="depression-support-heading">
+      <div><div class="eyebrow muted">ADULT SUPPORT WORKSPACE</div><h2 id="depression-support-title">Depression support — not a diagnosis</h2></div>
+      <span class="depression-scope-label">EDUCATIONAL TOOLS</span>
+    </div>
+    <p>This adult-focused workspace offers education and skills practice. It cannot establish whether you have depression, determine severity, or replace a clinical assessment.</p>
+    <div class="depression-support-grid">
+      <section><h3>When to arrange care</h3><p>Seek a qualified professional when symptoms persist, interfere with daily life, or worsen. Depression is assessed through the overall symptom pattern, duration, distress, functioning, history, and safety—not a single mood score.</p></section>
+      <section class="depression-urgent"><h3>Urgent safety</h3><p>If you may act on thoughts of suicide or self-harm, cannot keep yourself safe, or someone is in immediate danger, contact local emergency services or go to the nearest emergency department now. Tell a trusted person and ask them to stay with you while help is arranged. Do not rely on this website for crisis support.</p></section>
+    </div>
+    <p class="depression-age-note"><strong>Under 18?</strong> These tools are written for adults. Young people should involve a trusted adult and an age-appropriate mental-health professional.</p>
+    <p class="depression-assessment-note">Clinical assessment considers symptom pattern, duration, impact on daily life, history, physical health, and safety. This website does not calculate a depression score or determine severity.</p>
+  </section>`;
+}
+
 function overview(e) {
   const done = e.plan.filter((_,i) => state.completed[`${e.id}:${i}`]).length;
-  return `<div class="workspace-layout"><div class="workspace-primary">
+  return `${e.id === "depression" ? depressionSupportPanel() : ""}<div class="workspace-layout"><div class="workspace-primary">
     <section class="section-heading"><div><div class="eyebrow muted">START WITH UNDERSTANDING</div><h2>What is happening?</h2></div><span class="section-index">01 / THE MODEL</span></section>
     <article class="model-card"><p class="model-copy">${esc(e.description)}</p><ol class="model-flow" style="--model-step-count:${e.model.split(" → ").length}" aria-label="${esc(e.name)} response sequence">${e.model.split(" → ").map((p,i) => `<li class="model-step"><span class="model-step-marker" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="model-step-label">${esc(p.charAt(0).toUpperCase() + p.slice(1))}</span></li>`).join("")}</ol><div class="model-insight"><span class="insight-mark">i</span><p>${esc(e.why)}</p></div></article>
     <section class="section-heading tool-heading"><div><div class="eyebrow muted">PRACTICAL METHODS</div><h2>Explore tools by type</h2></div><button class="subtle-action" type="button" data-tab="techniques">View all techniques →</button></section>
