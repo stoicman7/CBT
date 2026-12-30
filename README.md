@@ -41,7 +41,7 @@ Requires Node.js 20 or later:
 npm test
 ```
 
-This checks JavaScript syntax and validates the three connected psychological laboratories, their guided fields and cross-links, the ten neuroscience network definitions and profiles for all 26 workspaces, their 78 exercise links and references, the 26-workspace library, 192 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
+This checks JavaScript syntax and validates the three connected psychological laboratories, their guided fields and cross-links, the ten neuroscience network definitions and profiles for all 26 atlas-covered workspaces, their 78 exercise links and references, the 27-workspace library, 201 emotion tools, 20 formulation tools, 91 fully guided technique entries, the automatic-thought field guide, evidence references, the expanded anger/stress/fear/anxiety and social-anxiety workspaces, and key safety boundaries.
 
 GitHub Actions workflow files are included under `.github/workflows/`. A repository Actions runner must be enabled for those checks to execute.
 
