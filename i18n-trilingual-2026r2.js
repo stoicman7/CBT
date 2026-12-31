@@ -7282,6 +7282,7 @@ const rows = [
   ["ADULT SUPPORT WORKSPACE","ESPACE DE SOUTIEN POUR ADULTES","مساحة دعم مخصصة للبالغين"],
   ["EDUCATIONAL TOOLS","OUTILS ÉDUCATIFS","أدوات تعليمية"],
   ["2026 systematic review and meta-analysis of behavioral activation","Revue systématique et méta-analyse 2026 de l’activation comportementale","مراجعة منهجية وتحليل تلوي للتنشيط السلوكي لعام 2026"],
+  ["What global or dichotomous belief are you examining?","Quelle croyance globale ou dichotomique examinez-vous ?","ما الاعتقاد العام أو الثنائي الذي تفحصه؟"],
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
