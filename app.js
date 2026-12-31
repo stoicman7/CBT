@@ -1,4 +1,4 @@
-import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-classy-themes-1&depression=20261231";
+import { EMOTION_INDEX } from "./emotion-index.js?v=cbt-release-20261224-classy-themes-1&depression=20261231&emotion-group=20261231";
 import { initLocalization } from "./i18n-trilingual-2026r2.js?v=cbt-release-20261224-classy-themes-1&i18n=translation-pass-7&depression=20261231&labels=2";
 import { renderPodcastPage, mountPodcastPlayer, unmountPodcastPlayer } from "./podcast.js?v=cbt-release-20261224-classy-themes-1";
 import { STATE_KEY, cloneDefaults, readState as readStoredState, saveState as writeStoredState, resetState } from "./state.js?v=cbt-release-20261224-classy-themes-1";
@@ -57,7 +57,7 @@ function loadModule(name, importer, apply) {
   return modulePromises.get(name);
 }
 function ensureCoreData() {
-  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-classy-themes-1&depression=20261231"), module => {
+  return loadModule("coreData", () => import("./data.js?v=cbt-release-20261224-classy-themes-1&depression=20261231&emotion-group=20261231"), module => {
     EMOTIONS = module.EMOTIONS;
     SOURCES = module.SOURCES;
     WORKSHEETS = module.WORKSHEETS;
@@ -130,8 +130,22 @@ function ensureBreathing() {
     applyBreathingPreset = module.applyBreathingPreset;
   });
 }
+let searchModulesPromise = null;
 function ensureSearchModules() {
-  return Promise.all([ensureCoreData(),ensureTaxonomy(),ensureFormulation(),ensureLibrary(),ensureCouples(),ensureNeuroscience()]);
+  if (!searchModulesPromise) {
+    searchModulesPromise = Promise.all([
+      ensureCoreData(),
+      ensureTaxonomy(),
+      ensureFormulation(),
+      ensureLibrary(),
+      ensureCouples(),
+      ensureNeuroscience()
+    ]).catch(error => {
+      searchModulesPromise = null;
+      throw error;
+    });
+  }
+  return searchModulesPromise;
 }
 function pageModuleLoad() {
   if (state.tab === "library" && (!moduleCache.has("coreData") || !moduleCache.has("taxonomy") || !moduleCache.has("techniqueLibrary") || !moduleCache.has("techniqueGuides"))) return ensureLibrary();
@@ -307,6 +321,54 @@ function renderSearchResults() {
     : '<div class="search-no-results">No matching tools or workspaces.</div>';
   results.hidden = false;
 }
+
+let searchRequestSequence = 0;
+function dismissWorkspaceSearch({ clearInput = false } = {}) {
+  searchRequestSequence += 1;
+  const input = $("#global-search");
+  const results = $("#search-results");
+  const control = $("#search-control");
+  const button = $("#global-search-button");
+  if (clearInput && input) input.value = "";
+  if (results) {
+    results.hidden = true;
+    results.innerHTML = "";
+  }
+  control?.classList.remove("is-open");
+  button?.setAttribute("aria-expanded", "false");
+}
+
+async function runWorkspaceSearch() {
+  const input = $("#global-search");
+  const results = $("#search-results");
+  if (!input || !results) return;
+
+  const query = input.value.trim();
+  const requestId = ++searchRequestSequence;
+  if (!query) {
+    renderSearchResults();
+    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
+    return;
+  }
+
+  results.hidden = false;
+  results.innerHTML = '<div class="search-no-results" role="status">Loading searchable workspaces…</div>';
+  try {
+    await ensureSearchModules();
+    if (requestId !== searchRequestSequence) return;
+    if (!input.value.trim()) {
+      renderSearchResults();
+      return;
+    }
+    renderSearchResults();
+    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
+  } catch (error) {
+    if (requestId !== searchRequestSequence) return;
+    results.innerHTML = '<div class="search-no-results" role="alert">Search could not be loaded. Please try again.</div>';
+    console.error("Workspace search failed:", error);
+  }
+}
+
 function renderHeader() {
   const labels = {
     home: "START",
@@ -1373,8 +1435,9 @@ document.addEventListener("click", event => {
     const searchKind = searchResult.dataset.searchKind || "emotion";
     const toolId = searchResult.dataset.searchTool;
     const labId = searchResult.dataset.searchLab;
+    dismissWorkspaceSearch({ clearInput: true });
     if (labId) {
-      $("#global-search").value = ""; openLaboratory(labId);
+      openLaboratory(labId);
       return;
     }
     if (searchKind === "library") {
@@ -1397,7 +1460,7 @@ document.addEventListener("click", event => {
     if (toolId && searchKind !== "library") openTool(toolId);
     return;
   }
-  if (!event.target.closest(".topbar-actions")) $("#search-results").hidden = true;
+  if (!event.target.closest("#search-control")) dismissWorkspaceSearch({ clearInput: false });
   // Explicit page navigation must win before emotion-card matching. This prevents a
   // nested/overlapping emotion target from routing a section click back to Anger.
   const startIntent = event.target.closest("[data-start-intent]");
@@ -1607,36 +1670,47 @@ document.addEventListener("submit", async event => {
   if (form.dataset.form === "worksheet") saveWorksheet(form);
   if (form.dataset.form === "checkin") saveCheckin(form);
 });
-$("#global-search").addEventListener("input", async () => {
-  const input = $("#global-search");
-  if (!input.value.trim()) {
-    renderSearchResults();
-    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
+const globalSearchInput = $("#global-search");
+const globalSearchButton = $("#global-search-button");
+const searchControl = $("#search-control");
+globalSearchInput.addEventListener("input", runWorkspaceSearch);
+globalSearchInput.addEventListener("search", runWorkspaceSearch);
+globalSearchInput.addEventListener("compositionend", runWorkspaceSearch);
+globalSearchButton.addEventListener("click", () => {
+  const compactSearch = window.matchMedia
+    ? window.matchMedia("(max-width: 650px)").matches
+    : window.innerWidth <= 650;
+  if (compactSearch && !searchControl.classList.contains("is-open")) {
+    searchControl.classList.add("is-open");
+    globalSearchButton.setAttribute("aria-expanded", "true");
+    globalSearchInput.focus();
     return;
   }
-  const results = $("#search-results");
-  results.hidden = false;
-  results.innerHTML = '<div class="search-no-results">Loading searchable workspaces…</div>';
-  try {
-    await ensureSearchModules();
-    renderSearchResults();
-    if (state.tab === "library") page.innerHTML = renderTechniqueLibrary();
-  } catch {
-    results.innerHTML = '<div class="search-no-results">Search could not be loaded. Please try again.</div>';
+  if (!globalSearchInput.value.trim()) {
+    globalSearchInput.focus();
+    return;
   }
+  runWorkspaceSearch();
 });
-$("#global-search").addEventListener("keydown", event => {
+globalSearchInput.addEventListener("keydown", event => {
   if (event.key === "ArrowDown") {
     const first = $(".search-result", $("#search-results"));
     if (first) { event.preventDefault(); first.focus(); }
   }
   if (event.key === "Enter") {
     const first = $(".search-result", $("#search-results"));
-    if (first) { event.preventDefault(); first.click(); }
+    event.preventDefault();
+    if (first) first.click();
+    else if (globalSearchInput.value.trim()) runWorkspaceSearch();
   }
   if (event.key === "Escape") {
-    $("#search-results").hidden = true;
-    $("#global-search").focus();
+    event.preventDefault();
+    const compactSearch = window.matchMedia
+      ? window.matchMedia("(max-width: 650px)").matches
+      : window.innerWidth <= 650;
+    dismissWorkspaceSearch({ clearInput: false });
+    if (compactSearch) globalSearchButton.focus();
+    else globalSearchInput.focus();
   }
 });
 $("#search-results").addEventListener("keydown", event => {
@@ -1648,9 +1722,9 @@ $("#search-results").addEventListener("keydown", event => {
     options[Math.max(0, Math.min(options.length - 1, current + direction))]?.focus();
   }
   if (event.key === "Escape") {
-    $("#global-search").focus();
-    $("#search-results").hidden = true;
-    
+    event.preventDefault();
+    dismissWorkspaceSearch({ clearInput: false });
+    globalSearchButton.focus();
   }
 });
 $("#daily-checkin-button").addEventListener("click", event => { event.preventDefault(); openCheckin(); });
