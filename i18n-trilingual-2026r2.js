@@ -7283,6 +7283,10 @@ const rows = [
   ["EDUCATIONAL TOOLS","OUTILS ÉDUCATIFS","أدوات تعليمية"],
   ["2026 systematic review and meta-analysis of behavioral activation","Revue systématique et méta-analyse 2026 de l’activation comportementale","مراجعة منهجية وتحليل تلوي للتنشيط السلوكي لعام 2026"],
   ["What global or dichotomous belief are you examining?","Quelle croyance globale ou dichotomique examinez-vous ?","ما الاعتقاد العام أو الثنائي الذي تفحصه؟"],
+  ["5 · 0 · 5 · 0","5 · 0 · 5 · 0","5 · 0 · 5 · 0"],
+  ["4 · 0 · 6 · 0","4 · 0 · 6 · 0","4 · 0 · 6 · 0"],
+  ["4 · 4 · 4 · 4","4 · 4 · 4 · 4","4 · 4 · 4 · 4"],
+  ["4 · 7 · 8 · 0","4 · 7 · 8 · 0","4 · 7 · 8 · 0"],
 ];
 
 const validRows = rows.filter((row) => Array.isArray(row) && row.length === 3 && row.every((value) => typeof value === "string"));
