@@ -5397,7 +5397,7 @@ export const EMOTIONS = [
 {
   "id": "depression",
   "name": "Depression",
-  "group": "Focused care",
+  "group": "Emotions",
   "initials": "DE",
   "subtitle": "Understand the pattern, take manageable steps, and find the right support.",
   "description": "Depression is more than a brief period of sadness. It can involve persistent low mood or loss of interest, changes in sleep or appetite, fatigue, difficulty concentrating, guilt or hopelessness, and reduced daily functioning. Experiences vary; this workspace cannot diagnose depression.",
