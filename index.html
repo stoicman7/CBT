@@ -8,7 +8,7 @@
   <meta name="description" content="An evidence-informed CBT workspace for understanding emotions, practising structured skills, and tracking personal reflections.">
   <title>CBT — A workspace for emotional skills</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=cbt-release-20261224-classy-themes-1&depression=20261231">
+  <link rel="stylesheet" href="./styles.css?v=cbt-release-20261224-classy-themes-1&depression=20261231&search=20261231">
   <link rel="stylesheet" href="./appearance.css?v=cbt-release-20261224-classy-themes-1">
 </head>
 <body>
@@ -62,12 +62,16 @@
           <span class="breadcrumb">CBT <span>/</span> <b id="breadcrumb-current">START</b></span>
         </div>
         <div class="topbar-actions">
-          <label class="search-wrap" for="global-search">
-            <span class="search-icon">⌕</span>
-            <input id="global-search" type="search" aria-label="Search the workspace" placeholder="Find an emotion, method, or belief…" autocomplete="off" aria-controls="search-results">
-            <kbd>/</kbd>
-          </label>
-          <div class="search-results" id="search-results" role="region" aria-label="Search results" aria-live="polite" hidden></div>
+          <div class="search-control" id="search-control">
+            <label class="search-wrap" for="global-search">
+              <input id="global-search" type="search" aria-label="Search the workspace" placeholder="Find an emotion, method, or belief…" autocomplete="off" aria-controls="search-results">
+              <kbd>/</kbd>
+            </label>
+            <button class="search-submit" id="global-search-button" type="button" aria-label="Search" title="Search" aria-expanded="false" aria-controls="search-results">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+            </button>
+            <div class="search-results" id="search-results" role="region" aria-label="Search results" aria-live="polite" hidden></div>
+          </div>
           <button class="topbar-quiet-button" type="button" data-action="quick-reset" aria-keyshortcuts="Shift+R">Quick reset</button>
           <button class="topbar-checkin" id="daily-checkin-button" type="button"><span>＋</span> Daily check-in</button>
         </div>
@@ -166,7 +170,7 @@
   </template>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=cbt-release-20261224-classy-themes-1&ui=translation-pass-7&depression=20261231&labels=3"></script>
+  <script type="module" src="./app.js?v=cbt-release-20261224-classy-themes-1&ui=translation-pass-7&depression=20261231&labels=3&search=20261231"></script>
   
 </body>
 </html>
