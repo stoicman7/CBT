@@ -140,6 +140,9 @@ assert.equal(translateText("Start", "en"), "Start");
 assert.equal(translateText("Untranslated clinical passage", "fr"), "Untranslated clinical passage", "Unknown specialist text should remain intact rather than be guessed.");
 const emotionIndexById = new Map(EMOTION_INDEX.map(item => [item.id, item]));
 assert.equal(EMOTION_INDEX.length, EMOTIONS.length, "The lightweight navigation index must cover all workspaces.");
+assert.equal(EMOTION_INDEX.length, 27, "The workspace catalogue should contain 27 topics after adding Depression.");
+assert.equal(EMOTION_INDEX.find(item => item.id === "depression")?.group, "Emotions", "Depression must be listed inside the main Emotions group.");
+assert.equal(EMOTIONS.find(item => item.id === "depression")?.group, "Emotions", "The full Depression workspace must use the same Emotions category.");
 for (const emotion of EMOTIONS) {
   const indexed = emotionIndexById.get(emotion.id);
   assert.ok(indexed, "Missing navigation metadata for " + emotion.id);
@@ -643,7 +646,11 @@ const sidebarRendererSource = couplesAppSource.slice(couplesAppSource.indexOf("f
 assert.ok(sidebarRendererSource.includes("EMOTION_INDEX.filter"), "Every emotion group must render from the lightweight navigation index.");
 assert.ok(!sidebarRendererSource.includes("#global-search"), "Global search must not filter or hide the permanent emotion navigation.");
 assert.ok(!sidebarRendererSource.includes(".filter(e => !q"), "Emotion navigation must not be filtered by a search query.");
-assert.ok(couplesAppSource.includes('$("#global-search").addEventListener("input", async'), "Global search should load its extended index asynchronously without rebuilding the navigation.");
+assert.ok(couplesIndexSource.includes('id="search-control"') && couplesIndexSource.includes('id="global-search-button"'), "Global search must expose a real, reachable search button.");
+assert.ok(couplesAppSource.includes("async function runWorkspaceSearch()") && couplesAppSource.includes("let searchRequestSequence = 0"), "Search requests must be asynchronous and stale-result safe.");
+assert.ok(couplesAppSource.includes('globalSearchButton.addEventListener("click"') && couplesAppSource.includes('globalSearchInput.addEventListener("input", runWorkspaceSearch)'), "The search button and live input must share the same working search handler.");
+const searchStylesSource = await readSource("styles.css");
+assert.ok(searchStylesSource.includes(".search-control.is-open") && searchStylesSource.includes(".search-control .search-results"), "The mobile search field must have an explicit open state and anchored results.");
 assert.match(couplesViewSource, /data-couple-category/, "Couples skills must be filterable by category.");
 
 for (const [id, source] of Object.entries(SOURCES)) {
